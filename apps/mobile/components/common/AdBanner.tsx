@@ -9,7 +9,7 @@ import { View, Platform } from "react-native";
 import { usePro } from "@/lib/hooks/usePro";
 import { isTauri } from "@/lib/auth/tauri";
 
-const AD_UNIT_IDS = {
+export const AD_UNIT_IDS = {
   ios: process.env.EXPO_PUBLIC_ADMOB_BANNER_IOS ?? "ca-app-pub-9336334259937355/6145690883",
   android: process.env.EXPO_PUBLIC_ADMOB_BANNER_ANDROID ?? "ca-app-pub-9336334259937355/4994991829",
 };
