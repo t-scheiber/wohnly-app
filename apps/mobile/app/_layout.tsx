@@ -275,7 +275,8 @@ function AuthGate({ children }: { children: React.ReactNode }) {
       first === "privacy-policy" ||
       first === "terms-of-service" ||
       first === "support" ||
-      first === "leave-household";
+      first === "leave-household" ||
+      (first === "admob-qa" && process.env.EXPO_PUBLIC_ADMOB_QA === "true");
 
     if (!session && !inAuthGroup && !isPublicPage) {
       router.replace("/(auth)/sign-in");
