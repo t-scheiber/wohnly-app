@@ -16,7 +16,9 @@ Notifications.setNotificationHandler({
 /**
  * Register for push notifications and send token to backend.
  */
-export async function registerForPushNotifications(): Promise<string | null> {
+export async function registerForPushNotifications(
+  { prompt = true }: { prompt?: boolean } = {},
+): Promise<string | null> {
   if (!Device.isDevice) {
     console.log("Push notifications require a physical device");
     return null;
@@ -25,7 +27,8 @@ export async function registerForPushNotifications(): Promise<string | null> {
   const { status: existing } = await Notifications.getPermissionsAsync();
   let finalStatus = existing;
 
-  if (existing !== "granted") {
+  // Ask only when the caller is at a moment where notifications make sense.
+  if (existing !== "granted" && prompt) {
     const { status } = await Notifications.requestPermissionsAsync();
     finalStatus = status;
   }

@@ -11,7 +11,8 @@
  * - expo-text-extractor
  */
 
-import { Platform, Alert } from "react-native";
+import { Platform, Alert, Linking } from "react-native";
+import i18n from "@/i18n";
 import { parseReceipt, type ParsedReceipt } from "./receipt-parser";
 
 // Dynamic imports to handle missing packages gracefully
@@ -49,13 +50,20 @@ export function isScanAvailable(): boolean {
  */
 async function capturePhoto(): Promise<string | null> {
   if (!ImagePicker) {
-    Alert.alert("Not available", "Image picker is not installed.");
+    Alert.alert(i18n.t("common.error"), i18n.t("expenses.pickerUnavailable", "Photos can't be opened on this device."));
     return null;
   }
 
   const permission = await ImagePicker.requestCameraPermissionsAsync();
   if (!permission.granted) {
-    Alert.alert("Permission needed", "Please allow camera access to scan receipts.");
+    Alert.alert(
+      i18n.t("expenses.cameraOffTitle", "Camera access is off"),
+      i18n.t("expenses.cameraOffBody", "To scan a receipt, allow camera access in Settings. You can also pick a photo or type the expense in."),
+      [
+        { text: i18n.t("common.cancel"), style: "cancel" },
+        { text: i18n.t("settings.openSystemSettings", "Open Settings"), onPress: () => void Linking.openSettings() },
+      ],
+    );
     return null;
   }
 
@@ -73,14 +81,21 @@ async function capturePhoto(): Promise<string | null> {
  */
 async function pickPhoto(): Promise<string | null> {
   if (!ImagePicker) {
-    Alert.alert("Not available", "Image picker is not installed.");
+    Alert.alert(i18n.t("common.error"), i18n.t("expenses.pickerUnavailable", "Photos can't be opened on this device."));
     return null;
   }
 
-  const permission = await ImagePicker.requestMediaLibraryPermissionsAsync();
-  if (!permission.granted) {
-    Alert.alert("Permission needed", "Please allow access to your photos.");
-    return null;
+  // iOS and Android 13+ open the system photo picker, which needs no
+  // library permission. Only older Android asks.
+  if (Platform.OS === "android") {
+    const permission = await ImagePicker.requestMediaLibraryPermissionsAsync();
+    if (!permission.granted) {
+      Alert.alert(
+        i18n.t("expenses.photosOffTitle", "Photo access is off"),
+        i18n.t("expenses.photosOffBody", "Allow photo access in Settings, or take a new photo instead."),
+      );
+      return null;
+    }
   }
 
   const result = await ImagePicker.launchImageLibraryAsync({
@@ -119,8 +134,8 @@ export async function scanReceipt(source: "camera" | "gallery"): Promise<ScanRes
     return { receipt, rawText, imageUri };
   } catch (err) {
     Alert.alert(
-      "Scan failed",
-      "Could not read text from the image. Try taking a clearer photo with good lighting."
+      i18n.t("expenses.scanFailedTitle", "Scan failed"),
+      i18n.t("expenses.scanFailedBody", "Could not read text from the image. Try a clearer photo in good light.")
     );
     return null;
   }

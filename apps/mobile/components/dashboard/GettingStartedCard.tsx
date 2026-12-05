@@ -6,6 +6,7 @@ import { useTranslation } from "react-i18next";
 import { UserPlus, ShoppingCart, Sparkles, CheckCircle2, ChevronRight, X } from "lucide-react-native";
 import { Colors } from "@/constants/Colors";
 import { useTheme } from "@/lib/hooks/useTheme";
+import { openInTab } from "@/lib/utils/tabNavigation";
 
 const DISMISSED_KEY = "wohnly_getting_started_dismissed";
 
@@ -50,7 +51,7 @@ export function GettingStartedCard({
           await navigator.share({ text: message });
         } else if (typeof navigator !== "undefined" && navigator.clipboard) {
           await navigator.clipboard.writeText(message);
-          alert(t("common.copied") || "Invite link copied to clipboard!");
+          alert(t("dashboard.inviteLinkCopied", "Invite link copied to clipboard!"));
         }
       } else {
         await Share.share({ message });
@@ -61,7 +62,7 @@ export function GettingStartedCard({
   const steps = [
     {
       id: "invite",
-      title: t("access.help.invitePeople.title"),
+      title: t("household.inviteMembers"),
       icon: <UserPlus size={18} color={memberCount > 1 ? colors.success : colors.primary} />,
       completed: memberCount > 1,
       onPress: handleShareInvite,
@@ -71,21 +72,21 @@ export function GettingStartedCard({
       title: t("shopping.title"),
       icon: <ShoppingCart size={18} color={hasShoppingItems ? colors.success : "#3b82f6"} />,
       completed: hasShoppingItems,
-      onPress: () => router.push("/(app)/(lists)/shopping"),
+      onPress: () => openInTab(router, "/(app)/(lists)/shopping"),
     },
     {
       id: "todos",
       title: t("todos.title"),
       icon: <CheckCircle2 size={18} color={hasTodos ? colors.success : "#0d9488"} />,
       completed: hasTodos,
-      onPress: () => router.push("/(app)/(lists)/todos"),
+      onPress: () => openInTab(router, "/(app)/(lists)/todos"),
     },
     {
       id: "chores",
       title: t("chores.title"),
       icon: <Sparkles size={18} color={hasChores ? colors.success : "#6366f1"} />,
       completed: hasChores,
-      onPress: () => router.push("/(app)/(chores)"),
+      onPress: () => openInTab(router, "/(app)/(lists)/chores"),
     },
   ];
 
@@ -106,19 +107,23 @@ export function GettingStartedCard({
         </TouchableOpacity>
       </View>
       <Text style={[styles.subtitle, { color: colors.textSecondary }]}>
-        {t("help.gettingStartedDesc")}
+        {t("dashboard.gettingStartedCardDesc", "A few quick steps to set up your household.")}
       </Text>
 
       <View style={styles.stepsContainer}>
-        {steps.map((step) => (
+        {steps.map((step, index) => (
           <TouchableOpacity
             key={step.id}
             onPress={step.onPress}
             activeOpacity={0.7}
             accessibilityRole="button"
             accessibilityLabel={step.title}
-            accessibilityState={{ selected: step.completed }}
-            style={[styles.stepRow, { borderBottomColor: colors.border }]}
+            accessibilityState={{ checked: step.completed }}
+            style={[
+              styles.stepRow,
+              { borderBottomColor: colors.border },
+              index === steps.length - 1 && { borderBottomWidth: 0 },
+            ]}
           >
             <View style={[styles.iconWrapper, { backgroundColor: step.completed ? colors.success + "15" : colors.muted }]}>
               {step.icon}

@@ -138,7 +138,7 @@ export default function SignInScreen() {
           provider,
           callbackURL: CALLBACK_URL,
         });
-        if (result.error) throw new Error(result.error.message || "Sign-in failed. Please try again.");
+        if (result.error) throw new Error(result.error.message || t("auth.signInFailedRetry", "Sign-in failed. Please try again."));
       }
     } catch (err) {
       const message = getAuthErrorMessage(err);
@@ -148,7 +148,7 @@ export default function SignInScreen() {
       if (Platform.OS === "web" && typeof window !== "undefined") {
         window.alert(message);
       } else {
-        Alert.alert("Sign-in failed", message);
+        Alert.alert(t("auth.signInFailed", "Sign-in failed"), message);
       }
     } finally {
       setLoading(false);
@@ -169,7 +169,7 @@ export default function SignInScreen() {
         />
         <Text style={[styles.title, { color: colors.primary }]}>Wohnly</Text>
         <Text style={[styles.subtitle, { color: colors.textSecondary }]}>
-          Manage your household together
+          {t("auth.tagline", "Manage your household together")}
         </Text>
 
         {/* Google Sign-In */}
@@ -186,7 +186,7 @@ export default function SignInScreen() {
             ) : (
               <>
                 <GoogleLogo size={20} />
-                <Text style={styles.googleText}>Continue with Google</Text>
+                <Text style={styles.googleText}>{t("auth.continueWithGoogle", "Continue with Google")}</Text>
               </>
             )}
           </View>
@@ -206,7 +206,7 @@ export default function SignInScreen() {
             ) : (
               <>
                 <AppleLogo size={20} color="#fff" />
-                <Text style={styles.appleText}>Continue with Apple</Text>
+                <Text style={styles.appleText}>{t("auth.continueWithApple", "Continue with Apple")}</Text>
               </>
             )}
           </View>
@@ -224,17 +224,31 @@ export default function SignInScreen() {
         )}
 
         <View style={styles.legalLinks}>
-          <Link href="/privacy-policy" style={styles.legalLink}>
-            <Text style={[styles.legalText, { color: colors.textSecondary }]}>Privacy Policy</Text>
-          </Link>
-          <Text style={[styles.legalSeparator, { color: colors.textSecondary }]}>{"\u2022"}</Text>
-          <Link href={"/terms-of-service" as any} style={styles.legalLink}>
-            <Text style={[styles.legalText, { color: colors.textSecondary }]}>Terms</Text>
-          </Link>
-          <Text style={[styles.legalSeparator, { color: colors.textSecondary }]}>{"\u2022"}</Text>
-          <Link href={"/support" as any} style={styles.legalLink}>
-            <Text style={[styles.legalText, { color: colors.textSecondary }]}>Help & FAQ</Text>
-          </Link>
+          {[
+            { href: "/privacy-policy", label: t("common.privacyPolicy", "Privacy Policy") },
+            { href: "/terms-of-service", label: t("auth.terms", "Terms") },
+            { href: "/support", label: t("auth.helpFaq", "Help & FAQ") },
+          ].map((item, i) => (
+            <View key={item.href} style={styles.legalItem}>
+              {i > 0 && (
+                <Text
+                  accessibilityElementsHidden
+                  importantForAccessibility="no"
+                  style={[styles.legalSeparator, { color: colors.textSecondary }]}
+                >
+                  {"\u2022"}
+                </Text>
+              )}
+              <Link href={item.href as any} asChild>
+                <Pressable
+                  accessibilityRole="link"
+                  style={({ pressed }) => [styles.legalLink, { opacity: pressed ? 0.6 : 1 }]}
+                >
+                  <Text style={[styles.legalText, { color: colors.textSecondary }]}>{item.label}</Text>
+                </Pressable>
+              </Link>
+            </View>
+          ))}
         </View>
 
         {Platform.OS === "web" && (
@@ -391,8 +405,16 @@ const styles = StyleSheet.create({
     justifyContent: "center",
     marginBottom: 24,
   },
+  legalItem: {
+    flexDirection: "row",
+    alignItems: "center",
+  },
   legalLink: {
     alignSelf: "center",
+    // 44pt touch target around the 13pt label.
+    minHeight: 44,
+    justifyContent: "center",
+    paddingHorizontal: 4,
   },
   legalText: {
     fontSize: 13,

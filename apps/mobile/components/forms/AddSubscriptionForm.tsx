@@ -10,12 +10,8 @@ import { useTranslation } from "react-i18next";
 import type { Subscription } from "@wohnly/shared";
 import { KeyboardAwareScrollView } from "../ui/KeyboardAware";
 
-const frequencies = [
-  { label: "Weekly", value: "weekly" },
-  { label: "Monthly", value: "monthly" },
-  { label: "Quarterly", value: "quarterly" },
-  { label: "Yearly", value: "yearly" },
-];
+const frequencies = ["weekly", "biweekly", "monthly", "quarterly", "yearly"] as const;
+type Frequency = (typeof frequencies)[number];
 
 interface AddSubscriptionFormProps {
   onSuccess?: () => void;
@@ -27,13 +23,20 @@ export function AddSubscriptionForm({ onSuccess, onCancel, editItem }: AddSubscr
   const colorScheme = useColorScheme() ?? "light";
   const colors = Colors[colorScheme];
   const { t } = useTranslation();
+  const frequencyLabels: Record<Frequency, string> = {
+    weekly: t("subscriptions.weekly", "Weekly"),
+    biweekly: t("subscriptions.biweekly", "Bi-weekly"),
+    monthly: t("subscriptions.monthly", "Monthly"),
+    quarterly: t("subscriptions.quarterly", "Quarterly"),
+    yearly: t("subscriptions.yearly", "Yearly"),
+  };
 
   const isEditing = !!editItem;
 
   const [name, setName] = useState(editItem?.name ?? "");
   const [amount, setAmount] = useState(editItem ? String(editItem.amount) : "");
   const [category, setCategory] = useState(editItem?.category ?? "");
-  const [frequency, setFrequency] = useState(editItem?.frequency ?? "monthly");
+  const [frequency, setFrequency] = useState<Frequency>(editItem?.frequency ?? "monthly");
   const [billingDate, setBillingDate] = useState<Date | undefined>(
     editItem?.billingDate ? new Date(editItem.billingDate) : undefined
   );
@@ -43,13 +46,13 @@ export function AddSubscriptionForm({ onSuccess, onCancel, editItem }: AddSubscr
 
   const handleSubmit = async () => {
     if (!name.trim() || !amount || !category.trim()) {
-      Alert.alert("Error", "Please fill in name, amount, and category");
+      Alert.alert(t("common.errorTitle", "Error"), t("subscriptions.fillRequired", "Please fill in name, amount, and category"));
       return;
     }
 
     const numAmount = parseFloat(amount.replace(",", "."));
     if (isNaN(numAmount) || numAmount <= 0) {
-      Alert.alert("Error", "Please enter a valid amount");
+      Alert.alert(t("common.errorTitle", "Error"), t("expenses.invalidAmount", "Please enter a valid amount"));
       return;
     }
 
@@ -68,7 +71,14 @@ export function AddSubscriptionForm({ onSuccess, onCancel, editItem }: AddSubscr
       }
       onSuccess?.();
     } catch (err: unknown) {
-      Alert.alert("Error", err instanceof Error ? err.message : `Failed to ${isEditing ? "update" : "add"} subscription`);
+      Alert.alert(
+        t("common.errorTitle", "Error"),
+        err instanceof Error
+          ? err.message
+          : isEditing
+            ? t("subscriptions.updateFailed", "Failed to update subscription")
+            : t("subscriptions.addFailed", "Failed to add subscription"),
+      );
     }
   };
 
@@ -78,7 +88,7 @@ export function AddSubscriptionForm({ onSuccess, onCancel, editItem }: AddSubscr
         {isEditing ? t("subscriptions.editSubscription", "Edit Subscription") : t("subscriptions.addSubscription")}
       </Text>
 
-      <Input label={t("subscriptions.title") || "Name"} placeholder="e.g., Netflix" value={name} onChangeText={setName} />
+      <Input label={t("subscriptions.nameLabel", "Name")} placeholder={t("subscriptions.namePlaceholder", "e.g., Netflix")} value={name} onChangeText={setName} />
 
       <Input
         label={t("expenses.amount")}
@@ -89,13 +99,18 @@ export function AddSubscriptionForm({ onSuccess, onCancel, editItem }: AddSubscr
         style={{ fontSize: 24, fontWeight: "600" }}
       />
 
-      <Input label={t("expenses.category")} placeholder="e.g., Streaming" value={category} onChangeText={setCategory} />
+      <Input label={t("expenses.category")} placeholder={t("subscriptions.categoryPlaceholder", "e.g., Streaming")} value={category} onChangeText={setCategory} />
 
       <Text style={{ fontSize: 14, fontWeight: "500", color: colors.text, marginBottom: 6 }}>{t("subscriptions.frequency")}</Text>
       <View style={{ flexDirection: "row", gap: 8, marginBottom: 12, flexWrap: "wrap" }}>
         {frequencies.map((f) => (
-          <Button key={f.value} variant={frequency === f.value ? "primary" : "outline"} size="sm" onPress={() => setFrequency(f.value as typeof frequency)}>
-            {f.label}
+          <Button
+            key={f}
+            variant={frequency === f ? "primary" : "outline"}
+            size="sm"
+            onPress={() => setFrequency(f)}
+          >
+            {frequencyLabels[f]}
           </Button>
         ))}
       </View>

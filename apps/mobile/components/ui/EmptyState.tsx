@@ -2,6 +2,7 @@ import { View, Text } from "react-native";
 import { Button } from "./Button";
 import { Colors } from "@/constants/Colors";
 import { useColorScheme } from "@/hooks/use-color-scheme";
+import { TITLE_MAX_FONT_SCALE } from "@/constants/typography";
 
 interface EmptyStateProps {
   icon?: string;
@@ -17,7 +18,7 @@ export function EmptyState({ icon, title, description, actionLabel, onAction }: 
 
   return (
     <View style={{ alignItems: "center", paddingVertical: 48, paddingHorizontal: 24 }}>
-      {icon && <Text style={{ fontSize: 48, marginBottom: 16 }}>{icon}</Text>}
+      {icon && <Text maxFontSizeMultiplier={TITLE_MAX_FONT_SCALE} style={{ fontSize: 48, marginBottom: 16 }}>{icon}</Text>}
       <Text style={{ fontSize: 18, fontWeight: "600", color: colors.text, marginBottom: 8, textAlign: "center" }}>
         {title}
       </Text>

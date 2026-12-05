@@ -28,6 +28,13 @@ import { Input } from "../ui/Input";
 import { KeyboardAwareScrollView } from "../ui/KeyboardAware";
 import { useResponsiveLayout } from "@/lib/hooks/useResponsiveLayout";
 import { saveDeviceKeys } from "@/lib/crypto/device-storage";
+import { TITLE_MAX_FONT_SCALE } from "@/constants/typography";
+import { extractJoinCode } from "@/lib/household/joinCode";
+import { takePendingJoinCode } from "@/lib/household/pendingJoinCode";
+
+// On iPad the cards and full-width buttons stretched to 700pt or more. A
+// 560pt column keeps the onboarding steps at phone-like proportions.
+const ONBOARDING_COLUMN = { width: "100%", maxWidth: 560, alignSelf: "center" } as const;
 
 type Step = "choose" | "create" | "join" | "success" | "detected" | "waiting";
 
@@ -41,25 +48,31 @@ function getDeviceDisplayName(): string {
     if (ua.includes("Linux")) return "Linux";
     return "Web";
   }
-  if (Platform.OS === "ios") return "iPhone";
+  if (Platform.OS === "ios") return Platform.isPad ? "iPad" : "iPhone";
   if (Platform.OS === "android") return "Android";
   return Platform.OS;
 }
 
 interface HouseholdOnboardingProps {
   userName?: string;
+  /** Called when the invite-code step opens, so the parent keeps showing it. */
+  onCreated?: () => void;
+  /** Called when the user leaves the invite-code step. */
+  onFinished?: () => void;
+  /** Invite code from a join link: opens the join step with it filled in. */
+  initialJoinCode?: string;
 }
 
-export function HouseholdOnboarding({ userName }: HouseholdOnboardingProps) {
+export function HouseholdOnboarding({ userName, onCreated, onFinished, initialJoinCode }: HouseholdOnboardingProps) {
   const colorScheme = useColorScheme() ?? "light";
   const colors = Colors[colorScheme];
   const { t } = useTranslation();
   const queryClient = useQueryClient();
   const { isSmallPhone, screenPadding, titleFontSize } = useResponsiveLayout();
 
-  const [step, setStep] = useState<Step>("choose");
+  const [step, setStep] = useState<Step>(initialJoinCode ? "join" : "choose");
   const [householdName, setHouseholdName] = useState("");
-  const [inviteCode, setInviteCode] = useState("");
+  const [inviteCode, setInviteCode] = useState(initialJoinCode ?? "");
   const [loading, setLoading] = useState(false);
   const [createdCode, setCreatedCode] = useState("");
   const [copied, setCopied] = useState(false);
@@ -87,6 +100,21 @@ export function HouseholdOnboarding({ userName }: HouseholdOnboardingProps) {
     })();
   }, []);
 
+  // A join link opened before sign-in leaves its code behind. Open the join
+  // step with it, unless the user already moved on.
+  useEffect(() => {
+    if (initialJoinCode) return;
+    let cancelled = false;
+    void takePendingJoinCode().then((code) => {
+      if (cancelled || !code) return;
+      setInviteCode((prev) => prev || code);
+      setStep((prev) => (prev === "choose" ? "join" : prev));
+    });
+    return () => {
+      cancelled = true;
+    };
+  }, [initialJoinCode]);
+
   const showError = (title: string, message: string) => {
     if (Platform.OS === "web") {
       window.alert(`${title}: ${message}`);
@@ -101,19 +129,47 @@ export function HouseholdOnboarding({ userName }: HouseholdOnboardingProps) {
     try {
       const res = await createHouseholdWithE2EE(householdName.trim());
       setCreatedCode(res.household.inviteCode);
+      // A server event refreshes the household right after creation. Tell the
+      // parent first, so it doesn't swap to the dashboard before the invite
+      // code has been shown.
+      onCreated?.();
       setStep("success");
     } catch (err: unknown) {
       showError(
         t("common.error"),
-        err instanceof Error ? err.message : "Failed to create household",
+        err instanceof Error ? err.message : t("household.createFailed", "Failed to create household"),
       );
     } finally {
       setLoading(false);
     }
   };
 
+  const joinErrorMessage = (err: unknown): string => {
+    const status = (err as { status?: number } | null)?.status;
+    if (status === 404) {
+      return t("household.joinCodeNotFound", "We couldn't find that invite code. Check it and try again.");
+    }
+    if (status === 410) {
+      return t("household.joinCodeExpired", "This invite has expired or was cancelled. Ask for a new one.");
+    }
+    if (status === 409) {
+      return t("household.joinAlreadyMember", "You're already in this household.");
+    }
+    return err instanceof Error ? err.message : t("household.joinFailed", "Failed to join household");
+  };
+
   const handleJoin = async () => {
     if (!inviteCode.trim()) return;
+    // Accept a pasted link or the whole share message, not only the code.
+    const code = extractJoinCode(inviteCode);
+    if (!code) {
+      showError(
+        t("common.error"),
+        t("household.joinCodeInvalid", "That doesn't look like an invite code. Paste the code or the whole invite link."),
+      );
+      return;
+    }
+    if (code !== inviteCode) setInviteCode(code);
     setLoading(true);
     try {
       const material = await ensureDeviceKeyMaterial();
@@ -134,7 +190,7 @@ export function HouseholdOnboarding({ userName }: HouseholdOnboardingProps) {
             expiresAt: string;
           }
       >("/api/households/join", {
-        code: inviteCode.trim(),
+        code,
         requesterDevicePublicKey: material.publicKey,
         requesterDeviceFingerprint: material.fingerprint,
         requesterDeviceName: deviceName,
@@ -164,10 +220,7 @@ export function HouseholdOnboarding({ userName }: HouseholdOnboardingProps) {
       queryClient.invalidateQueries({ queryKey: ["balances"] });
       queryClient.invalidateQueries({ queryKey: ["household"] });
     } catch (err: unknown) {
-      showError(
-        t("common.error"),
-        err instanceof Error ? err.message : "Failed to join household",
-      );
+      showError(t("common.error"), joinErrorMessage(err));
     } finally {
       setLoading(false);
     }
@@ -194,7 +247,7 @@ export function HouseholdOnboarding({ userName }: HouseholdOnboardingProps) {
     } catch (err: unknown) {
       showError(
         t("common.error"),
-        err instanceof Error ? err.message : "Failed to link device",
+        err instanceof Error ? err.message : t("household.linkDeviceFailed", "Failed to link device"),
       );
     } finally {
       setLoading(false);
@@ -214,7 +267,7 @@ export function HouseholdOnboarding({ userName }: HouseholdOnboardingProps) {
   const handleShare = async () => {
     try {
       await Share.share({
-        message: `Join my household on Wohnly! Use code: ${createdCode}\n\nhttps://wohnly.app/join?code=${createdCode}`,
+        message: `${t("household.shareMessage", { defaultValue: "Join my household on Wohnly! Use code: {{code}}", code: createdCode })}\n\nhttps://wohnly.app/join?code=${createdCode}`,
       });
     } catch {}
   };
@@ -223,6 +276,7 @@ export function HouseholdOnboarding({ userName }: HouseholdOnboardingProps) {
     queryClient.invalidateQueries({ queryKey: ["members"] });
     queryClient.invalidateQueries({ queryKey: ["balances"] });
     queryClient.invalidateQueries({ queryKey: ["household"] });
+    onFinished?.();
   };
 
   // ── Step: Waiting for approval (join or device-enrollment) ──
@@ -248,11 +302,13 @@ export function HouseholdOnboarding({ userName }: HouseholdOnboardingProps) {
   if (step === "detected" && detectedHousehold) {
     return (
       <KeyboardAwareScrollView
+        iosKeyboardMode="resize"
         trackWebViewport={false}
         contentContainerStyle={{
           flexGrow: 1,
           justifyContent: "center",
           padding: screenPadding,
+          ...ONBOARDING_COLUMN,
         }}
       >
         <View style={{ alignItems: "center", marginBottom: isSmallPhone ? 20 : 32 }}>
@@ -308,11 +364,13 @@ export function HouseholdOnboarding({ userName }: HouseholdOnboardingProps) {
   if (step === "choose") {
     return (
       <KeyboardAwareScrollView
+        iosKeyboardMode="resize"
         trackWebViewport={false}
         contentContainerStyle={{
           flexGrow: 1,
           justifyContent: "center",
           padding: screenPadding,
+          ...ONBOARDING_COLUMN,
         }}
       >
         <View style={{ alignItems: "center", marginBottom: isSmallPhone ? 20 : 32 }}>
@@ -456,8 +514,9 @@ export function HouseholdOnboarding({ userName }: HouseholdOnboardingProps) {
   if (step === "create") {
     return (
       <KeyboardAwareScrollView
+        iosKeyboardMode="resize"
         trackWebViewport={false}
-        contentContainerStyle={{ flexGrow: 1, justifyContent: "center", padding: screenPadding }}
+        contentContainerStyle={{ flexGrow: 1, justifyContent: "center", padding: screenPadding, ...ONBOARDING_COLUMN }}
       >
         <View style={{ alignItems: "center", marginBottom: 24 }}>
           <View
@@ -473,7 +532,7 @@ export function HouseholdOnboarding({ userName }: HouseholdOnboardingProps) {
           >
             <Home size={32} color={colors.primary} />
           </View>
-          <Text
+          <Text maxFontSizeMultiplier={TITLE_MAX_FONT_SCALE}
             style={{ fontSize: 24, fontWeight: "bold", color: colors.text }}
           >
             {t("household.create")}
@@ -482,10 +541,13 @@ export function HouseholdOnboarding({ userName }: HouseholdOnboardingProps) {
 
         <Input
           label={t("household.name")}
-          placeholder="e.g., The Smith Family"
+          placeholder={t("household.namePlaceholder", "e.g., The Smith Family")}
           value={householdName}
           onChangeText={setHouseholdName}
           autoFocus
+          autoCapitalize="words"
+          returnKeyType="done"
+          onSubmitEditing={() => householdName.trim() && !loading && handleCreate()}
         />
 
         <View style={{ flexDirection: "row", gap: 12, marginTop: 12 }}>
@@ -520,8 +582,9 @@ export function HouseholdOnboarding({ userName }: HouseholdOnboardingProps) {
   if (step === "join") {
     return (
       <KeyboardAwareScrollView
+        iosKeyboardMode="resize"
         trackWebViewport={false}
-        contentContainerStyle={{ flexGrow: 1, justifyContent: "center", padding: screenPadding }}
+        contentContainerStyle={{ flexGrow: 1, justifyContent: "center", padding: screenPadding, ...ONBOARDING_COLUMN }}
       >
         <View style={{ alignItems: "center", marginBottom: 24 }}>
           <View
@@ -537,7 +600,7 @@ export function HouseholdOnboarding({ userName }: HouseholdOnboardingProps) {
           >
             <UserPlus size={32} color="#3b82f6" />
           </View>
-          <Text
+          <Text maxFontSizeMultiplier={TITLE_MAX_FONT_SCALE}
             style={{ fontSize: 24, fontWeight: "bold", color: colors.text }}
           >
             {t("household.join")}
@@ -546,11 +609,17 @@ export function HouseholdOnboarding({ userName }: HouseholdOnboardingProps) {
 
         <Input
           label={t("household.inviteCode")}
-          placeholder="Enter the invite code"
+          placeholder={t("household.inviteCodePlaceholder", "Enter the invite code")}
           value={inviteCode}
           onChangeText={setInviteCode}
           autoFocus
           autoCapitalize="none"
+          // Invite codes are random strings: suggestions only corrupt them.
+          autoCorrect={false}
+          spellCheck={false}
+          autoComplete="off"
+          returnKeyType="join"
+          onSubmitEditing={() => inviteCode.trim() && handleJoin()}
         />
 
         <View style={{ flexDirection: "row", gap: 12, marginTop: 12 }}>
@@ -584,11 +653,13 @@ export function HouseholdOnboarding({ userName }: HouseholdOnboardingProps) {
   // ── Step: Success ──
   return (
     <KeyboardAwareScrollView
+        iosKeyboardMode="resize"
       trackWebViewport={false}
       contentContainerStyle={{
         flexGrow: 1,
         justifyContent: "center",
         padding: screenPadding,
+        ...ONBOARDING_COLUMN,
         alignItems: "center",
       }}
     >
@@ -642,12 +713,18 @@ export function HouseholdOnboarding({ userName }: HouseholdOnboardingProps) {
           borderStyle: "dashed",
         }}
       >
+        {/* The 25-character code wrapped with one stray letter on its own
+            line at 28pt. Sharing the link is the main path, so the code is
+            smaller, centered and selectable for copying by hand. */}
         <Text
+          selectable
+          maxFontSizeMultiplier={TITLE_MAX_FONT_SCALE}
           style={{
-            fontSize: isSmallPhone ? 24 : 28,
+            fontSize: isSmallPhone ? 18 : 20,
             fontWeight: "bold",
             color: colors.primary,
-            letterSpacing: 3,
+            letterSpacing: 1,
+            textAlign: "center",
             fontFamily: Platform.OS === "ios" ? "Menlo" : "monospace",
           }}
         >
@@ -664,7 +741,7 @@ export function HouseholdOnboarding({ userName }: HouseholdOnboardingProps) {
               fontSize: 16,
             }}
           >
-            Share Invite Link
+            {t("household.shareInviteLink", "Share Invite Link")}
           </Text>
         </Button>
 
@@ -682,7 +759,7 @@ export function HouseholdOnboarding({ userName }: HouseholdOnboardingProps) {
                 fontSize: 16,
               }}
             >
-              {copied ? "Copied!" : "Copy Code"}
+              {copied ? t("household.copied", "Copied!") : t("household.copyCode", "Copy Code")}
             </Text>
           </View>
         </Button>

@@ -84,7 +84,7 @@ export default function HelpScreen() {
   const isMobile = Platform.OS !== "web";
 
   return (
-    <ScrollView
+    <ScrollView keyboardShouldPersistTaps="handled"
       style={[styles.container, { backgroundColor: colors.background }]}
       contentContainerStyle={styles.contentContainer}
     >

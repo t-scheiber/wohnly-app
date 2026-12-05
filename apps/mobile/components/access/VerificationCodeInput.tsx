@@ -2,6 +2,7 @@ import { StyleSheet, TextInput, View } from "react-native";
 import { useRef } from "react";
 import { Colors } from "@/constants/Colors";
 import { useTheme } from "@/lib/hooks/useTheme";
+import { useTranslation } from "react-i18next";
 
 export function VerificationCodeInput({
   value,
@@ -12,6 +13,7 @@ export function VerificationCodeInput({
   onChange: (v: string) => void;
   error?: boolean;
 }) {
+  const { t } = useTranslation();
   const { colorScheme } = useTheme();
   const colors = Colors[colorScheme];
   const ref = useRef<TextInput>(null);
@@ -20,7 +22,15 @@ export function VerificationCodeInput({
       <TextInput
         ref={ref}
         value={value}
-        onChangeText={(t) => onChange(t.replace(/\D/g, "").slice(0, 6))}
+        onChangeText={(t) => {
+          const digits = t.replace(/\D/g, "").slice(0, 6);
+          onChange(digits);
+          // iPadOS shows number-pad as a small floating keypad. UIKit uses
+          // the next tap outside it only to close the keypad, so Approve
+          // needed two taps. Closing the keypad once all six digits are in
+          // makes the first tap on Approve count on every device.
+          if (digits.length === 6 && value.length < 6) ref.current?.blur();
+        }}
         keyboardType="number-pad"
         autoFocus
         maxLength={6}
@@ -32,7 +42,7 @@ export function VerificationCodeInput({
             borderColor: error ? "#d32f2f" : colors.border,
           },
         ]}
-        accessibilityLabel="Verification code"
+        accessibilityLabel={t("access.verificationCode", "Verification code")}
       />
     </View>
   );

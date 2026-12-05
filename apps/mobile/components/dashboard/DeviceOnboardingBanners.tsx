@@ -28,7 +28,7 @@ export function DeviceOnboardingBanners() {
   const copy =
     first.kind === "HOUSEHOLD_JOIN"
       ? t("access.banner.joinPending", {
-          name: first.requesterUserName ?? t("access.banner.unknownDevice"),
+          name: first.requesterUserName ?? t("access.approve.unknownUser"),
         })
       : t("access.banner.devicePending", {
           device: first.requesterDeviceName ?? t("access.banner.unknownDevice"),

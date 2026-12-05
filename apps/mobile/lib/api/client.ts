@@ -20,15 +20,15 @@ class ApiError extends Error {
 }
 
 /**
- * Authenticated API client for all Wohnly API calls.
+ * Send an authenticated request and throw ApiError on failure.
  * - Regular web: uses browser cookies via credentials: "include"
  * - Tauri desktop: sends the session token through Better Auth's bearer bridge
  * - Native (iOS/Android): sends cookies from expo client plugin
  */
-export async function api<T>(
+async function authorizedFetch(
   path: string,
   options?: RequestInit
-): Promise<T> {
+): Promise<Response> {
   let headers: Record<string, string> = {
     "Content-Type": "application/json",
     ...options?.headers as Record<string, string>,
@@ -65,7 +65,30 @@ export async function api<T>(
     throw new ApiError(res.status, error.error || "Request failed", error.code);
   }
 
+  return res;
+}
+
+/**
+ * Authenticated API client for all Wohnly API calls that return JSON.
+ */
+export async function api<T>(
+  path: string,
+  options?: RequestInit
+): Promise<T> {
+  const res = await authorizedFetch(path, options);
   return res.json();
+}
+
+/**
+ * Authenticated request for endpoints that return plain text, such as the
+ * CSV expense export. Same auth and error handling as `api`.
+ */
+export async function apiText(
+  path: string,
+  options?: RequestInit
+): Promise<string> {
+  const res = await authorizedFetch(path, options);
+  return res.text();
 }
 
 /**

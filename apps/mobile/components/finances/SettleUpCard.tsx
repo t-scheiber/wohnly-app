@@ -5,6 +5,13 @@ import { useColorScheme } from "@/hooks/use-color-scheme";
 import { useTranslation } from "react-i18next";
 import { formatCurrency } from "@wohnly/shared";
 import { ArrowRight, Check, Handshake } from "lucide-react-native";
+import {
+  currentMemberId,
+  memberNameMap,
+  settlementText,
+  settlementTitle,
+  withSettlementNames,
+} from "@/lib/utils/settleUpNames";
 
 export function SettleUpCard() {
   const colorScheme = useColorScheme() ?? "light";
@@ -15,7 +22,17 @@ export function SettleUpCard() {
   const { data: membersData } = useHouseholdMembers();
   const createExpense = useCreateExpense();
 
-  const settlements = data?.settlements ?? [];
+  // The settle-up endpoint only knows names stored on the membership row, so
+  // people who joined without one showed as "Member". Use the members list,
+  // which the rest of the app shows, and fall back to the server name.
+  // Names are real names only: "Mark as paid" stores the title for everyone.
+  const members = membersData?.members ?? [];
+  const settlements = withSettlementNames(
+    data?.settlements ?? [],
+    memberNameMap(members),
+    t("common.member", "Member"),
+    currentMemberId(members),
+  );
   const currency = data?.currency ?? "EUR";
 
   if (settlements.length === 0) return null;
@@ -25,7 +42,7 @@ export function SettleUpCard() {
     if (!fromMember) return;
 
     createExpense.mutate({
-      title: `Settlement: ${settlement.fromName} → ${settlement.toName}`,
+      title: settlementTitle(settlement, t),
       amount: settlement.amount,
       currency,
       category: "other",
@@ -71,7 +88,12 @@ export function SettleUpCard() {
             {t("expenses.settleUp", "Settle Up")}
           </Text>
           <Text style={{ fontSize: 12, color: "rgba(255,255,255,0.75)", marginTop: 1 }}>
-            {settlements.length} payment{settlements.length !== 1 ? "s" : ""} to settle {formatCurrency(totalToSettle, currency)}
+            {t("expenses.settlePayments", {
+              defaultValue_one: "{{count}} payment to settle {{amount}}",
+              defaultValue_other: "{{count}} payments to settle {{amount}}",
+              count: settlements.length,
+              amount: formatCurrency(totalToSettle, currency),
+            })}
           </Text>
         </View>
       </View>
@@ -97,8 +119,12 @@ export function SettleUpCard() {
               borderTopColor: colors.border,
             }}
           >
-            {/* Flow: from → to */}
-            <View style={{ flex: 1, gap: 4 }}>
+            {/* Flow: from → to. Read as one sentence so VoiceOver doesn't say "right arrow" or the initials. */}
+            <View
+              accessible
+              accessibilityLabel={settlementText("a11y", s, formatCurrency(s.amount, currency), t)}
+              style={{ flex: 1, minWidth: 0, gap: 4, marginRight: 8 }}
+            >
               <View style={{ flexDirection: "row", alignItems: "center", gap: 8 }}>
                 <View style={{
                   width: 28,
@@ -125,15 +151,19 @@ export function SettleUpCard() {
                     {(s.toName ?? "?")[0]?.toUpperCase()}
                   </Text>
                 </View>
-                <Text style={{ fontSize: 13, color: colors.textSecondary, marginLeft: 4 }}>
-                  {s.fromName} pays {s.toName}
-                </Text>
               </View>
+              <Text style={{ fontSize: 13, color: colors.textSecondary }}>
+                {settlementText("line", s, formatCurrency(s.amount, currency), t)}
+              </Text>
             </View>
 
             {/* Amount + action */}
             <View style={{ flexDirection: "row", alignItems: "center", gap: 10 }}>
-              <Text style={{ fontSize: 17, fontWeight: "800", color: colors.text, letterSpacing: -0.5 }}>
+              <Text
+                accessibilityElementsHidden
+                importantForAccessibility="no"
+                style={{ fontSize: 17, fontWeight: "800", color: colors.text, letterSpacing: -0.5 }}
+              >
                 {formatCurrency(s.amount, currency)}
               </Text>
               <TouchableOpacity
@@ -141,12 +171,7 @@ export function SettleUpCard() {
                 disabled={createExpense.isPending}
                 activeOpacity={0.7}
                 accessibilityRole="button"
-                accessibilityLabel={t("expenses.markAsPaidA11y", {
-                  defaultValue: "Mark payment of {{amount}} from {{from}} to {{to}} as paid",
-                  amount: formatCurrency(s.amount, currency),
-                  from: s.fromName,
-                  to: s.toName,
-                })}
+                accessibilityLabel={settlementText("markPaid", s, formatCurrency(s.amount, currency), t)}
                 style={{
                   backgroundColor: colors.success,
                   borderRadius: 10,

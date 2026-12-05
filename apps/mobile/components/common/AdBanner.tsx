@@ -8,6 +8,7 @@ import { useEffect, useRef } from "react";
 import { View, Platform } from "react-native";
 import { usePro } from "@/lib/hooks/usePro";
 import { isTauri } from "@/lib/auth/tauri";
+import { useAdsReady } from "@/lib/hooks/useConsent";
 
 export const AD_UNIT_IDS = {
   ios: process.env.EXPO_PUBLIC_ADMOB_BANNER_IOS ?? "ca-app-pub-9336334259937355/6145690883",
@@ -79,6 +80,8 @@ interface AdBannerProps {
 
 export function AdBanner({ style }: AdBannerProps) {
   const { isPro, isLoading } = usePro();
+  // Native banners wait until consent was gathered and the SDK started.
+  const adsReady = useAdsReady();
 
   // Desktop store builds share the web rendering target, but must not load
   // web advertising or tracking scripts inside the packaged app.
@@ -98,7 +101,7 @@ export function AdBanner({ style }: AdBannerProps) {
   }
 
   // Native: AdMob
-  if (!BannerAd) return null;
+  if (!BannerAd || !adsReady) return null;
 
   // Never request production inventory from development builds. Google's
   // adaptive demo unit is safe to load, inspect, and click during QA.

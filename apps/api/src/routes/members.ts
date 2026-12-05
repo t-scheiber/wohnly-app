@@ -7,26 +7,9 @@ import { requireAuth } from "../middleware/auth.js";
 import type { AppEnv } from "../types.js";
 import { triggerRotation } from "./epochs.js";
 
+import { resolveMemberDisplayName } from "../lib/member-name.js";
+
 const app = new Hono<AppEnv>();
-
-function isPlaceholderName(value: string | null | undefined): boolean {
-  const normalized = value?.trim().toLowerCase();
-  return !normalized || normalized === "unknown";
-}
-
-function resolveMemberDisplayName(member: {
-  displayName?: string | null;
-  email?: string | null;
-  user?: { name?: string | null } | null;
-}): string {
-  if (!isPlaceholderName(member.displayName)) {
-    return member.displayName!.trim();
-  }
-  if (!isPlaceholderName(member.user?.name)) {
-    return member.user!.name!.trim();
-  }
-  return member.email?.trim() || "Member";
-}
 
 // Public endpoints hit from email links — authenticate via signed token in
 // the query string. Must be registered before the requireAuth middleware so

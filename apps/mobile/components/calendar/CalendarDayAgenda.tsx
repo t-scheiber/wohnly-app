@@ -1,6 +1,4 @@
 import { View, Text, ScrollView } from "react-native";
-import { format } from "date-fns";
-import { de, enUS } from "date-fns/locale";
 import { Colors } from "@/constants/Colors";
 import { useColorScheme } from "@/hooks/use-color-scheme";
 import { useTranslation } from "react-i18next";
@@ -29,11 +27,11 @@ interface CalendarDayAgendaProps {
   onDeleteItem?: (item: CalendarItem) => void;
 }
 
-const TYPE_LABELS: Record<CalendarItemType, { en: string; de: string }> = {
-  event: { en: "Event", de: "Termin" },
-  chore: { en: "Chore", de: "Aufgabe" },
-  subscription: { en: "Bill", de: "Rechnung" },
-  device: { en: "Calendar", de: "Kalender" },
+const TYPE_LABEL_KEYS: Record<CalendarItemType, { key: string; defaultValue: string }> = {
+  event: { key: "calendar.typeEvent", defaultValue: "Event" },
+  chore: { key: "calendar.typeChore", defaultValue: "Chore" },
+  subscription: { key: "calendar.typeBill", defaultValue: "Bill" },
+  device: { key: "calendar.typeCalendar", defaultValue: "Calendar" },
 };
 
 export function CalendarDayAgenda({ date, items, onEditItem, onDeleteItem }: CalendarDayAgendaProps) {
@@ -41,7 +39,6 @@ export function CalendarDayAgenda({ date, items, onEditItem, onDeleteItem }: Cal
   const colors = Colors[colorScheme];
   const { t, i18n } = useTranslation();
   const { isSmallPhone, screenPadding } = useResponsiveLayout();
-  const locale = i18n.language === "de" ? de : enUS;
 
   const colorForType = (type: CalendarItemType): string => {
     switch (type) {
@@ -84,13 +81,13 @@ export function CalendarDayAgenda({ date, items, onEditItem, onDeleteItem }: Cal
             borderRadius: 6,
           }}>
             <Text style={{ fontSize: 11, fontWeight: "600", color: item.done ? colors.success : colorForType(item.type) }}>
-              {item.done ? (i18n.language === "de" ? "Erledigt" : "Done") : (TYPE_LABELS[item.type][i18n.language as "en" | "de"] ?? TYPE_LABELS[item.type].en)}
+              {item.done ? t("common.done") : t(TYPE_LABEL_KEYS[item.type].key, TYPE_LABEL_KEYS[item.type].defaultValue)}
             </Text>
           </View>
         </View>
         {(item.time || item.subtitle) && (
           <Text style={{ fontSize: 13, color: colors.textSecondary, marginTop: 4 }}>
-            {item.allDay ? (i18n.language === "de" ? "Ganztägig" : "All day") : item.time}
+            {item.allDay ? t("calendar.allDay", "All day") : item.time}
             {item.subtitle ? (item.time ? ` · ${item.subtitle}` : item.subtitle) : ""}
           </Text>
         )}
@@ -104,8 +101,8 @@ export function CalendarDayAgenda({ date, items, onEditItem, onDeleteItem }: Cal
           key={`${item.type}-${item.id}`}
           onDelete={() => onDeleteItem?.(item)}
           onPress={() => onEditItem?.(item)}
-          deleteConfirmTitle={t("common.delete") || "Delete"}
-          deleteConfirmMessage={`${t("common.deleteConfirm") || "Delete"} "${item.title}"?`}
+          deleteConfirmTitle={t("common.delete")}
+          deleteConfirmMessage={t("calendar.deleteItemConfirm", { defaultValue: "Delete \"{{title}}\"?", title: item.title })}
           enabled={!!onDeleteItem}
         >
           {itemContent}
@@ -123,7 +120,7 @@ export function CalendarDayAgenda({ date, items, onEditItem, onDeleteItem }: Cal
   return (
     <View style={{ flex: 1 }}>
       <Text style={{ fontSize: 15, fontWeight: "600", color: colors.textSecondary, paddingHorizontal: screenPadding, paddingVertical: 10 }}>
-        {format(date, "EEEE, d MMMM", { locale })}
+        {date.toLocaleDateString(i18n.language, { weekday: "long", day: "numeric", month: "long" })}
       </Text>
 
       {items.length === 0 ? (
@@ -131,7 +128,7 @@ export function CalendarDayAgenda({ date, items, onEditItem, onDeleteItem }: Cal
           <Text style={{ fontSize: 15, color: colors.textSecondary }}>{t("events.noEventsOnDay")}</Text>
         </View>
       ) : (
-        <ScrollView contentContainerStyle={{ paddingHorizontal: screenPadding, paddingBottom: 16 }}>
+        <ScrollView keyboardShouldPersistTaps="handled" contentContainerStyle={{ paddingHorizontal: screenPadding, paddingBottom: 16 }}>
           {items.map(renderItem)}
         </ScrollView>
       )}

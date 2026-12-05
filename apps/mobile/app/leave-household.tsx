@@ -4,6 +4,7 @@ import { Stack, useLocalSearchParams, useRouter } from "expo-router";
 import { useTranslation } from "react-i18next";
 import { Colors } from "@/constants/Colors";
 import { useColorScheme } from "@/hooks/use-color-scheme";
+import { TITLE_MAX_FONT_SCALE } from "@/constants/typography";
 
 type Mode = "confirm" | "cancel";
 
@@ -102,7 +103,7 @@ export default function LeaveHouseholdScreen() {
   const container = (children: React.ReactNode) => (
     <>
       {header}
-      <ScrollView
+      <ScrollView keyboardShouldPersistTaps="handled"
         style={{ flex: 1, backgroundColor: colors.background }}
         contentContainerStyle={{ padding: 24, maxWidth: 600, alignSelf: "center", width: "100%", minHeight: "100%", justifyContent: "center" }}
       >
@@ -124,7 +125,7 @@ export default function LeaveHouseholdScreen() {
     const message = t(`leaveHouseholdPage.error.${toCamel(state.code)}`);
     return container(
       <View>
-        <Text style={{ fontSize: 48, color: colors.destructive, textAlign: "center", marginBottom: 16 }}>✕</Text>
+        <Text maxFontSizeMultiplier={TITLE_MAX_FONT_SCALE} style={{ fontSize: 48, color: colors.destructive, textAlign: "center", marginBottom: 16 }}>✕</Text>
         <Text style={{ fontSize: 22, fontWeight: "bold", color: colors.text, textAlign: "center", marginBottom: 12 }}>{t("leaveHouseholdPage.title")}</Text>
         <Text style={{ fontSize: 16, color: colors.textSecondary, textAlign: "center", marginBottom: 32 }}>{message}</Text>
         <Pressable onPress={goHome} accessibilityRole="button" accessibilityLabel={t("leaveHouseholdPage.returnHome")} style={{ backgroundColor: colors.tint, borderRadius: 10, padding: 16, alignItems: "center" }}>
@@ -138,7 +139,7 @@ export default function LeaveHouseholdScreen() {
     const section = mode === "cancel" ? "cancel" : "leave";
     return container(
       <View>
-        <Text style={{ fontSize: 48, color: colors.tint, textAlign: "center", marginBottom: 16 }}>✓</Text>
+        <Text maxFontSizeMultiplier={TITLE_MAX_FONT_SCALE} style={{ fontSize: 48, color: colors.tint, textAlign: "center", marginBottom: 16 }}>✓</Text>
         <Text style={{ fontSize: 22, fontWeight: "bold", color: colors.text, textAlign: "center", marginBottom: 12 }}>
           {t(`leaveHouseholdPage.success.${section}.heading`, { household: state.householdName })}
         </Text>
@@ -157,7 +158,7 @@ export default function LeaveHouseholdScreen() {
 
   return container(
     <View>
-      <Text style={{ fontSize: 26, fontWeight: "bold", color: colors.text, marginBottom: 16, textAlign: "center" }}>
+      <Text maxFontSizeMultiplier={TITLE_MAX_FONT_SCALE} style={{ fontSize: 26, fontWeight: "bold", color: colors.text, marginBottom: 16, textAlign: "center" }}>
         {t(`leaveHouseholdPage.${section}.heading`, { household: state.householdName })}
       </Text>
       <Text style={{ fontSize: 16, lineHeight: 24, color: colors.textSecondary, marginBottom: 16, textAlign: "center" }}>

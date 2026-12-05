@@ -23,7 +23,7 @@ import {
 } from "@/lib/notifications/setup";
 import { initRevenueCat } from "@/lib/payments/setup";
 import { QueryClient, QueryClientProvider, useQueryClient } from "@tanstack/react-query";
-import { Slot, useRouter, useSegments } from "expo-router";
+import { Slot, Stack, useRouter, useSegments } from "expo-router";
 import { StatusBar } from "expo-status-bar";
 import { useEffect, useState } from "react";
 import {
@@ -92,8 +92,8 @@ function NamePromptModal({
       onComplete();
     } catch (err: unknown) {
       Alert.alert(
-        "Error",
-        err instanceof Error ? err.message : "Failed to save name",
+        i18n.t("common.error"),
+        err instanceof Error ? err.message : i18n.t("onboarding.saveNameFailed", "Could not save your name. Try again."),
       );
     } finally {
       setSaving(false);
@@ -128,7 +128,7 @@ function NamePromptModal({
               marginBottom: 8,
             }}
           >
-            What&apos;s your name?
+            {i18n.t("onboarding.namePromptTitle", "What's your name?")}
           </Text>
           <Text
             style={{
@@ -138,20 +138,23 @@ function NamePromptModal({
               marginBottom: 20,
             }}
           >
-            Your household members will see this name so they can identify you.
+            {i18n.t("onboarding.namePromptBody", "Your household members will see this name so they can identify you.")}
           </Text>
           <TextInput
             value={name}
             onChangeText={setName}
-            accessibilityLabel="Your name"
-            placeholder="Your name"
+            accessibilityLabel={i18n.t("onboarding.yourName", "Your name")}
+            placeholder={i18n.t("onboarding.yourName", "Your name")}
+            textContentType="name"
+            autoComplete="name"
+            returnKeyType="done"
             placeholderTextColor={colors.textSecondary}
             autoFocus
             autoCapitalize="words"
             style={{
               backgroundColor: colors.background,
               borderWidth: 1,
-              borderColor: colors.border,
+              borderColor: colors.inputBorder,
               borderRadius: 12,
               padding: 16,
               fontSize: 16,
@@ -164,7 +167,8 @@ function NamePromptModal({
             onPress={handleSave}
             disabled={saving || !name.trim()}
             accessibilityRole="button"
-            accessibilityLabel={saving ? "Saving..." : "Continue"}
+            accessibilityLabel={saving ? i18n.t("common.saving", "Saving…") : i18n.t("common.continue", "Continue")}
+            accessibilityState={{ disabled: saving || !name.trim(), busy: saving }}
             style={({ pressed }) => ({
               backgroundColor: colors.primary,
               borderRadius: 12,
@@ -180,7 +184,7 @@ function NamePromptModal({
                 fontWeight: "700",
               }}
             >
-              {saving ? "Saving..." : "Continue"}
+              {saving ? i18n.t("common.saving", "Saving…") : i18n.t("common.continue", "Continue")}
             </Text>
           </Pressable>
         </View>
@@ -246,7 +250,7 @@ function AuthGate({ children }: { children: React.ReactNode }) {
       // Clean up URL and refresh entitlements
       window.history.replaceState({}, "", window.location.pathname);
       queryClient.invalidateQueries({ queryKey: ["entitlements"] });
-      Alert.alert("Wohnly Pro", "Welcome to Wohnly Pro!");
+      Alert.alert("Wohnly Pro", i18n.t("settings.proWelcome", "Welcome to Wohnly Pro. Ads are now removed."));
     } else if (purchase === "cancelled") {
       window.history.replaceState({}, "", window.location.pathname);
     }
@@ -300,10 +304,11 @@ function AuthGate({ children }: { children: React.ReactNode }) {
         // Silent fail — device registration is best-effort
       }
 
-      // Register push token so device approval notifications work
+      // Register the push token when permission already exists. The prompt
+      // itself waits until the user has a household (see the dashboard).
       if (Platform.OS !== "web") {
         try {
-          await registerForPushNotifications();
+          await registerForPushNotifications({ prompt: false });
         } catch {
           // Best-effort — user can enable later in settings
         }
@@ -412,7 +417,26 @@ export default function RootLayout() {
                 <StatusBar
                   style={theme.colorScheme === "dark" ? "light" : "dark"}
                 />
-                <Slot />
+                {/* A stack (not a bare Slot) so pages opened from sign-in or
+                    More (privacy, terms, support, delete account) get a
+                    native header, a Back button and the back swipe. */}
+                <Stack
+                  screenOptions={{
+                    headerShown: false,
+                    headerStyle: { backgroundColor: Colors[theme.colorScheme].background },
+                    headerTintColor: Colors[theme.colorScheme].text,
+                    headerShadowVisible: false,
+                    headerTitleStyle: { fontWeight: "700" },
+                    headerBackButtonDisplayMode: "minimal",
+                    contentStyle: { backgroundColor: Colors[theme.colorScheme].background },
+                  }}
+                >
+                  <Stack.Screen name="privacy-policy" options={{ headerShown: true, title: i18n.t("common.privacyPolicy", "Privacy Policy") }} />
+                  <Stack.Screen name="terms-of-service" options={{ headerShown: true, title: i18n.t("common.termsOfService", "Terms of Service") }} />
+                  <Stack.Screen name="support" options={{ headerShown: true, title: i18n.t("support.title", "Support") }} />
+                  <Stack.Screen name="delete-account" options={{ headerShown: true }} />
+                  <Stack.Screen name="leave-household" options={{ headerShown: true }} />
+                </Stack>
               </AuthGate>
             </SessionQueryProvider>
           )}

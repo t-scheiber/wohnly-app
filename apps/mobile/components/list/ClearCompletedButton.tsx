@@ -7,20 +7,26 @@ import { Trash2 } from "lucide-react-native";
 import { useColorScheme } from "@/hooks/use-color-scheme";
 import { Colors } from "@/constants/Colors";
 import { confirmAction } from "@/lib/utils/confirm";
+import { useTranslation } from "react-i18next";
 
 interface Props {
   completedCount: number;
   onClear: () => void;
   label?: string;
+  /** Confirm question; defaults to the "completed items" wording. */
+  confirmMessage?: string;
 }
 
 export default function ClearCompletedButton({
   completedCount,
   onClear,
-  label = "Clear completed",
+  label: labelProp,
+  confirmMessage,
 }: Props) {
   const colorScheme = useColorScheme() ?? "light";
   const colors = Colors[colorScheme];
+  const { t } = useTranslation();
+  const label = labelProp ?? t("lists.clearCompleted", "Clear completed");
 
   if (completedCount === 0) return null;
 
@@ -29,7 +35,8 @@ export default function ClearCompletedButton({
       onPress={() =>
         confirmAction(
           label,
-          `Remove ${completedCount} completed item${completedCount > 1 ? "s" : ""}?`,
+          confirmMessage ??
+            t("lists.clearCompletedConfirm", { defaultValue: "Remove completed items ({{count}})?", count: completedCount }),
           onClear
         )
       }

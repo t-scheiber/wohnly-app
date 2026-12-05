@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { View, Text, Alert, Switch, Pressable } from "react-native";
+import { View, Text, Alert, Switch, Pressable, Platform } from "react-native";
 import { Button } from "../ui/Button";
 import { Input } from "../ui/Input";
 import { MemberPicker } from "../common/MemberPicker";
@@ -94,7 +94,7 @@ export function AddChoreForm({ onSuccess, onCancel, editItem }: AddChoreFormProp
       </Text>
 
       <Input
-        label={t("chores.title")}
+        label={t("common.title", "Title")}
         placeholder={t("chores.titlePlaceholder")}
         value={title}
         onChangeText={(v) => {
@@ -177,7 +177,10 @@ export function AddChoreForm({ onSuccess, onCancel, editItem }: AddChoreFormProp
                 if (n >= 1 && n <= 31) setDayOfMonth(n);
                 else if (!v) setDayOfMonth(null);
               }}
-              keyboardType="number-pad"
+              // iPadOS shows number-pad as a floating keypad that swallows the
+              // next outside tap, so Save needed two taps there.
+              keyboardType={Platform.OS === "ios" && Platform.isPad ? "numbers-and-punctuation" : "number-pad"}
+              returnKeyType="done"
               style={{ width: 80, textAlign: "center", paddingVertical: 6, paddingHorizontal: 8, fontSize: 14 }}
             />
           </View>

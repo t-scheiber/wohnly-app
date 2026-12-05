@@ -5,9 +5,11 @@ import { DatePicker } from "../ui/DatePicker";
 import { Colors } from "@/constants/Colors";
 import { useColorScheme } from "@/hooks/use-color-scheme";
 import { useTranslation } from "react-i18next";
-import { api } from "@/lib/api/client";
+import { apiText } from "@/lib/api/client";
+import { useExpenses } from "@/lib/api/queries";
+import { fillEncryptedTitles } from "@/lib/utils/csvTitles";
 import { Download } from "lucide-react-native";
-import * as FileSystem from "expo-file-system";
+import { File, Paths } from "expo-file-system";
 import * as Sharing from "expo-sharing";
 
 interface ExportSheetProps {
@@ -28,34 +30,53 @@ export function ExportSheet({ onClose }: ExportSheetProps) {
   const [defaultToDate] = useState(() => new Date());
   const [useRange, setUseRange] = useState(false);
   const [loading, setLoading] = useState(false);
+  // Titles decrypted on this device, for rows the server can only mark
+  // "[encrypted]" in the export.
+  const expenses = useExpenses();
 
   const handleExport = async () => {
     setLoading(true);
     try {
-      const params = new URLSearchParams({ format: "csv" });
-      if (useRange && fromDate) params.set("from", fromDate.toISOString());
-      if (useRange && toDate) params.set("to", toDate.toISOString());
+      const params = new URLSearchParams({ format: "csv", ids: "1" });
+      if (useRange) {
+        // Use what the date pickers show, even if the user never changed them,
+        // and include the whole first and last day
+        const from = new Date(fromDate ?? defaultFromDate);
+        from.setHours(0, 0, 0, 0);
+        const to = new Date(toDate ?? defaultToDate);
+        to.setHours(23, 59, 59, 999);
+        params.set("from", from.toISOString());
+        params.set("to", to.toISOString());
+      }
+
+      // The export endpoint returns text/csv, so read it as text, not JSON
+      const raw = await apiText(`/api/expenses/export?${params}`);
+      const list = expenses.data?.expenses ?? (await expenses.refetch()).data?.expenses ?? [];
+      const csv = fillEncryptedTitles(
+        raw,
+        new Map(list.map((e) => [e.id, e.title] as [string, string])),
+      );
+      const filename = `wohnly-expenses-${new Date().toISOString().split("T")[0]}.csv`;
 
       if (Platform.OS === "web") {
-        // Web: fetch as blob and trigger download
-        const res = await fetch(`/api/expenses/export?${params}`, { credentials: "include" });
-        const blob = await res.blob();
+        // Web: trigger a browser download
+        const blob = new Blob([csv], { type: "text/csv;charset=utf-8" });
         const url = URL.createObjectURL(blob);
         const a = document.createElement("a");
         a.href = url;
-        a.download = `wohnly-expenses-${new Date().toISOString().split("T")[0]}.csv`;
+        a.download = filename;
         a.click();
         URL.revokeObjectURL(url);
       } else {
-        // Native: download to temp file and share
-        const csv = await api<string>(`/api/expenses/export?${params}`);
-        const filename = `wohnly-expenses-${new Date().toISOString().split("T")[0]}.csv`;
-        const fileUri = `${(FileSystem as any).cacheDirectory}${filename}`;
-        await FileSystem.writeAsStringAsync(fileUri, typeof csv === "string" ? csv : JSON.stringify(csv));
+        // Native: write to the cache folder and open the share sheet
+        const file = new File(Paths.cache, filename);
+        file.create({ overwrite: true });
+        file.write(csv);
 
         if (await Sharing.isAvailableAsync()) {
-          await Sharing.shareAsync(fileUri, {
+          await Sharing.shareAsync(file.uri, {
             mimeType: "text/csv",
+            UTI: "public.comma-separated-values-text",
             dialogTitle: t("expenses.exportExpenses", "Export Expenses"),
           });
         }
@@ -63,7 +84,7 @@ export function ExportSheet({ onClose }: ExportSheetProps) {
 
       onClose();
     } catch (err) {
-      Alert.alert("Error", err instanceof Error ? err.message : "Export failed");
+      Alert.alert(t("common.errorTitle", "Error"), err instanceof Error ? err.message : t("expenses.exportFailed", "Export failed"));
     } finally {
       setLoading(false);
     }
@@ -115,7 +136,7 @@ export function ExportSheet({ onClose }: ExportSheetProps) {
             }}
           >
             <Text style={{ color: useRange ? colors.primaryForeground : colors.text, fontWeight: "600" }}>
-              Custom
+              {t("expenses.exportCustomRange", "Custom")}
             </Text>
           </TouchableOpacity>
         </View>
@@ -143,7 +164,7 @@ export function ExportSheet({ onClose }: ExportSheetProps) {
           {t("common.cancel")}
         </Button>
         <Button onPress={handleExport} loading={loading} style={{ flex: 2 }}>
-          {t("expenses.export", "Export")} CSV
+          {t("expenses.exportCsv", "Export CSV")}
         </Button>
       </View>
     </View>

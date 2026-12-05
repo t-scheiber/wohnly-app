@@ -4,6 +4,7 @@ import { UserPlus, Smartphone } from "lucide-react-native";
 import { Colors } from "@/constants/Colors";
 import { useTheme } from "@/lib/hooks/useTheme";
 import type { AccessRequestSummary } from "@/lib/api/queries";
+import { upperForLocale } from "@/lib/i18n/upper";
 
 export function AccessPendingList({
   requests,
@@ -12,7 +13,7 @@ export function AccessPendingList({
   requests: AccessRequestSummary[];
   onTap: (r: AccessRequestSummary) => void;
 }) {
-  const { t } = useTranslation();
+  const { t, i18n } = useTranslation();
   const { colorScheme } = useTheme();
   const colors = Colors[colorScheme];
   if (requests.length === 0) return null;
@@ -20,7 +21,7 @@ export function AccessPendingList({
   return (
     <View>
       <Text style={[styles.section, { color: colors.textSecondary }]}>
-        {t("access.screen.pending", { count: requests.length })}
+        {upperForLocale(t("access.screen.pending", { count: requests.length }))}
       </Text>
       <View style={[styles.card, { backgroundColor: colors.card, borderColor: colors.border }]}>
         {requests.map((r, i) => {
@@ -47,7 +48,7 @@ export function AccessPendingList({
               <View style={{ flex: 1 }}>
                 <Text style={[styles.rowTitle, { color: colors.text }]}>{label}</Text>
                 <Text style={[styles.time, { color: colors.textSecondary }]}>
-                  {new Date(r.createdAt).toLocaleString()}
+                  {new Date(r.createdAt).toLocaleString(i18n.language)}
                 </Text>
               </View>
             </Pressable>
@@ -62,7 +63,6 @@ const styles = StyleSheet.create({
   section: {
     fontSize: 13,
     fontWeight: "600",
-    textTransform: "uppercase",
     letterSpacing: 0.5,
     marginBottom: 8,
     paddingHorizontal: 4,

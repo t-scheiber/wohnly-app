@@ -12,14 +12,14 @@ import {
   format,
   addMonths,
   subMonths,
-  type Locale,
 } from "date-fns";
-import { de, enUS } from "date-fns/locale";
 import { ChevronLeft, ChevronRight } from "lucide-react-native";
 import { Colors } from "@/constants/Colors";
 import { useColorScheme } from "@/hooks/use-color-scheme";
 import { useTranslation } from "react-i18next";
 import { useResponsiveLayout } from "@/lib/hooks/useResponsiveLayout";
+import { GRID_MAX_FONT_SCALE, TITLE_MAX_FONT_SCALE } from "@/constants/typography";
+import { upperForLocale } from "@/lib/i18n/upper";
 
 export interface DayMarkers {
   events?: boolean;
@@ -44,7 +44,7 @@ const DayCell = memo(function DayCell({
   markers,
   onPress,
   colors,
-  locale,
+  language,
 }: {
   date: Date;
   isCurrentMonth: boolean;
@@ -53,13 +53,13 @@ const DayCell = memo(function DayCell({
   markers?: DayMarkers;
   onPress: () => void;
   colors: (typeof Colors)["light"];
-  locale: Locale;
+  language: string;
 }) {
   return (
     <TouchableOpacity
       onPress={onPress}
       accessibilityRole="button"
-      accessibilityLabel={format(date, "PPPP", { locale })}
+      accessibilityLabel={date.toLocaleDateString(language, { weekday: "long", year: "numeric", month: "long", day: "numeric" })}
       accessibilityState={{ selected: isSelected }}
       style={{
         flex: 1,
@@ -74,6 +74,7 @@ const DayCell = memo(function DayCell({
       }}
     >
       <Text
+        maxFontSizeMultiplier={GRID_MAX_FONT_SCALE}
         style={{
           fontSize: 15,
           fontWeight: isCurrentDay || isSelected ? "700" : "400",
@@ -110,7 +111,6 @@ export function CalendarMonthView({
   const colors = Colors[colorScheme];
   const { t, i18n } = useTranslation();
   const { isSmallPhone } = useResponsiveLayout();
-  const locale = i18n.language === "de" ? de : enUS;
 
   const monthStart = startOfMonth(currentMonth);
   const monthEnd = endOfMonth(currentMonth);
@@ -132,7 +132,7 @@ export function CalendarMonthView({
   // Day of week headers
   const dayHeaders: string[] = [];
   for (let i = 0; i < 7; i++) {
-    dayHeaders.push(format(addDays(calStart, i), "EEE", { locale }).slice(0, 2));
+    dayHeaders.push(addDays(calStart, i).toLocaleDateString(i18n.language, { weekday: "short" }).slice(0, 2));
   }
 
   return (
@@ -151,6 +151,7 @@ export function CalendarMonthView({
         <Text
           accessibilityRole="header"
           numberOfLines={1}
+          maxFontSizeMultiplier={TITLE_MAX_FONT_SCALE}
           adjustsFontSizeToFit
           minimumFontScale={0.8}
           style={{
@@ -161,7 +162,7 @@ export function CalendarMonthView({
             color: colors.text,
           }}
         >
-          {format(currentMonth, "MMMM yyyy", { locale })}
+          {currentMonth.toLocaleDateString(i18n.language, { month: "long", year: "numeric" })}
         </Text>
         <TouchableOpacity
           onPress={() => onChangeMonth(addMonths(currentMonth, 1))}
@@ -178,8 +179,8 @@ export function CalendarMonthView({
       <View style={{ flexDirection: "row", marginBottom: 4 }}>
         {dayHeaders.map((h, i) => (
           <View key={i} style={{ flex: 1, alignItems: "center" }}>
-            <Text style={{ fontSize: 12, fontWeight: "600", color: colors.textSecondary, textTransform: "uppercase" }}>
-              {h}
+            <Text maxFontSizeMultiplier={GRID_MAX_FONT_SCALE} numberOfLines={1} style={{ fontSize: 12, fontWeight: "600", color: colors.textSecondary }}>
+              {upperForLocale(h)}
             </Text>
           </View>
         ))}
@@ -200,7 +201,7 @@ export function CalendarMonthView({
                 markers={markedDates[key]}
                 onPress={() => onSelectDate(d)}
                 colors={colors}
-                locale={locale}
+                language={i18n.language}
               />
             );
           })}

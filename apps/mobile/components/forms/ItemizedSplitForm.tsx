@@ -85,7 +85,7 @@ export function ItemizedSplitForm({ currency, initialItems, onConfirm, onCancel 
   const handleConfirm = () => {
     const validItems = items.filter((i) => i.name.trim() && parseFloat(i.amount.replace(",", ".")) > 0 && i.assigneeIds.length > 0);
     if (validItems.length === 0) {
-      Alert.alert("Error", "Add at least one item with a name, amount, and assignee.");
+      Alert.alert(t("common.errorTitle", "Error"), t("expenses.itemizedInvalid", "Add at least one item with a name, amount, and assignee."));
       return;
     }
     onConfirm(validItems, Math.round(totalAmount * 100) / 100);
@@ -94,7 +94,7 @@ export function ItemizedSplitForm({ currency, initialItems, onConfirm, onCancel 
   return (
     <KeyboardAwareScrollView contentContainerStyle={{ padding: 16, gap: 12 }}>
       <Text style={{ fontSize: 20, fontWeight: "bold", color: colors.text }}>
-        Split by Item
+        {t("expenses.splitByItem", "Split by Item")}
       </Text>
 
       {items.map((item, index) => (
@@ -114,7 +114,7 @@ export function ItemizedSplitForm({ currency, initialItems, onConfirm, onCancel 
               value={item.name}
               onChangeText={(v: string) => updateItem(index, "name", v)}
               accessibilityLabel={`${t("expenses.itemName", "Item name")} ${index + 1}`}
-              placeholder="Item name"
+              placeholder={t("expenses.itemName", "Item name")}
               placeholderTextColor={colors.textSecondary}
               style={{
                 flex: 1,
@@ -168,7 +168,7 @@ export function ItemizedSplitForm({ currency, initialItems, onConfirm, onCancel 
                   key={member.id}
                   onPress={() => toggleAssignee(index, member.id)}
                   accessibilityRole="checkbox"
-                  accessibilityLabel={member.nickname || member.displayName || (member as any).email || "Member"}
+                  accessibilityLabel={member.nickname || member.displayName || (member as any).email || t("common.member", "Member")}
                   accessibilityState={{ checked: isAssigned }}
                   style={{
                     paddingVertical: 4,
@@ -184,7 +184,7 @@ export function ItemizedSplitForm({ currency, initialItems, onConfirm, onCancel 
                     fontWeight: "600",
                     color: isAssigned ? colors.primaryForeground : colors.textSecondary,
                   }}>
-                    {member.nickname || member.displayName || (member as any).email || "Member"}
+                    {member.nickname || member.displayName || (member as any).email || t("common.member", "Member")}
                   </Text>
                 </TouchableOpacity>
               );
@@ -211,7 +211,7 @@ export function ItemizedSplitForm({ currency, initialItems, onConfirm, onCancel 
         }}
       >
         <Plus size={18} color={colors.primary} />
-        <Text style={{ color: colors.primary, fontWeight: "600" }}>Add Item</Text>
+        <Text style={{ color: colors.primary, fontWeight: "600" }}>{t("expenses.addItem", "Add Item")}</Text>
       </TouchableOpacity>
 
       {/* Per-person summary */}
@@ -224,7 +224,7 @@ export function ItemizedSplitForm({ currency, initialItems, onConfirm, onCancel 
           padding: 14,
         }}>
           <View style={{ flexDirection: "row", justifyContent: "space-between", marginBottom: 8 }}>
-            <Text style={{ fontSize: 14, fontWeight: "600", color: colors.text }}>Total</Text>
+            <Text style={{ fontSize: 14, fontWeight: "600", color: colors.text }}>{t("expenses.total", "Total")}</Text>
             <Text style={{ fontSize: 16, fontWeight: "700", color: colors.text }}>
               {formatCurrency(totalAmount, currency)}
             </Text>
@@ -235,7 +235,7 @@ export function ItemizedSplitForm({ currency, initialItems, onConfirm, onCancel 
             return (
               <View key={member.id} style={{ flexDirection: "row", justifyContent: "space-between", paddingVertical: 4 }}>
                 <Text style={{ fontSize: 13, color: colors.textSecondary }}>
-                  {member.nickname || member.displayName || "Member"}
+                  {member.nickname || member.displayName || t("common.member", "Member")}
                 </Text>
                 <Text style={{ fontSize: 13, fontWeight: "600", color: colors.text }}>
                   {formatCurrency(Math.round(memberTotal * 100) / 100, currency)}
@@ -252,7 +252,7 @@ export function ItemizedSplitForm({ currency, initialItems, onConfirm, onCancel 
           {t("common.cancel")}
         </Button>
         <Button onPress={handleConfirm} style={{ flex: 2 }}>
-          Confirm Split
+          {t("expenses.confirmSplit", "Confirm Split")}
         </Button>
       </View>
     </KeyboardAwareScrollView>

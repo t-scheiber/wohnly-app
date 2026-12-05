@@ -96,7 +96,7 @@ export function ChoreAnalytics() {
                 fontWeight: "700",
                 color: period === p ? "#fff" : "rgba(255,255,255,0.6)",
               }}>
-                {p === "week" ? "W" : p === "month" ? "M" : "All"}
+                {p === "week" ? t("chores.periodWeekShort", "W") : p === "month" ? t("chores.periodMonthShort", "M") : t("chores.periodAllShort", "All")}
               </Text>
             </TouchableOpacity>
           ))}
@@ -135,7 +135,7 @@ export function ChoreAnalytics() {
                 </View>
                 <View style={{ flexDirection: "row", alignItems: "baseline", gap: 6 }}>
                   <Text style={{ fontSize: 12, color: colors.textSecondary }}>
-                    {m.completions} done
+                    {t("chores.completionsDone", { defaultValue: "{{count}} done", count: m.completions })}
                   </Text>
                   <Text style={{ fontSize: 16, fontWeight: "800", color: colors.text }}>
                     {m.percentage}%

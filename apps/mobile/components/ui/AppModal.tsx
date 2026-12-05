@@ -1,4 +1,7 @@
-import { Modal, type ModalProps } from "react-native";
+import { Modal, View, type ModalProps } from "react-native";
+import { useSafeAreaInsets } from "react-native-safe-area-context";
+import { Colors } from "@/constants/Colors";
+import { useColorScheme } from "@/hooks/use-color-scheme";
 import { useReducedMotion } from "@/lib/hooks/useA11yPreferences";
 import { KeyboardAwareView } from "./KeyboardAware";
 
@@ -31,13 +34,27 @@ export function AppModal({
   ...props
 }: AppModalProps) {
   const reducedMotion = useReducedMotion();
+  const insets = useSafeAreaInsets();
+  const colors = Colors[useColorScheme() ?? "light"];
+  const content = avoidKeyboard ? (
+    <KeyboardAwareView trackWebViewport>{children}</KeyboardAwareView>
+  ) : (
+    children
+  );
+  // Sheets fill the screen width, so on a display with a side inset (the
+  // iPhone Duo's outer panel keeps the clock at the right edge) the form ran
+  // under it. Transparent overlays draw their own full-screen backdrop and
+  // keep their content centred, so they are left alone.
+  const sideInsets = !props.transparent && (insets.left > 0 || insets.right > 0);
 
   return (
     <Modal animationType={reducedMotion ? "none" : animationType} {...props}>
-      {avoidKeyboard ? (
-        <KeyboardAwareView trackWebViewport>{children}</KeyboardAwareView>
+      {sideInsets ? (
+        <View style={{ flex: 1, paddingLeft: insets.left, paddingRight: insets.right, backgroundColor: colors.background }}>
+          {content}
+        </View>
       ) : (
-        children
+        content
       )}
     </Modal>
   );

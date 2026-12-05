@@ -6,6 +6,7 @@ import { View, Text, TouchableOpacity, Platform, StyleSheet } from "react-native
 import { CheckSquare, Trash2, X, Square } from "lucide-react-native";
 import { useColorScheme } from "@/hooks/use-color-scheme";
 import { Colors } from "@/constants/Colors";
+import { useTranslation } from "react-i18next";
 
 interface Props {
   isSelectMode: boolean;
@@ -28,6 +29,7 @@ export default function SelectModeBar({
 }: Props) {
   const colorScheme = useColorScheme() ?? "light";
   const colors = Colors[colorScheme];
+  const { t } = useTranslation();
 
   // Only render on web
   if (Platform.OS !== "web") return null;
@@ -38,12 +40,12 @@ export default function SelectModeBar({
         <TouchableOpacity
           onPress={onToggleSelectMode}
           accessibilityRole="button"
-          accessibilityLabel="Select items"
-          accessibilityHint="Enables multi-select mode for bulk actions"
+          accessibilityLabel={t("selectMode.selectItems", "Select items")}
+          accessibilityHint={t("selectMode.selectItemsHint", "Enables multi-select mode for bulk actions")}
           style={[styles.selectBtn, { backgroundColor: colors.card, borderColor: colors.border }]}
         >
           <Square size={16} color={colors.textSecondary} />
-          <Text style={[styles.selectBtnText, { color: colors.textSecondary }]}>Select</Text>
+          <Text style={[styles.selectBtnText, { color: colors.textSecondary }]}>{t("selectMode.select", "Select")}</Text>
         </TouchableOpacity>
       </View>
     );
@@ -52,19 +54,19 @@ export default function SelectModeBar({
   return (
     <View style={[styles.bar, styles.activeBar, { borderBottomColor: colors.border, backgroundColor: colors.card }]}>
       <Text style={[styles.countText, { color: colors.text }]}>
-        {selectedCount} selected
+        {t("selectMode.selectedCount", { defaultValue: "{{count}} selected", count: selectedCount })}
       </Text>
 
       <View style={styles.actions}>
         <TouchableOpacity
           onPress={onSelectAll}
           accessibilityRole="button"
-          accessibilityLabel={selectedCount === totalCount ? "Deselect all" : "Select all"}
+          accessibilityLabel={selectedCount === totalCount ? t("selectMode.deselectAll", "Deselect all") : t("selectMode.selectAll", "Select all")}
           style={styles.actionBtn}
         >
           <CheckSquare size={16} color={colors.primary} />
           <Text style={[styles.actionText, { color: colors.primary }]}>
-            {selectedCount === totalCount ? "Deselect" : "All"}
+            {selectedCount === totalCount ? t("selectMode.deselect", "Deselect") : t("selectMode.all", "All")}
           </Text>
         </TouchableOpacity>
 
@@ -72,22 +74,22 @@ export default function SelectModeBar({
           <TouchableOpacity
             onPress={onDeleteSelected}
             accessibilityRole="button"
-            accessibilityLabel={`Delete ${selectedCount} selected item${selectedCount === 1 ? "" : "s"}`}
+            accessibilityLabel={t("selectMode.deleteSelected", { defaultValue: "Delete selected items ({{count}})", count: selectedCount })}
             style={styles.actionBtn}
           >
             <Trash2 size={16} color="#dc2626" />
-            <Text style={[styles.actionText, { color: "#dc2626" }]}>Delete</Text>
+            <Text style={[styles.actionText, { color: "#dc2626" }]}>{t("common.delete")}</Text>
           </TouchableOpacity>
         )}
 
         <TouchableOpacity
           onPress={onCancel}
           accessibilityRole="button"
-          accessibilityLabel="Cancel selection"
+          accessibilityLabel={t("selectMode.cancelSelection", "Cancel selection")}
           style={styles.actionBtn}
         >
           <X size={16} color={colors.textSecondary} />
-          <Text style={[styles.actionText, { color: colors.textSecondary }]}>Cancel</Text>
+          <Text style={[styles.actionText, { color: colors.textSecondary }]}>{t("common.cancel")}</Text>
         </TouchableOpacity>
       </View>
     </View>

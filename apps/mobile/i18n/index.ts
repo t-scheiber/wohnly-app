@@ -1,5 +1,6 @@
 import i18n from "i18next";
 import { initReactI18next } from "react-i18next";
+import { installPluralRulesIfMissing } from "@/lib/i18n/pluralRules";
 import { getLocales } from "expo-localization";
 import AsyncStorage from "@react-native-async-storage/async-storage";
 import en from "./en.json";
@@ -44,6 +45,9 @@ import sw from "./sw.json";
 import ta from "./ta.json";
 import te from "./te.json";
 import mr from "./mr.json";
+
+// Hermes has no Intl.PluralRules; without it i18next only knows one/other.
+installPluralRulesIfMissing();
 
 const resources = {
   en: { translation: en },
@@ -134,7 +138,7 @@ export const LANGUAGES: { code: SupportedLanguage; name: string; nativeName: str
   { code: "sw", name: "Swahili", nativeName: "Kiswahili" },
   { code: "ta", name: "Tamil", nativeName: "தமிழ்" },
   { code: "te", name: "Telugu", nativeName: "తెలుగు" },
-  { code: "mr", name: "Marathi", nativeName: "مراठी" },
+  { code: "mr", name: "Marathi", nativeName: "मराठी" },
 ];
 
 const LANGUAGE_KEY = "wohnly_user_language";
