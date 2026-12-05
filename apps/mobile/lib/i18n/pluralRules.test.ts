@@ -8,8 +8,15 @@ const I18N = join(__dirname, "..", "..", "i18n");
 const locales = readdirSync(I18N).filter((f) => f.endsWith(".json")).map((f) => f.slice(0, -5));
 const SAMPLES = [...Array.from({ length: 2001 }, (_, i) => i), 10_000, 100_001, 1_000_000, 2_000_000, 3_000_001];
 
+// CLDR 49 gave Vietnamese a "one" form for 0 and 1. Older ICU builds (Node 24
+// ships CLDR 48) still put every number in "other". Our table follows CLDR 49,
+// and vi.json has both forms, so the app is right under either data set.
+const CLDR_49_LOCALES = new Set(["vi"]);
+const runtimeCldr = Number.parseFloat(process.versions.cldr ?? "0");
+
 test("whole-number plural rules match ICU for every shipped locale", () => {
   for (const locale of locales) {
+    if (runtimeCldr < 49 && CLDR_49_LOCALES.has(locale)) continue;
     const icu = new Intl.PluralRules(locale);
     for (const n of SAMPLES) assert.equal(selectPlural(locale, n), icu.select(n), `${locale} ${n}`);
     assert.deepEqual([...pluralCategories(locale)].sort(), [...icu.resolvedOptions().pluralCategories].sort(), locale);
