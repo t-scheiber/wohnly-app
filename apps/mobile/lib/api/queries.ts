@@ -8,6 +8,7 @@ import {
     decryptChore,
     decryptEvent,
     decryptExpense,
+    decryptMealPlan,
     decryptShoppingItem,
     decryptSubscription,
     decryptTodo,
@@ -15,6 +16,7 @@ import {
     encryptChore,
     encryptEvent,
     encryptExpense,
+    encryptMealPlan,
     encryptShoppingItem,
     encryptSubscription,
     encryptTodo,
@@ -668,15 +670,46 @@ export function useMealPlans(from?: string, to?: string) {
 
   return useQuery({
     queryKey: ["meals", from, to],
-    queryFn: () =>
-      api<{ meals: MealPlan[] }>(`/api/meals${query ? `?${query}` : ""}`),
+    queryFn: async () => {
+      const res = await api<{ meals: MealPlan[] }>(`/api/meals${query ? `?${query}` : ""}`);
+      const meals = await Promise.all(
+        res.meals.map(async (m) => {
+          const hk = m.encrypted ? await resolveEncryptionKey(m.encryptionEpoch ?? 1) : null;
+          return hk ? decryptMealPlan(m, hk) : m;
+        }),
+      );
+      return { ...res, meals };
+    },
   });
+}
+
+export type MealPlanInput = {
+  title: string;
+  date: string;
+  mealType: string;
+  recipe?: string | null;
+  ingredients?: { name: string; quantity?: string }[] | null;
+};
+
+async function encryptMealInput(data: MealPlanInput) {
+  const { key: hk, epoch } = await resolveActiveEncryptionKey();
+  const enc = await encryptMealPlan(data, hk, epoch);
+  return { date: data.date, mealType: data.mealType, ...enc };
 }
 
 export function useCreateMealPlan() {
   const qc = useQueryClient();
   return useMutation({
-    mutationFn: (data: Record<string, unknown>) => apiPost("/api/meals", data),
+    mutationFn: async (data: MealPlanInput) => apiPost("/api/meals", await encryptMealInput(data)),
+    onSuccess: () => qc.invalidateQueries({ queryKey: ["meals"] }),
+  });
+}
+
+export function useUpdateMealPlan() {
+  const qc = useQueryClient();
+  return useMutation({
+    mutationFn: async ({ id, ...data }: MealPlanInput & { id: string }) =>
+      apiPatch(`/api/meals/${id}`, await encryptMealInput(data)),
     onSuccess: () => qc.invalidateQueries({ queryKey: ["meals"] }),
   });
 }
@@ -689,11 +722,27 @@ export function useDeleteMealPlan() {
   });
 }
 
+/**
+ * Puts a meal's ingredients on the household shopping list. Encrypted meals
+ * are handled on the device (the server can't read their ingredients), so
+ * each item is created encrypted like any other shopping item.
+ */
 export function useAddMealToShopping() {
   const qc = useQueryClient();
   return useMutation({
-    mutationFn: (mealId: string) =>
-      apiPost(`/api/meals/${mealId}/to-shopping`, {}),
+    mutationFn: async (meal: Pick<MealPlan, "id" | "encrypted" | "ingredients">) => {
+      if (!meal.encrypted) {
+        return apiPost<{ addedCount: number }>(`/api/meals/${meal.id}/to-shopping`, {});
+      }
+      const ingredients = (meal.ingredients ?? []).filter((i) => i.name?.trim());
+      const { key: hk, epoch } = await resolveActiveEncryptionKey();
+      for (const ing of ingredients) {
+        const quantity = [ing.quantity, ing.unit].filter(Boolean).join(" ") || undefined;
+        const enc = await encryptShoppingItem({ name: ing.name, quantity }, hk, epoch);
+        await apiPost("/api/shopping", { isPersonal: false, ...enc });
+      }
+      return { addedCount: ingredients.length };
+    },
     onSuccess: () => {
       qc.invalidateQueries({ queryKey: ["shopping"] });
     },

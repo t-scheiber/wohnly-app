@@ -16,8 +16,9 @@ export function ListGuideTooltips({ feature, hasItems }: ListGuideTooltipsProps)
 
   const isMobile = Platform.OS !== "web";
 
-  // Show "Swipe left to delete" on first visit (mobile only)
-  if (isMobile && shouldShow("swipe_delete")) {
+  // Show "Swipe left to delete" once there is a row to swipe (mobile only).
+  // On an empty list the hint pointed at nothing and covered the empty state.
+  if (isMobile && hasItems && shouldShow("swipe_delete")) {
     return (
       <Tooltip
         visible

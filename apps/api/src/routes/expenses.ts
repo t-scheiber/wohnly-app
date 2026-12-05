@@ -6,6 +6,7 @@ import { prisma } from "../lib/prisma.js";
 import { Decimal } from "@prisma/client-runtime-utils";
 import { getExchangeRates, convertAmount } from "../lib/exchange-rates.js";
 import type { AppEnv } from "../types.js";
+import { csvCell, resolveMemberDisplayName } from "../lib/member-name.js";
 
 const app = new Hono<AppEnv>();
 app.use("*", requireAuth);
@@ -101,7 +102,10 @@ app.get("/settle-up", async (c) => {
 
   const householdId = member.householdId;
 
-  const members = await prisma.householdMember.findMany({ where: { householdId } });
+  const members = await prisma.householdMember.findMany({
+    where: { householdId },
+    include: { user: { select: { name: true } } },
+  });
   const expenses = await prisma.expense.findMany({
     where: { householdId },
     include: { splits: true },
@@ -160,7 +164,7 @@ app.get("/settle-up", async (c) => {
   }
 
   // Enrich with display names
-  const memberMap = new Map(members.map((m) => [m.id, m.displayName || m.email || "Member"]));
+  const memberMap = new Map(members.map((m) => [m.id, resolveMemberDisplayName(m)]));
 
   return c.json({
     settlements: settlements.map((s) => ({
@@ -222,7 +226,10 @@ app.get("/analytics", async (c) => {
     // If rates fail, only same-currency expenses will be accurate
   }
 
-  const members = await prisma.householdMember.findMany({ where: { householdId } });
+  const members = await prisma.householdMember.findMany({
+    where: { householdId },
+    include: { user: { select: { name: true } } },
+  });
   const memberMap = new Map(members.map((m) => [m.id, m]));
 
   // By category
@@ -323,10 +330,18 @@ app.get("/export", async (c) => {
     // Get all unique member names for columns
     const members = await prisma.householdMember.findMany({
       where: { householdId: member.householdId },
+      include: { user: { select: { name: true } } },
     });
-    const memberNames = members.map((m) => m.displayName || m.email || m.id);
+    const memberNames = members.map((m) => resolveMemberDisplayName(m));
+    // The app asks for ids so it can put back titles it decrypts on the
+    // device; the server only ever sees "[encrypted]" for those.
+    const withIds = c.req.query("ids") === "1";
 
-    const header = ["Date", "Title", "Category", "Amount", "Currency", "Paid By", "Split Type", ...memberNames.map((n) => `Split: ${n}`)];
+    const header = [
+      "Date", "Title", "Category", "Amount", "Currency", "Paid By", "Split Type",
+      ...memberNames.map((n) => csvCell(`Split: ${n}`)),
+      ...(withIds ? ["ID"] : []),
+    ];
     const rows = expenses.map((e) => {
       const paidByMember = members.find((m) => m.userId === e.paidById);
       const splitAmounts = members.map((m) => {
@@ -339,9 +354,10 @@ app.get("/export", async (c) => {
         e.category || "",
         Number(e.amount).toFixed(2),
         e.currency,
-        paidByMember?.displayName || paidByMember?.email || e.paidById,
+        csvCell(paidByMember ? resolveMemberDisplayName(paidByMember) : e.paidById),
         e.splitType,
         ...splitAmounts,
+        ...(withIds ? [e.id] : []),
       ];
     });
 

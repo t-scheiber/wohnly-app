@@ -24,7 +24,7 @@ function getDeviceName(): string {
     if (ua.includes("Linux")) return "Linux Web";
     return "Web Browser";
   }
-  if (Platform.OS === "ios") return "iPhone";
+  if (Platform.OS === "ios") return Platform.isPad ? "iPad" : "iPhone";
   if (Platform.OS === "android") return "Android";
   return Platform.OS;
 }

@@ -3,6 +3,7 @@ import { Avatar } from "../ui/Avatar";
 import { Checkbox } from "../ui/Checkbox";
 import { Colors } from "@/constants/Colors";
 import { useColorScheme } from "@/hooks/use-color-scheme";
+import { useTranslation } from "react-i18next";
 
 interface Member {
   id: string;
@@ -28,6 +29,7 @@ export function MemberPicker({
 }: MemberPickerProps) {
   const colorScheme = useColorScheme() ?? "light";
   const colors = Colors[colorScheme];
+  const { t } = useTranslation();
 
   const allSelected = members.length > 0 && selectedIds.length === members.length;
 
@@ -56,12 +58,12 @@ export function MemberPicker({
       )}
       {allowSelectAll && members.length > 1 && (
         <View style={{ paddingVertical: 8, marginBottom: 4 }}>
-          <Checkbox checked={allSelected} onCheckedChange={toggleAll} label="All members" />
+          <Checkbox checked={allSelected} onCheckedChange={toggleAll} label={t("memberPicker.allMembers", "All members")} />
         </View>
       )}
-      <ScrollView horizontal={false}>
+      <ScrollView keyboardShouldPersistTaps="handled" horizontal={false}>
         {members.map((member) => {
-          const memberLabel = `${member.displayName ?? "Member"}${member.isCurrentUser ? " (You)" : ""}`;
+          const memberLabel = `${member.displayName ?? t("common.member", "Member")}${member.isCurrentUser ? ` (${t("settings.you", "You")})` : ""}`;
           const checked = selectedIds.includes(member.id);
           return (
             <TouchableOpacity

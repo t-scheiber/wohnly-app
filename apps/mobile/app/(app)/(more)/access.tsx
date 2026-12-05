@@ -13,6 +13,7 @@ import { AccessPendingList } from "@/components/access/AccessPendingList";
 import { AccessPeopleList, type AccessMember } from "@/components/access/AccessPeopleList";
 import { AccessDevicesList } from "@/components/access/AccessDevicesList";
 import { ResetHouseholdModal } from "@/components/access/ResetHouseholdModal";
+import { DeletionRequestBanner } from "@/components/household/DeletionRequestBanner";
 import { Colors } from "@/constants/Colors";
 import { useTheme } from "@/lib/hooks/useTheme";
 
@@ -39,7 +40,7 @@ export default function AccessScreen() {
   }));
 
   return (
-    <ScrollView
+    <ScrollView keyboardShouldPersistTaps="handled"
       style={{ backgroundColor: colors.background }}
       contentContainerStyle={styles.container}
     >
@@ -48,6 +49,8 @@ export default function AccessScreen() {
           {t("access.screen.keyRotated", { epoch: state.data.currentEpoch })}
         </Text>
       )}
+
+      {householdId && <DeletionRequestBanner />}
 
       <AccessPendingList
         requests={incoming.data?.requests ?? []}

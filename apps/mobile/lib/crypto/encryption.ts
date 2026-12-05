@@ -3,6 +3,7 @@
  * Uses platform-aware sodium loader (native: react-native-libsodium, web: libsodium-wrappers).
  */
 import { getSodium } from "./sodium";
+import { associatedDataArg } from "./aead";
 
 /**
  * Encrypt plaintext with a household key using XChaCha20-Poly1305.
@@ -28,7 +29,7 @@ export async function encryptData(
   // devices (iPad M3 / iPadOS 26), causing "input type not yet implemented".
   const ciphertext = s.crypto_aead_xchacha20poly1305_ietf_encrypt(
     plaintext,
-    associatedData ?? null,
+    associatedDataArg(associatedData),
     null, // nsec (not used)
     nonce,
     householdKey
@@ -54,7 +55,7 @@ export async function decryptData(
 
   const ciphertext = s.from_base64(cipherBase64);
   const nonce = s.from_base64(nonceBase64);
-  const ad = associatedData ?? null;
+  const ad = associatedDataArg(associatedData);
 
   try {
     const decrypted = s.crypto_aead_xchacha20poly1305_ietf_decrypt(

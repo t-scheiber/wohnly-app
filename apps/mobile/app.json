@@ -2,7 +2,7 @@
   "expo": {
     "name": "Wohnly",
     "slug": "wohnly",
-    "version": "1.4.0",
+    "version": "1.5.0",
     "orientation": "default",
     "icon": "./assets/images/icon.png",
     "scheme": "wohnly",
@@ -13,12 +13,20 @@
       "usesAppleSignIn": true,
       "appleTeamId": "8RSPLFN63L",
       "infoPlist": {
-        "NSCalendarsUsageDescription": "Wohnly needs calendar access to sync your household events.",
-        "NSCalendarsFullAccessUsageDescription": "Wohnly needs calendar access to sync your household events.",
+        "NSCalendarsUsageDescription": "Wohnly shows events from the calendars you choose next to your household calendar. It only reads them and never changes them.",
+        "NSCalendarsFullAccessUsageDescription": "Wohnly shows events from the calendars you choose next to your household calendar. It only reads them and never changes them.",
         "NSCameraUsageDescription": "Wohnly uses the camera to scan receipts and attach photos to expenses, so you can keep a visual record of your household spending.",
         "NSPhotoLibraryUsageDescription": "Wohnly accesses your photo library to let you attach existing receipt photos or images to expenses for record-keeping.",
         "ITSAppUsesNonExemptEncryption": false,
         "UIRequiredDeviceCapabilities": []
+      },
+      "privacyManifests": {
+        "NSPrivacyAccessedAPITypes": [
+          {
+            "NSPrivacyAccessedAPIType": "NSPrivacyAccessedAPICategoryUserDefaults",
+            "NSPrivacyAccessedAPITypeReasons": ["CA92.1", "1C8F.1"]
+          }
+        ]
       },
       "entitlements": {
         "com.apple.security.application-groups": [

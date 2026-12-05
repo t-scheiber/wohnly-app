@@ -8,6 +8,7 @@ import { useColorScheme } from "@/hooks/use-color-scheme";
 import { AdBanner } from "@/components/common/AdBanner";
 import { HelpButton } from "@/components/common/HelpButton";
 import { useResponsiveLayout } from "@/lib/hooks/useResponsiveLayout";
+import { TITLE_MAX_FONT_SCALE } from "@/constants/typography";
 
 export default function ListsScreen() {
   const colorScheme = useColorScheme() ?? "light";
@@ -35,7 +36,7 @@ export default function ListsScreen() {
       icon: <Sparkles size={22} color="#8b5cf6" />,
       label: t("lists.chores"),
       sublabel: t("lists.choresDesc"),
-      route: "/(app)/(chores)" as const,
+      route: "/(app)/(lists)/chores" as const,
       bg: "#8b5cf6",
     },
     {
@@ -49,9 +50,9 @@ export default function ListsScreen() {
 
   return (
     <ScreenView style={{ flex: 1, backgroundColor: colors.background }} edges={["top"]}>
-      <ScrollView>
+      <ScrollView keyboardShouldPersistTaps="handled">
         <View style={{ padding: isSmallPhone ? 16 : 20, paddingBottom: 16, flexDirection: "row", alignItems: "center", gap: 8 }}>
-          <Text style={{ fontSize: titleFontSize, fontWeight: "bold", color: colors.text }}>{t("tabs.lists")}</Text>
+          <Text maxFontSizeMultiplier={TITLE_MAX_FONT_SCALE} style={{ fontSize: titleFontSize, fontWeight: "bold", color: colors.text }}>{t("tabs.lists")}</Text>
           <HelpButton />
         </View>
 

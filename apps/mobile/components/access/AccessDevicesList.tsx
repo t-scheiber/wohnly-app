@@ -8,6 +8,7 @@ import {
 import { Colors } from "@/constants/Colors";
 import { useTheme } from "@/lib/hooks/useTheme";
 import type { AccessMember } from "./AccessPeopleList";
+import { upperForLocale } from "@/lib/i18n/upper";
 
 function deviceIcon(name: string | null | undefined, color: string) {
   const n = (name ?? "").toLowerCase();
@@ -62,7 +63,7 @@ export function AccessDevicesList({
   return (
     <View>
       <Text style={[styles.section, { color: colors.textSecondary }]}>
-        {t("access.screen.devices")}
+        {upperForLocale(t("access.screen.devices"))}
       </Text>
       <View style={[styles.card, { backgroundColor: colors.card, borderColor: colors.border }]}>
         {devices.data.devices.map((d, i) => {
@@ -98,7 +99,6 @@ const styles = StyleSheet.create({
   section: {
     fontSize: 13,
     fontWeight: "600",
-    textTransform: "uppercase",
     letterSpacing: 0.5,
     marginBottom: 8,
     paddingHorizontal: 4,

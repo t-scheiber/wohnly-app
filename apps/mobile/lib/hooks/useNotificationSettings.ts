@@ -1,5 +1,7 @@
 import { useState, useEffect, useCallback } from "react";
-import { Platform } from "react-native";
+import { Alert, AppState, Linking, Platform } from "react-native";
+import i18n from "@/i18n";
+import { registerForPushNotifications } from "@/lib/notifications/setup";
 import * as Notifications from "expo-notifications";
 
 interface NotificationSettings {
@@ -17,21 +19,33 @@ export function useNotificationSettings(): NotificationSettings {
       setLoading(false);
       return;
     }
-    Notifications.getPermissionsAsync().then(({ status }) => {
-      setEnabled(status === "granted");
-      setLoading(false);
+    const refresh = () =>
+      Notifications.getPermissionsAsync().then(({ status }) => {
+        setEnabled(status === "granted");
+        setLoading(false);
+      });
+    void refresh();
+    // The switch must match reality after the user changes it in iOS Settings.
+    const sub = AppState.addEventListener("change", (state) => {
+      if (state === "active") void refresh();
     });
+    return () => sub.remove();
   }, []);
 
   const toggle = useCallback(async () => {
     if (Platform.OS === "web") return;
 
+    const openSettingsButtons = [
+      { text: i18n.t("common.cancel"), style: "cancel" as const },
+      { text: i18n.t("settings.openSystemSettings", "Open Settings"), onPress: () => void Linking.openSettings() },
+    ];
+
     if (enabled) {
-      // Can't programmatically revoke — tell user to go to system settings
-      const { Alert } = await import("react-native");
+      // Apps can't revoke their own permission; send the user to iOS Settings.
       Alert.alert(
-        "Notifications",
-        "To disable notifications, go to your device Settings > Wohnly > Notifications.",
+        i18n.t("settings.notifications", "Notifications"),
+        i18n.t("settings.notificationsDisableHint", "To turn off notifications, open Settings and switch them off for Wohnly."),
+        openSettingsButtons,
       );
       return;
     }
@@ -39,13 +53,17 @@ export function useNotificationSettings(): NotificationSettings {
     setLoading(true);
     const { status } = await Notifications.requestPermissionsAsync();
     setEnabled(status === "granted");
+    if (status === "granted") {
+      // Send the token now, so reminders work without restarting the app.
+      registerForPushNotifications({ prompt: false }).catch(() => {});
+    }
     setLoading(false);
 
     if (status !== "granted") {
-      const { Alert } = await import("react-native");
       Alert.alert(
-        "Permission Required",
-        "Please enable notifications in your device settings.",
+        i18n.t("settings.notificationsOffTitle", "Notifications are off"),
+        i18n.t("settings.notificationsOffBody", "To get reminders, open Settings and allow notifications for Wohnly."),
+        openSettingsButtons,
       );
     }
   }, [enabled]);

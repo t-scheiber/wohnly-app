@@ -26,6 +26,7 @@ import {
   TouchableOpacity,
   View,
 } from "react-native";
+import { CONTROL_MAX_FONT_SCALE, TITLE_MAX_FONT_SCALE } from "@/constants/typography";
 
 type FilterKey = "events" | "chores" | "subscriptions" | "device";
 
@@ -205,7 +206,7 @@ export default function CalendarScreen() {
         }}
       >
         <View style={{ flex: 1, minWidth: 0, flexDirection: "row", alignItems: "center", gap: 4 }}>
-          <Text numberOfLines={1} style={{ flexShrink: 1, fontSize: titleFontSize, fontWeight: "bold", color: colors.text }}>
+          <Text maxFontSizeMultiplier={TITLE_MAX_FONT_SCALE} numberOfLines={1} style={{ flexShrink: 1, fontSize: titleFontSize, fontWeight: "bold", color: colors.text }}>
             {t("events.title")}
           </Text>
           <HelpButton />
@@ -240,7 +241,7 @@ export default function CalendarScreen() {
               paddingVertical: 8,
             }}
           >
-            <Text
+            <Text maxFontSizeMultiplier={CONTROL_MAX_FONT_SCALE}
               style={{
                 color: colors.primaryForeground,
                 fontWeight: "600",
@@ -254,7 +255,7 @@ export default function CalendarScreen() {
       </View>
 
       {/* Filter pills */}
-      <ScrollView
+      <ScrollView keyboardShouldPersistTaps="handled"
         horizontal
         showsHorizontalScrollIndicator={false}
         style={{ flexGrow: 0 }}
@@ -294,7 +295,7 @@ export default function CalendarScreen() {
                   : colors.textSecondary,
               }}
             />
-            <Text
+            <Text maxFontSizeMultiplier={CONTROL_MAX_FONT_SCALE}
               style={{
                 fontSize: 13,
                 fontWeight: "600",
@@ -307,7 +308,7 @@ export default function CalendarScreen() {
         ))}
       </ScrollView>
 
-      <ScrollView
+      <ScrollView keyboardShouldPersistTaps="handled"
         style={{ flex: 1 }}
         contentContainerStyle={{ flexGrow: 1, paddingBottom: 24 }}
         refreshControl={

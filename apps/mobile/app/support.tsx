@@ -1,7 +1,9 @@
 import { View, Text, ScrollView, Platform, useWindowDimensions, Linking, TouchableOpacity } from "react-native";
 import { Stack, Link } from "expo-router";
+import { useTranslation } from "react-i18next";
 import { Colors } from "@/constants/Colors";
 import { useColorScheme } from "@/hooks/use-color-scheme";
+import { TITLE_MAX_FONT_SCALE } from "@/constants/typography";
 
 const SUPPORT_EMAIL = "support@wohnly.app";
 
@@ -36,11 +38,12 @@ export default function SupportScreen() {
   const colors = Colors[colorScheme];
   const { width } = useWindowDimensions();
   const isWide = Platform.OS === "web" && width > 720;
+  const { t } = useTranslation();
 
   return (
     <>
-      <Stack.Screen options={{ title: "Support", headerShown: Platform.OS !== "web" }} />
-      <ScrollView
+      <Stack.Screen options={{ title: t("support.title", "Support"), headerShown: Platform.OS !== "web" }} />
+      <ScrollView keyboardShouldPersistTaps="handled"
         style={{ flex: 1, backgroundColor: colors.background }}
         contentContainerStyle={{
           padding: 24,
@@ -52,110 +55,103 @@ export default function SupportScreen() {
       >
         {Platform.OS === "web" && (
           <Link href="/" style={{ color: colors.primary, fontSize: 15, marginBottom: 24 }}>
-            &larr; Back to Wohnly
+            &larr; {t("leaveHouseholdPage.returnHome", "Back to Wohnly")}
           </Link>
         )}
 
-        <Text style={{ fontSize: 28, fontWeight: "800", color: colors.text, marginBottom: 4 }}>
-          Support
+        <Text maxFontSizeMultiplier={TITLE_MAX_FONT_SCALE} style={{ fontSize: 28, fontWeight: "800", color: colors.text, marginBottom: 4 }}>
+          {t("support.title", "Support")}
         </Text>
         <Text style={{ fontSize: 14, color: colors.textSecondary, marginBottom: 32 }}>
-          We&apos;re here to help
+          {t("support.subtitle", "We're here to help")}
         </Text>
 
-        <Section title="Getting Started" colors={colors}>
+        <Section title={t("help.gettingStarted", "Getting Started")} colors={colors}>
           <Paragraph colors={colors}>
-            Wohnly is a household management app that helps roommates and families coordinate
-            shared expenses, chores, shopping lists, calendars, and tasks. Create or join a
-            household, invite your members, and start collaborating.
+            {t("support.intro", "Wohnly is a household management app that helps roommates and families coordinate shared expenses, chores, shopping lists, calendars, and tasks. Create or join a household, invite your members, and start collaborating.")}
           </Paragraph>
         </Section>
 
-        <Section title="Frequently Asked Questions" colors={colors}>
+        <Section title={t("support.faqTitle", "Frequently Asked Questions")} colors={colors}>
           <Text style={{ fontSize: 16, fontWeight: "600", color: colors.text, marginBottom: 6, marginTop: 8 }}>
-            How do I create a household?
+            {t("support.faqCreateHouseholdQ", "How do I create a household?")}
           </Text>
           <Paragraph colors={colors}>
-            After signing in, tap &ldquo;Create Household&rdquo; on the dashboard. Give your household a
-            name and invite members by sharing the invite link from Settings.
+            {t("support.faqCreateHouseholdA", "After signing in, tap 'Create Household' on the dashboard. Give your household a name and invite members by sharing the invite link from Settings.")}
           </Paragraph>
 
           <Text style={{ fontSize: 16, fontWeight: "600", color: colors.text, marginBottom: 6, marginTop: 16 }}>
-            How do I invite members?
+            {t("support.faqInviteQ", "How do I invite members?")}
           </Text>
           <Paragraph colors={colors}>
-            Go to Settings and tap &ldquo;Invite Members&rdquo;. Share the generated invite link with your
-            household members via any messaging app.
+            {t("support.faqInviteA", "Go to Settings and tap 'Invite Members'. Share the generated invite link with your household members via any messaging app.")}
           </Paragraph>
 
           <Text style={{ fontSize: 16, fontWeight: "600", color: colors.text, marginBottom: 6, marginTop: 16 }}>
-            Is my data secure?
+            {t("support.faqSecureQ", "Is my data secure?")}
           </Text>
           <Paragraph colors={colors}>
-            Yes. Wohnly uses end-to-end encryption (E2EE) for sensitive household data. Your
-            encrypted data cannot be read by our servers. All communication uses HTTPS/TLS encryption.
+            {t("support.faqSecureA", "Yes. What you add to your household, like item names, titles, notes, recipes and receipt photos, is end-to-end encrypted (E2EE), so our servers can't read it. Amounts, dates, categories and the names of households and members aren't end-to-end encrypted, so the server can work out balances. All communication uses HTTPS/TLS encryption.")}
           </Paragraph>
 
           <Text style={{ fontSize: 16, fontWeight: "600", color: colors.text, marginBottom: 6, marginTop: 16 }}>
-            How do I manage subscriptions?
+            {t("support.faqSubscriptionsQ", "How does Wohnly Pro work?")}
           </Text>
           <Paragraph colors={colors}>
-            You can manage your Wohnly Pro subscription from Settings. On iOS, subscriptions are
-            managed through the App Store. On Android, through Google Play.
+            {t("support.faqSubscriptionsA", "Wohnly Pro is a one-time purchase, not a subscription, so there's nothing to renew or cancel. On a new device, open Settings and tap 'Restore Purchases' to get Pro back. Payment goes through the App Store on iOS and Google Play on Android.")}
           </Paragraph>
 
           <Text style={{ fontSize: 16, fontWeight: "600", color: colors.text, marginBottom: 6, marginTop: 16 }}>
-            How do I delete my account?
+            {t("support.faqDeleteQ", "How do I delete my account?")}
           </Text>
           <Paragraph colors={colors}>
-            Go to Settings and scroll to the bottom to find &ldquo;Delete Account&rdquo;. This will
-            permanently remove your account and all personal data from our systems.
+            {t("support.faqDeleteA", "Go to Settings and scroll to the bottom to find 'Delete Account'. This will permanently remove your account and all personal data from our systems.")}
           </Paragraph>
         </Section>
 
-        <Section title="Troubleshooting" colors={colors}>
-          <Bullet colors={colors}>If the app is not loading, check your internet connection and try restarting the app.</Bullet>
-          <Bullet colors={colors}>If you cannot sign in, try resetting your password or using a different sign-in method (Google or Apple).</Bullet>
-          <Bullet colors={colors}>If notifications are not working, check that notifications are enabled in your device settings.</Bullet>
-          <Bullet colors={colors}>If expense calculations seem incorrect, make sure all members have the correct currency set in Settings.</Bullet>
+        <Section title={t("support.troubleshootingTitle", "Troubleshooting")} colors={colors}>
+          <Bullet colors={colors}>{t("support.troubleLoading", "If the app is not loading, check your internet connection and try restarting the app.")}</Bullet>
+          <Bullet colors={colors}>{t("support.troubleSignIn", "If you can't sign in, use the same button as the first time: 'Continue with Google' or 'Continue with Apple'. Wohnly has no password of its own, so there's nothing to reset. If you've lost access to that Google or Apple account, recover it with Google or Apple first. If you still can't get in, email us at the address below.")}</Bullet>
+          <Bullet colors={colors}>{t("support.troubleNotifications", "If notifications are not working, check that notifications are enabled in your device settings.")}</Bullet>
+          <Bullet colors={colors}>{t("support.troubleExpenses", "If expense calculations seem incorrect, make sure all members have the correct currency set in Settings.")}</Bullet>
         </Section>
 
-        <Section title="Contact Us" colors={colors}>
+        <Section title={t("support.contactTitle", "Contact Us")} colors={colors}>
           <Paragraph colors={colors}>
-            If you need further assistance, please reach out to us:
+            {t("support.contactIntro", "If you need further assistance, please reach out to us:")}
           </Paragraph>
           <TouchableOpacity
             onPress={() => Linking.openURL(`mailto:${SUPPORT_EMAIL}`)}
             accessibilityRole="link"
-            accessibilityLabel={`Email ${SUPPORT_EMAIL}`}
+            accessibilityLabel={t("support.emailA11y", { defaultValue: "Email {{email}}", email: SUPPORT_EMAIL })}
           >
             <Text style={{ fontSize: 16, color: colors.primary, marginBottom: 8 }}>
               {SUPPORT_EMAIL}
             </Text>
           </TouchableOpacity>
           <Paragraph colors={colors}>
-            We aim to respond to all inquiries within 48 hours.
+            {t("support.responseTime", "We aim to respond to all inquiries within 48 hours.")}
           </Paragraph>
         </Section>
 
-        <Section title="App Information" colors={colors}>
+        <Section title={t("support.appInfoTitle", "App Information")} colors={colors}>
           <Paragraph colors={colors}>
-            Wohnly is available on iOS, Android, Windows, macOS, and the web.
+            {t("support.platforms", "Wohnly is available on iOS, Android, Windows, macOS, and the web.")}
           </Paragraph>
           <Paragraph colors={colors}>
-            Developer: Thomas Scheiber
+            {t("support.developer", { defaultValue: "Developer: {{name}}", name: "Thomas Scheiber" })}
           </Paragraph>
         </Section>
 
         <View style={{ flexDirection: "row", alignItems: "center", gap: 8, marginTop: 16, marginBottom: 48 }}>
           <Link href="/privacy-policy" style={{ color: colors.primary, fontSize: 15 }}>
-            Privacy Policy
+            {t("common.privacyPolicy", "Privacy Policy")}
           </Link>
           <Text style={{ color: colors.textSecondary, fontSize: 15 }}>
             {"\u2022"}
           </Text>
           <Link href={"/terms-of-service" as any} style={{ color: colors.primary, fontSize: 15 }}>
-            Terms of Service
+            {t("common.termsOfService", "Terms of Service")}
           </Link>
         </View>
       </ScrollView>

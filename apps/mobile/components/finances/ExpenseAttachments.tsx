@@ -29,9 +29,12 @@ export function ExpenseAttachments({ expenseId }: ExpenseAttachmentsProps) {
 
   const handlePickPhoto = async () => {
     try {
-      const permission = await ImagePicker.requestMediaLibraryPermissionsAsync();
+      // iOS opens the system photo picker, which needs no library permission.
+      const permission = Platform.OS === "ios"
+        ? { granted: true }
+        : await ImagePicker.requestMediaLibraryPermissionsAsync();
       if (!permission.granted) {
-        Alert.alert("Permission needed", "Please allow access to your photos.");
+        Alert.alert(t("common.permissionNeeded", "Permission needed"), t("expenses.attachments.photoPermission", "Please allow access to your photos."));
         return;
       }
 
@@ -62,7 +65,7 @@ export function ExpenseAttachments({ expenseId }: ExpenseAttachmentsProps) {
         fileName: `receipt-${Date.now()}.jpg`,
       });
     } catch (err) {
-      Alert.alert("Error", "Failed to pick photo");
+      Alert.alert(t("common.errorTitle", "Error"), t("expenses.attachments.pickPhotoFailed", "Failed to pick photo"));
     }
   };
 
@@ -70,7 +73,7 @@ export function ExpenseAttachments({ expenseId }: ExpenseAttachmentsProps) {
     try {
       const permission = await ImagePicker.requestCameraPermissionsAsync();
       if (!permission.granted) {
-        Alert.alert("Permission needed", "Please allow camera access.");
+        Alert.alert(t("common.permissionNeeded", "Permission needed"), t("expenses.attachments.cameraPermission", "Please allow camera access."));
         return;
       }
 
@@ -99,7 +102,7 @@ export function ExpenseAttachments({ expenseId }: ExpenseAttachmentsProps) {
         fileName: `receipt-${Date.now()}.jpg`,
       });
     } catch (err) {
-      Alert.alert("Error", "Failed to take photo");
+      Alert.alert(t("common.errorTitle", "Error"), t("expenses.attachments.takePhotoFailed", "Failed to take photo"));
     }
   };
 
@@ -115,7 +118,7 @@ export function ExpenseAttachments({ expenseId }: ExpenseAttachmentsProps) {
   };
 
   const handleDelete = (attachmentId: string) => {
-    Alert.alert("Delete attachment?", "This cannot be undone.", [
+    Alert.alert(t("expenses.attachments.deleteConfirmTitle", "Delete attachment?"), t("common.cannotUndo", "This cannot be undone."), [
       { text: t("common.cancel"), style: "cancel" },
       {
         text: t("common.delete"),
@@ -146,7 +149,7 @@ export function ExpenseAttachments({ expenseId }: ExpenseAttachmentsProps) {
           >
             <Camera size={16} color={colors.textSecondary} />
             <Text style={{ fontSize: 13, color: colors.textSecondary, fontWeight: "600" }}>
-              Camera
+              {t("expenses.attachments.camera", "Camera")}
             </Text>
           </TouchableOpacity>
         )}
@@ -166,7 +169,7 @@ export function ExpenseAttachments({ expenseId }: ExpenseAttachmentsProps) {
         >
           <Plus size={16} color={colors.textSecondary} />
           <Text style={{ fontSize: 13, color: colors.textSecondary, fontWeight: "600" }}>
-            Photo
+            {t("expenses.attachments.photo", "Photo")}
           </Text>
         </TouchableOpacity>
         <TouchableOpacity
@@ -186,7 +189,7 @@ export function ExpenseAttachments({ expenseId }: ExpenseAttachmentsProps) {
         >
           <FileText size={16} color={colors.textSecondary} />
           <Text style={{ fontSize: 13, color: colors.textSecondary, fontWeight: "600" }}>
-            Note
+            {t("expenses.attachments.note", "Note")}
           </Text>
         </TouchableOpacity>
       </View>
@@ -198,7 +201,7 @@ export function ExpenseAttachments({ expenseId }: ExpenseAttachmentsProps) {
             value={noteText}
             onChangeText={setNoteText}
             accessibilityLabel={t("expenses.attachments.noteInput", "Note text")}
-            placeholder="Add a note..."
+            placeholder={t("common.notePlaceholder", "Add a note...")}
             placeholderTextColor={colors.textSecondary}
             multiline
             style={{

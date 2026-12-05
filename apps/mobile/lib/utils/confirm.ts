@@ -3,6 +3,7 @@
  * Uses Alert.alert on native, window.confirm on web.
  */
 import { Alert, Platform } from "react-native";
+import i18n from "@/i18n";
 
 export function confirmAction(
   title: string,
@@ -15,8 +16,8 @@ export function confirmAction(
   }
 ): void {
   const {
-    confirmLabel = "Delete",
-    cancelLabel = "Cancel",
+    confirmLabel = i18n.t("common.delete"),
+    cancelLabel = i18n.t("common.cancel"),
     destructive = true,
   } = options ?? {};
 

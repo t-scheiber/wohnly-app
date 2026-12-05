@@ -2,6 +2,7 @@ import { View, Text, ScrollView, Platform, useWindowDimensions, Linking, Touchab
 import { Stack, Link } from "expo-router";
 import { Colors } from "@/constants/Colors";
 import { useColorScheme } from "@/hooks/use-color-scheme";
+import { TITLE_MAX_FONT_SCALE } from "@/constants/typography";
 
 const EFFECTIVE_DATE = "2026-05-19";
 const SUPPORT_EMAIL = "support@wohnly.app";
@@ -41,7 +42,7 @@ export default function TermsOfServiceScreen() {
   return (
     <>
       <Stack.Screen options={{ title: "Terms of Service", headerShown: Platform.OS !== "web" }} />
-      <ScrollView
+      <ScrollView keyboardShouldPersistTaps="handled"
         style={{ flex: 1, backgroundColor: colors.background }}
         contentContainerStyle={{
           padding: 24,
@@ -57,7 +58,7 @@ export default function TermsOfServiceScreen() {
           </Link>
         )}
 
-        <Text style={{ fontSize: 28, fontWeight: "800", color: colors.text, marginBottom: 4 }}>
+        <Text maxFontSizeMultiplier={TITLE_MAX_FONT_SCALE} style={{ fontSize: 28, fontWeight: "800", color: colors.text, marginBottom: 4 }}>
           Terms of Service
         </Text>
         <Text style={{ fontSize: 14, color: colors.textSecondary, marginBottom: 32 }}>

@@ -168,7 +168,7 @@ export function WaitingScreen({
 
   if (status === "success") {
     return (
-      <ScrollView
+      <ScrollView keyboardShouldPersistTaps="handled"
         style={{ flex: 1, backgroundColor: colors.background }}
         contentContainerStyle={[styles.container, { padding: screenPadding }]}
       >
@@ -194,7 +194,7 @@ export function WaitingScreen({
           accessibilityLabel={t("household.continueToDashboard")}
           style={[styles.primary, { backgroundColor: colors.primary }]}
         >
-          <Text style={styles.primaryText}>
+          <Text style={[styles.primaryText, { color: colors.primaryForeground }]}>
             {t("household.continueToDashboard")}
           </Text>
         </Pressable>
@@ -203,7 +203,7 @@ export function WaitingScreen({
   }
 
   return (
-    <ScrollView
+    <ScrollView keyboardShouldPersistTaps="handled"
       style={{ flex: 1, backgroundColor: colors.background }}
       contentContainerStyle={[styles.container, { padding: screenPadding }]}
     >

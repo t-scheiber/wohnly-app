@@ -2,8 +2,9 @@ import { View, Text, ScrollView, Platform, useWindowDimensions } from "react-nat
 import { Stack, Link } from "expo-router";
 import { Colors } from "@/constants/Colors";
 import { useColorScheme } from "@/hooks/use-color-scheme";
+import { TITLE_MAX_FONT_SCALE } from "@/constants/typography";
 
-const EFFECTIVE_DATE = "2026-03-23";
+const EFFECTIVE_DATE = "2026-12-05";
 const CONTACT_EMAIL = "privacy@wohnly.app";
 
 function Section({ title, children, colors }: { title: string; children: React.ReactNode; colors: typeof Colors.light }) {
@@ -41,7 +42,7 @@ export default function PrivacyPolicyScreen() {
   return (
     <>
       <Stack.Screen options={{ title: "Privacy Policy", headerShown: Platform.OS !== "web" }} />
-      <ScrollView
+      <ScrollView keyboardShouldPersistTaps="handled"
         style={{ flex: 1, backgroundColor: colors.background }}
         contentContainerStyle={{
           padding: 24,
@@ -57,7 +58,7 @@ export default function PrivacyPolicyScreen() {
           </Link>
         )}
 
-        <Text style={{ fontSize: 28, fontWeight: "800", color: colors.text, marginBottom: 4 }}>
+        <Text maxFontSizeMultiplier={TITLE_MAX_FONT_SCALE} style={{ fontSize: 28, fontWeight: "800", color: colors.text, marginBottom: 4 }}>
           Privacy Policy
         </Text>
         <Text style={{ fontSize: 14, color: colors.textSecondary, marginBottom: 32 }}>
@@ -78,7 +79,7 @@ export default function PrivacyPolicyScreen() {
           <Bullet colors={colors}>Name and email address</Bullet>
           <Bullet colors={colors}>Profile picture (optional)</Bullet>
           <Bullet colors={colors}>Language and theme preferences</Bullet>
-          <Bullet colors={colors}>Authentication data (password hash, or OAuth tokens from Google/Apple Sign-In)</Bullet>
+          <Bullet colors={colors}>Sign-in data from Google or Apple: your account ID with that service and the sign-in tokens it gives us. Wohnly has no passwords, so we never receive or store one.</Bullet>
 
           <Text style={{ fontSize: 16, fontWeight: "600", color: colors.text, marginBottom: 6, marginTop: 16 }}>
             Household Data
@@ -108,21 +109,23 @@ export default function PrivacyPolicyScreen() {
 
         <Section title="3. Data Sharing" colors={colors}>
           <Paragraph colors={colors}>
-            Your household data is shared with other members of your household — this is
+            Your household data is shared with other members of your household. This is
             core to how Wohnly works. Outside of your household, we do not sell, rent, or
             share your personal data with third parties, except:
           </Paragraph>
-          <Bullet colors={colors}>RevenueCat — processes in-app subscription purchases (receives your anonymous user ID only)</Bullet>
-          <Bullet colors={colors}>Apple / Google — process payments for subscriptions through their respective app stores</Bullet>
-          <Bullet colors={colors}>Expo (Push Notifications) — delivers push notifications to your device using your device token</Bullet>
+          <Bullet colors={colors}>RevenueCat: processes in-app subscription purchases (receives your anonymous user ID only)</Bullet>
+          <Bullet colors={colors}>Apple / Google: process payments for subscriptions through their respective app stores</Bullet>
+          <Bullet colors={colors}>Expo (Push Notifications): delivers push notifications to your device using your device token</Bullet>
+          <Bullet colors={colors}>Google AdMob: shows ads on the free plan. Depending on the choices you make in the consent form, it may use your device&apos;s advertising identifier, IP address and ad interactions. Wohnly Pro has no ads. Where the law requires consent, you can change your ad choices any time under Settings, Privacy.</Bullet>
           <Bullet colors={colors}>When required by law or to protect the safety of our users</Bullet>
         </Section>
 
         <Section title="4. Data Security" colors={colors}>
           <Paragraph colors={colors}>
             We take the security of your data seriously. All communication between the app
-            and our servers uses HTTPS/TLS encryption. Passwords are securely hashed and never
-            stored in plain text. Session tokens are used for authentication and expire automatically.
+            and our servers uses HTTPS/TLS encryption. You sign in with Google or Apple, so
+            Wohnly never handles a password. Session tokens are used for authentication and
+            expire automatically.
           </Paragraph>
           <Paragraph colors={colors}>
             Wohnly supports end-to-end encryption (E2EE) for sensitive household data using
@@ -136,7 +139,7 @@ export default function PrivacyPolicyScreen() {
             from the invitation, in which case they join immediately. When a member leaves or
             is removed, Wohnly rotates the household&apos;s encryption key so any new content
             is protected from them. Content they already viewed on their device cannot be
-            revoked — that&apos;s a limit of end-to-end encryption, not a choice we made.
+            revoked. That&apos;s a limit of end-to-end encryption, not a choice we made.
           </Paragraph>
         </Section>
 

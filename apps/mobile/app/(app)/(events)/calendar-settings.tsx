@@ -5,6 +5,7 @@ import { useDeviceCalendars } from "@/lib/hooks/useDeviceCalendars";
 import { Colors } from "@/constants/Colors";
 import { useColorScheme } from "@/hooks/use-color-scheme";
 import { useTranslation } from "react-i18next";
+import { upperForLocale } from "@/lib/i18n/upper";
 
 export default function CalendarSettingsScreen() {
   const colorScheme = useColorScheme() ?? "light";
@@ -36,7 +37,7 @@ export default function CalendarSettingsScreen() {
   return (
     <>
       <Stack.Screen options={{ title: t("events.calendarSettings"), headerShown: true }} />
-      <ScrollView style={{ flex: 1, backgroundColor: colors.background }} contentContainerStyle={{ padding: 16 }}>
+      <ScrollView keyboardShouldPersistTaps="handled" style={{ flex: 1, backgroundColor: colors.background }} contentContainerStyle={{ padding: 16 }}>
         <Text style={{ fontSize: 22, fontWeight: "700", color: colors.text, marginBottom: 16 }}>
           {t("events.deviceCalendars")}
         </Text>
@@ -76,8 +77,8 @@ export default function CalendarSettingsScreen() {
 
         {Object.entries(grouped).map(([source, cals]) => (
           <View key={source} style={{ marginBottom: 20 }}>
-            <Text style={{ fontSize: 13, fontWeight: "600", color: colors.textSecondary, marginBottom: 8, textTransform: "uppercase", letterSpacing: 0.5 }}>
-              {source}
+            <Text style={{ fontSize: 13, fontWeight: "600", color: colors.textSecondary, marginBottom: 8, letterSpacing: 0.5 }}>
+              {upperForLocale(source)}
             </Text>
             <View style={{ backgroundColor: colors.card, borderRadius: 12, borderWidth: 1, borderColor: colors.border, overflow: "hidden" }}>
               {cals.map((cal, i) => (

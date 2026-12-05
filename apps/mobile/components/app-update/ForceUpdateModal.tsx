@@ -34,7 +34,7 @@ export function ForceUpdateModal({ visible }: { visible: boolean }) {
           }}
           style={[styles.button, { backgroundColor: colors.primary }]}
         >
-          <Text style={styles.buttonText}>{t("forceUpdate.updateNow")}</Text>
+          <Text style={[styles.buttonText, { color: colors.primaryForeground }]}>{t("forceUpdate.updateNow")}</Text>
         </Pressable>
       </View>
     </AppModal>

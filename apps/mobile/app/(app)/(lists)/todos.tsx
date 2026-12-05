@@ -1,4 +1,4 @@
-import { useState, useCallback } from "react";
+import { useState, useCallback, useMemo } from "react";
 import {
   View,
   Text,
@@ -11,7 +11,12 @@ import {
   Platform,
 } from "react-native";
 import { AppModal } from "@/components/ui/AppModal";
-import { useTodos, usePersonalTodos, useCreateTodo, useToggleTodo, useDeleteTodo, useUpdateTodo, useClearCompletedTodos } from "@/lib/api/queries";
+import { useLiveRefresh } from "@/lib/hooks/useLiveRefresh";
+import { ListEmpty } from "@/components/ui/ListEmpty";
+import { useTodos, usePersonalTodos, useCreateTodo, useToggleTodo, useDeleteTodo, useUpdateTodo, useClearCompletedTodos, useHouseholdMembers } from "@/lib/api/queries";
+import { MemberPicker } from "@/components/common/MemberPicker";
+import { Avatar } from "@/components/ui/Avatar";
+import { UserPlus } from "lucide-react-native";
 import { AdBanner } from "@/components/common/AdBanner";
 import { Colors } from "@/constants/Colors";
 import { useColorScheme } from "@/hooks/use-color-scheme";
@@ -25,13 +30,14 @@ import { DatePicker } from "@/components/ui/DatePicker";
 import { impactLight, notifySuccess } from "@/lib/utils/haptics";
 import { useTranslation } from "react-i18next";
 import type { Todo } from "@wohnly/shared";
-import { KeyboardAwareView } from "@/components/ui/KeyboardAware";
+import { KeyboardAwareView, KeyboardAwareScrollView } from "@/components/ui/KeyboardAware";
 import { useResponsiveLayout } from "@/lib/hooks/useResponsiveLayout";
+import { CONTROL_MAX_FONT_SCALE } from "@/constants/typography";
 
 export default function TodosScreen() {
   const colorScheme = useColorScheme() ?? "light";
   const colors = Colors[colorScheme];
-  const { t } = useTranslation();
+  const { t, i18n } = useTranslation();
   const { isSmallPhone: compact } = useResponsiveLayout();
 
   const [tab, setTab] = useState<"household" | "personal">("household");
@@ -41,14 +47,44 @@ export default function TodosScreen() {
   const [editTodo, setEditTodo] = useState<Todo | null>(null);
   const [editTitle, setEditTitle] = useState("");
   const [editDueDate, setEditDueDate] = useState<Date | undefined>(undefined);
+  const [editAssigneeIds, setEditAssigneeIds] = useState<string[]>([]);
+
+  // Assignees for the quick-add field (household todos only)
+  const [newAssigneeIds, setNewAssigneeIds] = useState<string[]>([]);
+  const [assignPickerOpen, setAssignPickerOpen] = useState(false);
 
   const householdTodos = useTodos();
+  useLiveRefresh(["todos"]);
   const personalTodos = usePersonalTodos();
   const createTodo = useCreateTodo();
   const toggleTodo = useToggleTodo();
   const deleteTodo = useDeleteTodo();
   const updateTodo = useUpdateTodo();
   const clearCompleted = useClearCompletedTodos();
+  const { data: membersData } = useHouseholdMembers();
+  const members = useMemo(() => membersData?.members ?? [], [membersData]);
+
+  // Assignees are member ids stored as plain relations next to the encrypted
+  // title, so names come from the members list, never from the todo itself.
+  const memberNames = useMemo(() => {
+    const names = new Map<string, string>();
+    for (const m of members) {
+      names.set(
+        m.id,
+        m.isCurrentUser
+          ? t("settings.you", "You")
+          : m.nickname || m.displayName || m.email || t("common.member", "Member"),
+      );
+    }
+    return names;
+  }, [members, t]);
+  const assigneeNames = (todo: Todo) =>
+    (todo.assignments ?? []).map(
+      (a) =>
+        memberNames.get(a.memberId) ??
+        (a as { member?: { displayName?: string | null } }).member?.displayName ??
+        t("common.member", "Member"),
+    );
 
   const data = tab === "household" ? householdTodos : personalTodos;
   const todos = (tab === "household" ? householdTodos.data?.todos : personalTodos.data?.todos) ?? [];
@@ -71,8 +107,13 @@ export default function TodosScreen() {
       await createTodo.mutateAsync({
         title: newTitle.trim(),
         isPersonal: tab === "personal",
+        assigneeIds:
+          tab === "household" && newAssigneeIds.length > 0
+            ? newAssigneeIds
+            : undefined,
       });
       setNewTitle("");
+      setNewAssigneeIds([]);
       notifySuccess();
     } catch (err) {
       Alert.alert(t("common.error"), err instanceof Error ? err.message : t("common.error"));
@@ -92,6 +133,7 @@ export default function TodosScreen() {
     setEditTodo(todo);
     setEditTitle(todo.title);
     setEditDueDate(todo.dueDate ? new Date(todo.dueDate) : undefined);
+    setEditAssigneeIds((todo.assignments ?? []).map((a) => a.memberId));
   };
 
   const handleSaveEdit = () => {
@@ -100,7 +142,11 @@ export default function TodosScreen() {
       id: editTodo.id,
       isPersonal: tab === "personal",
       title: editTitle.trim(),
+      // The description is encrypted together with the title; pass it on so
+      // a title edit does not erase it.
+      description: editTodo.description ?? undefined,
       dueDate: editDueDate ? editDueDate.toISOString() : null,
+      assigneeIds: tab === "household" ? editAssigneeIds : undefined,
     });
     setEditTodo(null);
   };
@@ -118,6 +164,15 @@ export default function TodosScreen() {
 
   const renderItem = ({ item }: { item: Todo }) => {
     const isSelected = selectMode.selectedIds.has(item.id);
+    const assignees = tab === "household" ? assigneeNames(item) : [];
+    const dueText = item.dueDate
+      ? t("todos.due", { date: new Date(item.dueDate).toLocaleDateString(i18n.language) })
+      : null;
+    const assignedText =
+      assignees.length > 0
+        ? t("todos.assignedTo", "Assigned to {{names}}", { names: assignees.join(", ") })
+        : null;
+    const rowLabel = [item.title, dueText, assignedText].filter(Boolean).join(", ");
 
     const content = (
       <View
@@ -183,7 +238,7 @@ export default function TodosScreen() {
           onLongPress={() => openEditModal(item)}
           accessibilityRole="checkbox"
           accessibilityState={{ checked: item.completed }}
-          accessibilityLabel={item.title}
+          accessibilityLabel={rowLabel}
           accessibilityHint={t("todos.editHint", "Long press to edit")}
           style={{ flex: 1 }}
         >
@@ -196,10 +251,37 @@ export default function TodosScreen() {
           >
             {item.title}
           </Text>
-          {item.dueDate && (
+          {dueText && (
             <Text style={{ fontSize: 12, color: colors.textSecondary, marginTop: 2 }}>
-              {t("todos.due", { date: new Date(item.dueDate).toLocaleDateString() })}
+              {dueText}
             </Text>
+          )}
+          {assignees.length > 0 && (
+            <View
+              style={{ flexDirection: "row", alignItems: "center", gap: 6, marginTop: 4 }}
+            >
+              <View style={{ flexDirection: "row" }}>
+                {assignees.slice(0, 3).map((name, i) => (
+                  <View
+                    key={`${name}-${i}`}
+                    style={{
+                      marginLeft: i === 0 ? 0 : -6,
+                      borderRadius: 11,
+                      borderWidth: 1,
+                      borderColor: colors.card,
+                    }}
+                  >
+                    <Avatar name={name} size={20} />
+                  </View>
+                ))}
+              </View>
+              <Text
+                numberOfLines={1}
+                style={{ flex: 1, fontSize: 12, color: colors.textSecondary }}
+              >
+                {assignees.join(", ")}
+              </Text>
+            </View>
           )}
         </Pressable>
       </View>
@@ -241,7 +323,7 @@ export default function TodosScreen() {
               alignItems: "center",
             }}
           >
-            <Text
+            <Text maxFontSizeMultiplier={CONTROL_MAX_FONT_SCALE}
               numberOfLines={1}
               adjustsFontSizeToFit
               minimumFontScale={0.75}
@@ -286,9 +368,13 @@ export default function TodosScreen() {
           />
         }
         ListEmptyComponent={
-          <View style={{ alignItems: "center", paddingVertical: 48 }}>
-            <Text style={{ fontSize: 16, color: colors.textSecondary }}>{t("todos.empty")}</Text>
-          </View>
+          <ListEmpty
+            loading={data.isLoading}
+            error={data.isError && !data.data}
+            onRetry={() => data.refetch()}
+            title={t("todos.empty")}
+            description={t("todos.emptyDescription", "Add a task in the field below. Household todos are shared, personal ones only you can see.")}
+          />
         }
       />
 
@@ -305,6 +391,61 @@ export default function TodosScreen() {
           gap: 8,
         }}
       >
+        {tab === "household" && members.length > 1 && (
+          <Pressable
+            onPress={() => setAssignPickerOpen(true)}
+            accessibilityRole="button"
+            accessibilityLabel={
+              newAssigneeIds.length > 0
+                ? t("todos.assignedCount", {
+                    count: newAssigneeIds.length,
+                    defaultValue_one: "Assigned to {{count}} person",
+                    defaultValue_other: "Assigned to {{count}} people",
+                  })
+                : t("todos.assign", "Assign to someone")
+            }
+            accessibilityHint={t("todos.assignHint", "Choose who should do this todo")}
+            style={({ pressed }) => ({
+              width: 44,
+              minHeight: 44,
+              borderRadius: 8,
+              borderWidth: 1,
+              borderColor: newAssigneeIds.length > 0 ? colors.primary : colors.border,
+              backgroundColor: colors.background,
+              alignItems: "center" as const,
+              justifyContent: "center" as const,
+              opacity: pressed ? 0.8 : 1,
+            })}
+          >
+            <UserPlus
+              size={20}
+              color={newAssigneeIds.length > 0 ? colors.primary : colors.textSecondary}
+            />
+            {newAssigneeIds.length > 0 && (
+              <View
+                style={{
+                  position: "absolute",
+                  top: -6,
+                  right: -6,
+                  minWidth: 18,
+                  height: 18,
+                  borderRadius: 9,
+                  paddingHorizontal: 4,
+                  backgroundColor: colors.primary,
+                  alignItems: "center",
+                  justifyContent: "center",
+                }}
+              >
+                <Text
+                  maxFontSizeMultiplier={CONTROL_MAX_FONT_SCALE}
+                  style={{ color: colors.primaryForeground, fontSize: 11, fontWeight: "700" }}
+                >
+                  {newAssigneeIds.length}
+                </Text>
+              </View>
+            )}
+          </Pressable>
+        )}
         <TextInput
           placeholder={t("todos.addTodo")}
           accessibilityLabel={t("todos.addTodo")}
@@ -359,9 +500,9 @@ export default function TodosScreen() {
         animationType="slide"
         onRequestClose={() => setEditTodo(null)}
       >
-        <KeyboardAwareView
-          trackWebViewport
-          style={{ flex: 1, backgroundColor: colors.background, padding: compact ? 16 : 24 }}
+        <KeyboardAwareScrollView
+          style={{ backgroundColor: colors.background }}
+          contentContainerStyle={{ padding: compact ? 16 : 24 }}
         >
           <View style={{ flexDirection: "row", justifyContent: "space-between", alignItems: "center", marginBottom: 24 }}>
             <Text style={{ fontSize: 20, fontWeight: "700", color: colors.text }}>{t("todos.editTodo")}</Text>
@@ -387,13 +528,58 @@ export default function TodosScreen() {
             onClear={() => setEditDueDate(undefined)}
           />
 
+          {tab === "household" && members.length > 1 && (
+            <MemberPicker
+              label={t("chores.assignTo", "Assign to")}
+              members={members}
+              selectedIds={editAssigneeIds}
+              onSelectionChange={setEditAssigneeIds}
+            />
+          )}
+
           <Button
             onPress={handleSaveEdit}
             disabled={!editTitle.trim()}
           >
             {t("common.save")}
           </Button>
-        </KeyboardAwareView>
+        </KeyboardAwareScrollView>
+      </AppModal>
+
+      {/* Assignee picker for the quick-add field */}
+      <AppModal
+        visible={assignPickerOpen}
+        presentationStyle="pageSheet"
+        animationType="slide"
+        onRequestClose={() => setAssignPickerOpen(false)}
+      >
+        <KeyboardAwareScrollView
+          style={{ backgroundColor: colors.background }}
+          contentContainerStyle={{ padding: compact ? 16 : 24 }}
+        >
+          <View style={{ flexDirection: "row", justifyContent: "space-between", alignItems: "center", marginBottom: 8 }}>
+            <Text style={{ fontSize: 20, fontWeight: "700", color: colors.text }}>
+              {t("chores.assignTo", "Assign to")}
+            </Text>
+            <TouchableOpacity
+              onPress={() => setAssignPickerOpen(false)}
+              accessibilityRole="button"
+              hitSlop={{ top: 12, bottom: 12, left: 12, right: 12 }}
+            >
+              <Text style={{ fontSize: 16, fontWeight: "600", color: colors.primary }}>
+                {t("common.done", "Done")}
+              </Text>
+            </TouchableOpacity>
+          </View>
+          <Text style={{ fontSize: 14, color: colors.textSecondary, marginBottom: 12 }}>
+            {t("todos.assignPickerHint", "The next todo you add goes to these people.")}
+          </Text>
+          <MemberPicker
+            members={members}
+            selectedIds={newAssigneeIds}
+            onSelectionChange={setNewAssigneeIds}
+          />
+        </KeyboardAwareScrollView>
       </AppModal>
     </KeyboardAwareView>
   );

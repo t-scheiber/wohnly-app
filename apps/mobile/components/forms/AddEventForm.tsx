@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { View, Text, Alert, TouchableOpacity } from "react-native";
+import { View, Text, Alert, TouchableOpacity, Linking } from "react-native";
 import { Button } from "../ui/Button";
 import { Input } from "../ui/Input";
 import { Checkbox } from "../ui/Checkbox";
@@ -11,6 +11,17 @@ import { useColorScheme } from "@/hooks/use-color-scheme";
 import { useTranslation } from "react-i18next";
 import type { Event } from "@wohnly/shared";
 import { KeyboardAwareScrollView } from "../ui/KeyboardAware";
+import { CONTROL_MAX_FONT_SCALE } from "@/constants/typography";
+import {
+  initialReminderChoice,
+  reminderChoicesFor,
+  type ReminderChoice,
+} from "@/lib/notifications/event-reminders";
+import {
+  requestNotificationPermission,
+  supportsLocalReminders,
+} from "@/lib/notifications/reminder-scheduler";
+import { registerForPushNotifications } from "@/lib/notifications/setup";
 
 type Visibility = "personal" | "household" | "custom";
 
@@ -42,6 +53,14 @@ export function AddEventForm({ onSuccess, onCancel, editItem }: AddEventFormProp
     editItem?.attendees?.map((a) => a.memberId) ?? []
   );
   const [fieldErrors, setFieldErrors] = useState<{ title?: string }>({});
+  // The API stores a list of reminders per event. The form edits one; it only
+  // sends a new list when the user changes it, so extra reminders set
+  // elsewhere survive an unrelated edit.
+  const [initialReminder] = useState<ReminderChoice>(() =>
+    initialReminderChoice(editItem?.reminders)
+  );
+  const [reminder, setReminder] = useState<ReminderChoice>(initialReminder);
+  const [notificationsOff, setNotificationsOff] = useState(false);
 
   const createEvent = useCreateEvent();
   const updateEvent = useUpdateEvent();
@@ -68,6 +87,15 @@ export function AddEventForm({ onSuccess, onCancel, editItem }: AddEventFormProp
         allDay,
         visibility,
         attendeeIds: visibility === "custom" ? attendeeIds : undefined,
+        reminderMinutes: isEditing
+          ? reminder === initialReminder
+            ? undefined
+            : reminder === null
+              ? []
+              : [reminder]
+          : reminder === null
+            ? undefined
+            : [reminder],
       };
       if (isEditing) {
         await updateEvent.mutateAsync({ id: editItem.id, ...payload });
@@ -76,8 +104,31 @@ export function AddEventForm({ onSuccess, onCancel, editItem }: AddEventFormProp
       }
       onSuccess?.();
     } catch (err: unknown) {
-      Alert.alert("Error", err instanceof Error ? err.message : `Failed to ${isEditing ? "update" : "create"} event`);
+      Alert.alert(t("common.errorTitle", "Error"), err instanceof Error ? err.message : isEditing ? t("events.updateFailed", "Failed to update event") : t("events.createFailed", "Failed to create event"));
     }
+  };
+
+  // Ask for notification permission only when a reminder is picked.
+  const chooseReminder = async (value: ReminderChoice) => {
+    setReminder(value);
+    if (value === null || !supportsLocalReminders) {
+      setNotificationsOff(false);
+      return;
+    }
+    const granted = await requestNotificationPermission();
+    setNotificationsOff(!granted);
+    if (granted) {
+      // Same permission also covers household pushes; register the token now.
+      registerForPushNotifications({ prompt: false }).catch(() => {});
+    }
+  };
+
+  const reminderLabel = (value: ReminderChoice): string => {
+    if (value === null) return t("events.reminderNone", "None");
+    if (value === 0) return t("events.reminderAtStart", "At start");
+    if (value === 60) return t("events.reminderOneHour", "1 hour before");
+    if (value === 1440) return t("events.reminderOneDay", "1 day before");
+    return t("events.reminderMinutesBefore", "{{count}} min before", { count: value });
   };
 
   const visibilityOptions: { value: Visibility; label: string }[] = [
@@ -93,8 +144,8 @@ export function AddEventForm({ onSuccess, onCancel, editItem }: AddEventFormProp
       </Text>
 
       <Input
-        label={t("events.title")}
-        placeholder="Event name"
+        label={t("common.title", "Title")}
+        placeholder={t("events.titlePlaceholder", "Event name")}
         value={title}
         onChangeText={(v) => {
           setTitle(v);
@@ -102,7 +153,7 @@ export function AddEventForm({ onSuccess, onCancel, editItem }: AddEventFormProp
         }}
         error={fieldErrors.title}
       />
-      <Input label={`${t("events.location")} (optional)`} placeholder="Where?" value={location} onChangeText={setLocation} />
+      <Input label={t("events.locationOptional", "Location (optional)")} placeholder={t("events.locationPlaceholder", "Where?")} value={location} onChangeText={setLocation} />
 
       <Checkbox checked={allDay} onCheckedChange={setAllDay} label={t("events.allDay")} />
 
@@ -115,7 +166,7 @@ export function AddEventForm({ onSuccess, onCancel, editItem }: AddEventFormProp
       />
 
       <DatePicker
-        label={`${t("events.endDate")} (optional)`}
+        label={t("events.endDateOptional", "End Date (optional)")}
         value={endDate}
         onChange={setEndDate}
         mode={allDay ? "date" : "datetime"}
@@ -125,7 +176,87 @@ export function AddEventForm({ onSuccess, onCancel, editItem }: AddEventFormProp
         onClear={() => setEndDate(undefined)}
       />
 
-      <Input label={`Description (optional)`} placeholder="Details..." value={description} onChangeText={setDescription} multiline numberOfLines={2} />
+      {/* Reminder */}
+      <Text style={{ fontSize: 14, fontWeight: "500", color: colors.text, marginBottom: 6 }}>
+        {t("events.reminder", "Reminder")}
+      </Text>
+      <View
+        accessibilityRole="radiogroup"
+        accessibilityLabel={t("events.reminder", "Reminder")}
+        style={{ flexDirection: "row", flexWrap: "wrap", gap: 8, marginBottom: 8 }}
+      >
+        {reminderChoicesFor(reminder).map((value) => {
+          const selected = reminder === value;
+          return (
+            <TouchableOpacity
+              key={value ?? "none"}
+              onPress={() => void chooseReminder(value)}
+              accessibilityRole="radio"
+              accessibilityLabel={reminderLabel(value)}
+              accessibilityState={{ checked: selected }}
+              style={{
+                minHeight: 44,
+                paddingHorizontal: 14,
+                borderRadius: 8,
+                backgroundColor: selected ? colors.primary : colors.muted,
+                alignItems: "center",
+                justifyContent: "center",
+              }}
+            >
+              <Text
+                maxFontSizeMultiplier={CONTROL_MAX_FONT_SCALE}
+                style={{
+                  color: selected ? colors.primaryForeground : colors.text,
+                  fontWeight: "600",
+                  fontSize: 13,
+                }}
+              >
+                {reminderLabel(value)}
+              </Text>
+            </TouchableOpacity>
+          );
+        })}
+      </View>
+      {allDay && reminder !== null && (
+        <Text style={{ fontSize: 13, color: colors.textSecondary, marginBottom: 8 }}>
+          {t("events.reminderAllDayHint", "For all-day events, reminders count back from 9:00.")}
+        </Text>
+      )}
+      {notificationsOff && reminder !== null && (
+        <View
+          accessibilityRole="alert"
+          style={{
+            borderRadius: 8,
+            borderWidth: 1,
+            borderColor: colors.border,
+            backgroundColor: colors.card,
+            padding: 12,
+            marginBottom: 12,
+            gap: 4,
+          }}
+        >
+          <Text style={{ fontSize: 14, fontWeight: "600", color: colors.text }}>
+            {t("settings.notificationsOffTitle", "Notifications are off")}
+          </Text>
+          <Text style={{ fontSize: 13, color: colors.textSecondary }}>
+            {t(
+              "events.reminderNotificationsOff",
+              "The reminder is saved, but this device will not alert you. To get it, allow notifications for Wohnly in Settings."
+            )}
+          </Text>
+          <TouchableOpacity
+            onPress={() => Linking.openSettings().catch(() => {})}
+            accessibilityRole="button"
+            style={{ minHeight: 44, justifyContent: "center", alignSelf: "flex-start" }}
+          >
+            <Text style={{ fontSize: 14, fontWeight: "600", color: colors.primary }}>
+              {t("settings.openSystemSettings", "Open Settings")}
+            </Text>
+          </TouchableOpacity>
+        </View>
+      )}
+
+      <Input label={t("common.descriptionOptional", "Description (optional)")} placeholder={t("events.descriptionPlaceholder", "Details...")} value={description} onChangeText={setDescription} multiline numberOfLines={2} />
 
       {/* Visibility selector */}
       <Text style={{ fontSize: 14, fontWeight: "500", color: colors.text, marginBottom: 6 }}>
@@ -170,7 +301,7 @@ export function AddEventForm({ onSuccess, onCancel, editItem }: AddEventFormProp
 
       <View style={{ flexDirection: "row", gap: 12, marginTop: 8 }}>
         {onCancel && (
-          <Button variant="ghost" onPress={onCancel} style={{ flex: 1 }}>Cancel</Button>
+          <Button variant="ghost" onPress={onCancel} style={{ flex: 1 }}>{t("common.cancel")}</Button>
         )}
         <Button onPress={handleSubmit} loading={isEditing ? updateEvent.isPending : createEvent.isPending} disabled={!title.trim() || !startDate} style={{ flex: 2 }}>
           {isEditing ? t("common.save", "Save") : t("events.addEvent")}

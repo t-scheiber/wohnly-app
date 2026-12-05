@@ -183,3 +183,38 @@ export async function decryptSubscription<T extends { name: string; description?
   const parsed = JSON.parse(decrypted);
   return { ...sub, name: parsed.name, description: parsed.description };
 }
+
+// ── Meal plans ──
+
+export interface MealPlanIngredientPayload {
+  name: string;
+  quantity?: string;
+  unit?: string;
+}
+
+/**
+ * Title, recipe and ingredients travel inside one cipher. Date and meal type
+ * stay readable so the API can filter by week.
+ */
+export async function encryptMealPlan(
+  data: { title: string; recipe?: string | null; ingredients?: MealPlanIngredientPayload[] | null },
+  hk: Uint8Array,
+  epoch: number
+): Promise<{ title: string; recipe: null; ingredients: null; nonce: string; encrypted: true; encryptionEpoch: number }> {
+  const payload = JSON.stringify({
+    title: data.title,
+    recipe: data.recipe ?? null,
+    ingredients: data.ingredients ?? null,
+  });
+  const { cipher, nonce } = await encryptData(payload, hk);
+  return { title: cipher, recipe: null, ingredients: null, nonce, encrypted: true, encryptionEpoch: epoch };
+}
+
+export async function decryptMealPlan<
+  T extends { title: string; recipe?: string | null; ingredients?: unknown; encrypted?: boolean; nonce?: string | null },
+>(meal: T, hk: Uint8Array): Promise<T> {
+  if (!meal.encrypted || !meal.nonce) return meal;
+  const decrypted = await decryptData(meal.title, meal.nonce, hk);
+  const parsed = JSON.parse(decrypted);
+  return { ...meal, title: parsed.title, recipe: parsed.recipe ?? null, ingredients: parsed.ingredients ?? null };
+}

@@ -8,14 +8,20 @@ import { formatCurrency, getCategory } from "@wohnly/shared";
 import { TrendingDown, TrendingUp, Wallet } from "lucide-react-native";
 import * as LucideIcons from "lucide-react-native";
 import { useResponsiveLayout } from "@/lib/hooks/useResponsiveLayout";
+import { TITLE_MAX_FONT_SCALE } from "@/constants/typography";
+import { upperForLocale } from "@/lib/i18n/upper";
 
 const PERIODS = ["week", "month", "year"] as const;
-const PERIOD_LABELS: Record<string, string> = { week: "This Week", month: "This Month", year: "This Year" };
 
 export function SpendingCharts() {
   const colorScheme = useColorScheme() ?? "light";
   const colors = Colors[colorScheme];
   const { t } = useTranslation();
+  const PERIOD_LABELS: Record<(typeof PERIODS)[number], string> = {
+    week: t("finances.thisWeek", "This Week"),
+    month: t("finances.thisMonth", "This Month"),
+    year: t("finances.thisYear", "This Year"),
+  };
   const { isSmallPhone, screenPadding } = useResponsiveLayout();
 
   const [period, setPeriod] = useState<"week" | "month" | "year">("month");
@@ -25,7 +31,7 @@ export function SpendingCharts() {
     return (
       <View style={{ padding: 48, alignItems: "center" }}>
         <Wallet size={32} color={colors.textSecondary} style={{ opacity: 0.3, marginBottom: 8 }} />
-        <Text style={{ color: colors.textSecondary, fontSize: 14 }}>Loading analytics...</Text>
+        <Text style={{ color: colors.textSecondary, fontSize: 14 }}>{t("finances.loadingAnalytics", "Loading analytics...")}</Text>
       </View>
     );
   }
@@ -34,7 +40,7 @@ export function SpendingCharts() {
     return (
       <View style={{ padding: 48, alignItems: "center" }}>
         <Wallet size={32} color={colors.textSecondary} style={{ opacity: 0.3, marginBottom: 8 }} />
-        <Text style={{ color: colors.textSecondary, fontSize: 14 }}>No expenses in this period</Text>
+        <Text style={{ color: colors.textSecondary, fontSize: 14 }}>{t("finances.noExpensesInPeriod", "No expenses in this period")}</Text>
       </View>
     );
   }
@@ -43,7 +49,7 @@ export function SpendingCharts() {
   const maxCategoryTotal = Math.max(...data.byCategory.map((c) => c.total), 1);
 
   return (
-    <ScrollView contentContainerStyle={{ padding: screenPadding, gap: 16, paddingBottom: 40 }}>
+    <ScrollView keyboardShouldPersistTaps="handled" contentContainerStyle={{ padding: screenPadding, gap: 16, paddingBottom: 40 }}>
       {/* Period toggle — pill style */}
       <View style={{
         flexDirection: "row",
@@ -94,10 +100,10 @@ export function SpendingCharts() {
           padding: isSmallPhone ? 16 : 24,
           paddingBottom: 20,
         }}>
-          <Text style={{ color: "rgba(255,255,255,0.7)", fontSize: 13, fontWeight: "600", letterSpacing: 0.5, textTransform: "uppercase" }}>
-            Total Spending
+          <Text style={{ color: colors.primaryForeground, opacity: 0.8, fontSize: 13, fontWeight: "600", letterSpacing: 0.5 }}>
+            {upperForLocale(t("finances.totalSpending", "Total Spending"))}
           </Text>
-          <Text numberOfLines={1} adjustsFontSizeToFit minimumFontScale={0.65} style={{ color: "#fff", fontSize: 36, fontWeight: "800", marginTop: 4, letterSpacing: -1 }}>
+          <Text maxFontSizeMultiplier={TITLE_MAX_FONT_SCALE} numberOfLines={1} adjustsFontSizeToFit minimumFontScale={0.65} style={{ color: colors.primaryForeground, fontSize: 36, fontWeight: "800", marginTop: 4, letterSpacing: -1 }}>
             {formatCurrency(data.totalSpend, baseCurrency)}
           </Text>
         </View>
@@ -109,18 +115,18 @@ export function SpendingCharts() {
           gap: 24,
         }}>
           <View style={{ flex: 1 }}>
-            <Text style={{ color: "rgba(255,255,255,0.6)", fontSize: 11, fontWeight: "600", textTransform: "uppercase" }}>
-              Daily Avg
+            <Text style={{ color: colors.primaryForeground, opacity: 0.75, fontSize: 11, fontWeight: "600" }}>
+              {upperForLocale(t("finances.dailyAverage", "Daily Avg"))}
             </Text>
-            <Text style={{ color: "#fff", fontSize: 18, fontWeight: "700", marginTop: 2 }}>
+            <Text style={{ color: colors.primaryForeground, fontSize: 18, fontWeight: "700", marginTop: 2 }}>
               {formatCurrency(data.averagePerDay, baseCurrency)}
             </Text>
           </View>
           <View style={{ flex: 1 }}>
-            <Text style={{ color: "rgba(255,255,255,0.6)", fontSize: 11, fontWeight: "600", textTransform: "uppercase" }}>
-              Categories
+            <Text style={{ color: colors.primaryForeground, opacity: 0.75, fontSize: 11, fontWeight: "600" }}>
+              {upperForLocale(t("finances.categories", "Categories"))}
             </Text>
-            <Text style={{ color: "#fff", fontSize: 18, fontWeight: "700", marginTop: 2 }}>
+            <Text style={{ color: colors.primaryForeground, fontSize: 18, fontWeight: "700", marginTop: 2 }}>
               {data.byCategory.length}
             </Text>
           </View>
@@ -135,8 +141,8 @@ export function SpendingCharts() {
         borderColor: colors.border,
         padding: isSmallPhone ? 14 : 20,
       }}>
-        <Text style={{ fontSize: 13, fontWeight: "700", color: colors.textSecondary, letterSpacing: 0.5, textTransform: "uppercase", marginBottom: 16 }}>
-          By Category
+        <Text style={{ fontSize: 13, fontWeight: "700", color: colors.textSecondary, letterSpacing: 0.5, marginBottom: 16 }}>
+          {upperForLocale(t("finances.byCategory", "By Category"))}
         </Text>
 
         {data.byCategory.map((cat, i) => {
@@ -198,8 +204,8 @@ export function SpendingCharts() {
         borderColor: colors.border,
         padding: 20,
       }}>
-        <Text style={{ fontSize: 13, fontWeight: "700", color: colors.textSecondary, letterSpacing: 0.5, textTransform: "uppercase", marginBottom: 16 }}>
-          By Member
+        <Text style={{ fontSize: 13, fontWeight: "700", color: colors.textSecondary, letterSpacing: 0.5, marginBottom: 16 }}>
+          {upperForLocale(t("finances.byMember", "By Member"))}
         </Text>
 
         {data.byMember.map((m, i) => {
@@ -239,7 +245,11 @@ export function SpendingCharts() {
                   {m.displayName}
                 </Text>
                 <Text style={{ fontSize: 12, color: colors.textSecondary, marginTop: 1 }}>
-                  Paid {formatCurrency(m.totalPaid, baseCurrency)} / Owes {formatCurrency(m.totalOwed, baseCurrency)}
+                  {t("finances.paidOwes", {
+                    defaultValue: "Paid {{paid}} / Owes {{owed}}",
+                    paid: formatCurrency(m.totalPaid, baseCurrency),
+                    owed: formatCurrency(m.totalOwed, baseCurrency),
+                  })}
                 </Text>
               </View>
 
@@ -267,8 +277,8 @@ export function SpendingCharts() {
           borderColor: colors.border,
           padding: 20,
         }}>
-          <Text style={{ fontSize: 13, fontWeight: "700", color: colors.textSecondary, letterSpacing: 0.5, textTransform: "uppercase", marginBottom: 16 }}>
-            Over Time
+          <Text style={{ fontSize: 13, fontWeight: "700", color: colors.textSecondary, letterSpacing: 0.5, marginBottom: 16 }}>
+            {upperForLocale(t("finances.overTime", "Over Time"))}
           </Text>
 
           {/* Bar chart with labels */}

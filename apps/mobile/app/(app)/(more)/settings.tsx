@@ -6,18 +6,26 @@ import {
 } from "@/i18n";
 import { api, apiPatch, apiPost } from "@/lib/api/client";
 import {
+    useBaseCurrency,
+    useBreakMode,
     useHouseholdMembers,
     useLeaveHousehold,
     usePreferences,
+    useSetBaseCurrency,
     useSetNickname,
 } from "@/lib/api/queries";
+import { useDeletionStatus } from "@/lib/api/queries-household";
+import { breakStatus } from "@/lib/household/breakMode";
+import { normaliseRole } from "@/lib/household/roles";
+import { BreakModeModal } from "@/components/household/BreakModeModal";
+import { DeletionRequestBanner } from "@/components/household/DeletionRequestBanner";
 import { authClient } from "@/lib/auth/client";
 import { clearTauriCookie, isTauri } from "@/lib/auth/tauri";
 import { clearHouseholdKeyMemory } from "@/lib/crypto/household-key-cache";
 import { clearPersonalKeyMemory } from "@/lib/crypto/personal-key-cache";
 import { useHousehold } from "@/lib/hooks/useHousehold";
 import { useNotificationSettings } from "@/lib/hooks/useNotificationSettings";
-import { openAdInspector } from "@/lib/hooks/useConsent";
+import { openAdInspector, showAdPrivacyOptions, usePrivacyOptionsRequired } from "@/lib/hooks/useConsent";
 import { useTheme } from "@/lib/hooks/useTheme";
 import { usePro } from "@/lib/hooks/usePro";
 import { AppModal } from "@/components/ui/AppModal";
@@ -51,6 +59,7 @@ import {
     TouchableOpacity,
     View
 } from "react-native";
+import { upperForLocale } from "@/lib/i18n/upper";
 
 // ── Picker Modal (works on web + native) ──
 
@@ -71,6 +80,7 @@ function PickerModal<T extends string>({
   onSelect: (value: T) => void;
   colors: (typeof Colors)["light"];
 }) {
+  const { t } = useTranslation();
   return (
     <AppModal
       visible={visible}
@@ -111,7 +121,7 @@ function PickerModal<T extends string>({
           >
             {title}
           </Text>
-          <ScrollView>
+          <ScrollView keyboardShouldPersistTaps="handled">
             {options.map((opt, i) => (
               <TouchableOpacity
                 key={opt.value}
@@ -157,7 +167,7 @@ function PickerModal<T extends string>({
                 fontWeight: "600",
               }}
             >
-              Cancel
+              {t("common.cancel")}
             </Text>
           </TouchableOpacity>
         </Pressable>
@@ -172,10 +182,12 @@ function SettingsSection({
   title,
   children,
   colors,
+  footer,
 }: {
   title: string;
   children: React.ReactNode;
   colors: (typeof Colors)["light"];
+  footer?: string;
 }) {
   return (
     <View style={{ marginBottom: 24 }}>
@@ -185,11 +197,10 @@ function SettingsSection({
           fontWeight: "600",
           color: colors.textSecondary,
           marginBottom: 8,
-          textTransform: "uppercase",
           letterSpacing: 0.5,
         }}
       >
-        {title}
+        {upperForLocale(title)}
       </Text>
       <View
         style={{
@@ -202,6 +213,19 @@ function SettingsSection({
       >
         {children}
       </View>
+      {footer ? (
+        <Text
+          style={{
+            fontSize: 13,
+            lineHeight: 18,
+            color: colors.textSecondary,
+            marginTop: 8,
+            paddingHorizontal: 4,
+          }}
+        >
+          {footer}
+        </Text>
+      ) : null}
     </View>
   );
 }
@@ -232,15 +256,20 @@ function SettingsRow({
         flexDirection: "row" as const,
         justifyContent: "space-between" as const,
         alignItems: "center" as const,
-        padding: 16,
+        gap: 12,
+        minHeight: 48,
+        paddingHorizontal: 16,
+        paddingVertical: 12,
         borderBottomWidth: isLast ? 0 : 1,
         borderBottomColor: colors.border,
-        opacity: pressed ? 0.6 : 1,
+        // Full-width rows highlight on press instead of fading.
+        backgroundColor: pressed && onPress ? colors.muted : "transparent",
         cursor: onPress ? ("pointer" as any) : ("default" as any),
       })}
     >
       <Text
         style={{
+          flexShrink: 1,
           fontSize: 16,
           color: destructive ? colors.destructive : colors.text,
         }}
@@ -249,7 +278,10 @@ function SettingsRow({
       </Text>
       {right ??
         (value ? (
-          <Text style={{ fontSize: 16, color: colors.textSecondary }}>
+          <Text
+            numberOfLines={1}
+            style={{ flexShrink: 1, textAlign: "right", fontSize: 16, color: colors.textSecondary }}
+          >
             {value}
           </Text>
         ) : null)}
@@ -263,11 +295,6 @@ const LANGUAGES = ALL_LANGUAGES.map((l) => ({
   value: l.code,
   label: `${l.nativeName} (${l.name})`,
 }));
-
-const THEME_LABELS: Record<string, Record<string, string>> = {
-  en: { system: "System", light: "Light", dark: "Dark" },
-  de: { system: "System", light: "Hell", dark: "Dunkel" },
-};
 
 const CURRENCY_OPTIONS = [
   { value: "EUR", label: "EUR (€)" },
@@ -302,16 +329,45 @@ export default function SettingsScreen() {
   const { data: session } = authClient.useSession();
   const { data: membersData } = useHouseholdMembers();
   const { isPro } = usePro();
+  const adPrivacyRequired = usePrivacyOptionsRequired();
   const setNickname = useSetNickname();
   const leaveHousehold = useLeaveHousehold();
   const notifications = useNotificationSettings();
   const { data: prefs } = usePreferences();
   const queryClient = useQueryClient();
   const { data: household } = useHousehold();
+  const hasHousehold = !!household?.hasHousehold;
+  const { data: baseCurrencyData } = useBaseCurrency();
+  const setBaseCurrency = useSetBaseCurrency();
+  const { data: breakModeData } = useBreakMode();
+  const { data: deletionStatus } = useDeletionStatus({ enabled: hasHousehold });
+  // The shared MemberRole type is out of date; the API sends OWNER or MEMBER.
+  const isOwner =
+    normaliseRole(membersData?.members?.find((m) => m.isCurrentUser)?.role as string | undefined) === "OWNER";
+  const householdCurrency = baseCurrencyData?.baseCurrency || "EUR";
+  const currentBreak = breakStatus(breakModeData?.breakMode ?? null);
+  const shortDate = (d: Date) =>
+    d.toLocaleDateString(i18n.language, { day: "numeric", month: "short" });
+  const breakValue =
+    currentBreak.kind === "off"
+      ? t("breakMode.off", "Off")
+      : currentBreak.kind === "active"
+        ? currentBreak.end
+          ? t("breakMode.activeUntil", { defaultValue: "Until {{date}}", date: shortDate(currentBreak.end) })
+          : t("breakMode.on", "On")
+        : currentBreak.end
+          ? t("breakMode.scheduledRange", {
+              defaultValue: "{{start}} to {{end}}",
+              start: shortDate(currentBreak.start),
+              end: shortDate(currentBreak.end),
+            })
+          : t("breakMode.scheduledFrom", { defaultValue: "From {{date}}", date: shortDate(currentBreak.start) });
 
   const [langPickerOpen, setLangPickerOpen] = useState(false);
   const [themePickerOpen, setThemePickerOpen] = useState(false);
   const [currencyPickerOpen, setCurrencyPickerOpen] = useState(false);
+  const [householdCurrencyPickerOpen, setHouseholdCurrencyPickerOpen] = useState(false);
+  const [breakModalOpen, setBreakModalOpen] = useState(false);
   const [nameModalOpen, setNameModalOpen] = useState(false);
   const [editName, setEditName] = useState("");
   const [savingName, setSavingName] = useState(false);
@@ -354,8 +410,8 @@ export default function SettingsScreen() {
       setNameModalOpen(false);
     } catch (err: unknown) {
       Alert.alert(
-        "Error",
-        err instanceof Error ? err.message : "Failed to update name",
+        t("common.errorTitle", "Error"),
+        err instanceof Error ? err.message : t("settings.updateNameFailed", "Failed to update name"),
       );
     } finally {
       setSavingName(false);
@@ -364,7 +420,11 @@ export default function SettingsScreen() {
 
   const currentLang =
     LANGUAGES.find((l) => l.value === i18n.language) ?? LANGUAGES[0];
-  const themeLabels = THEME_LABELS[i18n.language] ?? THEME_LABELS.en;
+  const themeLabels: Record<string, string> = {
+    system: t("settings.themeSystem", "System"),
+    light: t("settings.themeLight", "Light"),
+    dark: t("settings.themeDark", "Dark"),
+  };
 
   const themeOptions = [
     { value: "system" as const, label: themeLabels.system },
@@ -509,7 +569,7 @@ export default function SettingsScreen() {
       );
     } catch (err) {
       if (isRevenueCatStoreSetupError(err)) {
-        Alert.alert(t("settings.premium"), t("settings.premiumOfferingNotConfigured"));
+        Alert.alert(t("settings.premium", "Wohnly Pro"), t("settings.premiumOfferingNotConfigured"));
         return;
       }
       Alert.alert(
@@ -529,7 +589,7 @@ export default function SettingsScreen() {
           await navigator.share({ text: message });
         } else if (typeof navigator !== "undefined" && navigator.clipboard) {
           await navigator.clipboard.writeText(message);
-          alert(t("common.copied") || "Invite link copied to clipboard!");
+          alert(t("settings.inviteLinkCopied", "Invite link copied to clipboard!"));
         }
       } else {
         await Share.share({ message });
@@ -577,16 +637,45 @@ export default function SettingsScreen() {
 
   return (
     <>
-      <ScrollView
+      <ScrollView keyboardShouldPersistTaps="handled"
         style={{ flex: 1, backgroundColor: colors.background }}
         contentContainerStyle={{ padding: 16 }}
       >
-        <SettingsSection title={t("settings.household")} colors={colors}>
+        {hasHousehold && <DeletionRequestBanner style={{ marginBottom: 24 }} />}
+
+        <SettingsSection
+          title={t("settings.household")}
+          colors={colors}
+          footer={
+            hasHousehold
+              ? t(
+                  "settings.householdCurrencyHint",
+                  "Everyone in the household sees balances and spending totals in the household currency. Your display currency is under Preferences and only affects you.",
+                )
+              : undefined
+          }
+        >
           <SettingsRow
             colors={colors}
             label={t("household.members")}
             value={`${membersData?.members?.length ?? 0}`}
           />
+          {hasHousehold && (
+            <SettingsRow
+              colors={colors}
+              label={t("settings.householdCurrency", "Household currency")}
+              value={householdCurrency}
+              onPress={() => setHouseholdCurrencyPickerOpen(true)}
+            />
+          )}
+          {hasHousehold && (
+            <SettingsRow
+              colors={colors}
+              label={t("breakMode.title", "Break from chores")}
+              value={breakValue}
+              onPress={() => setBreakModalOpen(true)}
+            />
+          )}
           <SettingsRow
             colors={colors}
             label={t("household.inviteMembers")}
@@ -605,7 +694,7 @@ export default function SettingsScreen() {
                 member.nickname ||
                 member.displayName ||
                 member.email ||
-                "Unknown";
+                t("common.unknown", "Unknown");
               const subtitle = isYou
                 ? t("settings.you")
                 : member.nickname
@@ -672,8 +761,7 @@ export default function SettingsScreen() {
         <SettingsSection title={t("access.menu.title")} colors={colors}>
           <SettingsRow
             colors={colors}
-            label={t("access.menu.title")}
-            value={t("access.menu.subtitle")}
+            label={t("access.menu.subtitle")}
             onPress={() => router.push("/(app)/(more)/access" as any)}
             isLast
           />
@@ -694,7 +782,7 @@ export default function SettingsScreen() {
           />
           <SettingsRow
             colors={colors}
-            label="Currency"
+            label={t("settings.myCurrency", "My display currency")}
             value={prefs?.defaultCurrency || "EUR"}
             onPress={() => setCurrencyPickerOpen(true)}
           />
@@ -788,7 +876,7 @@ export default function SettingsScreen() {
           />
         </SettingsSection>
 
-        <SettingsSection title="Data" colors={colors}>
+        <SettingsSection title={t("settings.data", "Data")} colors={colors}>
           <SettingsRow
             colors={colors}
             label={t("export.fullExport", "Export All Data")}
@@ -818,13 +906,29 @@ export default function SettingsScreen() {
               } catch (err) {
                 Alert.alert(
                   t("common.error"),
-                  err instanceof Error ? err.message : "Export failed",
+                  err instanceof Error ? err.message : t("settings.exportFailed", "Export failed"),
                 );
               }
             }}
             isLast
           />
         </SettingsSection>
+
+        {adPrivacyRequired && !isPro && (
+          <SettingsSection title={t("settings.privacy", "Privacy")} colors={colors}>
+            <SettingsRow
+              colors={colors}
+              label={t("settings.adPrivacyChoices", "Ad privacy choices")}
+              value={t("settings.adPrivacyChoicesHint", "Change or withdraw ad consent")}
+              onPress={() => {
+                showAdPrivacyOptions().catch(() =>
+                  Alert.alert(t("common.error"), t("settings.adPrivacyUnavailable", "The privacy options could not be opened. Check your connection and try again.")),
+                );
+              }}
+              isLast
+            />
+          </SettingsSection>
+        )}
 
         {__DEV__ && Platform.OS !== "web" && (
           <SettingsSection title="Development" colors={colors}>
@@ -851,6 +955,19 @@ export default function SettingsScreen() {
             onPress={handleLeaveHousehold}
             destructive
           />
+          {hasHousehold && (isOwner || !!deletionStatus?.deletionRequest) && (
+            <SettingsRow
+              colors={colors}
+              label={t("deleteHousehold.title", "Delete household")}
+              value={
+                deletionStatus?.deletionRequest
+                  ? t("deleteHousehold.rowPending", "Request open")
+                  : undefined
+              }
+              onPress={() => router.push("/delete-household" as any)}
+              destructive
+            />
+          )}
           <SettingsRow
             colors={colors}
             label={t("settings.deleteAccount")}
@@ -884,7 +1001,7 @@ export default function SettingsScreen() {
       <PickerModal
         visible={currencyPickerOpen}
         onClose={() => setCurrencyPickerOpen(false)}
-        title="Currency"
+        title={t("settings.myCurrency", "My display currency")}
         options={CURRENCY_OPTIONS}
         selected={(prefs?.defaultCurrency || "EUR") as string}
         onSelect={(code) => {
@@ -895,6 +1012,35 @@ export default function SettingsScreen() {
           apiPatch("/api/user/preferences", { defaultCurrency: code });
         }}
         colors={colors}
+      />
+
+      <PickerModal
+        visible={householdCurrencyPickerOpen}
+        onClose={() => setHouseholdCurrencyPickerOpen(false)}
+        title={t("settings.householdCurrency", "Household currency")}
+        options={CURRENCY_OPTIONS}
+        selected={householdCurrency}
+        onSelect={(code) => {
+          if (code === householdCurrency) return;
+          const previous = baseCurrencyData;
+          queryClient.setQueryData(["base-currency"], { baseCurrency: code });
+          setBaseCurrency.mutate(code, {
+            onError: (err) => {
+              queryClient.setQueryData(["base-currency"], previous);
+              Alert.alert(
+                t("settings.householdCurrencyFailed", "Household currency not changed"),
+                err instanceof Error ? err.message : t("common.error"),
+              );
+            },
+          });
+        }}
+        colors={colors}
+      />
+
+      <BreakModeModal
+        visible={breakModalOpen}
+        breakMode={breakModeData?.breakMode ?? null}
+        onClose={() => setBreakModalOpen(false)}
       />
 
       <PickerModal

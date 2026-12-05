@@ -1,7 +1,8 @@
-import { TouchableOpacity, Text, ActivityIndicator, type ViewStyle, type TextStyle } from "react-native";
+import { Pressable, Text, ActivityIndicator, type ViewStyle, type TextStyle } from "react-native";
 import * as Haptics from "expo-haptics";
 import { Colors } from "@/constants/Colors";
 import { useColorScheme } from "@/hooks/use-color-scheme";
+import { CONTROL_MAX_FONT_SCALE } from "@/constants/typography";
 
 type ButtonVariant = "primary" | "secondary" | "outline" | "ghost" | "destructive";
 type ButtonSize = "sm" | "md" | "lg";
@@ -68,17 +69,16 @@ export function Button({
   };
 
   return (
-    <TouchableOpacity
+    <Pressable
       onPress={handlePress}
       disabled={disabled || loading}
-      activeOpacity={0.7}
       accessibilityRole="button"
       accessibilityLabel={
         accessibilityLabel ?? (typeof children === "string" ? children : undefined)
       }
       accessibilityHint={accessibilityHint}
       accessibilityState={{ disabled: disabled || loading, busy: loading }}
-      style={[
+      style={({ pressed }) => [
         {
           backgroundColor: variantStyle.bg,
           borderRadius: 12,
@@ -91,7 +91,9 @@ export function Button({
           justifyContent: "center",
           flexDirection: "row",
           gap: 8,
-          opacity: disabled ? 0.5 : 1,
+          opacity: disabled ? 0.5 : pressed ? 0.85 : 1,
+          // Press feedback: scale 0.97 (toxi corrections), dim slightly.
+          transform: [{ scale: pressed && !disabled && !loading ? 0.97 : 1 }],
           ...(variantStyle.border ? { borderWidth: 1, borderColor: variantStyle.border } : {}),
         },
         style,
@@ -100,12 +102,15 @@ export function Button({
       {loading ? (
         <ActivityIndicator color={variantStyle.text} size="small" />
       ) : typeof children === "string" ? (
-        <Text style={[{ color: variantStyle.text, fontSize: sizeStyle.fontSize, fontWeight: "600" }, textStyle]}>
+        <Text
+          maxFontSizeMultiplier={CONTROL_MAX_FONT_SCALE}
+          style={[{ color: variantStyle.text, fontSize: sizeStyle.fontSize, fontWeight: "600" }, textStyle]}
+        >
           {children}
         </Text>
       ) : (
         children
       )}
-    </TouchableOpacity>
+    </Pressable>
   );
 }

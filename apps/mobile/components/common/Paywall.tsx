@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useCallback, useEffect, useState } from "react";
 import { View, Text, Alert, Platform, ScrollView, Linking, TouchableOpacity } from "react-native";
 import { useTranslation } from "react-i18next";
 import { Button } from "../ui/Button";
@@ -18,6 +18,8 @@ import {
   purchaseDesktopPro,
   restoreDesktopPro,
 } from "@/lib/payments/desktop-store";
+import { TITLE_MAX_FONT_SCALE } from "@/constants/typography";
+import { paywallCtaLabel, toPaywallPrice, type PaywallPrice } from "@/lib/payments/paywallPrice";
 
 interface PaywallProps {
   onPurchased?: () => void;
@@ -42,15 +44,33 @@ export function Paywall({ onPurchased, onDismiss }: PaywallProps) {
   const colors = Colors[colorScheme];
   const [purchasing, setPurchasing] = useState(false);
   const [restoring, setRestoring] = useState(false);
-  const [priceString, setPriceString] = useState<string | null>(null);
+  const [price, setPrice] = useState<PaywallPrice>({ status: "loading" });
+
+  const fetchPrice = useCallback((): Promise<PaywallPrice> => {
+    const request = isTauri()
+      ? getDesktopStorePrice()
+      : Platform.OS !== "web"
+        ? getPaywallPriceString()
+        : Promise.resolve(null);
+    return request
+      .then((priceString) => toPaywallPrice(priceString))
+      .catch((): PaywallPrice => ({ status: "unavailable" }));
+  }, []);
 
   useEffect(() => {
-    if (isTauri()) {
-      void getDesktopStorePrice().then(setPriceString).catch(() => setPriceString(null));
-    } else if (Platform.OS !== "web") {
-      void getPaywallPriceString().then(setPriceString);
-    }
-  }, []);
+    let active = true;
+    void fetchPrice().then((next) => {
+      if (active) setPrice(next);
+    });
+    return () => {
+      active = false;
+    };
+  }, [fetchPrice]);
+
+  const retryPrice = useCallback(() => {
+    setPrice({ status: "loading" });
+    void fetchPrice().then(setPrice);
+  }, [fetchPrice]);
 
   if (Platform.OS === "web" && !isTauri()) {
     return (
@@ -61,8 +81,6 @@ export function Paywall({ onPurchased, onDismiss }: PaywallProps) {
       </View>
     );
   }
-
-  const displayPrice = priceString ?? t("settings.paywallPriceFallback");
 
   const handlePurchase = async () => {
     setPurchasing(true);
@@ -116,13 +134,13 @@ export function Paywall({ onPurchased, onDismiss }: PaywallProps) {
   };
 
   return (
-    <ScrollView
+    <ScrollView keyboardShouldPersistTaps="handled"
       style={{ flex: 1 }}
       contentContainerStyle={{ padding: 24, gap: 20, paddingBottom: 40 }}
     >
       <View style={{ alignItems: "center" }}>
         <Badge variant="success">{t("settings.paywallLifetimeBadge")}</Badge>
-        <Text style={{ fontSize: 28, fontWeight: "bold", color: colors.text, marginTop: 12 }}>
+        <Text maxFontSizeMultiplier={TITLE_MAX_FONT_SCALE} style={{ fontSize: 28, fontWeight: "bold", color: colors.text, marginTop: 12 }}>
           {t("settings.paywallTitle")}
         </Text>
         <Text style={{ fontSize: 16, color: colors.textSecondary, textAlign: "center", marginTop: 8 }}>
@@ -131,9 +149,22 @@ export function Paywall({ onPurchased, onDismiss }: PaywallProps) {
       </View>
 
       <View style={{ alignItems: "center" }}>
-        <Text style={{ fontSize: 48, fontWeight: "bold", color: colors.primary }}>
-          {displayPrice}
-        </Text>
+        {price.status === "ready" ? (
+          <Text maxFontSizeMultiplier={TITLE_MAX_FONT_SCALE} style={{ fontSize: 48, fontWeight: "bold", color: colors.primary }}>
+            {price.text}
+          </Text>
+        ) : price.status === "unavailable" ? (
+          <View style={{ alignItems: "center", gap: 4, marginBottom: 4 }}>
+            <Text style={{ fontSize: 18, fontWeight: "600", color: colors.text }}>
+              {t("settings.paywallPriceUnavailable")}
+            </Text>
+            <Button variant="ghost" size="sm" onPress={retryPrice}>
+              {t("common.retry")}
+            </Button>
+          </View>
+        ) : (
+          <View style={{ height: 58 }} accessible={false} />
+        )}
         <Text style={{ fontSize: 14, color: colors.textSecondary }}>
           {t("settings.paywallPriceNote")}
         </Text>
@@ -161,7 +192,7 @@ export function Paywall({ onPurchased, onDismiss }: PaywallProps) {
       </Card>
 
       <Button onPress={handlePurchase} loading={purchasing} size="lg">
-        {t("settings.paywallCta", { price: displayPrice })}
+        {paywallCtaLabel(price, t)}
       </Button>
 
       <Button variant="ghost" onPress={handleRestore} loading={restoring} size="sm">
@@ -183,19 +214,19 @@ export function Paywall({ onPurchased, onDismiss }: PaywallProps) {
           <TouchableOpacity
             onPress={() => Linking.openURL("https://www.apple.com/legal/internet-services/itunes/dev/stgula/")}
             accessibilityRole="link"
-            accessibilityLabel="Terms of Use (EULA)"
+            accessibilityLabel={t("settings.paywallTermsOfUse", "Terms of Use (EULA)")}
           >
             <Text style={{ fontSize: 11, color: colors.primary, textDecorationLine: "underline" }}>
-              Terms of Use (EULA)
+              {t("settings.paywallTermsOfUse", "Terms of Use (EULA)")}
             </Text>
           </TouchableOpacity>
           <TouchableOpacity
             onPress={() => Linking.openURL("https://wohnly.app/privacy")}
             accessibilityRole="link"
-            accessibilityLabel="Privacy Policy"
+            accessibilityLabel={t("common.privacyPolicy", "Privacy Policy")}
           >
             <Text style={{ fontSize: 11, color: colors.primary, textDecorationLine: "underline" }}>
-              Privacy Policy
+              {t("common.privacyPolicy", "Privacy Policy")}
             </Text>
           </TouchableOpacity>
         </View>

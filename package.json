@@ -1,6 +1,6 @@
 {
   "name": "wohnly",
-  "version": "1.4.0",
+  "version": "1.5.0",
   "private": true,
   "workspaces": [
     "apps/*",
@@ -31,7 +31,7 @@
     "db:migrate": "npm run db:migrate --workspace=apps/api",
     "db:generate": "npm run db:generate --workspace=apps/api",
     "db:push": "npm run db:push --workspace=apps/api",
-    "test": "tsx --test apps/api/scripts/*.test.ts"
+    "test": "tsx --test apps/api/scripts/*.test.ts apps/mobile/lib/**/*.test.ts"
   },
   "optionalDependencies": {
     "sharp": "^0.35.0"

@@ -12,6 +12,8 @@ import {
   ScrollView,
 } from "react-native";
 import { AppModal } from "@/components/ui/AppModal";
+import { useLiveRefresh } from "@/lib/hooks/useLiveRefresh";
+import { ListEmpty } from "@/components/ui/ListEmpty";
 import { useShoppingList, usePersonalShoppingList, useCreateShoppingItem, useToggleShoppingItem, useDeleteShoppingItem, useUpdateShoppingItem, useClearCheckedShopping, useShoppingSuggestions } from "@/lib/api/queries";
 import { AdBanner } from "@/components/common/AdBanner";
 import { Colors } from "@/constants/Colors";
@@ -27,6 +29,7 @@ import { useTranslation } from "react-i18next";
 import type { ShoppingItem } from "@wohnly/shared";
 import { KeyboardAwareView } from "@/components/ui/KeyboardAware";
 import { useResponsiveLayout } from "@/lib/hooks/useResponsiveLayout";
+import { CONTROL_MAX_FONT_SCALE } from "@/constants/typography";
 
 export default function ShoppingScreen() {
   const colorScheme = useColorScheme() ?? "light";
@@ -43,6 +46,7 @@ export default function ShoppingScreen() {
   const [editQuantity, setEditQuantity] = useState("");
 
   const householdList = useShoppingList();
+  useLiveRefresh(["shopping"]);
   const personalList = usePersonalShoppingList();
   const createItem = useCreateShoppingItem();
   const toggleItem = useToggleShoppingItem();
@@ -244,7 +248,7 @@ export default function ShoppingScreen() {
               alignItems: "center",
             }}
           >
-            <Text
+            <Text maxFontSizeMultiplier={CONTROL_MAX_FONT_SCALE}
               numberOfLines={1}
               adjustsFontSizeToFit
               minimumFontScale={0.75}
@@ -273,9 +277,12 @@ export default function ShoppingScreen() {
 
       {/* Smart suggestions */}
       {tab === "household" && suggestions.length > 0 && (
-        <ScrollView
+        <ScrollView keyboardShouldPersistTaps="handled"
           horizontal
           showsHorizontalScrollIndicator={false}
+          // Same as the finances category row: without this the list below
+          // squeezes the row and cuts the suggestion chips in half.
+          style={{ flexGrow: 0, flexShrink: 0 }}
           contentContainerStyle={{ paddingHorizontal: 16, gap: 6, paddingBottom: 8 }}
         >
           {suggestions.map((s) => (
@@ -319,12 +326,20 @@ export default function ShoppingScreen() {
             completedCount={checked.length}
             onClear={handleClearChecked}
             label={t("shopping.clearChecked")}
+            confirmMessage={t("shopping.clearCheckedConfirm", {
+              defaultValue: "Remove checked items ({{count}})?",
+              count: checked.length,
+            })}
           />
         }
         ListEmptyComponent={
-          <View style={{ alignItems: "center", paddingVertical: 48 }}>
-            <Text style={{ fontSize: 16, color: colors.textSecondary }}>{t("shopping.empty")}</Text>
-          </View>
+          <ListEmpty
+            loading={data.isLoading}
+            error={data.isError && !data.data}
+            onRetry={() => data.refetch()}
+            title={t("shopping.empty")}
+            description={t("shopping.emptyDescription", "Add what you need in the field below. Everyone in the household sees the list update.")}
+          />
         }
       />
 

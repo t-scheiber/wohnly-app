@@ -10,6 +10,7 @@ import { useColorScheme } from "@/hooks/use-color-scheme";
 import { Colors } from "@/constants/Colors";
 import { confirmAction } from "@/lib/utils/confirm";
 import { notifyWarning } from "@/lib/utils/haptics";
+import { useTranslation } from "react-i18next";
 
 // Only import Swipeable on native
 let Swipeable: typeof import("react-native-gesture-handler/ReanimatedSwipeable").default | null = null;
@@ -32,12 +33,15 @@ export default function SwipeableListItem({
   children,
   onDelete,
   onPress,
-  deleteConfirmTitle = "Delete",
-  deleteConfirmMessage = "Are you sure you want to delete this item?",
+  deleteConfirmTitle: deleteConfirmTitleProp,
+  deleteConfirmMessage: deleteConfirmMessageProp,
   enabled = true,
 }: Props) {
   const colorScheme = useColorScheme() ?? "light";
   const colors = Colors[colorScheme];
+  const { t } = useTranslation();
+  const deleteConfirmTitle = deleteConfirmTitleProp ?? t("common.delete");
+  const deleteConfirmMessage = deleteConfirmMessageProp ?? t("lists.deleteItemConfirm", "Are you sure you want to delete this item?");
   const swipeableRef = useRef<any>(null);
 
   const handleDelete = () => {
@@ -57,7 +61,7 @@ export default function SwipeableListItem({
       activeOpacity={0.8}
     >
       <Trash2 size={20} color="#fff" />
-      <Text style={styles.deleteText}>Delete</Text>
+      <Text style={styles.deleteText}>{t("common.delete")}</Text>
     </TouchableOpacity>
   );
 
@@ -90,6 +94,10 @@ export default function SwipeableListItem({
       ref={swipeableRef}
       renderRightActions={renderRightActions}
       overshootRight={false}
+      // Rows keep their spacing as a bottom margin inside the swipeable. An
+      // opaque row container stops the red delete action from showing
+      // through that gap while the row is closed.
+      childrenContainerStyle={{ backgroundColor: colors.background }}
     >
       {content}
     </Swipeable>

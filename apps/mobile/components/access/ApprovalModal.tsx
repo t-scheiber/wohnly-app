@@ -136,7 +136,7 @@ export function ApprovalModal({
               !canSubmit && styles.disabled,
             ]}
           >
-            <Text style={styles.approveText}>{t("access.approve.approve")}</Text>
+            <Text style={[styles.approveText, { color: colors.primaryForeground }]}>{t("access.approve.approve")}</Text>
           </Pressable>
           <Pressable
             onPress={handleReject}

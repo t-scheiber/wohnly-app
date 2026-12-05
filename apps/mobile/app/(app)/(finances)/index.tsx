@@ -2,6 +2,7 @@ import { useState, useCallback, useEffect } from "react";
 import { useLocalSearchParams } from "expo-router";
 import { View, Text, FlatList, TouchableOpacity, RefreshControl, ScrollView } from "react-native";
 import { AppModal } from "@/components/ui/AppModal";
+import { ListEmpty } from "@/components/ui/ListEmpty";
 import { ScreenView } from "@/components/ui/ScreenView";
 import { useExpenses, useSubscriptions, useDeleteExpense, useDeleteSubscription, useMemberBalances, useHouseholdMembers } from "@/lib/api/queries";
 import { AddExpenseForm } from "@/components/forms/AddExpenseForm";
@@ -25,20 +26,20 @@ import { useTranslation } from "react-i18next";
 import { EXPENSE_CATEGORIES, getCategory } from "@wohnly/shared";
 import type { Expense, Subscription } from "@wohnly/shared";
 import { useResponsiveLayout } from "@/lib/hooks/useResponsiveLayout";
-
-const frequencyLabels: Record<string, string> = {
-  weekly: "Weekly",
-  biweekly: "Bi-weekly",
-  monthly: "Monthly",
-  quarterly: "Quarterly",
-  yearly: "Yearly",
-};
+import { CONTROL_MAX_FONT_SCALE, TITLE_MAX_FONT_SCALE } from "@/constants/typography";
 
 export default function FinancesScreen() {
   const colorScheme = useColorScheme() ?? "light";
   const colors = Colors[colorScheme];
-  const { t } = useTranslation();
+  const { t, i18n } = useTranslation();
   const { isSmallPhone, screenPadding, titleFontSize } = useResponsiveLayout();
+  const frequencyLabels: Record<string, string> = {
+    weekly: t("subscriptions.weekly", "Weekly"),
+    biweekly: t("subscriptions.biweekly", "Bi-weekly"),
+    monthly: t("subscriptions.monthly", "Monthly"),
+    quarterly: t("subscriptions.quarterly", "Quarterly"),
+    yearly: t("subscriptions.yearly", "Yearly"),
+  };
   const { tab: tabParam } = useLocalSearchParams<{ tab?: string }>();
 
   const [tab, setTab] = useState<"expenses" | "subscriptions">(() =>
@@ -63,8 +64,8 @@ export default function FinancesScreen() {
   const expenseSelectMode = useSelectMode();
   const subscriptionSelectMode = useSelectMode();
 
-  const { data: expData, refetch: refetchExp } = useExpenses();
-  const { data: subData, refetch: refetchSub } = useSubscriptions();
+  const { data: expData, refetch: refetchExp, isLoading: expLoading, isError: expError } = useExpenses();
+  const { data: subData, refetch: refetchSub, isLoading: subLoading, isError: subError } = useSubscriptions();
   const { data: balances } = useMemberBalances();
   const { data: membersData } = useHouseholdMembers();
   const deleteExpense = useDeleteExpense();
@@ -103,14 +104,14 @@ export default function FinancesScreen() {
     }, {});
 
   const handleDeleteExpense = (id: string) => {
-    confirmAction("Delete Expense", "Are you sure?", () => {
+    confirmAction(t("expenses.deleteExpense", "Delete Expense"), t("expenses.deleteConfirm", "Are you sure?"), () => {
       notifyWarning();
       deleteExpense.mutate(id);
     });
   };
 
   const handleDeleteSubscription = (id: string) => {
-    confirmAction("Delete Subscription", "Are you sure?", () => {
+    confirmAction(t("subscriptions.deleteSubscription", "Delete Subscription"), t("subscriptions.deleteConfirm", "Are you sure?"), () => {
       notifyWarning();
       deleteSubscription.mutate(id);
     });
@@ -154,8 +155,8 @@ export default function FinancesScreen() {
       <SwipeableListItem
         onDelete={() => handleDeleteExpense(item.id)}
         onPress={() => handleTapExpense(item)}
-        deleteConfirmTitle="Delete Expense"
-        deleteConfirmMessage="Are you sure you want to delete this expense?"
+        deleteConfirmTitle={t("expenses.deleteExpense", "Delete Expense")}
+        deleteConfirmMessage={t("expenses.deleteConfirmMessage", "Are you sure you want to delete this expense?")}
       >
         <View
           style={{
@@ -189,7 +190,7 @@ export default function FinancesScreen() {
                 <Paperclip size={12} color={colors.textSecondary} />
               )}
             </View>
-            <Text style={{ fontSize: 13, color: colors.textSecondary }}>{formatDate(item.date)}</Text>
+            <Text style={{ fontSize: 13, color: colors.textSecondary }}>{formatDate(item.date, i18n.language)}</Text>
           </View>
         </View>
       </SwipeableListItem>
@@ -200,8 +201,8 @@ export default function FinancesScreen() {
     <SwipeableListItem
       onDelete={() => handleDeleteSubscription(item.id)}
       onPress={() => handleTapSubscription(item)}
-      deleteConfirmTitle="Delete Subscription"
-      deleteConfirmMessage="Are you sure you want to delete this subscription?"
+      deleteConfirmTitle={t("subscriptions.deleteSubscription", "Delete Subscription")}
+      deleteConfirmMessage={t("subscriptions.deleteConfirmMessage", "Are you sure you want to delete this subscription?")}
     >
       <View
         style={{
@@ -225,7 +226,7 @@ export default function FinancesScreen() {
             {frequencyLabels[item.frequency] ?? item.frequency}{item.category ? ` · ${item.category}` : ""}
           </Text>
           {!item.active && (
-            <Text style={{ fontSize: 12, color: colors.destructive, fontWeight: "600" }}>Inactive</Text>
+            <Text style={{ fontSize: 12, color: colors.destructive, fontWeight: "600" }}>{t("subscriptions.inactive", "Inactive")}</Text>
           )}
         </View>
       </View>
@@ -236,7 +237,7 @@ export default function FinancesScreen() {
     <ScreenView style={{ flex: 1, backgroundColor: colors.background }} edges={["top"]}>
       <View style={{ padding: screenPadding, paddingBottom: 8, flexDirection: "row", justifyContent: "space-between", alignItems: "center" }}>
         <View style={{ flex: 1, minWidth: 0, flexDirection: "row", alignItems: "center", gap: 4 }}>
-          <Text numberOfLines={1} adjustsFontSizeToFit minimumFontScale={0.8} style={{ flexShrink: 1, fontSize: titleFontSize, fontWeight: "bold", color: colors.text }}>{t("finances.title")}</Text>
+          <Text maxFontSizeMultiplier={TITLE_MAX_FONT_SCALE} numberOfLines={1} adjustsFontSizeToFit minimumFontScale={0.8} style={{ flexShrink: 1, fontSize: titleFontSize, fontWeight: "bold", color: colors.text }}>{t("finances.title")}</Text>
           <TouchableOpacity
             onPress={() => setShowHelp(true)}
             accessibilityRole="button"
@@ -301,7 +302,7 @@ export default function FinancesScreen() {
               paddingVertical: 8,
             }}
           >
-            <Text numberOfLines={1} style={{ color: colors.primaryForeground, fontWeight: "600", fontSize: isSmallPhone ? 14 : 15 }}>+ {t("common.add")}</Text>
+            <Text maxFontSizeMultiplier={CONTROL_MAX_FONT_SCALE} numberOfLines={1} style={{ color: colors.primaryForeground, fontWeight: "600", fontSize: isSmallPhone ? 14 : 15 }}>+ {t("common.add")}</Text>
           </TouchableOpacity>
         </View>
       </View>
@@ -322,7 +323,7 @@ export default function FinancesScreen() {
               alignItems: "center",
             }}
           >
-            <Text
+            <Text maxFontSizeMultiplier={CONTROL_MAX_FONT_SCALE}
               numberOfLines={1}
               adjustsFontSizeToFit
               minimumFontScale={0.75}
@@ -362,9 +363,12 @@ export default function FinancesScreen() {
 
       {/* Category filter (expenses tab only) */}
       {tab === "expenses" && allExpenses.length > 0 && (
-        <ScrollView
+        <ScrollView keyboardShouldPersistTaps="handled"
           horizontal
           showsHorizontalScrollIndicator={false}
+          // A ScrollView may shrink by default; on a short phone the list
+          // below squeezed this row until the chips were cut in half.
+          style={{ flexGrow: 0, flexShrink: 0 }}
           contentContainerStyle={{ paddingHorizontal: 16, gap: 6, paddingBottom: 8 }}
         >
           <TouchableOpacity
@@ -378,7 +382,7 @@ export default function FinancesScreen() {
               backgroundColor: !categoryFilter ? colors.primary : colors.muted,
             }}
           >
-            <Text style={{ fontSize: 12, fontWeight: "600", color: !categoryFilter ? colors.primaryForeground : colors.textSecondary }}>
+            <Text maxFontSizeMultiplier={CONTROL_MAX_FONT_SCALE} style={{ fontSize: 12, fontWeight: "600", color: !categoryFilter ? colors.primaryForeground : colors.textSecondary }}>
               {t("expenses.allCategories", "All")}
             </Text>
           </TouchableOpacity>
@@ -416,29 +420,29 @@ export default function FinancesScreen() {
       {/* Summary card */}
       {tab === "expenses" ? (
         <View style={{ backgroundColor: colors.primary, padding: isSmallPhone ? 16 : 20, marginHorizontal: screenPadding, marginBottom: 8, borderRadius: 16 }}>
-          <Text style={{ color: "rgba(255,255,255,0.8)", fontSize: 14 }}>{t("expenses.totalExpenses")}</Text>
+          <Text style={{ color: colors.primaryForeground, opacity: 0.85, fontSize: 14 }}>{t("expenses.totalExpenses")}</Text>
           {Object.keys(expenseTotals).length === 0 ? (
-            <Text numberOfLines={1} adjustsFontSizeToFit minimumFontScale={0.7} style={{ color: "#fff", fontSize: 28, fontWeight: "bold", marginTop: 4 }}>
+            <Text maxFontSizeMultiplier={TITLE_MAX_FONT_SCALE} numberOfLines={1} adjustsFontSizeToFit minimumFontScale={0.7} style={{ color: colors.primaryForeground, fontSize: 28, fontWeight: "bold", marginTop: 4 }}>
               {formatCurrency(0)}
             </Text>
           ) : (
             Object.entries(expenseTotals).map(([currency, total]) => (
-              <Text key={currency} numberOfLines={1} adjustsFontSizeToFit minimumFontScale={0.7} style={{ color: "#fff", fontSize: 28, fontWeight: "bold", marginTop: 4 }}>
+              <Text maxFontSizeMultiplier={TITLE_MAX_FONT_SCALE} key={currency} numberOfLines={1} adjustsFontSizeToFit minimumFontScale={0.7} style={{ color: colors.primaryForeground, fontSize: 28, fontWeight: "bold", marginTop: 4 }}>
                 {formatCurrency(total, currency)}
               </Text>
             ))
           )}
         </View>
       ) : (
-        <View style={{ backgroundColor: "#6366f1", padding: isSmallPhone ? 16 : 20, marginHorizontal: screenPadding, marginBottom: 8, borderRadius: 16 }}>
-          <Text style={{ color: "rgba(255,255,255,0.8)", fontSize: 14 }}>{t("subscriptions.monthlyCost")}</Text>
+        <View style={{ backgroundColor: "#4f46e5", padding: isSmallPhone ? 16 : 20, marginHorizontal: screenPadding, marginBottom: 8, borderRadius: 16 }}>
+          <Text style={{ color: "rgba(255,255,255,0.9)", fontSize: 14 }}>{t("subscriptions.monthlyCost")}</Text>
           {Object.keys(subTotals).length === 0 ? (
-            <Text numberOfLines={1} adjustsFontSizeToFit minimumFontScale={0.7} style={{ color: "#fff", fontSize: 28, fontWeight: "bold", marginTop: 4 }}>
+            <Text maxFontSizeMultiplier={TITLE_MAX_FONT_SCALE} numberOfLines={1} adjustsFontSizeToFit minimumFontScale={0.7} style={{ color: "#fff", fontSize: 28, fontWeight: "bold", marginTop: 4 }}>
               {formatCurrency(0)}
             </Text>
           ) : (
             Object.entries(subTotals).map(([currency, total]) => (
-              <Text key={currency} numberOfLines={1} adjustsFontSizeToFit minimumFontScale={0.7} style={{ color: "#fff", fontSize: 28, fontWeight: "bold", marginTop: 4 }}>
+              <Text maxFontSizeMultiplier={TITLE_MAX_FONT_SCALE} key={currency} numberOfLines={1} adjustsFontSizeToFit minimumFontScale={0.7} style={{ color: "#fff", fontSize: 28, fontWeight: "bold", marginTop: 4 }}>
                 {formatCurrency(Math.round(total * 100) / 100, currency)}
               </Text>
             ))
@@ -451,29 +455,45 @@ export default function FinancesScreen() {
 
       {/* List */}
       {tab === "expenses" ? (
-        <FlatList
+        <FlatList keyboardShouldPersistTaps="handled"
           data={expenses}
           renderItem={renderExpense}
           keyExtractor={(item: Expense) => item.id}
           contentContainerStyle={{ paddingHorizontal: screenPadding }}
           refreshControl={<RefreshControl refreshing={refreshing} onRefresh={onRefresh} tintColor={colors.primary} />}
           ListEmptyComponent={
-            <View style={{ alignItems: "center", paddingVertical: 48 }}>
-              <Text style={{ fontSize: 16, color: colors.textSecondary }}>{t("expenses.empty")}</Text>
-            </View>
+            categoryFilter && tab === "expenses" ? (
+              <ListEmpty title={t("expenses.noneInCategory", "No expenses in this category.")} />
+            ) : (
+              <ListEmpty
+                loading={expLoading}
+                error={expError && !expData}
+                onRetry={() => refetchExp()}
+                title={t("expenses.empty")}
+                description={t("expenses.emptyDescription", "Add a shared cost and Wohnly works out who owes whom.")}
+                actionLabel={t("expenses.addExpense", "Add expense")}
+                onAction={() => setShowExpenseForm(true)}
+              />
+            )
           }
         />
       ) : (
-        <FlatList
+        <FlatList keyboardShouldPersistTaps="handled"
           data={subscriptions}
           renderItem={renderSubscription}
           keyExtractor={(item: Subscription) => item.id}
           contentContainerStyle={{ paddingHorizontal: screenPadding }}
           refreshControl={<RefreshControl refreshing={refreshing} onRefresh={onRefresh} tintColor={colors.primary} />}
           ListEmptyComponent={
-            <View style={{ alignItems: "center", paddingVertical: 48 }}>
-              <Text style={{ fontSize: 16, color: colors.textSecondary }}>{t("subscriptions.empty")}</Text>
-            </View>
+            <ListEmpty
+              loading={subLoading}
+              error={subError && !subData}
+              onRetry={() => refetchSub()}
+              title={t("subscriptions.empty")}
+              description={t("subscriptions.emptyDescription", "Track streaming, internet or rent that repeats, and see what the household pays each month.")}
+              actionLabel={t("subscriptions.addSubscription", "Add subscription")}
+              onAction={() => setShowSubForm(true)}
+            />
           }
         />
       )}
@@ -489,7 +509,7 @@ export default function FinancesScreen() {
       <AppModal visible={showHelp} animationType="slide" presentationStyle="pageSheet" onRequestClose={() => setShowHelp(false)}>
         <View style={{ flex: 1, backgroundColor: colors.background, padding: 24 }}>
           <View style={{ flexDirection: "row", justifyContent: "space-between", alignItems: "center", marginBottom: 24 }}>
-            <Text style={{ fontSize: 24, fontWeight: "bold", color: colors.text }}>{t("help.finances")}</Text>
+            <Text maxFontSizeMultiplier={TITLE_MAX_FONT_SCALE} style={{ fontSize: 24, fontWeight: "bold", color: colors.text }}>{t("help.finances")}</Text>
             <TouchableOpacity onPress={() => setShowHelp(false)} accessibilityRole="button">
               <Text style={{ color: colors.primary, fontWeight: "600", fontSize: 16 }}>{t("common.done")}</Text>
             </TouchableOpacity>
@@ -559,7 +579,7 @@ export default function FinancesScreen() {
       <AppModal visible={showAnalytics} animationType="slide" presentationStyle="pageSheet" onRequestClose={() => setShowAnalytics(false)}>
         <View style={{ flex: 1, backgroundColor: colors.background }}>
           <View style={{ flexDirection: "row", justifyContent: "space-between", alignItems: "center", padding: 16 }}>
-            <Text style={{ fontSize: 20, fontWeight: "bold", color: colors.text }}>Spending Analytics</Text>
+            <Text style={{ fontSize: 20, fontWeight: "bold", color: colors.text }}>{t("finances.analytics", "Spending Analytics")}</Text>
             <TouchableOpacity onPress={() => setShowAnalytics(false)} accessibilityRole="button">
               <Text style={{ color: colors.primary, fontWeight: "600", fontSize: 16 }}>{t("common.done")}</Text>
             </TouchableOpacity>

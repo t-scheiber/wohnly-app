@@ -9,7 +9,7 @@ import { authClient } from "@/lib/auth/client";
 import { Colors } from "@/constants/Colors";
 import { useColorScheme } from "@/hooks/use-color-scheme";
 import { useTranslation } from "react-i18next";
-import { EXPENSE_CATEGORIES, getCategory, CURRENCIES } from "@wohnly/shared";
+import { EXPENSE_CATEGORIES, getCategory, CURRENCIES, formatCurrency } from "@wohnly/shared";
 import * as LucideIcons from "lucide-react-native";
 import { Camera, Image as ImageIcon } from "lucide-react-native";
 import { ExpenseAttachments } from "../finances/ExpenseAttachments";
@@ -17,10 +17,20 @@ import { isScanAvailable, scanReceipt } from "@/lib/ocr/receipt-scanner";
 import { ItemizedSplitForm, type LineItem } from "./ItemizedSplitForm";
 import type { Expense } from "@wohnly/shared";
 import { KeyboardAwareScrollView } from "../ui/KeyboardAware";
+import { CONTROL_MAX_FONT_SCALE } from "@/constants/typography";
+import {
+  evenPercentages,
+  formatPercent,
+  parsePercentHundredths,
+  percentageSplitsPayload,
+  percentagesFromAmounts,
+  previewPercentAmounts,
+  validatePercentages,
+} from "@/lib/utils/percentageSplit";
 
 // CURRENCIES is now imported from @wohnly/shared
 
-type SplitMode = "equal" | "custom" | "shares" | "itemized";
+type SplitMode = "equal" | "custom" | "percentage" | "shares" | "itemized";
 
 interface MemberSplit {
   memberId: string;
@@ -57,10 +67,21 @@ export function AddExpenseForm({ onSuccess, onCancel, editItem }: AddExpenseForm
   const [currencyPickerOpen, setCurrencyPickerOpen] = useState(false);
   const [currencySearch, setCurrencySearch] = useState("");
   const [splitMode, setSplitMode] = useState<SplitMode>(
-    editItem?.splitType === "itemized" ? "itemized" : editItem?.splitType && editItem.splitType !== "equal" ? "custom" : "equal"
+    editItem?.splitType === "itemized" ? "itemized"
+      : editItem?.splitType === "percentage" ? "percentage"
+      : editItem?.splitType && editItem.splitType !== "equal" ? "custom"
+      : "equal"
   );
-  const [memberSplits, setMemberSplits] = useState<MemberSplit[]>(() => (editItem?.splits ?? []).map(split => ({ memberId: split.memberId, name: "Member", amount: String(split.amount) })));
+  const [memberSplits, setMemberSplits] = useState<MemberSplit[]>(() => (editItem?.splits ?? []).map(split => ({ memberId: split.memberId, name: t("common.member", "Member"), amount: String(split.amount) })));
   const [memberShares, setMemberShares] = useState<MemberShares[]>([]);
+  // Percentage inputs keyed by member id. Editing a percentage expense turns
+  // the stored split amounts back into percentages that add up to 100.
+  const [memberPercents, setMemberPercents] = useState<Record<string, string>>(() => {
+    if (editItem?.splitType !== "percentage" || !editItem.splits?.length) return {};
+    const values = percentagesFromAmounts(editItem.splits.map((s) => Number(s.amount)));
+    return Object.fromEntries(editItem.splits.map((s, i) => [s.memberId, formatPercent(values[i])]));
+  });
+  const [percentError, setPercentError] = useState<string | undefined>();
   const [showItemizedForm, setShowItemizedForm] = useState(false);
   const [itemizedLineItems, setItemizedLineItems] = useState<LineItem[]>(() => (editItem?.lineItems ?? []).map(item => ({ id: item.id, name: item.name, amount: String(item.amount), assigneeIds: (item.assignments ?? []).map(a => a.memberId) })));
   const [scannedLineItems, setScannedLineItems] = useState<{ name: string; amount: number }[]>([]);
@@ -89,7 +110,7 @@ export function AddExpenseForm({ onSuccess, onCancel, editItem }: AddExpenseForm
         setScannedLineItems(receipt.lineItems);
       }
     } catch {
-      Alert.alert("Error", "Failed to scan receipt");
+      Alert.alert(t("common.errorTitle", "Error"), t("expenses.scanFailed", "Failed to scan receipt"));
     } finally {
       setScanning(false);
     }
@@ -115,7 +136,7 @@ export function AddExpenseForm({ onSuccess, onCancel, editItem }: AddExpenseForm
       setMemberSplits(
         membersData.members.map((m, index) => ({
           memberId: m.id,
-          name: m.nickname || m.displayName || (m as any).email || "Member",
+          name: m.nickname || m.displayName || (m as any).email || t("common.member", "Member"),
           amount: total > 0 ? ((Math.floor(cents / count) + (index < cents % count ? 1 : 0)) / 100).toFixed(2) : "",
         }))
       );
@@ -128,10 +149,49 @@ export function AddExpenseForm({ onSuccess, onCancel, editItem }: AddExpenseForm
       setMemberShares(
         membersData.members.map((m) => ({
           memberId: m.id,
-          name: m.nickname || m.displayName || (m as any).email || "Member",
+          name: m.nickname || m.displayName || (m as any).email || t("common.member", "Member"),
           shares: 1,
         }))
       );
+    }
+  };
+
+  const memberName = (memberId: string) => {
+    const m = membersData?.members?.find((x) => x.id === memberId);
+    return m?.nickname || m?.displayName || (m as any)?.email || t("common.member", "Member");
+  };
+
+  // Start the percentage split evenly across all members
+  const initPercentages = () => {
+    if (!membersData?.members) return;
+    const parts = evenPercentages(membersData.members.length);
+    setMemberPercents(Object.fromEntries(membersData.members.map((m, i) => [m.id, formatPercent(parts[i])])));
+    setPercentError(undefined);
+  };
+
+  const percentRows = useMemo(
+    () => (membersData?.members ?? []).map((m) => ({ memberId: m.id, input: memberPercents[m.id] ?? "" })),
+    [membersData, memberPercents],
+  );
+  const percentCheck = useMemo(() => validatePercentages(percentRows.map((r) => r.input)), [percentRows]);
+
+  const percentErrorMessage = (check: ReturnType<typeof validatePercentages>) =>
+    check.ok
+      ? undefined
+      : check.reason === "invalid"
+        ? t("expenses.percentInvalid", "Enter a number from 0 to 100 for each person.")
+        : t("expenses.percentMustTotal100", {
+            defaultValue: "Percentages must add up to 100%. Right now they add up to {{total}}%.",
+            total: formatPercent(check.totalHundredths),
+          });
+
+  const updateMemberPercent = (memberId: string, value: string) => {
+    const next = { ...memberPercents, [memberId]: value };
+    setMemberPercents(next);
+    // After a failed submit, re-check on every change so the error clears as soon as it is fixed
+    if (percentError) {
+      const rows = (membersData?.members ?? []).map((m) => next[m.id] ?? "");
+      setPercentError(percentErrorMessage(validatePercentages(rows)));
     }
   };
 
@@ -187,7 +247,17 @@ export function AddExpenseForm({ onSuccess, onCancel, editItem }: AddExpenseForm
     }
 
     if (splitMode === "custom" && Math.abs(remaining) >= 0.01) {
-      Alert.alert("Error", `Split amounts don't add up. ${remaining > 0 ? `${remaining.toFixed(2)} remaining` : `${Math.abs(remaining).toFixed(2)} over budget`}`);
+      Alert.alert(
+        t("common.errorTitle", "Error"),
+        remaining > 0
+          ? t("expenses.splitMismatchRemaining", { defaultValue: "Split amounts don't add up. {{amount}} remaining", amount: formatCurrency(remaining, currency) })
+          : t("expenses.splitMismatchOver", { defaultValue: "Split amounts don't add up. {{amount}} over budget", amount: formatCurrency(Math.abs(remaining), currency) }),
+      );
+      return;
+    }
+
+    if (splitMode === "percentage" && !percentCheck.ok) {
+      setPercentError(percentErrorMessage(percentCheck));
       return;
     }
 
@@ -202,7 +272,7 @@ export function AddExpenseForm({ onSuccess, onCancel, editItem }: AddExpenseForm
         description: description.trim() || undefined,
         date: date.toISOString(),
         paidById: paidByUserId,
-        splitType: splitMode === "itemized" ? "itemized" : splitMode === "shares" ? "shares" : splitMode === "custom" ? "custom" : "equal",
+        splitType: splitMode,
         ...(splitMode === "custom" && {
           splits: memberSplits
             .filter((s) => parseFloat(s.amount.replace(",", ".")) > 0)
@@ -210,6 +280,9 @@ export function AddExpenseForm({ onSuccess, onCancel, editItem }: AddExpenseForm
               memberId: s.memberId,
               amount: parseFloat(s.amount.replace(",", ".")),
             })),
+        }),
+        ...(splitMode === "percentage" && {
+          splits: percentageSplitsPayload(percentRows),
         }),
         ...(splitMode === "shares" && {
           splits: memberShares
@@ -234,7 +307,14 @@ export function AddExpenseForm({ onSuccess, onCancel, editItem }: AddExpenseForm
       }
       onSuccess?.();
     } catch (err: unknown) {
-      Alert.alert("Error", err instanceof Error ? err.message : `Failed to ${isEditing ? "update" : "create"} expense`);
+      Alert.alert(
+        t("common.errorTitle", "Error"),
+        err instanceof Error
+          ? err.message
+          : isEditing
+            ? t("expenses.updateFailed", "Failed to update expense")
+            : t("expenses.createFailed", "Failed to create expense"),
+      );
     }
   };
 
@@ -275,7 +355,7 @@ export function AddExpenseForm({ onSuccess, onCancel, editItem }: AddExpenseForm
           >
             <Camera size={18} color={colors.primaryForeground} />
             <Text style={{ color: colors.primaryForeground, fontWeight: "600", fontSize: 14 }}>
-              {scanning ? "Scanning..." : "Scan Receipt"}
+              {scanning ? t("expenses.scanning", "Scanning...") : t("expenses.scanReceipt", "Scan Receipt")}
             </Text>
           </TouchableOpacity>
           <TouchableOpacity
@@ -338,8 +418,8 @@ export function AddExpenseForm({ onSuccess, onCancel, editItem }: AddExpenseForm
       </View>
 
       <Input
-        label={t("expenses.title") || "Title"}
-        placeholder="e.g., Groceries"
+        label={t("common.title", "Title")}
+        placeholder={t("expenses.titlePlaceholder", "e.g., Groceries")}
         value={title}
         onChangeText={(v) => {
           setTitle(v);
@@ -353,7 +433,7 @@ export function AddExpenseForm({ onSuccess, onCancel, editItem }: AddExpenseForm
         <Text style={{ fontSize: 14, fontWeight: "500", color: colors.text, marginBottom: 6 }}>
           {t("expenses.category")}
         </Text>
-        <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={{ gap: 8, paddingRight: 8 }}>
+        <ScrollView keyboardShouldPersistTaps="handled" horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={{ gap: 8, paddingRight: 8 }}>
           {EXPENSE_CATEGORIES.map((cat) => {
             const isSelected = category === cat.id;
             const IconComponent = (LucideIcons as Record<string, any>)[cat.icon];
@@ -435,7 +515,7 @@ export function AddExpenseForm({ onSuccess, onCancel, editItem }: AddExpenseForm
             {t("expenses.splitType")}
           </Text>
           <View style={{ flexDirection: "row", gap: 6 }}>
-            {(["equal", "custom", "shares", "itemized"] as const).map((mode) => (
+            {(["equal", "custom", "percentage", "shares", "itemized"] as const).map((mode) => (
               <TouchableOpacity
                 key={mode}
                 onPress={() => {
@@ -443,31 +523,43 @@ export function AddExpenseForm({ onSuccess, onCancel, editItem }: AddExpenseForm
                     setShowItemizedForm(true);
                     return;
                   }
-                  setSplitMode(mode);
                   if (mode === "custom") initCustomSplits();
                   if (mode === "shares") initShares();
+                  if (mode === "percentage" && splitMode !== "percentage") initPercentages();
+                  setSplitMode(mode);
                 }}
                 accessibilityRole="button"
                 accessibilityLabel={
                   mode === "equal" ? t("expenses.equal")
                     : mode === "shares" ? t("expenses.shares", "Shares")
-                    : mode === "itemized" ? "Items"
-                    : "Custom"
+                    : mode === "itemized" ? t("expenses.splitItemized", "Items")
+                    : mode === "percentage" ? t("expenses.splitByPercentage", "Split by percentage")
+                    : t("expenses.splitCustom", "Custom")
                 }
                 accessibilityState={{ selected: splitMode === mode }}
                 style={{
                   flex: 1,
+                  minHeight: 44,
                   paddingVertical: 10,
+                  paddingHorizontal: 4,
                   borderRadius: 8,
                   backgroundColor: splitMode === mode ? colors.primary : colors.muted,
                   alignItems: "center",
+                  justifyContent: "center",
                 }}
               >
-                <Text style={{ color: splitMode === mode ? colors.primaryForeground : colors.text, fontWeight: "600", fontSize: 12 }}>
+                <Text
+                  numberOfLines={1}
+                  adjustsFontSizeToFit
+                  minimumFontScale={0.8}
+                  maxFontSizeMultiplier={CONTROL_MAX_FONT_SCALE}
+                  style={{ color: splitMode === mode ? colors.primaryForeground : colors.text, fontWeight: "600", fontSize: 12 }}
+                >
                   {mode === "equal" ? t("expenses.equal")
                     : mode === "shares" ? t("expenses.shares", "Shares")
-                    : mode === "itemized" ? "Items"
-                    : "Custom"}
+                    : mode === "itemized" ? t("expenses.splitItemized", "Items")
+                    : mode === "percentage" ? t("expenses.percentage", "Percentage")
+                    : t("expenses.splitCustom", "Custom")}
                 </Text>
               </TouchableOpacity>
             ))}
@@ -486,13 +578,17 @@ export function AddExpenseForm({ onSuccess, onCancel, editItem }: AddExpenseForm
           marginBottom: 12,
         }}>
           <View style={{ flexDirection: "row", justifyContent: "space-between", marginBottom: 10 }}>
-            <Text style={{ fontSize: 14, fontWeight: "600", color: colors.text }}>Split per person</Text>
+            <Text style={{ fontSize: 14, fontWeight: "600", color: colors.text }}>{t("expenses.splitPerPerson", "Split per person")}</Text>
             <Text style={{
               fontSize: 14,
               fontWeight: "600",
               color: Math.abs(remaining) < 0.01 ? colors.success : remaining > 0 ? colors.warning : colors.destructive,
             }}>
-              {Math.abs(remaining) < 0.01 ? "Balanced" : remaining > 0 ? `${remaining.toFixed(2)} left` : `${Math.abs(remaining).toFixed(2)} over`}
+              {Math.abs(remaining) < 0.01
+                ? t("expenses.balanced", "Balanced")
+                : remaining > 0
+                  ? t("expenses.remaining", { defaultValue: "{{amount}} left", amount: formatCurrency(remaining, currency) })
+                  : t("expenses.overBudget", { defaultValue: "{{amount}} over", amount: formatCurrency(Math.abs(remaining), currency) })}
             </Text>
           </View>
 
@@ -504,7 +600,7 @@ export function AddExpenseForm({ onSuccess, onCancel, editItem }: AddExpenseForm
               gap: 10,
             }}>
               <Text style={{ flex: 1, fontSize: 15, color: colors.text }} numberOfLines={1}>
-                {split.name}
+                {memberName(split.memberId)}
               </Text>
               <View style={{ flexDirection: "row", alignItems: "center", gap: 4 }}>
                 <TextInput
@@ -513,7 +609,7 @@ export function AddExpenseForm({ onSuccess, onCancel, editItem }: AddExpenseForm
                   keyboardType="decimal-pad"
                   accessibilityLabel={t("expenses.amountFor", {
                     defaultValue: "Amount for {{name}}",
-                    name: split.name,
+                    name: memberName(split.memberId),
                   })}
                   placeholder="0.00"
                   placeholderTextColor={colors.textSecondary}
@@ -536,7 +632,7 @@ export function AddExpenseForm({ onSuccess, onCancel, editItem }: AddExpenseForm
                   accessibilityRole="button"
                   accessibilityLabel={t("expenses.fillRemainingFor", {
                     defaultValue: "Fill remaining amount for {{name}}",
-                    name: split.name,
+                    name: memberName(split.memberId),
                   })}
                   hitSlop={{ top: 6, bottom: 6, left: 4, right: 4 }}
                   style={{
@@ -546,13 +642,96 @@ export function AddExpenseForm({ onSuccess, onCancel, editItem }: AddExpenseForm
                     paddingVertical: 8,
                   }}
                 >
-                  <Text style={{ fontSize: 12, color: colors.primary, fontWeight: "700" }}>Rest</Text>
+                  <Text style={{ fontSize: 12, color: colors.primary, fontWeight: "700" }}>{t("expenses.fillRest", "Rest")}</Text>
                 </TouchableOpacity>
               </View>
             </View>
           ))}
         </View>
       )}
+
+      {/* Percentage Split */}
+      {splitMode === "percentage" && percentRows.length > 0 && (() => {
+        const preview = previewPercentAmounts(totalAmount, percentRows.map((r) => ({
+          memberId: r.memberId,
+          hundredths: parsePercentHundredths(r.input) ?? 0,
+        })));
+        const total = percentCheck.totalHundredths;
+        return (
+          <View style={{
+            backgroundColor: colors.card,
+            borderRadius: 12,
+            borderWidth: 1,
+            borderColor: percentError ? colors.destructive : colors.border,
+            padding: 14,
+            marginBottom: 12,
+          }}>
+            <View style={{ flexDirection: "row", justifyContent: "space-between", marginBottom: 10, gap: 8 }}>
+              <Text style={{ fontSize: 14, fontWeight: "600", color: colors.text, flexShrink: 1 }}>
+                {t("expenses.splitByPercentage", "Split by percentage")}
+              </Text>
+              <Text
+                accessibilityLiveRegion="polite"
+                style={{
+                  fontSize: 14,
+                  fontWeight: "600",
+                  color: percentCheck.ok ? colors.success : total < 10000 ? colors.warning : colors.destructive,
+                }}
+              >
+                {t("expenses.percentTotal", { defaultValue: "Total {{total}}%", total: formatPercent(total) })}
+              </Text>
+            </View>
+
+            {percentRows.map((row) => {
+              const name = memberName(row.memberId);
+              const cents = preview.get(row.memberId) ?? 0;
+              return (
+                <View key={row.memberId} style={{ flexDirection: "row", alignItems: "center", marginBottom: 8, gap: 10 }}>
+                  <Text style={{ flex: 1, fontSize: 15, color: colors.text }} numberOfLines={1}>
+                    {name}
+                  </Text>
+                  <View style={{ flexDirection: "row", alignItems: "center", gap: 4 }}>
+                    <TextInput
+                      value={row.input}
+                      onChangeText={(v: string) => updateMemberPercent(row.memberId, v)}
+                      keyboardType="decimal-pad"
+                      accessibilityLabel={t("expenses.percentFor", { defaultValue: "Percentage for {{name}}", name })}
+                      accessibilityHint={percentError}
+                      aria-invalid={!!percentError}
+                      placeholder="0"
+                      placeholderTextColor={colors.textSecondary}
+                      style={{
+                        backgroundColor: colors.background,
+                        borderWidth: 1,
+                        borderColor: percentError ? colors.destructive : colors.border,
+                        borderRadius: 8,
+                        paddingHorizontal: 10,
+                        paddingVertical: 8,
+                        minHeight: 44,
+                        fontSize: 16,
+                        fontWeight: "600",
+                        color: colors.text,
+                        width: 72,
+                        textAlign: "right",
+                      }}
+                    />
+                    <Text style={{ fontSize: 15, fontWeight: "600", color: colors.textSecondary }}>%</Text>
+                  </View>
+                  <Text style={{ fontSize: 13, color: colors.textSecondary, minWidth: 64, textAlign: "right" }}>
+                    {selectedCurrency.symbol}{(cents / 100).toFixed(2)}
+                  </Text>
+                </View>
+              );
+            })}
+
+            {percentError && (
+              <Text accessibilityRole="alert" accessibilityLiveRegion="polite" style={{ fontSize: 13, color: colors.destructive, marginTop: 2 }}>
+                {percentError}
+              </Text>
+            )}
+          </View>
+        );
+      })()}
 
       {/* Shares Split */}
       {splitMode === "shares" && memberShares.length > 0 && (
@@ -613,8 +792,8 @@ export function AddExpenseForm({ onSuccess, onCancel, editItem }: AddExpenseForm
       )}
 
       <Input
-        label="Description (optional)"
-        placeholder="Add a note..."
+        label={t("common.descriptionOptional", "Description (optional)")}
+        placeholder={t("common.notePlaceholder", "Add a note...")}
         value={description}
         onChangeText={setDescription}
         multiline
@@ -625,7 +804,7 @@ export function AddExpenseForm({ onSuccess, onCancel, editItem }: AddExpenseForm
       {isEditing && editItem?.id && (
         <View style={{ marginTop: 8 }}>
           <Text style={{ fontSize: 14, fontWeight: "500", color: colors.text, marginBottom: 8 }}>
-            Attachments
+            {t("expenses.attachments.title", "Attachments")}
           </Text>
           <ExpenseAttachments expenseId={editItem.id} />
         </View>
@@ -657,11 +836,11 @@ export function AddExpenseForm({ onSuccess, onCancel, editItem }: AddExpenseForm
         >
           <Pressable onPress={() => {}} accessible={false} style={{ backgroundColor: colors.card, borderRadius: 16, width: "85%", maxWidth: 360, maxHeight: "70%", overflow: "hidden" }}>
             <Text style={{ fontSize: 18, fontWeight: "700", color: colors.text, padding: 20, paddingBottom: 8 }}>
-              Currency
+              {t("expenses.currency", "Currency")}
             </Text>
             <View style={{ paddingHorizontal: 16, paddingBottom: 8 }}>
               <TextInput
-                placeholder="Search..."
+                placeholder={t("common.searchPlaceholder", "Search...")}
                 accessibilityLabel={t("common.search", "Search")}
                 placeholderTextColor={colors.textSecondary}
                 value={currencySearch}
@@ -678,7 +857,7 @@ export function AddExpenseForm({ onSuccess, onCancel, editItem }: AddExpenseForm
                 }}
               />
             </View>
-            <FlatList
+            <FlatList keyboardShouldPersistTaps="handled"
               data={filteredCurrencies}
               keyExtractor={(item: { code: string; name: string; symbol: string }) => item.code}
               renderItem={({ item }: { item: { code: string; name: string; symbol: string } }) => (
