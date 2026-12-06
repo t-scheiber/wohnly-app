@@ -83,7 +83,7 @@
     "expo-mcp": "~0.2.1",
     "shell-quote": "^1.10.0",
     "typescript": "~6.0.3",
-    "ws": "^8.21.0"
+    "ws": "^8.23.0"
   },
   "private": true,
   "expo": {
