@@ -34,7 +34,7 @@
     "test": "tsx --test apps/api/scripts/*.test.ts apps/mobile/lib/**/*.test.ts"
   },
   "optionalDependencies": {
-    "sharp": "^0.35.0"
+    "sharp": "^0.35.5"
   },
   "overrides": {
     "react": "19.2.8",
