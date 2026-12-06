@@ -1,0 +1,8 @@
+{
+  "ios": {
+    "NSCalendarsUsageDescription": "Wohnly 会在家庭日历旁显示你所选日历中的日程。它只读取这些日程，从不修改。",
+    "NSCalendarsFullAccessUsageDescription": "Wohnly 会在家庭日历旁显示你所选日历中的日程。它只读取这些日程，从不修改。",
+    "NSCameraUsageDescription": "Wohnly 使用相机扫描收据并为支出添加照片，方便你记录家庭开支。",
+    "NSPhotoLibraryUsageDescription": "Wohnly 访问你的照片图库，以便你将已有的收据照片或图片添加到支出中。"
+  }
+}

@@ -10,10 +10,7 @@
     "loading": "Laddar...",
     "error": "Något gick fel",
     "retry": "Försök igen",
-    "confirm": "Bekräfta",
     "search": "Sök",
-    "noResults": "Inga resultat hittades",
-    "pullToRefresh": "Dra ner för att uppdatera",
     "seeAll": "Visa alla",
     "gotIt": "Uppfattat",
     "downloadOnThe": "Hämta i",
@@ -41,18 +38,10 @@
     "unknown": "Okänd"
   },
   "auth": {
-    "signIn": "Logga in",
-    "signUp": "Registrera dig",
-    "signOut": "Logga ut",
     "email": "E-post",
-    "password": "Lösenord",
     "name": "Fullständigt namn",
     "continueWithGoogle": "Fortsätt med Google",
     "continueWithApple": "Fortsätt med Apple",
-    "noAccount": "Har du inget konto?",
-    "hasAccount": "Har du redan ett konto?",
-    "createAccount": "Skapa konto",
-    "forgotPassword": "Glömt lösenordet?",
     "helpFaq": "Hjälp & FAQ",
     "signInFailed": "Inloggningen misslyckades",
     "signInFailedRetry": "Inloggningen misslyckades. Försök igen.",
@@ -61,12 +50,7 @@
   },
   "dashboard": {
     "welcome": "Välkommen",
-    "title": "Översikt",
-    "quickActions": "Snabbåtgärder",
-    "balances": "Saldon",
     "noHousehold": "Inget hushåll ännu",
-    "noHouseholdDescription": "Skapa ett nytt hushåll eller gå med i ett befintligt med en inbjudningskod.",
-    "recentActivity": "Senaste aktivitet",
     "gettingStartedCardDesc": "Några snabba steg för att ställa in ditt hushåll.",
     "inviteLinkCopied": "Inbjudningslänken kopierades till urklipp!",
     "loadError": "Vi kunde inte ladda ditt hushåll. Kontrollera anslutningen och försök igen."
@@ -88,7 +72,6 @@
     "members": "Medlemmar",
     "inviteMembers": "Bjud in medlemmar",
     "leaveHousehold": "Lämna hushåll",
-    "deleteHousehold": "Radera hushåll",
     "linkDevice": "Länka den här enheten",
     "detectedHousehold": "Vi hittade ditt hushåll: {{name}}",
     "linkDeviceDescription": "Du är redan medlem! Tryck nedan för att registrera den här enheten och komma åt dina delade data.",
@@ -160,15 +143,9 @@
     "biweekly": "Varannan vecka",
     "monthly": "Månadsvis",
     "fairShare": "Rättvis fördelning",
-    "thisWeek": "Denna vecka",
-    "thisMonth": "Denna månad",
-    "allTime": "Hela perioden",
-    "tasks": "uppgifter",
     "noAnalytics": "Inga avklarade sysslor ännu. Börja slutföra sysslor för att se analyser.",
     "effortLevel": "Ansträngningsnivå",
     "breakMode": "Pausläge",
-    "breakModeActive": "Sysslorna är pausade",
-    "breakModeUntil": "till {{date}}",
     "deleteChore": "Radera syssla",
     "deleteConfirm": "Är du säker?",
     "dueToday": "I dag",
@@ -220,11 +197,8 @@
   "events": {
     "title": "Kalender",
     "addEvent": "Lägg till händelse",
-    "empty": "Inga händelser ännu",
     "allDay": "Heldagshändelse",
     "startDate": "Startdatum",
-    "endDate": "Slutdatum",
-    "location": "Plats",
     "attendees": "Deltagare",
     "visibility": "Vem kan se det här?",
     "personal": "Bara jag",
@@ -276,7 +250,6 @@
     "splitType": "Delningstyp",
     "equal": "Lika",
     "percentage": "Procent",
-    "fixed": "Fast",
     "date": "Datum",
     "selectDate": "Välj datum",
     "editExpense": "Redigera utgift",
@@ -304,12 +277,9 @@
     },
     "allCategories": "Alla",
     "settleUp": "Gör upp",
-    "settleUpDescription": "Minimala betalningar för att reglera alla skulder",
-    "noDebts": "Allt uppgjort!",
     "markAsPaid": "Markera som betald",
     "export": "Exportera",
     "exportExpenses": "Exportera utgifter",
-    "exportFormat": "Format",
     "exportDateRange": "Datumintervall",
     "exportFrom": "Från",
     "exportTo": "Till",
@@ -402,7 +372,6 @@
     "monthlyCost": "Månadskostnad",
     "frequency": "Frekvens",
     "inactive": "Inaktiv",
-    "billingDate": "Faktureringsdatum",
     "billingDateOptional": "Faktureringsdatum (valfritt)",
     "addFailed": "Det gick inte att lägga till prenumerationen",
     "biweekly": "Varannan vecka",
@@ -423,9 +392,6 @@
   },
   "more": {
     "title": "Mer",
-    "schedule": "Schema",
-    "calendar": "Kalender",
-    "calendarSubtitle": "Hushållets händelser och scheman",
     "settings": "Inställningar",
     "settingsSubtitle": "Hushåll, konto och preferenser",
     "contactSupport": "Kontakta support",
@@ -531,9 +497,6 @@
     "householdCurrencyFailed": "Hushållets valuta ändrades inte"
   },
   "balances": {
-    "owedToYou": "Skyldig dig",
-    "youOwe": "Du är skyldig",
-    "settled": "Reglerat",
     "totalBalance": "Totalt saldo"
   },
   "widgets": {
@@ -552,9 +515,7 @@
     "swipeDelete": "Svep åt vänster på ett objekt för att radera det",
     "tapEdit": "Tryck på valfritt objekt för att redigera dess detaljer",
     "clickEdit": "Klicka på ett objekt för att redigera dess detaljer",
-    "selectMode": "Välj flera objekt för massåtgärder",
-    "clearCompleted": "Rensa alla färdiga objekt på en gång",
-    "inviteShare": "Dela din inbjudningskod för att lägga till hushållsmedlemmar"
+    "selectMode": "Välj flera objekt för massåtgärder"
   },
   "onboarding": {
     "step5Title": "Överallt där du är",
@@ -654,7 +615,6 @@
   "tabs": {
     "home": "Hem",
     "lists": "Listor",
-    "chores": "Sysslor",
     "calendar": "Kalender",
     "finances": "Ekonomi",
     "more": "Mer",
@@ -705,25 +665,8 @@
     "points": "poäng",
     "you": "du"
   },
-  "roles": {
-    "admin": "Administratör",
-    "member": "Medlem",
-    "limited": "Begränsad",
-    "changeRole": "Ändra roll",
-    "onlyAdmins": "Endast administratörer kan ändra roller",
-    "lastAdmin": "Kan inte ta bort den sista administratören"
-  },
   "export": {
-    "fullExport": "Exportera all data",
-    "fullExportDesc": "Ladda ner alla hushållsdata som JSON",
-    "exporting": "Exporterar..."
-  },
-  "calendarSync": {
-    "connectGoogle": "Anslut Google Kalender",
-    "syncNow": "Synkronisera nu",
-    "lastSynced": "Senast synkroniserad",
-    "syncing": "Synkroniserar...",
-    "syncSuccess": "Kalender synkroniserad"
+    "fullExport": "Exportera all data"
   },
   "leaveHouseholdPage": {
     "title": "Lämna hushåll",
@@ -792,7 +735,6 @@
       "unknownDevice": "En ny enhet"
     },
     "screen": {
-      "title": "Åtkomst",
       "keyRotated": "Krypteringsnyckelns version: {{epoch}}",
       "pending": "Väntande ({{count}})",
       "people": "Personer",

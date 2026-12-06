@@ -71,6 +71,8 @@ export function useMemberBalances() {
       api<{
         householdId: string;
         householdName: string;
+        /** Missing from API versions before 1.5.0's follow-up release. */
+        baseCurrency?: string;
         members: MemberBalance[];
       }>("/api/members/balances"),
   });

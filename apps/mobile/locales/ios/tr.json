@@ -1,0 +1,8 @@
+{
+  "ios": {
+    "NSCalendarsUsageDescription": "Wohnly, seçtiğin takvimlerdeki etkinlikleri hane takviminin yanında gösterir. Bunları yalnızca okur, asla değiştirmez.",
+    "NSCalendarsFullAccessUsageDescription": "Wohnly, seçtiğin takvimlerdeki etkinlikleri hane takviminin yanında gösterir. Bunları yalnızca okur, asla değiştirmez.",
+    "NSCameraUsageDescription": "Wohnly, fiş taramak ve harcamalara fotoğraf eklemek için kamerayı kullanır; böylece hanenin harcamalarını takip edebilirsin.",
+    "NSPhotoLibraryUsageDescription": "Wohnly, mevcut fiş fotoğraflarını veya görselleri harcamalara ekleyebilmen için fotoğraf arşivine erişir."
+  }
+}

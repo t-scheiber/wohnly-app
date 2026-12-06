@@ -1,0 +1,8 @@
+{
+  "ios": {
+    "NSCalendarsUsageDescription": "Wohnly muestra los eventos de los calendarios que elijas junto al calendario de tu hogar. Solo los lee y nunca los modifica.",
+    "NSCalendarsFullAccessUsageDescription": "Wohnly muestra los eventos de los calendarios que elijas junto al calendario de tu hogar. Solo los lee y nunca los modifica.",
+    "NSCameraUsageDescription": "Wohnly usa la cámara para escanear recibos y adjuntar fotos a los gastos, para que tengas un registro visual de los gastos de tu hogar.",
+    "NSPhotoLibraryUsageDescription": "Wohnly accede a tu fototeca para que puedas adjuntar a los gastos fotos de recibos o imágenes que ya tengas."
+  }
+}

@@ -10,10 +10,7 @@
     "loading": "Naglo-load...",
     "error": "May nangyaring mali",
     "retry": "Subukan ulit",
-    "confirm": "Kumpirmahin",
     "search": "Maghanap",
-    "noResults": "Walang resulta",
-    "pullToRefresh": "Hilahin para i-refresh",
     "seeAll": "Tingnan lahat",
     "gotIt": "Sige",
     "downloadOnThe": "I-download sa",
@@ -41,18 +38,10 @@
     "unknown": "Hindi alam"
   },
   "auth": {
-    "signIn": "Mag-sign in",
-    "signUp": "Mag-sign up",
-    "signOut": "Mag-sign out",
     "email": "Email",
-    "password": "Password",
     "name": "Buong Pangalan",
     "continueWithGoogle": "Magpatuloy gamit ang Google",
     "continueWithApple": "Magpatuloy gamit ang Apple",
-    "noAccount": "Wala ka pang account?",
-    "hasAccount": "May account ka na?",
-    "createAccount": "Gumawa ng Account",
-    "forgotPassword": "Nakalimutan ang password?",
     "helpFaq": "Tulong at FAQ",
     "signInFailed": "Hindi nakapag-sign in",
     "signInFailedRetry": "Hindi nakapag-sign in. Pakisubukan ulit.",
@@ -61,12 +50,7 @@
   },
   "dashboard": {
     "welcome": "Welcome",
-    "title": "Dashboard",
-    "quickActions": "Mabilisang Aksyon",
-    "balances": "Balanse",
     "noHousehold": "Wala Pang Bahay",
-    "noHouseholdDescription": "Gumawa ng bagong bahay o sumali sa isa gamit ang invite code.",
-    "recentActivity": "Kamakailang Aktibidad",
     "gettingStartedCardDesc": "Ilang madaling hakbang para i-set up ang bahay mo.",
     "inviteLinkCopied": "Nakopya na ang invite link!",
     "loadError": "Hindi ma-load ang bahay mo. Tingnan ang koneksyon mo at subukan ulit."
@@ -88,7 +72,6 @@
     "members": "Mga Miyembro",
     "inviteMembers": "Mag-invite ng Miyembro",
     "leaveHousehold": "Umalis sa Bahay",
-    "deleteHousehold": "Burahin ang Bahay",
     "linkDevice": "I-link ang Device na Ito",
     "detectedHousehold": "Nahanap namin ang bahay mo: {{name}}",
     "linkDeviceDescription": "Miyembro ka na! I-tap sa ibaba para i-register ang device na ito at ma-access ang shared data mo.",
@@ -160,15 +143,9 @@
     "biweekly": "Tuwing Dalawang Linggo",
     "monthly": "Buwanan",
     "fairShare": "Patas na bahagi",
-    "thisWeek": "Ngayong linggo",
-    "thisMonth": "Ngayong buwan",
-    "allTime": "Lahat ng panahon",
-    "tasks": "mga gawain",
     "noAnalytics": "Wala pang natapos na gawaing bahay. Tapusin ang mga gawaing bahay para makita ang analytics.",
     "effortLevel": "Antas ng pagsisikap",
     "breakMode": "Break mode",
-    "breakModeActive": "Naka-pause ang mga gawaing bahay",
-    "breakModeUntil": "hanggang {{date}}",
     "deleteChore": "Burahin ang Gawaing Bahay",
     "deleteConfirm": "Sigurado ka ba?",
     "dueToday": "Para Ngayon",
@@ -220,11 +197,8 @@
   "events": {
     "title": "Kalendaryo",
     "addEvent": "Magdagdag ng Event",
-    "empty": "Wala pang mga event",
     "allDay": "Buong Araw na Event",
     "startDate": "Petsa ng Simula",
-    "endDate": "Petsa ng Pagtatapos",
-    "location": "Lokasyon",
     "attendees": "Mga Dadalo",
     "visibility": "Sino ang makakakita nito?",
     "personal": "Ako Lang",
@@ -276,7 +250,6 @@
     "splitType": "Uri ng Hatian",
     "equal": "Pantay-pantay",
     "percentage": "Porsyento",
-    "fixed": "Fixed",
     "date": "Petsa",
     "selectDate": "Pumili ng Petsa",
     "editExpense": "I-edit ang gastos",
@@ -304,12 +277,9 @@
     },
     "allCategories": "Lahat",
     "settleUp": "Magbayaran",
-    "settleUpDescription": "Pinakakaunting bayad para mabayaran lahat ng utang",
-    "noDebts": "Lahat ayos na!",
     "markAsPaid": "Bayad na",
     "export": "I-export",
     "exportExpenses": "I-export ang mga gastos",
-    "exportFormat": "Format",
     "exportDateRange": "Saklaw ng petsa",
     "exportFrom": "Mula",
     "exportTo": "Hanggang",
@@ -402,7 +372,6 @@
     "monthlyCost": "Buwanang Gastos",
     "frequency": "Gaano Kadalas",
     "inactive": "Hindi Aktibo",
-    "billingDate": "Petsa ng Singil",
     "billingDateOptional": "Petsa ng Singil (opsyonal)",
     "addFailed": "Hindi naidagdag ang subscription",
     "biweekly": "Kada dalawang linggo",
@@ -423,9 +392,6 @@
   },
   "more": {
     "title": "Iba Pa",
-    "schedule": "Iskedyul",
-    "calendar": "Kalendaryo",
-    "calendarSubtitle": "Mga event at iskedyul ng bahay",
     "settings": "Settings",
     "settingsSubtitle": "Bahay, account at mga kagustuhan",
     "contactSupport": "Kontakin ang support",
@@ -531,9 +497,6 @@
     "householdCurrencyFailed": "Hindi napalitan ang currency ng bahay"
   },
   "balances": {
-    "owedToYou": "Utang sa'yo",
-    "youOwe": "Utang mo",
-    "settled": "Settled na",
     "totalBalance": "Kabuuang Balanse"
   },
   "widgets": {
@@ -552,9 +515,7 @@
     "swipeDelete": "Mag-swipe pakaliwa sa anumang item para burahin ito",
     "tapEdit": "I-tap ang anumang item para i-edit ang mga detalye nito",
     "clickEdit": "I-click ang anumang item para i-edit ang mga detalye nito",
-    "selectMode": "Pumili ng maraming item para sa sabay-sabay na aksyon",
-    "clearCompleted": "I-clear ang lahat ng nakumpletong item nang sabay-sabay",
-    "inviteShare": "I-share ang invite code mo para magdagdag ng mga miyembro ng bahay"
+    "selectMode": "Pumili ng maraming item para sa sabay-sabay na aksyon"
   },
   "onboarding": {
     "step5Title": "Kahit Saan Ka Man",
@@ -654,7 +615,6 @@
   "tabs": {
     "home": "Home",
     "lists": "Listahan",
-    "chores": "Gawaing Bahay",
     "calendar": "Kalendaryo",
     "finances": "Pananalapi",
     "more": "Iba Pa",
@@ -705,25 +665,8 @@
     "points": "pts",
     "you": "ikaw"
   },
-  "roles": {
-    "admin": "Admin",
-    "member": "Miyembro",
-    "limited": "Limitado",
-    "changeRole": "Palitan ang role",
-    "onlyAdmins": "Mga admin lang ang puwedeng magpalit ng role",
-    "lastAdmin": "Hindi puwedeng alisin ang huling admin"
-  },
   "export": {
-    "fullExport": "I-export lahat ng data",
-    "fullExportDesc": "I-download lahat ng data ng bahay bilang JSON",
-    "exporting": "Ine-export..."
-  },
-  "calendarSync": {
-    "connectGoogle": "Ikonekta ang Google Calendar",
-    "syncNow": "I-sync ngayon",
-    "lastSynced": "Huling na-sync",
-    "syncing": "Nagsi-sync...",
-    "syncSuccess": "Na-sync ang kalendaryo"
+    "fullExport": "I-export lahat ng data"
   },
   "leaveHouseholdPage": {
     "title": "Umalis sa bahay",
@@ -792,7 +735,6 @@
       "unknownDevice": "bagong device"
     },
     "screen": {
-      "title": "Access",
       "keyRotated": "Bersyon ng encryption key: {{epoch}}",
       "pending": "Nakabinbin ({{count}})",
       "people": "Mga Tao",

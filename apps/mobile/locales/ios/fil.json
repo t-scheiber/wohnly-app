@@ -1,0 +1,8 @@
+{
+  "ios": {
+    "NSCalendarsUsageDescription": "Ipinapakita ng Wohnly ang mga event mula sa mga kalendaryong pinili mo sa tabi ng kalendaryo ng inyong bahay. Binabasa lang nito ang mga ito at hindi kailanman binabago.",
+    "NSCalendarsFullAccessUsageDescription": "Ipinapakita ng Wohnly ang mga event mula sa mga kalendaryong pinili mo sa tabi ng kalendaryo ng inyong bahay. Binabasa lang nito ang mga ito at hindi kailanman binabago.",
+    "NSCameraUsageDescription": "Ginagamit ng Wohnly ang camera para mag-scan ng mga resibo at maglakip ng mga larawan sa mga gastos, para masubaybayan mo ang mga gastos ng inyong bahay.",
+    "NSPhotoLibraryUsageDescription": "Ina-access ng Wohnly ang iyong photo library para makapaglakip ka ng mga dati nang larawan ng resibo o iba pang larawan sa mga gastos."
+  }
+}

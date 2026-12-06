@@ -1,0 +1,8 @@
+{
+  "ios": {
+    "NSCalendarsUsageDescription": "Wohnly toont afspraken uit de agenda's die je kiest naast je huishoudagenda. Wohnly leest ze alleen en wijzigt ze nooit.",
+    "NSCalendarsFullAccessUsageDescription": "Wohnly toont afspraken uit de agenda's die je kiest naast je huishoudagenda. Wohnly leest ze alleen en wijzigt ze nooit.",
+    "NSCameraUsageDescription": "Wohnly gebruikt de camera om bonnen te scannen en foto's aan uitgaven toe te voegen, zodat je de uitgaven van je huishouden kunt bijhouden.",
+    "NSPhotoLibraryUsageDescription": "Wohnly heeft toegang tot je fotobibliotheek nodig, zodat je bestaande foto's van bonnen of afbeeldingen aan uitgaven kunt toevoegen."
+  }
+}

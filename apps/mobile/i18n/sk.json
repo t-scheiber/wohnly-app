@@ -10,10 +10,7 @@
     "loading": "Načítava sa...",
     "error": "Niečo sa pokazilo",
     "retry": "Skúsiť znova",
-    "confirm": "Potvrdiť",
     "search": "Hľadať",
-    "noResults": "Nič sme nenašli",
-    "pullToRefresh": "Potiahni pre obnovenie",
     "seeAll": "Zobraziť všetko",
     "gotIt": "Rozumiem",
     "downloadOnThe": "Stiahnuť z",
@@ -41,18 +38,10 @@
     "unknown": "Neznáme"
   },
   "auth": {
-    "signIn": "Prihlásiť sa",
-    "signUp": "Registrovať sa",
-    "signOut": "Odhlásiť sa",
     "email": "E-mail",
-    "password": "Heslo",
     "name": "Celé meno",
     "continueWithGoogle": "Pokračovať cez Google",
     "continueWithApple": "Pokračovať cez Apple",
-    "noAccount": "Ešte nemáš účet?",
-    "hasAccount": "Už máš účet?",
-    "createAccount": "Vytvoriť účet",
-    "forgotPassword": "Zabudol/a si heslo?",
     "helpFaq": "Pomoc a FAQ",
     "signInFailed": "Prihlásenie zlyhalo",
     "signInFailedRetry": "Prihlásenie zlyhalo. Skús to prosím znova.",
@@ -61,12 +50,7 @@
   },
   "dashboard": {
     "welcome": "Vitaj",
-    "title": "Prehľad",
-    "quickActions": "Rýchle akcie",
-    "balances": "Zostatky",
     "noHousehold": "Zatiaľ žiadna domácnosť",
-    "noHouseholdDescription": "Vytvor novú domácnosť alebo sa pripoj k existujúcej pomocou kódu pozvánky.",
-    "recentActivity": "Posledná aktivita",
     "gettingStartedCardDesc": "Pár rýchlych krokov na nastavenie domácnosti.",
     "inviteLinkCopied": "Odkaz na pozvánku skopírovaný do schránky!",
     "loadError": "Domácnosť sa nepodarilo načítať. Skontroluj pripojenie a skús to znova."
@@ -88,7 +72,6 @@
     "members": "Členovia",
     "inviteMembers": "Pozvať členov",
     "leaveHousehold": "Opustiť domácnosť",
-    "deleteHousehold": "Zmazať domácnosť",
     "linkDevice": "Prepojiť toto zariadenie",
     "detectedHousehold": "Našli sme tvoju domácnosť: {{name}}",
     "linkDeviceDescription": "Už si členom! Klepni nižšie, zaregistruj toto zariadenie a získaš prístup k zdieľaným údajom.",
@@ -162,15 +145,9 @@
     "biweekly": "Každé dva týždne",
     "monthly": "Mesačne",
     "fairShare": "Spravodlivý podiel",
-    "thisWeek": "Tento týždeň",
-    "thisMonth": "Tento mesiac",
-    "allTime": "Celé obdobie",
-    "tasks": "úlohy",
     "noAnalytics": "Zatiaľ nikto nesplnil žiadnu domácu prácu. Keď začneš práce plniť, uvidíš tu štatistiky.",
     "effortLevel": "Úroveň námahy",
     "breakMode": "Režim prestávky",
-    "breakModeActive": "Domáce práce sú pozastavené",
-    "breakModeUntil": "do {{date}}",
     "deleteChore": "Zmazať prácu",
     "deleteConfirm": "Naozaj chceš zmazať?",
     "dueToday": "Na dnes",
@@ -224,11 +201,8 @@
   "events": {
     "title": "Kalendár",
     "addEvent": "Pridať udalosť",
-    "empty": "Zatiaľ žiadne udalosti",
     "allDay": "Celodenná udalosť",
     "startDate": "Dátum začiatku",
-    "endDate": "Dátum konca",
-    "location": "Miesto",
     "attendees": "Účastníci",
     "visibility": "Kto to uvidí?",
     "personal": "Len ja",
@@ -280,7 +254,6 @@
     "splitType": "Typ rozdelenia",
     "equal": "Rovným dielom",
     "percentage": "Percentuálne",
-    "fixed": "Pevná suma",
     "date": "Dátum",
     "selectDate": "Vybrať dátum",
     "editExpense": "Upraviť výdavok",
@@ -308,12 +281,9 @@
     },
     "allCategories": "Všetko",
     "settleUp": "Vyrovnať",
-    "settleUpDescription": "Minimálne platby na vyrovnanie všetkých dlhov",
-    "noDebts": "Všetko vyrovnané!",
     "markAsPaid": "Označiť ako zaplatené",
     "export": "Exportovať",
     "exportExpenses": "Exportovať výdavky",
-    "exportFormat": "Formát",
     "exportDateRange": "Obdobie",
     "exportFrom": "Od",
     "exportTo": "Do",
@@ -408,7 +378,6 @@
     "monthlyCost": "Mesačné náklady",
     "frequency": "Frekvencia",
     "inactive": "Neaktívne",
-    "billingDate": "Dátum platby",
     "billingDateOptional": "Dátum platby (voliteľné)",
     "addFailed": "Predplatné sa nepodarilo pridať",
     "biweekly": "Každé dva týždne",
@@ -429,9 +398,6 @@
   },
   "more": {
     "title": "Viac",
-    "schedule": "Rozvrh",
-    "calendar": "Kalendár",
-    "calendarSubtitle": "Udalosti a rozvrhy domácnosti",
     "settings": "Nastavenia",
     "settingsSubtitle": "Domácnosť, účet a predvoľby",
     "contactSupport": "Kontaktovať podporu",
@@ -537,9 +503,6 @@
     "householdCurrencyFailed": "Mena domácnosti sa nezmenila"
   },
   "balances": {
-    "owedToYou": "Dlhujú ti",
-    "youOwe": "Dlhuješ",
-    "settled": "Vyrovnané",
     "totalBalance": "Celkový zostatok"
   },
   "widgets": {
@@ -558,9 +521,7 @@
     "swipeDelete": "Položku zmažeš potiahnutím prstom doľava",
     "tapEdit": "Klepnutím na položku upravíš jej podrobnosti",
     "clickEdit": "Kliknutím na položku upravíš jej podrobnosti",
-    "selectMode": "Vyber viac položiek na hromadné akcie",
-    "clearCompleted": "Vymaž všetky dokončené položky naraz",
-    "inviteShare": "Zdieľaj kód pozvánky a pridaj členov domácnosti"
+    "selectMode": "Vyber viac položiek na hromadné akcie"
   },
   "onboarding": {
     "step5Title": "Všade s tebou",
@@ -660,7 +621,6 @@
   "tabs": {
     "home": "Domov",
     "lists": "Zoznamy",
-    "chores": "Práce",
     "calendar": "Kalendár",
     "finances": "Financie",
     "more": "Viac",
@@ -713,25 +673,8 @@
     "points": "b.",
     "you": "ty"
   },
-  "roles": {
-    "admin": "Správca",
-    "member": "Člen",
-    "limited": "Obmedzený",
-    "changeRole": "Zmeniť rolu",
-    "onlyAdmins": "Iba správcovia môžu meniť roly",
-    "lastAdmin": "Nie je možné odstrániť posledného správcu"
-  },
   "export": {
-    "fullExport": "Exportovať všetky údaje",
-    "fullExportDesc": "Stiahni všetky údaje domácnosti ako JSON",
-    "exporting": "Exportovanie..."
-  },
-  "calendarSync": {
-    "connectGoogle": "Pripojiť Kalendár Google",
-    "syncNow": "Synchronizovať teraz",
-    "lastSynced": "Naposledy synchronizované",
-    "syncing": "Synchronizácia...",
-    "syncSuccess": "Kalendár úspešne synchronizovaný"
+    "fullExport": "Exportovať všetky údaje"
   },
   "leaveHouseholdPage": {
     "title": "Opustiť domácnosť",
@@ -800,7 +743,6 @@
       "unknownDevice": "Nové zariadenie"
     },
     "screen": {
-      "title": "Prístup",
       "keyRotated": "Verzia šifrovacieho kľúča: {{epoch}}",
       "pending": "Čakajúce ({{count}})",
       "people": "Ľudia",

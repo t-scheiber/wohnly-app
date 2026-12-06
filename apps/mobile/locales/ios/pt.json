@@ -1,0 +1,8 @@
+{
+  "ios": {
+    "NSCalendarsUsageDescription": "O Wohnly mostra os eventos dos calendários que escolher ao lado do calendário da sua casa. Apenas os lê e nunca os altera.",
+    "NSCalendarsFullAccessUsageDescription": "O Wohnly mostra os eventos dos calendários que escolher ao lado do calendário da sua casa. Apenas os lê e nunca os altera.",
+    "NSCameraUsageDescription": "O Wohnly usa a câmara para digitalizar recibos e anexar fotografias às despesas, para manter um registo visual das despesas da sua casa.",
+    "NSPhotoLibraryUsageDescription": "O Wohnly acede à sua fototeca para poder anexar às despesas fotografias de recibos ou imagens que já tenha."
+  }
+}

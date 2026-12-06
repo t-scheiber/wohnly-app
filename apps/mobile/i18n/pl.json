@@ -10,10 +10,7 @@
     "loading": "Ładowanie...",
     "error": "Coś poszło nie tak",
     "retry": "Spróbuj ponownie",
-    "confirm": "Potwierdź",
     "search": "Szukaj",
-    "noResults": "Nie znaleziono wyników",
-    "pullToRefresh": "Pociągnij, aby odświeżyć",
     "seeAll": "Zobacz wszystko",
     "gotIt": "Rozumiem",
     "downloadOnThe": "Pobierz z",
@@ -41,18 +38,10 @@
     "unknown": "Nieznane"
   },
   "auth": {
-    "signIn": "Zaloguj się",
-    "signUp": "Zarejestruj się",
-    "signOut": "Wyloguj się",
     "email": "E-mail",
-    "password": "Hasło",
     "name": "Imię i nazwisko",
     "continueWithGoogle": "Kontynuuj z Google",
     "continueWithApple": "Kontynuuj z Apple",
-    "noAccount": "Nie masz konta?",
-    "hasAccount": "Masz już konto?",
-    "createAccount": "Utwórz konto",
-    "forgotPassword": "Nie pamiętasz hasła?",
     "helpFaq": "Pomoc i FAQ",
     "signInFailed": "Logowanie nie powiodło się",
     "signInFailedRetry": "Logowanie nie powiodło się. Spróbuj ponownie.",
@@ -61,12 +50,7 @@
   },
   "dashboard": {
     "welcome": "Witaj",
-    "title": "Panel",
-    "quickActions": "Szybkie akcje",
-    "balances": "Salda",
     "noHousehold": "Brak gospodarstwa domowego",
-    "noHouseholdDescription": "Utwórz nowe gospodarstwo domowe lub dołącz do istniejącego za pomocą kodu zaproszenia.",
-    "recentActivity": "Ostatnia aktywność",
     "gettingStartedCardDesc": "Kilka szybkich kroków, by skonfigurować gospodarstwo.",
     "inviteLinkCopied": "Link z zaproszeniem skopiowany do schowka!",
     "loadError": "Nie udało się wczytać twojego gospodarstwa. Sprawdź połączenie i spróbuj ponownie."
@@ -88,7 +72,6 @@
     "members": "Członkowie",
     "inviteMembers": "Zaproś członków",
     "leaveHousehold": "Opuść gospodarstwo",
-    "deleteHousehold": "Usuń gospodarstwo",
     "linkDevice": "Połącz to urządzenie",
     "detectedHousehold": "Znaleźliśmy twoje gospodarstwo: {{name}}",
     "linkDeviceDescription": "Jesteś już członkiem! Stuknij poniżej, aby zarejestrować to urządzenie i uzyskać dostęp do udostępnionych danych.",
@@ -162,15 +145,9 @@
     "biweekly": "Co dwa tygodnie",
     "monthly": "Co miesiąc",
     "fairShare": "Sprawiedliwy podział",
-    "thisWeek": "Ten tydzień",
-    "thisMonth": "Ten miesiąc",
-    "allTime": "Cały okres",
-    "tasks": "zadania",
     "noAnalytics": "Brak ukończonych obowiązków. Zacznij wykonywać obowiązki, aby zobaczyć analizy.",
     "effortLevel": "Poziom wysiłku",
     "breakMode": "Tryb przerwy",
-    "breakModeActive": "Obowiązki są wstrzymane",
-    "breakModeUntil": "do {{date}}",
     "deleteChore": "Usuń obowiązek",
     "deleteConfirm": "Na pewno?",
     "dueToday": "Na dziś",
@@ -224,11 +201,8 @@
   "events": {
     "title": "Kalendarz",
     "addEvent": "Dodaj wydarzenie",
-    "empty": "Brak wydarzeń",
     "allDay": "Cały dzień",
     "startDate": "Data rozpoczęcia",
-    "endDate": "Data zakończenia",
-    "location": "Miejsce",
     "attendees": "Uczestnicy",
     "visibility": "Kto może to zobaczyć?",
     "personal": "Tylko ja",
@@ -280,7 +254,6 @@
     "splitType": "Typ podziału",
     "equal": "Po równo",
     "percentage": "Procentowy",
-    "fixed": "Stały",
     "date": "Data",
     "selectDate": "Wybierz datę",
     "editExpense": "Edytuj wydatek",
@@ -308,12 +281,9 @@
     },
     "allCategories": "Wszystkie",
     "settleUp": "Rozlicz",
-    "settleUpDescription": "Minimalne płatności do rozliczenia wszystkich długów",
-    "noDebts": "Wszystko rozliczone!",
     "markAsPaid": "Oznacz jako zapłacone",
     "export": "Eksportuj",
     "exportExpenses": "Eksportuj wydatki",
-    "exportFormat": "Format",
     "exportDateRange": "Zakres dat",
     "exportFrom": "Od",
     "exportTo": "Do",
@@ -408,7 +378,6 @@
     "monthlyCost": "Koszt miesięczny",
     "frequency": "Częstotliwość",
     "inactive": "Nieaktywna",
-    "billingDate": "Data rozliczenia",
     "billingDateOptional": "Data rozliczenia (opcjonalnie)",
     "addFailed": "Nie udało się dodać subskrypcji",
     "biweekly": "Co dwa tygodnie",
@@ -429,9 +398,6 @@
   },
   "more": {
     "title": "Więcej",
-    "schedule": "Harmonogram",
-    "calendar": "Kalendarz",
-    "calendarSubtitle": "Wydarzenia i harmonogramy gospodarstwa",
     "settings": "Ustawienia",
     "settingsSubtitle": "Gospodarstwo, konto i preferencje",
     "contactSupport": "Skontaktuj się z pomocą",
@@ -537,9 +503,6 @@
     "householdCurrencyFailed": "Waluta gospodarstwa nie została zmieniona"
   },
   "balances": {
-    "owedToYou": "Do odebrania",
-    "youOwe": "Do zapłaty",
-    "settled": "Rozliczone",
     "totalBalance": "Saldo łączne"
   },
   "widgets": {
@@ -558,9 +521,7 @@
     "swipeDelete": "Przesuń w lewo dowolny element, aby go usunąć",
     "tapEdit": "Stuknij dowolny element, aby edytować jego szczegóły",
     "clickEdit": "Kliknij dowolny element, aby edytować jego szczegóły",
-    "selectMode": "Wybierz wiele elementów do działań zbiorczych",
-    "clearCompleted": "Usuń wszystkie ukończone elementy na raz",
-    "inviteShare": "Udostępnij kod zaproszenia, aby dodać członków gospodarstwa"
+    "selectMode": "Wybierz wiele elementów do działań zbiorczych"
   },
   "onboarding": {
     "step5Title": "Wszędzie z tobą",
@@ -660,7 +621,6 @@
   "tabs": {
     "home": "Główna",
     "lists": "Listy",
-    "chores": "Obowiązki",
     "calendar": "Kalendarz",
     "finances": "Finanse",
     "more": "Więcej",
@@ -713,25 +673,8 @@
     "points": "pkt",
     "you": "ty"
   },
-  "roles": {
-    "admin": "Administrator",
-    "member": "Członek",
-    "limited": "Ograniczony",
-    "changeRole": "Zmień rolę",
-    "onlyAdmins": "Tylko administratorzy mogą zmieniać role",
-    "lastAdmin": "Nie można usunąć ostatniego administratora"
-  },
   "export": {
-    "fullExport": "Eksportuj wszystkie dane",
-    "fullExportDesc": "Pobierz wszystkie dane gospodarstwa jako JSON",
-    "exporting": "Eksportowanie..."
-  },
-  "calendarSync": {
-    "connectGoogle": "Połącz z Kalendarzem Google",
-    "syncNow": "Synchronizuj teraz",
-    "lastSynced": "Ostatnia synchronizacja",
-    "syncing": "Synchronizowanie...",
-    "syncSuccess": "Kalendarz zsynchronizowany pomyślnie"
+    "fullExport": "Eksportuj wszystkie dane"
   },
   "leaveHouseholdPage": {
     "title": "Opuść gospodarstwo",
@@ -800,7 +743,6 @@
       "unknownDevice": "Nowe urządzenie"
     },
     "screen": {
-      "title": "Dostęp",
       "keyRotated": "Wersja klucza szyfrowania: {{epoch}}",
       "pending": "Oczekujące ({{count}})",
       "people": "Osoby",

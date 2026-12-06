@@ -10,10 +10,7 @@
     "loading": "Ladataan...",
     "error": "Jokin meni pieleen",
     "retry": "Yritä uudelleen",
-    "confirm": "Vahvista",
     "search": "Hae",
-    "noResults": "Tuloksia ei löytynyt",
-    "pullToRefresh": "Vedä päivittääksesi",
     "seeAll": "Näytä kaikki",
     "gotIt": "Selvä",
     "downloadOnThe": "Lataa",
@@ -41,18 +38,10 @@
     "unknown": "Tuntematon"
   },
   "auth": {
-    "signIn": "Kirjaudu sisään",
-    "signUp": "Rekisteröidy",
-    "signOut": "Kirjaudu ulos",
     "email": "Sähköposti",
-    "password": "Salasana",
     "name": "Koko nimi",
     "continueWithGoogle": "Jatka Googlella",
     "continueWithApple": "Jatka Applella",
-    "noAccount": "Eikö sinulla ole tiliä?",
-    "hasAccount": "Onko sinulla jo tili?",
-    "createAccount": "Luo tili",
-    "forgotPassword": "Unohditko salasanan?",
     "helpFaq": "Ohje ja UKK",
     "signInFailed": "Kirjautuminen epäonnistui",
     "signInFailedRetry": "Kirjautuminen epäonnistui. Yritä uudelleen.",
@@ -61,12 +50,7 @@
   },
   "dashboard": {
     "welcome": "Tervetuloa",
-    "title": "Etusivu",
-    "quickActions": "Pikatoiminnot",
-    "balances": "Saldot",
     "noHousehold": "Ei taloutta vielä",
-    "noHouseholdDescription": "Luo uusi talous tai liity olemassa olevaan kutsukoodilla.",
-    "recentActivity": "Viimeaikainen toiminta",
     "gettingStartedCardDesc": "Muutama nopea vaihe talouden perustamiseen.",
     "inviteLinkCopied": "Kutsulinkki kopioitu leikepöydälle!",
     "loadError": "Taloutesi lataaminen ei onnistunut. Tarkista yhteytesi ja yritä uudelleen."
@@ -88,7 +72,6 @@
     "members": "Jäsenet",
     "inviteMembers": "Kutsu jäseniä",
     "leaveHousehold": "Poistu taloudesta",
-    "deleteHousehold": "Poista talous",
     "linkDevice": "Linkitä tämä laite",
     "detectedHousehold": "Löysimme taloutesi: {{name}}",
     "linkDeviceDescription": "Olet jo jäsen! Napauta alla rekisteröidäksesi tämän laitteen ja käyttääksesi jaettuja tietojasi.",
@@ -160,15 +143,9 @@
     "biweekly": "Joka toinen viikko",
     "monthly": "Kuukausittain",
     "fairShare": "Reilu osuus",
-    "thisWeek": "Tämä viikko",
-    "thisMonth": "Tämä kuukausi",
-    "allTime": "Koko aika",
-    "tasks": "tehtävät",
     "noAnalytics": "Ei vielä tehtyjä kotitöitä. Merkitse kotitöitä tehdyiksi, niin näet tilastot.",
     "effortLevel": "Vaativuustaso",
     "breakMode": "Taukotila",
-    "breakModeActive": "Kotityöt ovat tauolla",
-    "breakModeUntil": "{{date}} asti",
     "deleteChore": "Poista kotityö",
     "deleteConfirm": "Oletko varma?",
     "dueToday": "Tänään",
@@ -220,11 +197,8 @@
   "events": {
     "title": "Kalenteri",
     "addEvent": "Lisää tapahtuma",
-    "empty": "Ei tapahtumia vielä",
     "allDay": "Koko päivän tapahtuma",
     "startDate": "Alkamispäivä",
-    "endDate": "Päättymispäivä",
-    "location": "Sijainti",
     "attendees": "Osallistujat",
     "visibility": "Kuka näkee tämän?",
     "personal": "Vain minä",
@@ -276,7 +250,6 @@
     "splitType": "Jakotyyppi",
     "equal": "Tasan",
     "percentage": "Prosentti",
-    "fixed": "Kiinteä",
     "date": "Päivämäärä",
     "selectDate": "Valitse päivämäärä",
     "editExpense": "Muokkaa kulua",
@@ -304,12 +277,9 @@
     },
     "allCategories": "Kaikki",
     "settleUp": "Tasaa velat",
-    "settleUpDescription": "Mahdollisimman vähän maksuja kaikkien velkojen tasaamiseen",
-    "noDebts": "Kaikki tasattu!",
     "markAsPaid": "Merkitse maksetuksi",
     "export": "Vie",
     "exportExpenses": "Vie kulut",
-    "exportFormat": "Muoto",
     "exportDateRange": "Ajanjakso",
     "exportFrom": "Alkaen",
     "exportTo": "Asti",
@@ -402,7 +372,6 @@
     "monthlyCost": "Kuukausikustannus",
     "frequency": "Toistuvuus",
     "inactive": "Ei aktiivinen",
-    "billingDate": "Laskutuspäivä",
     "billingDateOptional": "Laskutuspäivä (valinnainen)",
     "addFailed": "Tilauksen lisääminen epäonnistui",
     "biweekly": "Kahden viikon välein",
@@ -423,9 +392,6 @@
   },
   "more": {
     "title": "Muut",
-    "schedule": "Aikataulu",
-    "calendar": "Kalenteri",
-    "calendarSubtitle": "Talouden tapahtumat ja aikataulut",
     "settings": "Asetukset",
     "settingsSubtitle": "Talous, tili ja mieltymykset",
     "contactSupport": "Ota yhteyttä tukeen",
@@ -531,9 +497,6 @@
     "householdCurrencyFailed": "Talouden valuuttaa ei muutettu"
   },
   "balances": {
-    "owedToYou": "Sinulle velkaa",
-    "youOwe": "Olet velkaa",
-    "settled": "Tasattu",
     "totalBalance": "Kokonaissaldo"
   },
   "widgets": {
@@ -552,9 +515,7 @@
     "swipeDelete": "Poista kohde pyyhkäisemällä vasemmalle",
     "tapEdit": "Napauta mitä tahansa kohdetta muokataksesi sen tietoja",
     "clickEdit": "Napsauta mitä tahansa kohdetta muokataksesi sen tietoja",
-    "selectMode": "Valitse useita kohteita joukkotoimintoihin",
-    "clearCompleted": "Tyhjennä kaikki valmiit kohteet kerralla",
-    "inviteShare": "Jaa kutsukoodisi lisätäksesi talouden jäseniä"
+    "selectMode": "Valitse useita kohteita joukkotoimintoihin"
   },
   "onboarding": {
     "step5Title": "Kaikkialla, missä olet",
@@ -654,7 +615,6 @@
   "tabs": {
     "home": "Etusivu",
     "lists": "Listat",
-    "chores": "Kotityöt",
     "calendar": "Kalenteri",
     "finances": "Raha-asiat",
     "more": "Muut",
@@ -705,25 +665,8 @@
     "points": "pist.",
     "you": "sinä"
   },
-  "roles": {
-    "admin": "Ylläpitäjä",
-    "member": "Jäsen",
-    "limited": "Rajoitettu",
-    "changeRole": "Vaihda rooli",
-    "onlyAdmins": "Vain ylläpitäjät voivat muuttaa rooleja",
-    "lastAdmin": "Viimeistä ylläpitäjää ei voi poistaa"
-  },
   "export": {
-    "fullExport": "Vie kaikki tiedot",
-    "fullExportDesc": "Lataa kaikki talouden tiedot JSON-muodossa",
-    "exporting": "Viedään..."
-  },
-  "calendarSync": {
-    "connectGoogle": "Yhdistä Google-kalenteri",
-    "syncNow": "Synkronoi nyt",
-    "lastSynced": "Viimeksi synkronoitu",
-    "syncing": "Synkronoidaan...",
-    "syncSuccess": "Kalenteri synkronoitu onnistuneesti"
+    "fullExport": "Vie kaikki tiedot"
   },
   "leaveHouseholdPage": {
     "title": "Poistu taloudesta",
@@ -792,7 +735,6 @@
       "unknownDevice": "Uusi laite"
     },
     "screen": {
-      "title": "Pääsy",
       "keyRotated": "Salausavaimen versio: {{epoch}}",
       "pending": "Odottaa ({{count}})",
       "people": "Ihmiset",

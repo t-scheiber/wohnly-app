@@ -10,10 +10,7 @@
     "loading": "กำลังโหลด...",
     "error": "มีบางอย่างผิดพลาด",
     "retry": "ลองใหม่",
-    "confirm": "ยืนยัน",
     "search": "ค้นหา",
-    "noResults": "ไม่พบผลลัพธ์",
-    "pullToRefresh": "ดึงลงเพื่อรีเฟรช",
     "seeAll": "ดูทั้งหมด",
     "gotIt": "เข้าใจแล้ว",
     "downloadOnThe": "ดาวน์โหลดบน",
@@ -41,18 +38,10 @@
     "unknown": "ไม่ทราบ"
   },
   "auth": {
-    "signIn": "เข้าสู่ระบบ",
-    "signUp": "สมัครสมาชิก",
-    "signOut": "ออกจากระบบ",
     "email": "อีเมล",
-    "password": "รหัสผ่าน",
     "name": "ชื่อ-นามสกุล",
     "continueWithGoogle": "ดำเนินการต่อด้วย Google",
     "continueWithApple": "ดำเนินการต่อด้วย Apple",
-    "noAccount": "ยังไม่มีบัญชี?",
-    "hasAccount": "มีบัญชีอยู่แล้ว?",
-    "createAccount": "สร้างบัญชี",
-    "forgotPassword": "ลืมรหัสผ่าน?",
     "helpFaq": "ช่วยเหลือและคำถามที่พบบ่อย",
     "signInFailed": "เข้าสู่ระบบไม่สำเร็จ",
     "signInFailedRetry": "เข้าสู่ระบบไม่สำเร็จ กรุณาลองใหม่อีกครั้ง",
@@ -61,12 +50,7 @@
   },
   "dashboard": {
     "welcome": "ยินดีต้อนรับ",
-    "title": "แดชบอร์ด",
-    "quickActions": "ทางลัด",
-    "balances": "ยอดคงเหลือ",
     "noHousehold": "ยังไม่มีครัวเรือน",
-    "noHouseholdDescription": "สร้างครัวเรือนใหม่หรือเข้าร่วมครัวเรือนที่มีอยู่ด้วยรหัสเชิญ",
-    "recentActivity": "กิจกรรมล่าสุด",
     "gettingStartedCardDesc": "แค่ไม่กี่ขั้นตอนง่ายๆ ก็ตั้งค่าครัวเรือนเสร็จแล้ว",
     "inviteLinkCopied": "คัดลอกลิงก์เชิญไปยังคลิปบอร์ดแล้ว!",
     "loadError": "โหลดครัวเรือนของคุณไม่ได้ ตรวจสอบการเชื่อมต่อแล้วลองใหม่อีกครั้ง"
@@ -88,7 +72,6 @@
     "members": "สมาชิก",
     "inviteMembers": "เชิญสมาชิก",
     "leaveHousehold": "ออกจากครัวเรือน",
-    "deleteHousehold": "ลบครัวเรือน",
     "linkDevice": "เชื่อมโยงอุปกรณ์นี้",
     "detectedHousehold": "พบครัวเรือนของคุณแล้ว: {{name}}",
     "linkDeviceDescription": "คุณเป็นสมาชิกอยู่แล้ว! แตะด้านล่างเพื่อลงทะเบียนอุปกรณ์นี้และเข้าถึงข้อมูลที่แชร์ของคุณ",
@@ -159,15 +142,9 @@
     "biweekly": "ทุกสองสัปดาห์",
     "monthly": "ทุกเดือน",
     "fairShare": "ส่วนแบ่งที่ยุติธรรม",
-    "thisWeek": "สัปดาห์นี้",
-    "thisMonth": "เดือนนี้",
-    "allTime": "ทั้งหมด",
-    "tasks": "งาน",
     "noAnalytics": "ยังไม่มีงานบ้านที่เสร็จสิ้น เริ่มทำงานบ้านเพื่อดูการวิเคราะห์",
     "effortLevel": "ระดับความพยายาม",
     "breakMode": "โหมดพัก",
-    "breakModeActive": "งานบ้านถูกหยุดชั่วคราว",
-    "breakModeUntil": "จนถึง {{date}}",
     "deleteChore": "ลบงานบ้าน",
     "deleteConfirm": "แน่ใจหรือไม่?",
     "dueToday": "วันนี้",
@@ -218,11 +195,8 @@
   "events": {
     "title": "ปฏิทิน",
     "addEvent": "เพิ่มกิจกรรม",
-    "empty": "ยังไม่มีกิจกรรม",
     "allDay": "กิจกรรมทั้งวัน",
     "startDate": "วันที่เริ่ม",
-    "endDate": "วันที่สิ้นสุด",
-    "location": "สถานที่",
     "attendees": "ผู้เข้าร่วม",
     "visibility": "ใครเห็นได้บ้าง?",
     "personal": "เฉพาะฉัน",
@@ -274,7 +248,6 @@
     "splitType": "วิธีแบ่ง",
     "equal": "เท่ากัน",
     "percentage": "เปอร์เซ็นต์",
-    "fixed": "จำนวนคงที่",
     "date": "วันที่",
     "selectDate": "เลือกวันที่",
     "editExpense": "แก้ไขค่าใช้จ่าย",
@@ -302,12 +275,9 @@
     },
     "allCategories": "ทั้งหมด",
     "settleUp": "เคลียร์ยอด",
-    "settleUpDescription": "จ่ายให้น้อยครั้งที่สุดเพื่อเคลียร์หนี้ทั้งหมด",
-    "noDebts": "เคลียร์หมดแล้ว!",
     "markAsPaid": "ชำระแล้ว",
     "export": "ส่งออก",
     "exportExpenses": "ส่งออกค่าใช้จ่าย",
-    "exportFormat": "รูปแบบ",
     "exportDateRange": "ช่วงวันที่",
     "exportFrom": "จาก",
     "exportTo": "ถึง",
@@ -399,7 +369,6 @@
     "monthlyCost": "ค่าใช้จ่ายรายเดือน",
     "frequency": "ความถี่",
     "inactive": "ไม่ใช้งาน",
-    "billingDate": "วันเรียกเก็บเงิน",
     "billingDateOptional": "วันเรียกเก็บเงิน (ไม่บังคับ)",
     "addFailed": "เพิ่มการสมัครสมาชิกไม่สำเร็จ",
     "biweekly": "ทุก 2 สัปดาห์",
@@ -420,9 +389,6 @@
   },
   "more": {
     "title": "เพิ่มเติม",
-    "schedule": "ตารางเวลา",
-    "calendar": "ปฏิทิน",
-    "calendarSubtitle": "กิจกรรมและตารางเวลาของครัวเรือน",
     "settings": "การตั้งค่า",
     "settingsSubtitle": "ครัวเรือน บัญชี และการตั้งค่าส่วนตัว",
     "contactSupport": "ติดต่อฝ่ายสนับสนุน",
@@ -528,9 +494,6 @@
     "householdCurrencyFailed": "ยังไม่ได้เปลี่ยนสกุลเงินของครัวเรือน"
   },
   "balances": {
-    "owedToYou": "คนอื่นเป็นหนี้คุณ",
-    "youOwe": "คุณเป็นหนี้",
-    "settled": "เคลียร์แล้ว",
     "totalBalance": "ยอดคงเหลือทั้งหมด"
   },
   "widgets": {
@@ -549,9 +512,7 @@
     "swipeDelete": "ปัดไปทางซ้ายบนรายการใดก็ได้เพื่อลบออก",
     "tapEdit": "แตะรายการใดก็ได้เพื่อแก้ไขรายละเอียด",
     "clickEdit": "คลิกรายการใดๆ เพื่อแก้ไขรายละเอียด",
-    "selectMode": "เลือกหลายรายการสำหรับการดำเนินการแบบกลุ่ม",
-    "clearCompleted": "ล้างรายการที่เสร็จสมบูรณ์ทั้งหมดในครั้งเดียว",
-    "inviteShare": "แชร์รหัสเชิญของคุณเพื่อเพิ่มสมาชิกในครัวเรือน"
+    "selectMode": "เลือกหลายรายการสำหรับการดำเนินการแบบกลุ่ม"
   },
   "onboarding": {
     "step5Title": "ทุกที่ที่คุณอยู่",
@@ -651,7 +612,6 @@
   "tabs": {
     "home": "หน้าแรก",
     "lists": "รายการ",
-    "chores": "งานบ้าน",
     "calendar": "ปฏิทิน",
     "finances": "การเงิน",
     "more": "เพิ่มเติม",
@@ -701,25 +661,8 @@
     "points": "คะแนน",
     "you": "คุณ"
   },
-  "roles": {
-    "admin": "ผู้ดูแล",
-    "member": "สมาชิก",
-    "limited": "จำกัด",
-    "changeRole": "เปลี่ยนบทบาท",
-    "onlyAdmins": "เฉพาะผู้ดูแลเท่านั้นที่สามารถเปลี่ยนบทบาท",
-    "lastAdmin": "ไม่สามารถลบผู้ดูแลคนสุดท้ายได้"
-  },
   "export": {
-    "fullExport": "ส่งออกข้อมูลทั้งหมด",
-    "fullExportDesc": "ดาวน์โหลดข้อมูลครัวเรือนทั้งหมดเป็น JSON",
-    "exporting": "กำลังส่งออก..."
-  },
-  "calendarSync": {
-    "connectGoogle": "เชื่อมต่อ Google Calendar",
-    "syncNow": "ซิงก์ตอนนี้",
-    "lastSynced": "ซิงก์ล่าสุด",
-    "syncing": "กำลังซิงก์...",
-    "syncSuccess": "ซิงก์ปฏิทินสำเร็จ"
+    "fullExport": "ส่งออกข้อมูลทั้งหมด"
   },
   "leaveHouseholdPage": {
     "title": "ออกจากครัวเรือน",
@@ -788,7 +731,6 @@
       "unknownDevice": "อุปกรณ์ใหม่"
     },
     "screen": {
-      "title": "การเข้าถึง",
       "keyRotated": "เวอร์ชันของคีย์เข้ารหัส: {{epoch}}",
       "pending": "รอดำเนินการ ({{count}})",
       "people": "ผู้คน",

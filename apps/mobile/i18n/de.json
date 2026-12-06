@@ -10,10 +10,7 @@
     "loading": "Laden...",
     "error": "Etwas ist schiefgelaufen",
     "retry": "Erneut versuchen",
-    "confirm": "Bestätigen",
     "search": "Suchen",
-    "noResults": "Keine Ergebnisse gefunden",
-    "pullToRefresh": "Zum Aktualisieren ziehen",
     "seeAll": "Alle anzeigen",
     "gotIt": "Verstanden",
     "downloadOnThe": "Laden im",
@@ -41,18 +38,10 @@
     "unknown": "Unbekannt"
   },
   "auth": {
-    "signIn": "Anmelden",
-    "signUp": "Registrieren",
-    "signOut": "Abmelden",
     "email": "E-Mail",
-    "password": "Passwort",
     "name": "Vollständiger Name",
     "continueWithGoogle": "Weiter mit Google",
     "continueWithApple": "Mit Apple fortfahren",
-    "noAccount": "Noch kein Konto?",
-    "hasAccount": "Bereits ein Konto?",
-    "createAccount": "Konto erstellen",
-    "forgotPassword": "Passwort vergessen?",
     "helpFaq": "Hilfe & FAQ",
     "signInFailed": "Anmeldung fehlgeschlagen",
     "signInFailedRetry": "Anmeldung fehlgeschlagen. Versuche es erneut.",
@@ -61,12 +50,7 @@
   },
   "dashboard": {
     "welcome": "Willkommen",
-    "title": "Start",
-    "quickActions": "Schnellzugriff",
-    "balances": "Salden",
     "noHousehold": "Noch kein Haushalt",
-    "noHouseholdDescription": "Erstelle einen neuen Haushalt oder tritt einem bestehenden mit einem Einladungscode bei.",
-    "recentActivity": "Letzte Aktivitäten",
     "gettingStartedCardDesc": "Ein paar kurze Schritte, um deinen Haushalt einzurichten.",
     "inviteLinkCopied": "Einladungslink in die Zwischenablage kopiert!",
     "loadError": "Wir konnten deinen Haushalt nicht laden. Prüfe deine Verbindung und versuche es erneut."
@@ -91,7 +75,6 @@
     "members": "Mitglieder",
     "inviteMembers": "Mitglieder einladen",
     "leaveHousehold": "Haushalt verlassen",
-    "deleteHousehold": "Haushalt löschen",
     "copied": "Kopiert!",
     "copyCode": "Code kopieren",
     "createFailed": "Haushalt konnte nicht erstellt werden",
@@ -160,15 +143,9 @@
     "biweekly": "Zweiwöchentlich",
     "monthly": "Monatlich",
     "fairShare": "Faire Aufteilung",
-    "thisWeek": "Diese Woche",
-    "thisMonth": "Diesen Monat",
-    "allTime": "Gesamt",
-    "tasks": "Aufgaben",
     "noAnalytics": "Noch keine Hausarbeit erledigt. Erledige Hausarbeiten, um Statistiken zu sehen.",
     "effortLevel": "Aufwand",
     "breakMode": "Pausenmodus",
-    "breakModeActive": "Hausarbeit ist pausiert",
-    "breakModeUntil": "bis {{date}}",
     "deleteChore": "Hausarbeit löschen",
     "deleteConfirm": "Bist du sicher?",
     "dueToday": "Heute fällig",
@@ -220,11 +197,8 @@
   "events": {
     "title": "Kalender",
     "addEvent": "Termin hinzufügen",
-    "empty": "Noch keine Termine",
     "allDay": "Ganztägig",
     "startDate": "Startdatum",
-    "endDate": "Enddatum",
-    "location": "Ort",
     "attendees": "Teilnehmer",
     "visibility": "Wer kann das sehen?",
     "personal": "Nur ich",
@@ -276,7 +250,6 @@
     "splitType": "Aufteilung",
     "equal": "Gleichmäßig",
     "percentage": "Prozentual",
-    "fixed": "Festbetrag",
     "date": "Datum",
     "selectDate": "Datum wählen",
     "editExpense": "Ausgabe bearbeiten",
@@ -304,12 +277,9 @@
     },
     "allCategories": "Alle",
     "settleUp": "Ausgleichen",
-    "settleUpDescription": "Möglichst wenige Zahlungen, um alle Schulden auszugleichen",
-    "noDebts": "Alles ausgeglichen!",
     "markAsPaid": "Als bezahlt markieren",
     "export": "Exportieren",
     "exportExpenses": "Ausgaben exportieren",
-    "exportFormat": "Format",
     "exportDateRange": "Zeitraum",
     "exportFrom": "Von",
     "exportTo": "Bis",
@@ -402,7 +372,6 @@
     "monthlyCost": "Monatliche Kosten",
     "frequency": "Häufigkeit",
     "inactive": "Inaktiv",
-    "billingDate": "Abrechnungsdatum",
     "billingDateOptional": "Abrechnungsdatum (optional)",
     "addFailed": "Abo konnte nicht hinzugefügt werden",
     "biweekly": "Zweiwöchentlich",
@@ -423,9 +392,6 @@
   },
   "more": {
     "title": "Mehr",
-    "schedule": "Zeitplan",
-    "calendar": "Kalender",
-    "calendarSubtitle": "Haushaltstermine & Zeitpläne",
     "settings": "Einstellungen",
     "settingsSubtitle": "Haushalt, Konto & Präferenzen",
     "contactSupport": "Support kontaktieren",
@@ -531,9 +497,6 @@
     "householdCurrencyFailed": "Haushaltswährung nicht geändert"
   },
   "balances": {
-    "owedToYou": "Dir geschuldet",
-    "youOwe": "Du schuldest",
-    "settled": "Ausgeglichen",
     "totalBalance": "Gesamtsaldo"
   },
   "guide": {
@@ -541,8 +504,6 @@
     "tapEdit": "Tippe auf einen Eintrag, um Details zu bearbeiten",
     "clickEdit": "Klicke auf einen Eintrag, um Details zu bearbeiten",
     "selectMode": "Wähle mehrere Einträge für Massenaktionen aus",
-    "clearCompleted": "Alle erledigten Einträge auf einmal entfernen",
-    "inviteShare": "Teile deinen Einladungscode, um Haushaltsmitglieder hinzuzufügen",
     "financesBalance": "Hinzugefügte Ausgaben verändern die Haushaltssalden im Tab „Start“"
   },
   "onboarding": {
@@ -656,18 +617,8 @@
     "points": "Pkt.",
     "you": "du"
   },
-  "roles": {
-    "admin": "Admin",
-    "member": "Mitglied",
-    "limited": "Eingeschränkt",
-    "changeRole": "Rolle ändern",
-    "onlyAdmins": "Nur Admins können Rollen ändern",
-    "lastAdmin": "Der letzte Admin kann nicht entfernt werden"
-  },
   "export": {
-    "fullExport": "Alle Daten exportieren",
-    "fullExportDesc": "Alle Haushaltsdaten als JSON herunterladen",
-    "exporting": "Exportiere..."
+    "fullExport": "Alle Daten exportieren"
   },
   "leaveHouseholdPage": {
     "title": "Haushalt verlassen",
@@ -703,13 +654,6 @@
       "network": "Der Server ist nicht erreichbar. Versuche es erneut."
     },
     "returnHome": "Zurück zu Wohnly"
-  },
-  "calendarSync": {
-    "connectGoogle": "Google Kalender verbinden",
-    "syncNow": "Jetzt synchronisieren",
-    "lastSynced": "Zuletzt synchronisiert",
-    "syncing": "Synchronisiere...",
-    "syncSuccess": "Kalender erfolgreich synchronisiert"
   },
   "widgets": {
     "todosTitle": "Aufgaben",
@@ -754,7 +698,6 @@
   "tabs": {
     "home": "Start",
     "lists": "Listen",
-    "chores": "Hausarbeit",
     "calendar": "Kalender",
     "finances": "Finanzen",
     "more": "Mehr",
@@ -797,7 +740,6 @@
       "unknownDevice": "Ein neues Gerät"
     },
     "screen": {
-      "title": "Zugriff & Sicherheit",
       "keyRotated": "Version des Verschlüsselungsschlüssels: {{epoch}}",
       "pending": "Ausstehend ({{count}})",
       "people": "Personen",

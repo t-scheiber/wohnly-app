@@ -1,0 +1,8 @@
+{
+  "ios": {
+    "NSCalendarsUsageDescription": "Wohnly zeigt Termine aus den Kalendern, die du auswählst, neben deinem Haushaltskalender an. Wohnly liest sie nur und ändert sie nie.",
+    "NSCalendarsFullAccessUsageDescription": "Wohnly zeigt Termine aus den Kalendern, die du auswählst, neben deinem Haushaltskalender an. Wohnly liest sie nur und ändert sie nie.",
+    "NSCameraUsageDescription": "Wohnly nutzt die Kamera, um Belege zu scannen und Fotos an Ausgaben anzuhängen, damit du die Ausgaben deines Haushalts festhalten kannst.",
+    "NSPhotoLibraryUsageDescription": "Wohnly greift auf deine Fotomediathek zu, damit du vorhandene Belegfotos oder Bilder an Ausgaben anhängen kannst."
+  }
+}

@@ -146,7 +146,9 @@ const LANGUAGE_KEY = "wohnly_user_language";
 const initI18n = async () => {
   const savedLanguage = await AsyncStorage.getItem(LANGUAGE_KEY);
   const deviceLocales = getLocales();
-  const deviceLang = deviceLocales[0]?.languageCode || "en";
+  // iOS reports Filipino as "fil"; the app's Filipino strings are under "tl".
+  const deviceCode = deviceLocales[0]?.languageCode || "en";
+  const deviceLang = deviceCode === "fil" ? "tl" : deviceCode;
   
   const SUPPORTED_CODES = Object.keys(resources);
   const initialLang = savedLanguage && SUPPORTED_CODES.includes(savedLanguage)
@@ -160,7 +162,21 @@ const initI18n = async () => {
     interpolation: { escapeValue: false },
     react: { useSuspense: false }
   });
+  resolvePluralsAs("pt", "pt-PT");
 };
+
+/**
+ * i18next asks Intl.PluralRules for the bare code ("pt"), which CLDR treats as
+ * Brazilian Portuguese (0 is singular). pt.json is European Portuguese, where
+ * only 1 is singular, so resolve its plurals with the pt-PT rules instead.
+ */
+function resolvePluralsAs(language: string, pluralLocale: string) {
+  const resolver = i18n.services.pluralResolver as unknown as {
+    getRule: (code: string, options?: object) => unknown;
+  };
+  const getRule = resolver.getRule.bind(resolver);
+  resolver.getRule = (code, options) => getRule(code === language ? pluralLocale : code, options);
+}
 
 initI18n();
 

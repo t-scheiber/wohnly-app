@@ -10,10 +10,7 @@
     "loading": "A carregar...",
     "error": "Algo correu mal",
     "retry": "Tentar novamente",
-    "confirm": "Confirmar",
     "search": "Pesquisar",
-    "noResults": "Nenhum resultado encontrado",
-    "pullToRefresh": "Puxa para atualizar",
     "seeAll": "Ver tudo",
     "gotIt": "Percebi",
     "downloadOnThe": "Descarrega na",
@@ -41,18 +38,10 @@
     "unknown": "Desconhecido"
   },
   "auth": {
-    "signIn": "Iniciar sessão",
-    "signUp": "Registar",
-    "signOut": "Sair",
     "email": "E-mail",
-    "password": "Palavra-passe",
     "name": "Nome completo",
     "continueWithGoogle": "Continuar com Google",
     "continueWithApple": "Continuar com Apple",
-    "noAccount": "Não tens uma conta?",
-    "hasAccount": "Já tens uma conta?",
-    "createAccount": "Criar conta",
-    "forgotPassword": "Esqueceste a palavra-passe?",
     "helpFaq": "Ajuda e perguntas frequentes",
     "signInFailed": "Falha ao iniciar sessão",
     "signInFailedRetry": "Falha ao iniciar sessão. Tenta novamente.",
@@ -61,12 +50,7 @@
   },
   "dashboard": {
     "welcome": "Olá",
-    "title": "Painel",
-    "quickActions": "Ações rápidas",
-    "balances": "Saldos",
     "noHousehold": "Ainda sem casa",
-    "noHouseholdDescription": "Cria uma nova casa ou junta-te a uma existente com um código de convite.",
-    "recentActivity": "Atividade recente",
     "gettingStartedCardDesc": "Alguns passos rápidos para configurar a tua casa.",
     "inviteLinkCopied": "Link de convite copiado para a área de transferência!",
     "loadError": "Não foi possível carregar a tua casa. Verifica a ligação e tenta novamente."
@@ -88,7 +72,6 @@
     "members": "Membros",
     "inviteMembers": "Convidar membros",
     "leaveHousehold": "Sair da casa",
-    "deleteHousehold": "Apagar casa",
     "linkDevice": "Associar este dispositivo",
     "detectedHousehold": "Encontrámos a tua casa: {{name}}",
     "linkDeviceDescription": "Já és membro! Toca abaixo para registar este dispositivo e aceder aos dados partilhados.",
@@ -161,15 +144,9 @@
     "biweekly": "Quinzenal",
     "monthly": "Mensal",
     "fairShare": "Divisão justa",
-    "thisWeek": "Esta semana",
-    "thisMonth": "Este mês",
-    "allTime": "Todo o período",
-    "tasks": "tarefas",
     "noAnalytics": "Ainda não há tarefas domésticas concluídas. Conclui tarefas domésticas para veres as estatísticas.",
     "effortLevel": "Nível de esforço",
     "breakMode": "Modo pausa",
-    "breakModeActive": "As tarefas domésticas estão em pausa",
-    "breakModeUntil": "até {{date}}",
     "deleteChore": "Apagar tarefa doméstica",
     "deleteConfirm": "Tens a certeza?",
     "dueToday": "Para hoje",
@@ -222,11 +199,8 @@
   "events": {
     "title": "Calendário",
     "addEvent": "Adicionar evento",
-    "empty": "Ainda sem eventos",
     "allDay": "Dia inteiro",
     "startDate": "Data de início",
-    "endDate": "Data de fim",
-    "location": "Local",
     "attendees": "Participantes",
     "visibility": "Quem pode ver isto?",
     "personal": "Só eu",
@@ -278,7 +252,6 @@
     "splitType": "Tipo de divisão",
     "equal": "Igual",
     "percentage": "Percentagem",
-    "fixed": "Fixo",
     "date": "Data",
     "selectDate": "Selecionar data",
     "editExpense": "Editar despesa",
@@ -306,12 +279,9 @@
     },
     "allCategories": "Todas",
     "settleUp": "Acertar contas",
-    "settleUpDescription": "Pagamentos mínimos para saldar todas as dívidas",
-    "noDebts": "Tudo acertado!",
     "markAsPaid": "Marcar como pago",
     "export": "Exportar",
     "exportExpenses": "Exportar despesas",
-    "exportFormat": "Formato",
     "exportDateRange": "Período",
     "exportFrom": "De",
     "exportTo": "Até",
@@ -405,7 +375,6 @@
     "monthlyCost": "Custo mensal",
     "frequency": "Frequência",
     "inactive": "Inativo",
-    "billingDate": "Data de cobrança",
     "billingDateOptional": "Data de cobrança (opcional)",
     "addFailed": "Falha ao adicionar a subscrição",
     "biweekly": "Quinzenal",
@@ -426,9 +395,6 @@
   },
   "more": {
     "title": "Mais",
-    "schedule": "Agenda",
-    "calendar": "Calendário",
-    "calendarSubtitle": "Eventos e horários da casa",
     "settings": "Definições",
     "settingsSubtitle": "Casa, conta e preferências",
     "contactSupport": "Contactar o suporte",
@@ -534,9 +500,6 @@
     "householdCurrencyFailed": "Moeda da casa não alterada"
   },
   "balances": {
-    "owedToYou": "Devem-te",
-    "youOwe": "Deves",
-    "settled": "Liquidado",
     "totalBalance": "Saldo total"
   },
   "widgets": {
@@ -555,9 +518,7 @@
     "swipeDelete": "Desliza para a esquerda em qualquer item para o apagar",
     "tapEdit": "Toca em qualquer item para editar os detalhes",
     "clickEdit": "Clica em qualquer item para editar os detalhes",
-    "selectMode": "Seleciona vários itens para ações em massa",
-    "clearCompleted": "Limpa todos os itens concluídos de uma vez",
-    "inviteShare": "Partilha o teu código de convite para adicionar membros da casa"
+    "selectMode": "Seleciona vários itens para ações em massa"
   },
   "onboarding": {
     "step5Title": "Onde quer que estejas",
@@ -657,7 +618,6 @@
   "tabs": {
     "home": "Início",
     "lists": "Listas",
-    "chores": "Tarefas domésticas",
     "calendar": "Calendário",
     "finances": "Finanças",
     "more": "Mais",
@@ -709,25 +669,8 @@
     "points": "pts",
     "you": "tu"
   },
-  "roles": {
-    "admin": "Administrador",
-    "member": "Membro",
-    "limited": "Limitado",
-    "changeRole": "Alterar função",
-    "onlyAdmins": "Apenas administradores podem alterar funções",
-    "lastAdmin": "Não é possível remover o último administrador"
-  },
   "export": {
-    "fullExport": "Exportar todos os dados",
-    "fullExportDesc": "Transferir todos os dados da casa em JSON",
-    "exporting": "A exportar..."
-  },
-  "calendarSync": {
-    "connectGoogle": "Ligar o Google Calendar",
-    "syncNow": "Sincronizar agora",
-    "lastSynced": "Última sincronização",
-    "syncing": "A sincronizar...",
-    "syncSuccess": "Calendário sincronizado com sucesso"
+    "fullExport": "Exportar todos os dados"
   },
   "leaveHouseholdPage": {
     "title": "Sair da casa",
@@ -796,7 +739,6 @@
       "unknownDevice": "Um novo dispositivo"
     },
     "screen": {
-      "title": "Acesso",
       "keyRotated": "Versão da chave de encriptação: {{epoch}}",
       "pending": "Pendentes ({{count}})",
       "people": "Pessoas",

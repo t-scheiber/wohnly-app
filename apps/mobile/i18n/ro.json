@@ -10,10 +10,7 @@
     "loading": "Se încarcă...",
     "error": "Ceva nu a mers bine",
     "retry": "Încearcă din nou",
-    "confirm": "Confirmă",
     "search": "Caută",
-    "noResults": "Niciun rezultat găsit",
-    "pullToRefresh": "Trage pentru a reîmprospăta",
     "seeAll": "Vezi tot",
     "gotIt": "Am înțeles",
     "downloadOnThe": "Descarcă din",
@@ -41,18 +38,10 @@
     "unknown": "Necunoscut"
   },
   "auth": {
-    "signIn": "Autentificare",
-    "signUp": "Înregistrare",
-    "signOut": "Deconectare",
     "email": "E-mail",
-    "password": "Parolă",
     "name": "Nume complet",
     "continueWithGoogle": "Continuă cu Google",
     "continueWithApple": "Continuă cu Apple",
-    "noAccount": "Nu ai un cont?",
-    "hasAccount": "Ai deja un cont?",
-    "createAccount": "Creează cont",
-    "forgotPassword": "Ai uitat parola?",
     "helpFaq": "Ajutor și întrebări frecvente",
     "signInFailed": "Autentificare eșuată",
     "signInFailedRetry": "Autentificare eșuată. Încearcă din nou.",
@@ -61,12 +50,7 @@
   },
   "dashboard": {
     "welcome": "Bine ai venit",
-    "title": "Panou",
-    "quickActions": "Acțiuni rapide",
-    "balances": "Solduri",
     "noHousehold": "Încă nu ai o locuință",
-    "noHouseholdDescription": "Creează o locuință nouă sau alătură-te uneia existente cu un cod de invitație.",
-    "recentActivity": "Activitate recentă",
     "gettingStartedCardDesc": "Câțiva pași rapizi ca să-ți configurezi locuința.",
     "inviteLinkCopied": "Linkul de invitație a fost copiat!",
     "loadError": "Nu am putut încărca locuința ta. Verifică conexiunea și încearcă din nou."
@@ -88,7 +72,6 @@
     "members": "Membri",
     "inviteMembers": "Invită membri",
     "leaveHousehold": "Părăsește locuința",
-    "deleteHousehold": "Șterge locuința",
     "linkDevice": "Asociază acest dispozitiv",
     "detectedHousehold": "Am găsit locuința ta: {{name}}",
     "linkDeviceDescription": "Ești deja membru! Atinge mai jos ca să înregistrezi acest dispozitiv și să accesezi datele partajate.",
@@ -161,15 +144,9 @@
     "biweekly": "La 2 săptămâni",
     "monthly": "Lunar",
     "fairShare": "Împărțire echitabilă",
-    "thisWeek": "Săptămâna aceasta",
-    "thisMonth": "Luna aceasta",
-    "allTime": "Dintotdeauna",
-    "tasks": "treburi",
     "noAnalytics": "Nicio treabă finalizată încă. Începe să finalizezi treburi pentru a vedea analizele.",
     "effortLevel": "Nivel de efort",
     "breakMode": "Mod pauză",
-    "breakModeActive": "Treburile sunt întrerupte",
-    "breakModeUntil": "până la {{date}}",
     "deleteChore": "Șterge treaba",
     "deleteConfirm": "Confirmi?",
     "dueToday": "Pentru azi",
@@ -222,11 +199,8 @@
   "events": {
     "title": "Calendar",
     "addEvent": "Adaugă eveniment",
-    "empty": "Încă nu ai evenimente",
     "allDay": "Toată ziua",
     "startDate": "Data de început",
-    "endDate": "Data de sfârșit",
-    "location": "Locație",
     "attendees": "Participanți",
     "visibility": "Cine poate vedea asta?",
     "personal": "Doar eu",
@@ -278,7 +252,6 @@
     "splitType": "Tip de împărțire",
     "equal": "Egal",
     "percentage": "Procentual",
-    "fixed": "Fix",
     "date": "Dată",
     "selectDate": "Selectează data",
     "editExpense": "Editează cheltuiala",
@@ -306,12 +279,9 @@
     },
     "allCategories": "Toate",
     "settleUp": "Achitare datorii",
-    "settleUpDescription": "Plăți minime pentru achitarea tuturor datoriilor",
-    "noDebts": "Totul achitat!",
     "markAsPaid": "Marchează ca plătit",
     "export": "Exportă",
     "exportExpenses": "Exportă cheltuielile",
-    "exportFormat": "Format",
     "exportDateRange": "Interval de date",
     "exportFrom": "De la",
     "exportTo": "Până la",
@@ -405,7 +375,6 @@
     "monthlyCost": "Cost lunar",
     "frequency": "Frecvență",
     "inactive": "Inactiv",
-    "billingDate": "Data facturării",
     "billingDateOptional": "Data facturării (opțional)",
     "addFailed": "Nu s-a putut adăuga abonamentul",
     "biweekly": "La 2 săptămâni",
@@ -426,9 +395,6 @@
   },
   "more": {
     "title": "Mai multe",
-    "schedule": "Program",
-    "calendar": "Calendar",
-    "calendarSubtitle": "Evenimente și programe ale locuinței",
     "settings": "Setări",
     "settingsSubtitle": "Locuință, cont și preferințe",
     "contactSupport": "Contactează suportul",
@@ -534,9 +500,6 @@
     "householdCurrencyFailed": "Moneda locuinței nu a fost schimbată"
   },
   "balances": {
-    "owedToYou": "Ți se datorează",
-    "youOwe": "Datorezi",
-    "settled": "Achitat",
     "totalBalance": "Sold total"
   },
   "widgets": {
@@ -555,9 +518,7 @@
     "swipeDelete": "Glisează spre stânga pe orice articol ca să-l ștergi",
     "tapEdit": "Atinge orice articol ca să-i editezi detaliile",
     "clickEdit": "Fă clic pe orice articol ca să-i editezi detaliile",
-    "selectMode": "Selectează mai multe articole pentru acțiuni în bloc",
-    "clearCompleted": "Șterge dintr-odată toate articolele finalizate",
-    "inviteShare": "Partajează codul de invitație ca să adaugi membri în locuință"
+    "selectMode": "Selectează mai multe articole pentru acțiuni în bloc"
   },
   "onboarding": {
     "step5Title": "Oriunde te-ai afla",
@@ -657,7 +618,6 @@
   "tabs": {
     "home": "Acasă",
     "lists": "Liste",
-    "chores": "Treburi",
     "calendar": "Calendar",
     "finances": "Finanțe",
     "more": "Mai multe",
@@ -709,25 +669,8 @@
     "points": "pct",
     "you": "tu"
   },
-  "roles": {
-    "admin": "Administrator",
-    "member": "Membru",
-    "limited": "Limitat",
-    "changeRole": "Schimbă rolul",
-    "onlyAdmins": "Doar administratorii pot schimba rolurile",
-    "lastAdmin": "Nu se poate elimina ultimul administrator"
-  },
   "export": {
-    "fullExport": "Exportă toate datele",
-    "fullExportDesc": "Descarcă toate datele locuinței ca JSON",
-    "exporting": "Se exportă..."
-  },
-  "calendarSync": {
-    "connectGoogle": "Conectează Google Calendar",
-    "syncNow": "Sincronizează acum",
-    "lastSynced": "Ultima sincronizare",
-    "syncing": "Se sincronizează...",
-    "syncSuccess": "Calendar sincronizat cu succes"
+    "fullExport": "Exportă toate datele"
   },
   "leaveHouseholdPage": {
     "title": "Părăsește locuința",
@@ -796,7 +739,6 @@
       "unknownDevice": "Un dispozitiv nou"
     },
     "screen": {
-      "title": "Acces",
       "keyRotated": "Versiunea cheii de criptare: {{epoch}}",
       "pending": "În așteptare ({{count}})",
       "people": "Persoane",

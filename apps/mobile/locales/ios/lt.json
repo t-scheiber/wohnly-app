@@ -1,0 +1,8 @@
+{
+  "ios": {
+    "NSCalendarsUsageDescription": "Wohnly rodo pasirinktų kalendorių įvykius šalia namų ūkio kalendoriaus. Programa juos tik skaito ir niekada nekeičia.",
+    "NSCalendarsFullAccessUsageDescription": "Wohnly rodo pasirinktų kalendorių įvykius šalia namų ūkio kalendoriaus. Programa juos tik skaito ir niekada nekeičia.",
+    "NSCameraUsageDescription": "Wohnly naudoja kamerą čekiams nuskaityti ir nuotraukoms prie išlaidų pridėti, kad galėtumėte sekti namų ūkio išlaidas.",
+    "NSPhotoLibraryUsageDescription": "Wohnly naudoja jūsų nuotraukų biblioteką, kad galėtumėte prie išlaidų pridėti esamas čekių nuotraukas ar kitus vaizdus."
+  }
+}

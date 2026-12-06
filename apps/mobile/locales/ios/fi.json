@@ -1,0 +1,8 @@
+{
+  "ios": {
+    "NSCalendarsUsageDescription": "Wohnly näyttää valitsemiesi kalenterien tapahtumat kotitalouden kalenterin rinnalla. Se vain lukee niitä eikä koskaan muuta niitä.",
+    "NSCalendarsFullAccessUsageDescription": "Wohnly näyttää valitsemiesi kalenterien tapahtumat kotitalouden kalenterin rinnalla. Se vain lukee niitä eikä koskaan muuta niitä.",
+    "NSCameraUsageDescription": "Wohnly käyttää kameraa kuittien skannaamiseen ja kuvien liittämiseen kuluihin, jotta voit pitää kirjaa kotitalouden kuluista.",
+    "NSPhotoLibraryUsageDescription": "Wohnly käyttää kuvakirjastoasi, jotta voit liittää kuluihin olemassa olevia kuittikuvia tai muita kuvia."
+  }
+}

@@ -9,7 +9,8 @@ import { authClient } from "@/lib/auth/client";
 import { Colors } from "@/constants/Colors";
 import { useColorScheme } from "@/hooks/use-color-scheme";
 import { useTranslation } from "react-i18next";
-import { EXPENSE_CATEGORIES, getCategory, CURRENCIES, formatCurrency } from "@wohnly/shared";
+import { EXPENSE_CATEGORIES, getCategory, CURRENCIES } from "@wohnly/shared";
+import { formatCurrency } from "@/lib/format/currency";
 import * as LucideIcons from "lucide-react-native";
 import { Camera, Image as ImageIcon } from "lucide-react-native";
 import { ExpenseAttachments } from "../finances/ExpenseAttachments";
@@ -718,7 +719,7 @@ export function AddExpenseForm({ onSuccess, onCancel, editItem }: AddExpenseForm
                     <Text style={{ fontSize: 15, fontWeight: "600", color: colors.textSecondary }}>%</Text>
                   </View>
                   <Text style={{ fontSize: 13, color: colors.textSecondary, minWidth: 64, textAlign: "right" }}>
-                    {selectedCurrency.symbol}{(cents / 100).toFixed(2)}
+                    {formatCurrency(cents / 100, currency)}
                   </Text>
                 </View>
               );
@@ -782,7 +783,7 @@ export function AddExpenseForm({ onSuccess, onCancel, editItem }: AddExpenseForm
                     <Text style={{ fontSize: 18, fontWeight: "700", color: colors.text }}>+</Text>
                   </TouchableOpacity>
                   <Text style={{ fontSize: 13, color: colors.textSecondary, minWidth: 60, textAlign: "right" }}>
-                    {selectedCurrency.symbol}{perPerson.toFixed(2)}
+                    {formatCurrency(perPerson, currency)}
                   </Text>
                 </View>
               </View>

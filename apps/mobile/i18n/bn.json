@@ -10,10 +10,7 @@
     "loading": "লোড হচ্ছে...",
     "error": "কিছু একটা সমস্যা হয়েছে",
     "retry": "আবার চেষ্টা করো",
-    "confirm": "নিশ্চিত করো",
     "search": "খোঁজো",
-    "noResults": "কিছু পাওয়া যায়নি",
-    "pullToRefresh": "রিফ্রেশ করতে টানো",
     "seeAll": "সব দেখো",
     "gotIt": "বুঝেছি",
     "downloadOnThe": "ডাউনলোড করো",
@@ -41,18 +38,10 @@
     "unknown": "অজানা"
   },
   "auth": {
-    "signIn": "সাইন ইন",
-    "signUp": "সাইন আপ",
-    "signOut": "সাইন আউট",
     "email": "ইমেইল",
-    "password": "পাসওয়ার্ড",
     "name": "পুরো নাম",
     "continueWithGoogle": "Google দিয়ে চালিয়ে যাও",
     "continueWithApple": "Apple দিয়ে চালিয়ে যাও",
-    "noAccount": "অ্যাকাউন্ট নেই?",
-    "hasAccount": "আগে থেকেই অ্যাকাউন্ট আছে?",
-    "createAccount": "অ্যাকাউন্ট তৈরি করো",
-    "forgotPassword": "পাসওয়ার্ড ভুলে গেছো?",
     "helpFaq": "সাহায্য ও FAQ",
     "signInFailed": "সাইন ইন হয়নি",
     "signInFailedRetry": "সাইন ইন হয়নি। আবার চেষ্টা করো।",
@@ -61,12 +50,7 @@
   },
   "dashboard": {
     "welcome": "স্বাগতম",
-    "title": "ড্যাশবোর্ড",
-    "quickActions": "দ্রুত অ্যাকশন",
-    "balances": "ব্যালেন্স",
     "noHousehold": "এখনো কোনো বাসা নেই",
-    "noHouseholdDescription": "একটা নতুন বাসা তৈরি করো অথবা ইনভাইট কোড দিয়ে একটায় যোগ দাও।",
-    "recentActivity": "সাম্প্রতিক কার্যকলাপ",
     "gettingStartedCardDesc": "বাসা সেট আপ করার কয়েকটা সহজ ধাপ।",
     "inviteLinkCopied": "ইনভাইট লিঙ্ক কপি হয়েছে!",
     "loadError": "তোমার বাসা লোড করা যায়নি। ইন্টারনেট সংযোগ দেখে আবার চেষ্টা করো।"
@@ -88,7 +72,6 @@
     "members": "সদস্যরা",
     "inviteMembers": "সদস্যদের ইনভাইট করো",
     "leaveHousehold": "বাসা ছেড়ে দাও",
-    "deleteHousehold": "বাসা মুছে ফেলো",
     "linkDevice": "এই ডিভাইসটা লিঙ্ক করো",
     "detectedHousehold": "তোমার বাসা খুঁজে পেয়েছি: {{name}}",
     "linkDeviceDescription": "তুমি তো আগে থেকেই সদস্য! এই ডিভাইসটা যুক্ত করতে আর শেয়ার করা ডেটা দেখতে নিচে ট্যাপ করো।",
@@ -160,15 +143,9 @@
     "biweekly": "দুই সপ্তাহে একবার",
     "monthly": "মাসিক",
     "fairShare": "ন্যায্য ভাগ",
-    "thisWeek": "এই সপ্তাহ",
-    "thisMonth": "এই মাস",
-    "allTime": "এ পর্যন্ত",
-    "tasks": "কাজ",
     "noAnalytics": "এখনো কোনো কাজ শেষ হয়নি। পরিসংখ্যান দেখতে কাজ শেষ করা শুরু করো।",
     "effortLevel": "প্রচেষ্টার মাত্রা",
     "breakMode": "বিরতি মোড",
-    "breakModeActive": "কাজগুলো বিরতিতে আছে",
-    "breakModeUntil": "{{date}} পর্যন্ত",
     "deleteChore": "কাজ মুছে ফেলো",
     "deleteConfirm": "তুমি কি নিশ্চিত?",
     "dueToday": "আজকের জন্য",
@@ -220,11 +197,8 @@
   "events": {
     "title": "ক্যালেন্ডার",
     "addEvent": "ইভেন্ট যোগ করো",
-    "empty": "এখনো কোনো ইভেন্ট নেই",
     "allDay": "সারাদিনের ইভেন্ট",
     "startDate": "শুরুর তারিখ",
-    "endDate": "শেষের তারিখ",
-    "location": "জায়গা",
     "attendees": "অংশগ্রহণকারীরা",
     "visibility": "কে দেখতে পারবে?",
     "personal": "শুধু আমি",
@@ -276,7 +250,6 @@
     "splitType": "ভাগের ধরন",
     "equal": "সমান",
     "percentage": "শতাংশ",
-    "fixed": "নির্দিষ্ট",
     "date": "তারিখ",
     "selectDate": "তারিখ বেছে নাও",
     "editExpense": "খরচ এডিট করো",
@@ -304,12 +277,9 @@
     },
     "allCategories": "সব",
     "settleUp": "হিসাব মেটাও",
-    "settleUpDescription": "সব দেনা মেটাতে সবচেয়ে কম পেমেন্ট",
-    "noDebts": "সব হিসাব মিটে গেছে!",
     "markAsPaid": "পেমেন্ট হয়েছে",
     "export": "এক্সপোর্ট",
     "exportExpenses": "খরচ এক্সপোর্ট করো",
-    "exportFormat": "ফরম্যাট",
     "exportDateRange": "তারিখের পরিসীমা",
     "exportFrom": "থেকে",
     "exportTo": "পর্যন্ত",
@@ -402,7 +372,6 @@
     "monthlyCost": "মাসিক খরচ",
     "frequency": "কত ঘন ঘন",
     "inactive": "নিষ্ক্রিয়",
-    "billingDate": "বিলিং তারিখ",
     "billingDateOptional": "বিলিং তারিখ (ঐচ্ছিক)",
     "addFailed": "সাবস্ক্রিপশন যোগ করা যায়নি",
     "biweekly": "দুই সপ্তাহে একবার",
@@ -423,9 +392,6 @@
   },
   "more": {
     "title": "আরও",
-    "schedule": "সময়সূচি",
-    "calendar": "ক্যালেন্ডার",
-    "calendarSubtitle": "বাসার ইভেন্ট ও সময়সূচি",
     "settings": "সেটিংস",
     "settingsSubtitle": "বাসা, অ্যাকাউন্ট ও পছন্দসমূহ",
     "contactSupport": "সাপোর্টের সাথে কথা বলো",
@@ -531,9 +497,6 @@
     "householdCurrencyFailed": "বাসার মুদ্রা বদলানো হয়নি"
   },
   "balances": {
-    "owedToYou": "তোমার পাওনা",
-    "youOwe": "তোমার দেনা",
-    "settled": "মিটে গেছে",
     "totalBalance": "মোট ব্যালেন্স"
   },
   "widgets": {
@@ -552,9 +515,7 @@
     "swipeDelete": "কোনো আইটেম মুছতে সেটাকে বাঁ দিকে সোয়াইপ করো",
     "tapEdit": "কোনো আইটেমের বিবরণ এডিট করতে সেটায় ট্যাপ করো",
     "clickEdit": "কোনো আইটেমের বিবরণ এডিট করতে সেটায় ক্লিক করো",
-    "selectMode": "একসাথে অনেকগুলো সামলাতে একাধিক আইটেম বেছে নাও",
-    "clearCompleted": "হয়ে যাওয়া সব আইটেম একবারে মুছে ফেলো",
-    "inviteShare": "বাসায় সদস্য যোগ করতে তোমার ইনভাইট কোড শেয়ার করো"
+    "selectMode": "একসাথে অনেকগুলো সামলাতে একাধিক আইটেম বেছে নাও"
   },
   "onboarding": {
     "step5Title": "তুমি যেখানেই থাকো",
@@ -654,7 +615,6 @@
   "tabs": {
     "home": "হোম",
     "lists": "লিস্ট",
-    "chores": "ঘরের কাজ",
     "calendar": "ক্যালেন্ডার",
     "finances": "হিসাব",
     "more": "আরও",
@@ -705,25 +665,8 @@
     "points": "পয়েন্ট",
     "you": "তুমি"
   },
-  "roles": {
-    "admin": "অ্যাডমিন",
-    "member": "সদস্য",
-    "limited": "সীমিত",
-    "changeRole": "ভূমিকা বদলাও",
-    "onlyAdmins": "শুধু অ্যাডমিনরা ভূমিকা বদলাতে পারে",
-    "lastAdmin": "শেষ অ্যাডমিন সরানো যাবে না"
-  },
   "export": {
-    "fullExport": "সব ডেটা এক্সপোর্ট করো",
-    "fullExportDesc": "বাসার সব ডেটা JSON হিসেবে ডাউনলোড করো",
-    "exporting": "এক্সপোর্ট হচ্ছে..."
-  },
-  "calendarSync": {
-    "connectGoogle": "Google ক্যালেন্ডার যুক্ত করো",
-    "syncNow": "এখনই সিঙ্ক করো",
-    "lastSynced": "সর্বশেষ সিঙ্ক হয়েছে",
-    "syncing": "সিঙ্ক হচ্ছে...",
-    "syncSuccess": "ক্যালেন্ডার সিঙ্ক হয়ে গেছে"
+    "fullExport": "সব ডেটা এক্সপোর্ট করো"
   },
   "leaveHouseholdPage": {
     "title": "বাসা ছেড়ে দাও",
@@ -792,7 +735,6 @@
       "unknownDevice": "একটা নতুন ডিভাইস"
     },
     "screen": {
-      "title": "অ্যাক্সেস",
       "keyRotated": "এনক্রিপশন কী ভার্সন: {{epoch}}",
       "pending": "অপেক্ষায় ({{count}})",
       "people": "মানুষ",

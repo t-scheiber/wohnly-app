@@ -10,10 +10,7 @@
     "loading": "Laadin...",
     "error": "Midagi läks valesti",
     "retry": "Proovi uuesti",
-    "confirm": "Kinnita",
     "search": "Otsi",
-    "noResults": "Tulemusi ei leitud",
-    "pullToRefresh": "Tõmba alla, et värskendada",
     "seeAll": "Vaata kõiki",
     "gotIt": "Selge",
     "downloadOnThe": "Laadi alla",
@@ -41,18 +38,10 @@
     "unknown": "Teadmata"
   },
   "auth": {
-    "signIn": "Logi sisse",
-    "signUp": "Registreeru",
-    "signOut": "Logi välja",
     "email": "E-post",
-    "password": "Parool",
     "name": "Täisnimi",
     "continueWithGoogle": "Jätka Google'iga",
     "continueWithApple": "Jätka Apple'iga",
-    "noAccount": "Pole veel kontot?",
-    "hasAccount": "On juba konto olemas?",
-    "createAccount": "Loo konto",
-    "forgotPassword": "Unustasid parooli?",
     "helpFaq": "Abi ja KKK",
     "signInFailed": "Sisselogimine ebaõnnestus",
     "signInFailedRetry": "Sisselogimine ebaõnnestus. Proovi uuesti.",
@@ -61,12 +50,7 @@
   },
   "dashboard": {
     "welcome": "Tere tulemast",
-    "title": "Avaleht",
-    "quickActions": "Kiirtoimingud",
-    "balances": "Saldod",
     "noHousehold": "Majapidamist pole veel",
-    "noHouseholdDescription": "Loo uus majapidamine või liitu olemasolevaga kutsekoodiga.",
-    "recentActivity": "Viimane tegevus",
     "gettingStartedCardDesc": "Mõni kiire samm majapidamise seadistamiseks.",
     "inviteLinkCopied": "Kutselink kopeeritud lõikelauale!",
     "loadError": "Sinu majapidamist ei saanud laadida. Kontrolli ühendust ja proovi uuesti."
@@ -88,7 +72,6 @@
     "members": "Liikmed",
     "inviteMembers": "Kutsu liikmeid",
     "leaveHousehold": "Lahku majapidamisest",
-    "deleteHousehold": "Kustuta majapidamine",
     "linkDevice": "Seo see seade",
     "detectedHousehold": "Leidsime su majapidamise: {{name}}",
     "linkDeviceDescription": "Oled juba liige! Puuduta allpool, et see seade registreerida ja pääseda ligi oma jagatud andmetele.",
@@ -160,15 +143,9 @@
     "biweekly": "Iga kahe nädala tagant",
     "monthly": "Iga kuu",
     "fairShare": "Õiglane jaotus",
-    "thisWeek": "See nädal",
-    "thisMonth": "See kuu",
-    "allTime": "Kogu periood",
-    "tasks": "ülesanded",
     "noAnalytics": "Ühtegi kodutööd pole veel tehtuks märgitud. Märgi kodutöid tehtuks, et statistikat näha.",
     "effortLevel": "Pingutuse tase",
     "breakMode": "Pausirežiim",
-    "breakModeActive": "Kodutööd on peatatud",
-    "breakModeUntil": "kuni {{date}}",
     "deleteChore": "Kustuta kodutöö",
     "deleteConfirm": "Oled kindel?",
     "dueToday": "Tänaseks",
@@ -220,11 +197,8 @@
   "events": {
     "title": "Kalender",
     "addEvent": "Lisa sündmus",
-    "empty": "Sündmusi pole veel",
     "allDay": "Kogu päeva sündmus",
     "startDate": "Alguskuupäev",
-    "endDate": "Lõppkuupäev",
-    "location": "Asukoht",
     "attendees": "Osalejad",
     "visibility": "Kes seda näeb?",
     "personal": "Ainult mina",
@@ -276,7 +250,6 @@
     "splitType": "Jagamise viis",
     "equal": "Võrdselt",
     "percentage": "Protsentidega",
-    "fixed": "Fikseeritud",
     "date": "Kuupäev",
     "selectDate": "Vali kuupäev",
     "editExpense": "Muuda kulu",
@@ -304,12 +277,9 @@
     },
     "allCategories": "Kõik",
     "settleUp": "Arveldamine",
-    "settleUpDescription": "Minimaalsed maksed kõigi võlgade tasumiseks",
-    "noDebts": "Kõik arveldatud!",
     "markAsPaid": "Märgi makstuks",
     "export": "Ekspordi",
     "exportExpenses": "Ekspordi kulud",
-    "exportFormat": "Formaat",
     "exportDateRange": "Kuupäevavahemik",
     "exportFrom": "Alates",
     "exportTo": "Kuni",
@@ -402,7 +372,6 @@
     "monthlyCost": "Kuumaksumus",
     "frequency": "Sagedus",
     "inactive": "Mitteaktiivne",
-    "billingDate": "Arvelduskuupäev",
     "billingDateOptional": "Arvelduskuupäev (valikuline)",
     "addFailed": "Tellimuse lisamine ebaõnnestus",
     "biweekly": "Kord 2 nädalas",
@@ -423,9 +392,6 @@
   },
   "more": {
     "title": "Rohkem",
-    "schedule": "Ajakava",
-    "calendar": "Kalender",
-    "calendarSubtitle": "Majapidamise sündmused ja ajakavad",
     "settings": "Seaded",
     "settingsSubtitle": "Majapidamine, konto ja eelistused",
     "contactSupport": "Võta ühendust toega",
@@ -531,9 +497,6 @@
     "householdCurrencyFailed": "Majapidamise valuutat ei muudetud"
   },
   "balances": {
-    "owedToYou": "Sulle võlgu",
-    "youOwe": "Sa oled võlgu",
-    "settled": "Tasutud",
     "totalBalance": "Kogusaldo"
   },
   "widgets": {
@@ -552,9 +515,7 @@
     "swipeDelete": "Kirje kustutamiseks pühi seda vasakule",
     "tapEdit": "Puuduta mis tahes kirjet, et selle üksikasju muuta",
     "clickEdit": "Klõpsa mis tahes kirjel, et selle üksikasju muuta",
-    "selectMode": "Vali hulgitoiminguteks mitu kirjet",
-    "clearCompleted": "Eemalda kõik tehtud kirjed korraga",
-    "inviteShare": "Jaga oma kutsekoodi, et majapidamisse liikmeid lisada"
+    "selectMode": "Vali hulgitoiminguteks mitu kirjet"
   },
   "onboarding": {
     "step5Title": "Kõikjal, kus sa oled",
@@ -654,7 +615,6 @@
   "tabs": {
     "home": "Avaleht",
     "lists": "Nimekirjad",
-    "chores": "Kodutööd",
     "calendar": "Kalender",
     "finances": "Rahaasjad",
     "more": "Rohkem",
@@ -705,25 +665,8 @@
     "points": "p",
     "you": "sina"
   },
-  "roles": {
-    "admin": "Administraator",
-    "member": "Liige",
-    "limited": "Piiratud",
-    "changeRole": "Muuda rolli",
-    "onlyAdmins": "Ainult administraatorid saavad rolle muuta",
-    "lastAdmin": "Viimast administraatorit ei saa eemaldada"
-  },
   "export": {
-    "fullExport": "Ekspordi kõik andmed",
-    "fullExportDesc": "Laadi kõik majapidamise andmed alla JSON-vormingus",
-    "exporting": "Eksportimine..."
-  },
-  "calendarSync": {
-    "connectGoogle": "Ühenda Google'i kalender",
-    "syncNow": "Sünkrooni kohe",
-    "lastSynced": "Viimati sünkroonitud",
-    "syncing": "Sünkroonimine...",
-    "syncSuccess": "Kalender edukalt sünkroonitud"
+    "fullExport": "Ekspordi kõik andmed"
   },
   "leaveHouseholdPage": {
     "title": "Lahku majapidamisest",
@@ -792,7 +735,6 @@
       "unknownDevice": "Uus seade"
     },
     "screen": {
-      "title": "Juurdepääs",
       "keyRotated": "Krüpteerimisvõtme versioon: {{epoch}}",
       "pending": "Ootel ({{count}})",
       "people": "Inimesed",

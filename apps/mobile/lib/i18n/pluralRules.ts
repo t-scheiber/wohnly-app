@@ -38,7 +38,10 @@ define(["hi", "bn", "vi"], (n) => (n === 0 || n === 1 ? "one" : "other"), ["one"
 define(["is"], (n) => (n % 10 === 1 && n % 100 !== 11 ? "one" : "other"), ["one", "other"]);
 define(["tl", "fil"], (n) => ([4, 6, 9].includes(n % 10) ? "other" : "one"), ["one", "other"]);
 define(["es", "it"], (n) => (n === 1 ? "one" : millionMany(n) ? "many" : "other"), ["one", "many", "other"]);
+// "pt" is the CLDR default, Brazilian Portuguese: 0 and 1 are singular.
 define(["fr", "pt"], (n) => (n === 0 || n === 1 ? "one" : millionMany(n) ? "many" : "other"), ["one", "many", "other"]);
+// European Portuguese, which Wohnly's pt.json is written in: only 1 is singular.
+define(["pt-pt"], (n) => (n === 1 ? "one" : millionMany(n) ? "many" : "other"), ["one", "many", "other"]);
 define(["ro"], (n) => {
   if (n === 1) return "one";
   const m100 = n % 100;
@@ -72,16 +75,22 @@ function baseLanguage(locale: string | undefined): string {
   return (locale ?? "en").toLowerCase().split(/[-_]/)[0];
 }
 
+/** The rule for a full locale ("pt-PT") if one exists, else for its language ("pt"). */
+function ruleFor(locale: string | undefined) {
+  const full = (locale ?? "en").toLowerCase().replace(/_/g, "-");
+  return RULES[full] ?? RULES[baseLanguage(locale)];
+}
+
 /** Plural category for a whole-number count. */
 export function selectPlural(locale: string, count: number): PluralCategory {
-  const rule = RULES[baseLanguage(locale)] ?? RULES.en;
+  const rule = ruleFor(locale) ?? RULES.en;
   const n = Math.abs(Math.trunc(Number(count)));
   if (!Number.isFinite(n)) return "other";
   return rule.select(n);
 }
 
 export function pluralCategories(locale: string): PluralCategory[] {
-  return [...(RULES[baseLanguage(locale)] ?? RULES.en).categories];
+  return [...(ruleFor(locale) ?? RULES.en).categories];
 }
 
 export const SUPPORTED_PLURAL_LANGUAGES = Object.keys(RULES);
@@ -91,7 +100,7 @@ export class WohnlyPluralRules {
   private readonly locale: string;
   constructor(locales?: string | string[]) {
     this.locale = (Array.isArray(locales) ? locales[0] : locales) ?? "en";
-    if (!RULES[baseLanguage(this.locale)]) throw new RangeError(`Unsupported locale: ${this.locale}`);
+    if (!ruleFor(this.locale)) throw new RangeError(`Unsupported locale: ${this.locale}`);
   }
   select(count: number): PluralCategory {
     return selectPlural(this.locale, count);
@@ -100,7 +109,7 @@ export class WohnlyPluralRules {
     return { locale: this.locale, type: "cardinal", pluralCategories: pluralCategories(this.locale) };
   }
   static supportedLocalesOf(locales: string | string[]): string[] {
-    return (Array.isArray(locales) ? locales : [locales]).filter((l) => RULES[baseLanguage(l)]);
+    return (Array.isArray(locales) ? locales : [locales]).filter((l) => ruleFor(l));
   }
 }
 

@@ -1,0 +1,8 @@
+{
+  "ios": {
+    "NSCalendarsUsageDescription": "Wohnly huonyesha matukio kutoka kwenye kalenda unazochagua kando ya kalenda ya kaya yako. Huyasoma tu na haiyabadilishi kamwe.",
+    "NSCalendarsFullAccessUsageDescription": "Wohnly huonyesha matukio kutoka kwenye kalenda unazochagua kando ya kalenda ya kaya yako. Huyasoma tu na haiyabadilishi kamwe.",
+    "NSCameraUsageDescription": "Wohnly hutumia kamera kuchanganua risiti na kuambatisha picha kwenye matumizi, ili uweze kufuatilia matumizi ya kaya yako.",
+    "NSPhotoLibraryUsageDescription": "Wohnly hufikia maktaba yako ya picha ili uweze kuambatisha kwenye matumizi picha za risiti au picha ulizonazo tayari."
+  }
+}

@@ -10,10 +10,7 @@
     "loading": "Cargando...",
     "error": "Algo salió mal",
     "retry": "Intentar de nuevo",
-    "confirm": "Confirmar",
     "search": "Buscar",
-    "noResults": "No se encontraron resultados",
-    "pullToRefresh": "Tira para actualizar",
     "seeAll": "Ver todo",
     "gotIt": "Entendido",
     "downloadOnThe": "Descárgalo en el",
@@ -41,18 +38,10 @@
     "unknown": "Desconocido"
   },
   "auth": {
-    "signIn": "Iniciar sesión",
-    "signUp": "Registrarse",
-    "signOut": "Cerrar sesión",
     "email": "Correo",
-    "password": "Contraseña",
     "name": "Nombre completo",
     "continueWithGoogle": "Continuar con Google",
     "continueWithApple": "Continuar con Apple",
-    "noAccount": "¿No tienes una cuenta?",
-    "hasAccount": "¿Ya tienes una cuenta?",
-    "createAccount": "Crear cuenta",
-    "forgotPassword": "¿Olvidaste tu contraseña?",
     "helpFaq": "Ayuda y preguntas frecuentes",
     "signInFailed": "Error al iniciar sesión",
     "signInFailedRetry": "Error al iniciar sesión. Inténtalo de nuevo.",
@@ -61,12 +50,7 @@
   },
   "dashboard": {
     "welcome": "Hola",
-    "title": "Panel",
-    "quickActions": "Acciones rápidas",
-    "balances": "Saldos",
     "noHousehold": "Aún no tienes hogar",
-    "noHouseholdDescription": "Crea un nuevo hogar o únete a uno existente con un código de invitación.",
-    "recentActivity": "Actividad reciente",
     "gettingStartedCardDesc": "Unos pasos rápidos para configurar tu hogar.",
     "inviteLinkCopied": "¡Enlace de invitación copiado al portapapeles!",
     "loadError": "No pudimos cargar tu hogar. Revisa tu conexión e inténtalo de nuevo."
@@ -88,7 +72,6 @@
     "members": "Miembros",
     "inviteMembers": "Invitar miembros",
     "leaveHousehold": "Salir del hogar",
-    "deleteHousehold": "Eliminar hogar",
     "linkDevice": "Vincular este dispositivo",
     "detectedHousehold": "Hemos encontrado tu hogar: {{name}}",
     "linkDeviceDescription": "¡Ya eres miembro! Toca abajo para registrar este dispositivo y acceder a tus datos compartidos.",
@@ -161,15 +144,9 @@
     "biweekly": "Quincenal",
     "monthly": "Mensual",
     "fairShare": "Reparto justo",
-    "thisWeek": "Esta semana",
-    "thisMonth": "Este mes",
-    "allTime": "Todo el periodo",
-    "tasks": "tareas",
     "noAnalytics": "Aún no se han completado tareas del hogar. Completa algunas para ver estadísticas.",
     "effortLevel": "Nivel de esfuerzo",
     "breakMode": "Modo pausa",
-    "breakModeActive": "Las tareas del hogar están en pausa",
-    "breakModeUntil": "hasta {{date}}",
     "deleteChore": "Eliminar tarea del hogar",
     "deleteConfirm": "¿Seguro?",
     "dueToday": "Para hoy",
@@ -222,11 +199,8 @@
   "events": {
     "title": "Calendario",
     "addEvent": "Añadir evento",
-    "empty": "Aún no hay eventos",
     "allDay": "Todo el día",
     "startDate": "Fecha de inicio",
-    "endDate": "Fecha de fin",
-    "location": "Ubicación",
     "attendees": "Asistentes",
     "visibility": "¿Quién puede ver esto?",
     "personal": "Solo yo",
@@ -278,7 +252,6 @@
     "splitType": "Tipo de reparto",
     "equal": "Igual",
     "percentage": "Porcentaje",
-    "fixed": "Fijo",
     "date": "Fecha",
     "selectDate": "Seleccionar fecha",
     "editExpense": "Editar gasto",
@@ -306,12 +279,9 @@
     },
     "allCategories": "Todas",
     "settleUp": "Saldar cuentas",
-    "settleUpDescription": "Pagos mínimos para saldar todas las deudas",
-    "noDebts": "¡Todo saldado!",
     "markAsPaid": "Marcar como pagado",
     "export": "Exportar",
     "exportExpenses": "Exportar gastos",
-    "exportFormat": "Formato",
     "exportDateRange": "Rango de fechas",
     "exportFrom": "Desde",
     "exportTo": "Hasta",
@@ -405,7 +375,6 @@
     "monthlyCost": "Coste mensual",
     "frequency": "Frecuencia",
     "inactive": "Inactivo",
-    "billingDate": "Fecha de cobro",
     "billingDateOptional": "Fecha de cobro (opcional)",
     "addFailed": "Error al añadir la suscripción",
     "biweekly": "Quincenal",
@@ -426,9 +395,6 @@
   },
   "more": {
     "title": "Más",
-    "schedule": "Horario",
-    "calendar": "Calendario",
-    "calendarSubtitle": "Eventos y horarios del hogar",
     "settings": "Ajustes",
     "settingsSubtitle": "Hogar, cuenta y preferencias",
     "contactSupport": "Contactar con soporte",
@@ -534,9 +500,6 @@
     "householdCurrencyFailed": "No se ha cambiado la moneda del hogar"
   },
   "balances": {
-    "owedToYou": "Te deben",
-    "youOwe": "Debes",
-    "settled": "Saldado",
     "totalBalance": "Saldo total"
   },
   "widgets": {
@@ -555,9 +518,7 @@
     "swipeDelete": "Desliza hacia la izquierda cualquier elemento para eliminarlo",
     "tapEdit": "Toca cualquier elemento para editar sus detalles",
     "clickEdit": "Haz clic en cualquier elemento para editar sus detalles",
-    "selectMode": "Selecciona varios elementos para acciones en bloque",
-    "clearCompleted": "Borra todos los elementos completados a la vez",
-    "inviteShare": "Comparte tu código de invitación para añadir miembros del hogar"
+    "selectMode": "Selecciona varios elementos para acciones en bloque"
   },
   "onboarding": {
     "step5Title": "Contigo en todas partes",
@@ -657,7 +618,6 @@
   "tabs": {
     "home": "Inicio",
     "lists": "Listas",
-    "chores": "Tareas del hogar",
     "calendar": "Calendario",
     "finances": "Finanzas",
     "more": "Más",
@@ -709,25 +669,8 @@
     "points": "pts",
     "you": "tú"
   },
-  "roles": {
-    "admin": "Administrador",
-    "member": "Miembro",
-    "limited": "Limitado",
-    "changeRole": "Cambiar rol",
-    "onlyAdmins": "Solo los administradores pueden cambiar roles",
-    "lastAdmin": "No se puede eliminar al último administrador"
-  },
   "export": {
-    "fullExport": "Exportar todos los datos",
-    "fullExportDesc": "Descargar todos los datos del hogar como JSON",
-    "exporting": "Exportando..."
-  },
-  "calendarSync": {
-    "connectGoogle": "Conectar Google Calendar",
-    "syncNow": "Sincronizar ahora",
-    "lastSynced": "Última sincronización",
-    "syncing": "Sincronizando...",
-    "syncSuccess": "Calendario sincronizado correctamente"
+    "fullExport": "Exportar todos los datos"
   },
   "leaveHouseholdPage": {
     "title": "Salir del hogar",
@@ -796,7 +739,6 @@
       "unknownDevice": "Un dispositivo nuevo"
     },
     "screen": {
-      "title": "Acceso",
       "keyRotated": "Versión de la clave de cifrado: {{epoch}}",
       "pending": "Pendientes ({{count}})",
       "people": "Personas",

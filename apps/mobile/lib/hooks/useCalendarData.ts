@@ -1,7 +1,8 @@
 import { useMemo } from "react";
 import { startOfMonth, endOfMonth, format, isSameDay, eachDayOfInterval, max, min, startOfDay } from "date-fns";
 import { useEvents, useChores, useSubscriptions } from "@/lib/api/queries";
-import { getChoreOccurrences, getSubscriptionBillingDates, formatCurrency } from "@wohnly/shared";
+import { getChoreOccurrences, getSubscriptionBillingDates } from "@wohnly/shared";
+import { formatCurrency } from "@/lib/format/currency";
 import type { DayMarkers } from "@/components/calendar/CalendarMonthView";
 import type { CalendarItem } from "@/components/calendar/CalendarDayAgenda";
 

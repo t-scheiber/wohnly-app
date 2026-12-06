@@ -10,10 +10,7 @@
     "loading": "Betöltés...",
     "error": "Valami hiba történt",
     "retry": "Próbáld újra",
-    "confirm": "Megerősítés",
     "search": "Keresés",
-    "noResults": "Nincs találat",
-    "pullToRefresh": "Húzd le a frissítéshez",
     "seeAll": "Összes megtekintése",
     "gotIt": "Értem",
     "downloadOnThe": "Letöltés innen:",
@@ -41,18 +38,10 @@
     "unknown": "Ismeretlen"
   },
   "auth": {
-    "signIn": "Bejelentkezés",
-    "signUp": "Regisztráció",
-    "signOut": "Kijelentkezés",
     "email": "E-mail",
-    "password": "Jelszó",
     "name": "Teljes név",
     "continueWithGoogle": "Folytatás Google-lel",
     "continueWithApple": "Folytatás Apple-lel",
-    "noAccount": "Nincs még fiókod?",
-    "hasAccount": "Már van fiókod?",
-    "createAccount": "Fiók létrehozása",
-    "forgotPassword": "Elfelejtetted a jelszavad?",
     "helpFaq": "Súgó és GYIK",
     "signInFailed": "A bejelentkezés sikertelen",
     "signInFailedRetry": "A bejelentkezés sikertelen. Próbáld újra.",
@@ -61,12 +50,7 @@
   },
   "dashboard": {
     "welcome": "Üdv",
-    "title": "Kezdőlap",
-    "quickActions": "Gyors műveletek",
-    "balances": "Egyenlegek",
     "noHousehold": "Még nincs háztartás",
-    "noHouseholdDescription": "Hozz létre egy új háztartást, vagy csatlakozz egy meglévőhöz meghívókóddal.",
-    "recentActivity": "Legutóbbi tevékenység",
     "gettingStartedCardDesc": "Néhány gyors lépés a háztartásod beállításához.",
     "inviteLinkCopied": "A meghívólink a vágólapra másolva!",
     "loadError": "A háztartásod nem tölthető be. Ellenőrizd a kapcsolatot, és próbáld újra."
@@ -91,7 +75,6 @@
     "members": "Tagok",
     "inviteMembers": "Tagok meghívása",
     "leaveHousehold": "Háztartás elhagyása",
-    "deleteHousehold": "Háztartás törlése",
     "copied": "Másolva!",
     "copyCode": "Kód másolása",
     "createFailed": "A háztartás létrehozása sikertelen",
@@ -184,15 +167,9 @@
     "createFailed": "Nem sikerült létrehozni a házimunkát",
     "updateFailed": "Nem sikerült frissíteni a házimunkát",
     "fairShare": "Igazságos elosztás",
-    "thisWeek": "Ez a hét",
-    "thisMonth": "Ez a hónap",
-    "allTime": "Teljes időszak",
-    "tasks": "feladatok",
     "noAnalytics": "Még nincs elvégzett házimunka. Végezz el néhányat, és itt megjelennek a statisztikák.",
     "effortLevel": "Erőfeszítés szintje",
     "breakMode": "Szünet mód",
-    "breakModeActive": "A házimunkák szünetelnek",
-    "breakModeUntil": "eddig: {{date}}",
     "deleteChore": "Házimunka törlése",
     "deleteConfirm": "Biztos vagy benne?",
     "dueToday": "Ma esedékes",
@@ -220,11 +197,8 @@
   "events": {
     "title": "Naptár",
     "addEvent": "Esemény hozzáadása",
-    "empty": "Még nincsenek események",
     "allDay": "Egész napos esemény",
     "startDate": "Kezdő dátum",
-    "endDate": "Befejezés dátuma",
-    "location": "Helyszín",
     "attendees": "Résztvevők",
     "visibility": "Ki láthatja ezt?",
     "personal": "Csak én",
@@ -276,7 +250,6 @@
     "splitType": "Felosztás típusa",
     "equal": "Egyenlő",
     "percentage": "Százalékos",
-    "fixed": "Fix",
     "date": "Dátum",
     "selectDate": "Dátum kiválasztása",
     "editExpense": "Kiadás szerkesztése",
@@ -304,12 +277,9 @@
     },
     "allCategories": "Mind",
     "settleUp": "Elszámolás",
-    "settleUpDescription": "Minimális fizetések az összes tartozás rendezéséhez",
-    "noDebts": "Minden rendezve!",
     "markAsPaid": "Jelölés fizetettként",
     "export": "Exportálás",
     "exportExpenses": "Kiadások exportálása",
-    "exportFormat": "Formátum",
     "exportDateRange": "Időszak",
     "exportFrom": "Ettől",
     "exportTo": "Eddig",
@@ -402,7 +372,6 @@
     "monthlyCost": "Havi költség",
     "frequency": "Gyakoriság",
     "inactive": "Inaktív",
-    "billingDate": "Számlázási dátum",
     "billingDateOptional": "Számlázási dátum (nem kötelező)",
     "addFailed": "Az előfizetés hozzáadása sikertelen",
     "biweekly": "Kéthetente",
@@ -423,9 +392,6 @@
   },
   "more": {
     "title": "Továbbiak",
-    "schedule": "Ütemezés",
-    "calendar": "Naptár",
-    "calendarSubtitle": "Háztartási események és ütemezések",
     "settings": "Beállítások",
     "settingsSubtitle": "Háztartás, fiók és beállítások",
     "contactSupport": "Ügyfélszolgálat",
@@ -531,9 +497,6 @@
     "householdCurrencyFailed": "A háztartás pénzneme nem változott"
   },
   "balances": {
-    "owedToYou": "Neked tartoznak",
-    "youOwe": "Te tartozol",
-    "settled": "Rendezve",
     "totalBalance": "Teljes egyenleg"
   },
   "guide": {
@@ -541,8 +504,6 @@
     "tapEdit": "Koppints bármelyik elemre a részletei szerkesztéséhez",
     "clickEdit": "Kattints bármelyik elemre a részletei szerkesztéséhez",
     "selectMode": "Jelölj ki több elemet a tömeges műveletekhez",
-    "clearCompleted": "Töröld az összes kész tételt egyszerre",
-    "inviteShare": "Oszd meg a meghívókódodat, hogy új tagokat adj a háztartáshoz",
     "financesBalance": "A hozzáadott kiadások módosítják a Kezdőlapon látható háztartási egyenlegeket"
   },
   "onboarding": {
@@ -656,18 +617,8 @@
     "points": "pont",
     "you": "te"
   },
-  "roles": {
-    "admin": "Adminisztrátor",
-    "member": "Tag",
-    "limited": "Korlátozott",
-    "changeRole": "Szerepkör módosítása",
-    "onlyAdmins": "Csak adminisztrátorok módosíthatják a szerepköröket",
-    "lastAdmin": "Az utolsó adminisztrátor nem távolítható el"
-  },
   "export": {
-    "fullExport": "Összes adat exportálása",
-    "fullExportDesc": "Az összes háztartási adat letöltése JSON-ként",
-    "exporting": "Exportálás..."
+    "fullExport": "Összes adat exportálása"
   },
   "leaveHouseholdPage": {
     "title": "Háztartás elhagyása",
@@ -704,13 +655,6 @@
     },
     "returnHome": "Vissza a Wohnlyhoz"
   },
-  "calendarSync": {
-    "connectGoogle": "Google Naptár csatlakoztatása",
-    "syncNow": "Szinkronizálás most",
-    "lastSynced": "Utolsó szinkronizálás",
-    "syncing": "Szinkronizálás...",
-    "syncSuccess": "Naptár sikeresen szinkronizálva"
-  },
   "finances": {
     "title": "Pénzügyek",
     "analytics": "Kiadáselemzés",
@@ -743,7 +687,6 @@
   "tabs": {
     "home": "Kezdőlap",
     "lists": "Listák",
-    "chores": "Házimunkák",
     "calendar": "Naptár",
     "finances": "Pénzügyek",
     "more": "Továbbiak",
@@ -797,7 +740,6 @@
       "unknownDevice": "Egy új eszköz"
     },
     "screen": {
-      "title": "Hozzáférés",
       "keyRotated": "Titkosítási kulcs verziója: {{epoch}}",
       "pending": "Függőben ({{count}})",
       "people": "Személyek",

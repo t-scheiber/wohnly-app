@@ -10,10 +10,7 @@
     "loading": "Inapakia...",
     "error": "Kuna tatizo fulani",
     "retry": "Jaribu tena",
-    "confirm": "Thibitisha",
     "search": "Tafuta",
-    "noResults": "Hakuna matokeo",
-    "pullToRefresh": "Vuta ili upakie upya",
     "seeAll": "Ona zote",
     "gotIt": "Sawa",
     "downloadOnThe": "Pakua kwenye",
@@ -41,18 +38,10 @@
     "unknown": "Haijulikani"
   },
   "auth": {
-    "signIn": "Ingia",
-    "signUp": "Jisajili",
-    "signOut": "Toka",
     "email": "Barua pepe",
-    "password": "Neno la siri",
     "name": "Jina kamili",
     "continueWithGoogle": "Endelea na Google",
     "continueWithApple": "Endelea na Apple",
-    "noAccount": "Huna akaunti bado?",
-    "hasAccount": "Una akaunti tayari?",
-    "createAccount": "Fungua akaunti",
-    "forgotPassword": "Umesahau neno la siri?",
     "helpFaq": "Msaada na maswali",
     "signInFailed": "Imeshindwa kuingia",
     "signInFailedRetry": "Imeshindwa kuingia. Tafadhali jaribu tena.",
@@ -61,12 +50,7 @@
   },
   "dashboard": {
     "welcome": "Karibu",
-    "title": "Dashibodi",
-    "quickActions": "Vitendo vya haraka",
-    "balances": "Salio",
     "noHousehold": "Bado huna nyumba",
-    "noHouseholdDescription": "Unda nyumba mpya au jiunge na moja iliyopo kwa kutumia msimbo wa mwaliko.",
-    "recentActivity": "Shughuli za hivi karibuni",
     "gettingStartedCardDesc": "Hatua chache rahisi za kuweka nyumba yako.",
     "inviteLinkCopied": "Kiungo cha mwaliko kimenakiliwa!",
     "loadError": "Nyumba yako haikuweza kupakiwa. Angalia muunganisho wako kisha ujaribu tena."
@@ -88,7 +72,6 @@
     "members": "Wanachama",
     "inviteMembers": "Alika wanachama",
     "leaveHousehold": "Ondoka kwenye nyumba",
-    "deleteHousehold": "Futa nyumba",
     "linkDevice": "Unganisha kifaa hiki",
     "detectedHousehold": "Tumepata nyumba yako: {{name}}",
     "linkDeviceDescription": "Tayari wewe ni mwanachama! Gusa hapa chini ili kusajili kifaa hiki na kufikia data yako iliyoshirikiwa.",
@@ -160,15 +143,9 @@
     "biweekly": "Kila wiki mbili",
     "monthly": "Kila mwezi",
     "fairShare": "Mgawanyo sawa",
-    "thisWeek": "Wiki hii",
-    "thisMonth": "Mwezi huu",
-    "allTime": "Kipindi chote",
-    "tasks": "kazi",
     "noAnalytics": "Bado hakuna kazi za nyumbani zilizokamilishwa. Anza kukamilisha kazi ili uone uchambuzi.",
     "effortLevel": "Kiwango cha juhudi",
     "breakMode": "Hali ya mapumziko",
-    "breakModeActive": "Kazi za nyumbani zimesimamishwa",
-    "breakModeUntil": "hadi {{date}}",
     "deleteChore": "Futa kazi ya nyumbani",
     "deleteConfirm": "Una uhakika?",
     "dueToday": "Leo",
@@ -220,11 +197,8 @@
   "events": {
     "title": "Kalenda",
     "addEvent": "Ongeza tukio",
-    "empty": "Hakuna matukio bado",
     "allDay": "Tukio la siku nzima",
     "startDate": "Tarehe ya kuanza",
-    "endDate": "Tarehe ya kuisha",
-    "location": "Mahali",
     "attendees": "Washiriki",
     "visibility": "Nani anaweza kuona?",
     "personal": "Mimi peke yangu",
@@ -276,7 +250,6 @@
     "splitType": "Aina ya kugawana",
     "equal": "Sawasawa",
     "percentage": "Asilimia",
-    "fixed": "Kiasi maalum",
     "date": "Tarehe",
     "selectDate": "Chagua tarehe",
     "editExpense": "Hariri matumizi",
@@ -304,12 +277,9 @@
     },
     "allCategories": "Zote",
     "settleUp": "Lipana",
-    "settleUpDescription": "Malipo machache zaidi ya kulipa madeni yote",
-    "noDebts": "Madeni yote yamelipwa!",
     "markAsPaid": "Weka alama kuwa imelipwa",
     "export": "Hamisha",
     "exportExpenses": "Hamisha matumizi",
-    "exportFormat": "Muundo",
     "exportDateRange": "Kipindi cha tarehe",
     "exportFrom": "Kutoka",
     "exportTo": "Hadi",
@@ -402,7 +372,6 @@
     "monthlyCost": "Gharama ya kila mwezi",
     "frequency": "Mara ngapi",
     "inactive": "Haitumiki",
-    "billingDate": "Tarehe ya bili",
     "billingDateOptional": "Tarehe ya bili (si lazima)",
     "addFailed": "Imeshindwa kuongeza usajili",
     "biweekly": "Kila wiki mbili",
@@ -423,9 +392,6 @@
   },
   "more": {
     "title": "Zaidi",
-    "schedule": "Ratiba",
-    "calendar": "Kalenda",
-    "calendarSubtitle": "Matukio na ratiba za nyumba",
     "settings": "Mipangilio",
     "settingsSubtitle": "Nyumba, akaunti na mapendeleo",
     "contactSupport": "Wasiliana na msaada",
@@ -531,9 +497,6 @@
     "householdCurrencyFailed": "Sarafu ya nyumba haikubadilishwa"
   },
   "balances": {
-    "owedToYou": "Unadai",
-    "youOwe": "Unadaiwa",
-    "settled": "Imelipwa",
     "totalBalance": "Salio zima"
   },
   "widgets": {
@@ -552,9 +515,7 @@
     "swipeDelete": "Telezesha kidole kushoto kwenye kipengee chochote ili kukifuta",
     "tapEdit": "Gusa kipengee chochote ili kuhariri maelezo yake",
     "clickEdit": "Bofya kipengee chochote ili kuhariri maelezo yake",
-    "selectMode": "Chagua vipengee vingi ili uvifanyie kitendo kimoja kwa pamoja",
-    "clearCompleted": "Futa vitu vyote vilivyokamilishwa mara moja",
-    "inviteShare": "Shiriki msimbo wako wa mwaliko ili kuongeza wanachama wa nyumba"
+    "selectMode": "Chagua vipengee vingi ili uvifanyie kitendo kimoja kwa pamoja"
   },
   "onboarding": {
     "step5Title": "Kila mahali ulipo",
@@ -654,7 +615,6 @@
   "tabs": {
     "home": "Mwanzo",
     "lists": "Orodha",
-    "chores": "Kazi",
     "calendar": "Kalenda",
     "finances": "Fedha",
     "more": "Zaidi",
@@ -705,25 +665,8 @@
     "points": "pointi",
     "you": "wewe"
   },
-  "roles": {
-    "admin": "Msimamizi",
-    "member": "Mwanachama",
-    "limited": "Mwenye mipaka",
-    "changeRole": "Badilisha jukumu",
-    "onlyAdmins": "Wasimamizi pekee wanaweza kubadilisha majukumu",
-    "lastAdmin": "Haiwezekani kuondoa msimamizi wa mwisho"
-  },
   "export": {
-    "fullExport": "Hamisha data zote",
-    "fullExportDesc": "Pakua data zote za nyumba kama JSON",
-    "exporting": "Inahamisha..."
-  },
-  "calendarSync": {
-    "connectGoogle": "Unganisha Kalenda ya Google",
-    "syncNow": "Sawazisha sasa",
-    "lastSynced": "Ilisawazishwa mara ya mwisho",
-    "syncing": "Inasawazisha...",
-    "syncSuccess": "Kalenda imesawazishwa kwa mafanikio"
+    "fullExport": "Hamisha data zote"
   },
   "leaveHouseholdPage": {
     "title": "Ondoka kwenye nyumba",
@@ -792,7 +735,6 @@
       "unknownDevice": "Kifaa kipya"
     },
     "screen": {
-      "title": "Ufikiaji",
       "keyRotated": "Toleo la ufunguo wa usimbaji fiche: {{epoch}}",
       "pending": "Yanasubiri ({{count}})",
       "people": "Watu",

@@ -1,0 +1,8 @@
+{
+  "ios": {
+    "NSCalendarsUsageDescription": "Wohnly sýnir viðburði úr dagatölunum sem þú velur við hlið dagatals heimilisins. Forritið les þá aðeins og breytir þeim aldrei.",
+    "NSCalendarsFullAccessUsageDescription": "Wohnly sýnir viðburði úr dagatölunum sem þú velur við hlið dagatals heimilisins. Forritið les þá aðeins og breytir þeim aldrei.",
+    "NSCameraUsageDescription": "Wohnly notar myndavélina til að skanna kvittanir og hengja myndir við útgjöld, svo þú getir haldið utan um útgjöld heimilisins.",
+    "NSPhotoLibraryUsageDescription": "Wohnly notar myndasafnið þitt svo þú getir hengt fyrirliggjandi myndir af kvittunum eða aðrar myndir við útgjöld."
+  }
+}

@@ -10,10 +10,7 @@
     "loading": "Yükleniyor...",
     "error": "Bir şeyler ters gitti",
     "retry": "Tekrar dene",
-    "confirm": "Onayla",
     "search": "Ara",
-    "noResults": "Sonuç bulunamadı",
-    "pullToRefresh": "Yenilemek için aşağı çek",
     "seeAll": "Tümünü gör",
     "gotIt": "Anladım",
     "downloadOnThe": "Şuradan indir:",
@@ -41,18 +38,10 @@
     "unknown": "Bilinmiyor"
   },
   "auth": {
-    "signIn": "Giriş yap",
-    "signUp": "Kayıt ol",
-    "signOut": "Çıkış yap",
     "email": "E-posta",
-    "password": "Şifre",
     "name": "Ad soyad",
     "continueWithGoogle": "Google ile devam et",
     "continueWithApple": "Apple ile devam et",
-    "noAccount": "Hesabın yok mu?",
-    "hasAccount": "Zaten hesabın var mı?",
-    "createAccount": "Hesap oluştur",
-    "forgotPassword": "Şifreni mi unuttun?",
     "helpFaq": "Yardım ve SSS",
     "signInFailed": "Giriş yapılamadı",
     "signInFailedRetry": "Giriş yapılamadı. Lütfen tekrar dene.",
@@ -61,12 +50,7 @@
   },
   "dashboard": {
     "welcome": "Hoş geldin",
-    "title": "Gösterge paneli",
-    "quickActions": "Hızlı işlemler",
-    "balances": "Bakiyeler",
     "noHousehold": "Henüz bir evin yok",
-    "noHouseholdDescription": "Yeni bir ev oluştur ya da davet koduyla mevcut bir eve katıl.",
-    "recentActivity": "Son aktivite",
     "gettingStartedCardDesc": "Evini kurmak için birkaç hızlı adım.",
     "inviteLinkCopied": "Davet bağlantısı panoya kopyalandı!",
     "loadError": "Evin yüklenemedi. Bağlantını kontrol edip tekrar dene."
@@ -88,7 +72,6 @@
     "members": "Üyeler",
     "inviteMembers": "Üye davet et",
     "leaveHousehold": "Evden ayrıl",
-    "deleteHousehold": "Evi sil",
     "linkDevice": "Bu cihazı bağla",
     "detectedHousehold": "Evini bulduk: {{name}}",
     "linkDeviceDescription": "Zaten üyesin! Bu cihazı kaydetmek ve paylaşılan verilerine erişmek için aşağıya dokun.",
@@ -160,15 +143,9 @@
     "biweekly": "İki haftada bir",
     "monthly": "Aylık",
     "fairShare": "Adil paylaşım",
-    "thisWeek": "Bu hafta",
-    "thisMonth": "Bu ay",
-    "allTime": "Tüm zamanlar",
-    "tasks": "görevler",
     "noAnalytics": "Henüz tamamlanmış ev işi yok. Analizleri görmek için ev işlerini tamamlamaya başla.",
     "effortLevel": "Zorluk seviyesi",
     "breakMode": "Ara modu",
-    "breakModeActive": "Ev işleri duraklatıldı",
-    "breakModeUntil": "{{date}} tarihine kadar",
     "deleteChore": "Ev işini sil",
     "deleteConfirm": "Emin misin?",
     "dueToday": "Bugün",
@@ -220,11 +197,8 @@
   "events": {
     "title": "Takvim",
     "addEvent": "Etkinlik ekle",
-    "empty": "Henüz etkinlik yok",
     "allDay": "Tüm gün",
     "startDate": "Başlangıç tarihi",
-    "endDate": "Bitiş tarihi",
-    "location": "Konum",
     "attendees": "Katılımcılar",
     "visibility": "Bunu kim görebilir?",
     "personal": "Sadece ben",
@@ -276,7 +250,6 @@
     "splitType": "Bölüşme tipi",
     "equal": "Eşit",
     "percentage": "Yüzde",
-    "fixed": "Sabit",
     "date": "Tarih",
     "selectDate": "Tarih seç",
     "editExpense": "Harcamayı düzenle",
@@ -304,12 +277,9 @@
     },
     "allCategories": "Tümü",
     "settleUp": "Hesaplaş",
-    "settleUpDescription": "Tüm borçları kapatmak için minimum ödemeler",
-    "noDebts": "Tüm borçlar kapandı!",
     "markAsPaid": "Ödendi olarak işaretle",
     "export": "Dışa aktar",
     "exportExpenses": "Harcamaları dışa aktar",
-    "exportFormat": "Biçim",
     "exportDateRange": "Tarih aralığı",
     "exportFrom": "Başlangıç",
     "exportTo": "Bitiş",
@@ -402,7 +372,6 @@
     "monthlyCost": "Aylık maliyet",
     "frequency": "Sıklık",
     "inactive": "Pasif",
-    "billingDate": "Fatura tarihi",
     "billingDateOptional": "Fatura tarihi (isteğe bağlı)",
     "addFailed": "Abonelik eklenemedi",
     "biweekly": "İki haftada bir",
@@ -423,9 +392,6 @@
   },
   "more": {
     "title": "Daha fazla",
-    "schedule": "Program",
-    "calendar": "Takvim",
-    "calendarSubtitle": "Ev etkinlikleri ve programları",
     "settings": "Ayarlar",
     "settingsSubtitle": "Ev, hesap ve tercihler",
     "contactSupport": "Destekle iletişime geç",
@@ -531,9 +497,6 @@
     "householdCurrencyFailed": "Ev para birimi değiştirilmedi"
   },
   "balances": {
-    "owedToYou": "Alacağın",
-    "youOwe": "Borcun var",
-    "settled": "Borç yok",
     "totalBalance": "Toplam bakiye"
   },
   "widgets": {
@@ -552,9 +515,7 @@
     "swipeDelete": "Bir öğeyi silmek için sola kaydır",
     "tapEdit": "Ayrıntılarını düzenlemek için bir öğeye dokun",
     "clickEdit": "Ayrıntılarını düzenlemek için bir öğeye tıkla",
-    "selectMode": "Toplu işlemler için birden fazla öğe seç",
-    "clearCompleted": "Tamamlanan tüm öğeleri tek seferde temizle",
-    "inviteShare": "Ev üyesi eklemek için davet kodunu paylaş"
+    "selectMode": "Toplu işlemler için birden fazla öğe seç"
   },
   "onboarding": {
     "step5Title": "Her yerde seninle",
@@ -654,7 +615,6 @@
   "tabs": {
     "home": "Ana sayfa",
     "lists": "Listeler",
-    "chores": "Ev işleri",
     "calendar": "Takvim",
     "finances": "Finans",
     "more": "Daha fazla",
@@ -705,25 +665,8 @@
     "points": "puan",
     "you": "sen"
   },
-  "roles": {
-    "admin": "Yönetici",
-    "member": "Üye",
-    "limited": "Sınırlı",
-    "changeRole": "Rolü değiştir",
-    "onlyAdmins": "Sadece yöneticiler rolleri değiştirebilir",
-    "lastAdmin": "Son yönetici kaldırılamaz"
-  },
   "export": {
-    "fullExport": "Tüm verileri dışa aktar",
-    "fullExportDesc": "Tüm ev verilerini JSON olarak indir",
-    "exporting": "Dışa aktarılıyor..."
-  },
-  "calendarSync": {
-    "connectGoogle": "Google Takvim'i bağla",
-    "syncNow": "Şimdi senkronize et",
-    "lastSynced": "Son senkronizasyon",
-    "syncing": "Senkronize ediliyor...",
-    "syncSuccess": "Takvim başarıyla senkronize edildi"
+    "fullExport": "Tüm verileri dışa aktar"
   },
   "leaveHouseholdPage": {
     "title": "Evden ayrıl",
@@ -792,7 +735,6 @@
       "unknownDevice": "Yeni bir cihaz"
     },
     "screen": {
-      "title": "Erişim",
       "keyRotated": "Şifreleme anahtarı sürümü: {{epoch}}",
       "pending": "Bekleyenler ({{count}})",
       "people": "Kişiler",

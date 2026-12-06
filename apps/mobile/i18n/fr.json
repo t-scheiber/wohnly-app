@@ -10,10 +10,7 @@
     "loading": "Chargement...",
     "error": "Quelque chose s'est mal passé",
     "retry": "Réessayer",
-    "confirm": "Confirmer",
     "search": "Rechercher",
-    "noResults": "Aucun résultat trouvé",
-    "pullToRefresh": "Tire pour rafraîchir",
     "seeAll": "Tout voir",
     "gotIt": "Compris",
     "downloadOnThe": "Télécharger dans le",
@@ -41,18 +38,10 @@
     "unknown": "Inconnu"
   },
   "auth": {
-    "signIn": "Se connecter",
-    "signUp": "S'inscrire",
-    "signOut": "Se déconnecter",
     "email": "E-mail",
-    "password": "Mot de passe",
     "name": "Nom complet",
     "continueWithGoogle": "Continuer avec Google",
     "continueWithApple": "Continuer avec Apple",
-    "noAccount": "Tu n'as pas de compte ?",
-    "hasAccount": "Tu as déjà un compte ?",
-    "createAccount": "Créer un compte",
-    "forgotPassword": "Mot de passe oublié ?",
     "helpFaq": "Aide et FAQ",
     "signInFailed": "Échec de la connexion",
     "signInFailedRetry": "Échec de la connexion. Réessaie.",
@@ -61,12 +50,7 @@
   },
   "dashboard": {
     "welcome": "Bienvenue",
-    "title": "Tableau de bord",
-    "quickActions": "Actions rapides",
-    "balances": "Soldes",
     "noHousehold": "Pas encore de foyer",
-    "noHouseholdDescription": "Crée un nouveau foyer ou rejoins-en un existant avec un code d'invitation.",
-    "recentActivity": "Activité récente",
     "gettingStartedCardDesc": "Quelques étapes rapides pour configurer ton foyer.",
     "inviteLinkCopied": "Lien d'invitation copié dans le presse-papiers !",
     "loadError": "Impossible de charger ton foyer. Vérifie ta connexion et réessaie."
@@ -88,7 +72,6 @@
     "members": "Membres",
     "inviteMembers": "Inviter des membres",
     "leaveHousehold": "Quitter le foyer",
-    "deleteHousehold": "Supprimer le foyer",
     "linkDevice": "Associer cet appareil",
     "detectedHousehold": "Nous avons trouvé ton foyer : {{name}}",
     "linkDeviceDescription": "Tu es déjà membre ! Appuie ci-dessous pour enregistrer cet appareil et accéder à tes données partagées.",
@@ -161,15 +144,9 @@
     "biweekly": "Toutes les 2 semaines",
     "monthly": "Mensuel",
     "fairShare": "Répartition équitable",
-    "thisWeek": "Cette semaine",
-    "thisMonth": "Ce mois",
-    "allTime": "Depuis toujours",
-    "tasks": "tâches",
     "noAnalytics": "Aucune corvée terminée pour l'instant. Commence à terminer des corvées pour voir les statistiques.",
     "effortLevel": "Niveau d'effort",
     "breakMode": "Mode pause",
-    "breakModeActive": "Les corvées sont en pause",
-    "breakModeUntil": "jusqu'au {{date}}",
     "deleteChore": "Supprimer la corvée",
     "deleteConfirm": "Tu confirmes ?",
     "dueToday": "À faire aujourd'hui",
@@ -222,11 +199,8 @@
   "events": {
     "title": "Calendrier",
     "addEvent": "Ajouter un événement",
-    "empty": "Pas encore d'événements",
     "allDay": "Toute la journée",
     "startDate": "Date de début",
-    "endDate": "Date de fin",
-    "location": "Lieu",
     "attendees": "Participants",
     "visibility": "Qui peut voir ça ?",
     "personal": "Moi uniquement",
@@ -278,7 +252,6 @@
     "splitType": "Type de partage",
     "equal": "Égal",
     "percentage": "Pourcentage",
-    "fixed": "Fixe",
     "date": "Date",
     "selectDate": "Sélectionner une date",
     "editExpense": "Modifier la dépense",
@@ -306,12 +279,9 @@
     },
     "allCategories": "Toutes",
     "settleUp": "Régler les comptes",
-    "settleUpDescription": "Paiements minimaux pour régler toutes les dettes",
-    "noDebts": "Tout est réglé !",
     "markAsPaid": "Marquer comme payé",
     "export": "Exporter",
     "exportExpenses": "Exporter les dépenses",
-    "exportFormat": "Format",
     "exportDateRange": "Période",
     "exportFrom": "Du",
     "exportTo": "Au",
@@ -405,7 +375,6 @@
     "monthlyCost": "Coût mensuel",
     "frequency": "Fréquence",
     "inactive": "Inactif",
-    "billingDate": "Date de facturation",
     "billingDateOptional": "Date de facturation (facultatif)",
     "addFailed": "Échec de l'ajout de l'abonnement",
     "biweekly": "Toutes les 2 semaines",
@@ -426,9 +395,6 @@
   },
   "more": {
     "title": "Plus",
-    "schedule": "Programme",
-    "calendar": "Calendrier",
-    "calendarSubtitle": "Événements et plannings du foyer",
     "settings": "Paramètres",
     "settingsSubtitle": "Foyer, compte et préférences",
     "contactSupport": "Contacter l'assistance",
@@ -534,9 +500,6 @@
     "householdCurrencyFailed": "Devise du foyer non modifiée"
   },
   "balances": {
-    "owedToYou": "On te doit",
-    "youOwe": "Tu dois",
-    "settled": "Réglé",
     "totalBalance": "Solde total"
   },
   "widgets": {
@@ -555,9 +518,7 @@
     "swipeDelete": "Fais glisser un élément vers la gauche pour le supprimer",
     "tapEdit": "Appuie sur un élément pour modifier ses détails",
     "clickEdit": "Clique sur un élément pour modifier ses détails",
-    "selectMode": "Sélectionne plusieurs éléments pour les actions groupées",
-    "clearCompleted": "Efface tous les éléments terminés d'un coup",
-    "inviteShare": "Partage ton code d'invitation pour ajouter des membres du foyer"
+    "selectMode": "Sélectionne plusieurs éléments pour les actions groupées"
   },
   "onboarding": {
     "step5Title": "Partout avec toi",
@@ -657,7 +618,6 @@
   "tabs": {
     "home": "Accueil",
     "lists": "Listes",
-    "chores": "Corvées",
     "calendar": "Calendrier",
     "finances": "Finances",
     "more": "Plus",
@@ -709,25 +669,8 @@
     "points": "pts",
     "you": "toi"
   },
-  "roles": {
-    "admin": "Administrateur",
-    "member": "Membre",
-    "limited": "Limité",
-    "changeRole": "Changer le rôle",
-    "onlyAdmins": "Seuls les administrateurs peuvent changer les rôles",
-    "lastAdmin": "Impossible de supprimer le dernier administrateur"
-  },
   "export": {
-    "fullExport": "Exporter toutes les données",
-    "fullExportDesc": "Télécharger toutes les données du foyer au format JSON",
-    "exporting": "Exportation..."
-  },
-  "calendarSync": {
-    "connectGoogle": "Connecter Google Agenda",
-    "syncNow": "Synchroniser maintenant",
-    "lastSynced": "Dernière synchronisation",
-    "syncing": "Synchronisation...",
-    "syncSuccess": "Calendrier synchronisé avec succès"
+    "fullExport": "Exporter toutes les données"
   },
   "leaveHouseholdPage": {
     "title": "Quitter le foyer",
@@ -796,7 +739,6 @@
       "unknownDevice": "Un nouvel appareil"
     },
     "screen": {
-      "title": "Accès",
       "keyRotated": "Version de la clé de chiffrement : {{epoch}}",
       "pending": "En attente ({{count}})",
       "people": "Personnes",

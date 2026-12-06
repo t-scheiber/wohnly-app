@@ -10,10 +10,7 @@
     "loading": "Loading...",
     "error": "Something went wrong",
     "retry": "Try again",
-    "confirm": "Confirm",
     "search": "Search",
-    "noResults": "No results found",
-    "pullToRefresh": "Pull to refresh",
     "seeAll": "See All",
     "gotIt": "Got it",
     "downloadOnThe": "Download on the",
@@ -41,18 +38,10 @@
     "unknown": "Unknown"
   },
   "auth": {
-    "signIn": "Sign In",
-    "signUp": "Sign Up",
-    "signOut": "Sign Out",
     "email": "Email",
-    "password": "Password",
     "name": "Full Name",
     "continueWithGoogle": "Continue with Google",
     "continueWithApple": "Continue with Apple",
-    "noAccount": "Don't have an account?",
-    "hasAccount": "Already have an account?",
-    "createAccount": "Create Account",
-    "forgotPassword": "Forgot password?",
     "helpFaq": "Help & FAQ",
     "signInFailed": "Sign-in failed",
     "signInFailedRetry": "Sign-in failed. Please try again.",
@@ -61,12 +50,7 @@
   },
   "dashboard": {
     "welcome": "Welcome",
-    "title": "Dashboard",
-    "quickActions": "Quick Actions",
-    "balances": "Balances",
     "noHousehold": "No Household Yet",
-    "noHouseholdDescription": "Create a new household or join an existing one with an invite code.",
-    "recentActivity": "Recent Activity",
     "gettingStartedCardDesc": "A few quick steps to set up your household.",
     "inviteLinkCopied": "Invite link copied to clipboard!",
     "loadError": "We could not load your household. Check your connection and try again."
@@ -91,7 +75,6 @@
     "members": "Members",
     "inviteMembers": "Invite Members",
     "leaveHousehold": "Leave Household",
-    "deleteHousehold": "Delete Household",
     "copied": "Copied!",
     "copyCode": "Copy Code",
     "createFailed": "Failed to create household",
@@ -184,15 +167,9 @@
     "createFailed": "Failed to create chore",
     "updateFailed": "Failed to update chore",
     "fairShare": "Fair Share",
-    "thisWeek": "This Week",
-    "thisMonth": "This Month",
-    "allTime": "All Time",
-    "tasks": "tasks",
     "noAnalytics": "No chore completions yet. Start completing chores to see analytics.",
     "effortLevel": "Effort Level",
     "breakMode": "Break Mode",
-    "breakModeActive": "Chores are paused",
-    "breakModeUntil": "until {{date}}",
     "deleteChore": "Delete Chore",
     "deleteConfirm": "Are you sure?",
     "dueToday": "Due Today",
@@ -220,11 +197,8 @@
   "events": {
     "title": "Calendar",
     "addEvent": "Add Event",
-    "empty": "No events yet",
     "allDay": "All Day Event",
     "startDate": "Start Date",
-    "endDate": "End Date",
-    "location": "Location",
     "attendees": "Attendees",
     "visibility": "Who can see this?",
     "personal": "Only Me",
@@ -276,7 +250,6 @@
     "splitType": "Split Type",
     "equal": "Equal",
     "percentage": "Percentage",
-    "fixed": "Fixed",
     "date": "Date",
     "selectDate": "Select Date",
     "editExpense": "Edit Expense",
@@ -304,12 +277,9 @@
     },
     "allCategories": "All",
     "settleUp": "Settle Up",
-    "settleUpDescription": "Minimal payments to settle all debts",
-    "noDebts": "All settled!",
     "markAsPaid": "Mark as Paid",
     "export": "Export",
     "exportExpenses": "Export Expenses",
-    "exportFormat": "Format",
     "exportDateRange": "Date Range",
     "exportFrom": "From",
     "exportTo": "To",
@@ -402,7 +372,6 @@
     "monthlyCost": "Monthly Cost",
     "frequency": "Frequency",
     "inactive": "Inactive",
-    "billingDate": "Billing Date",
     "billingDateOptional": "Billing Date (optional)",
     "addFailed": "Failed to add subscription",
     "biweekly": "Bi-weekly",
@@ -423,9 +392,6 @@
   },
   "more": {
     "title": "More",
-    "schedule": "Schedule",
-    "calendar": "Calendar",
-    "calendarSubtitle": "Household events & schedules",
     "settings": "Settings",
     "settingsSubtitle": "Household, account & preferences",
     "contactSupport": "Contact support",
@@ -531,9 +497,6 @@
     "householdCurrencyFailed": "Household currency not changed"
   },
   "balances": {
-    "owedToYou": "Owed to you",
-    "youOwe": "You owe",
-    "settled": "Settled",
     "totalBalance": "Total Balance"
   },
   "guide": {
@@ -541,8 +504,6 @@
     "tapEdit": "Tap any item to edit its details",
     "clickEdit": "Click any item to edit its details",
     "selectMode": "Select multiple items for bulk actions",
-    "clearCompleted": "Clear all completed items at once",
-    "inviteShare": "Share your invite code to add household members",
     "financesBalance": "Expenses you add affect the household balances shown on the Dashboard"
   },
   "onboarding": {
@@ -656,18 +617,8 @@
     "points": "pts",
     "you": "you"
   },
-  "roles": {
-    "admin": "Admin",
-    "member": "Member",
-    "limited": "Limited",
-    "changeRole": "Change Role",
-    "onlyAdmins": "Only admins can change roles",
-    "lastAdmin": "Cannot remove the last admin"
-  },
   "export": {
-    "fullExport": "Export All Data",
-    "fullExportDesc": "Download all household data as JSON",
-    "exporting": "Exporting..."
+    "fullExport": "Export All Data"
   },
   "leaveHouseholdPage": {
     "title": "Leave Household",
@@ -704,13 +655,6 @@
     },
     "returnHome": "Back to Wohnly"
   },
-  "calendarSync": {
-    "connectGoogle": "Connect Google Calendar",
-    "syncNow": "Sync Now",
-    "lastSynced": "Last synced",
-    "syncing": "Syncing...",
-    "syncSuccess": "Calendar synced successfully"
-  },
   "finances": {
     "title": "Finances",
     "analytics": "Spending Analytics",
@@ -743,7 +687,6 @@
   "tabs": {
     "home": "Home",
     "lists": "Lists",
-    "chores": "Chores",
     "calendar": "Calendar",
     "finances": "Finances",
     "more": "More",
@@ -797,7 +740,6 @@
       "unknownDevice": "A new device"
     },
     "screen": {
-      "title": "Access",
       "keyRotated": "Encryption key version: {{epoch}}",
       "pending": "Pending ({{count}})",
       "people": "People",

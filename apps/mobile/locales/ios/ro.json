@@ -1,0 +1,8 @@
+{
+  "ios": {
+    "NSCalendarsUsageDescription": "Wohnly afișează evenimentele din calendarele pe care le alegi lângă calendarul gospodăriei. Doar le citește și nu le modifică niciodată.",
+    "NSCalendarsFullAccessUsageDescription": "Wohnly afișează evenimentele din calendarele pe care le alegi lângă calendarul gospodăriei. Doar le citește și nu le modifică niciodată.",
+    "NSCameraUsageDescription": "Wohnly folosește camera pentru a scana bonuri și a atașa fotografii la cheltuieli, ca să ții evidența cheltuielilor gospodăriei.",
+    "NSPhotoLibraryUsageDescription": "Wohnly accesează biblioteca foto ca să poți atașa la cheltuieli fotografii cu bonuri sau imagini existente."
+  }
+}

@@ -10,10 +10,7 @@
     "loading": "加载中…",
     "error": "出了点问题",
     "retry": "再试一次",
-    "confirm": "确认",
     "search": "搜索",
-    "noResults": "没有找到结果",
-    "pullToRefresh": "下拉刷新",
     "seeAll": "查看全部",
     "gotIt": "知道了",
     "downloadOnThe": "下载于",
@@ -41,18 +38,10 @@
     "unknown": "未知"
   },
   "auth": {
-    "signIn": "登录",
-    "signUp": "注册",
-    "signOut": "退出登录",
     "email": "邮箱",
-    "password": "密码",
     "name": "姓名",
     "continueWithGoogle": "使用 Google 继续",
     "continueWithApple": "使用 Apple 继续",
-    "noAccount": "还没有账号？",
-    "hasAccount": "已经有账号了？",
-    "createAccount": "创建账号",
-    "forgotPassword": "忘记密码了？",
     "helpFaq": "帮助与常见问题",
     "signInFailed": "登录失败",
     "signInFailedRetry": "登录失败，请重试。",
@@ -61,12 +50,7 @@
   },
   "dashboard": {
     "welcome": "欢迎",
-    "title": "仪表盘",
-    "quickActions": "快捷操作",
-    "balances": "余额",
     "noHousehold": "还没有家庭",
-    "noHouseholdDescription": "创建一个新家庭，或者用邀请码加入已有的家庭吧。",
-    "recentActivity": "最近活动",
     "gettingStartedCardDesc": "只需几个简单步骤，就能设置好你的家庭。",
     "inviteLinkCopied": "邀请链接已复制到剪贴板！",
     "loadError": "无法加载你的家庭。请检查网络连接后重试。"
@@ -88,7 +72,6 @@
     "members": "成员",
     "inviteMembers": "邀请成员",
     "leaveHousehold": "离开家庭",
-    "deleteHousehold": "删除家庭",
     "linkDevice": "关联此设备",
     "detectedHousehold": "我们找到了你的家庭：{{name}}",
     "linkDeviceDescription": "你已经是成员了！点击下方即可注册此设备并访问你的共享数据。",
@@ -159,15 +142,9 @@
     "biweekly": "每两周",
     "monthly": "每月",
     "fairShare": "公平分配",
-    "thisWeek": "本周",
-    "thisMonth": "本月",
-    "allTime": "全部时间",
-    "tasks": "任务",
     "noAnalytics": "还没有完成的家务。开始完成家务以查看分析。",
     "effortLevel": "工作量",
     "breakMode": "休息模式",
-    "breakModeActive": "家务已暂停",
-    "breakModeUntil": "至 {{date}}",
     "deleteChore": "删除家务",
     "deleteConfirm": "确定要删除吗？",
     "dueToday": "今天到期",
@@ -218,11 +195,8 @@
   "events": {
     "title": "日历",
     "addEvent": "添加日程",
-    "empty": "还没有日程",
     "allDay": "全天日程",
     "startDate": "开始日期",
-    "endDate": "结束日期",
-    "location": "地点",
     "attendees": "参与者",
     "visibility": "谁可以看到？",
     "personal": "仅自己",
@@ -274,7 +248,6 @@
     "splitType": "分摊方式",
     "equal": "平均分摊",
     "percentage": "按比例",
-    "fixed": "固定金额",
     "date": "日期",
     "selectDate": "选择日期",
     "editExpense": "编辑支出",
@@ -302,12 +275,9 @@
     },
     "allCategories": "全部",
     "settleUp": "结清",
-    "settleUpDescription": "以最少的付款结清所有债务",
-    "noDebts": "全部结清！",
     "markAsPaid": "标记为已付",
     "export": "导出",
     "exportExpenses": "导出支出",
-    "exportFormat": "格式",
     "exportDateRange": "日期范围",
     "exportFrom": "开始日期",
     "exportTo": "结束日期",
@@ -399,7 +369,6 @@
     "monthlyCost": "每月费用",
     "frequency": "频率",
     "inactive": "未启用",
-    "billingDate": "账单日期",
     "billingDateOptional": "账单日期（可选）",
     "addFailed": "添加订阅失败",
     "biweekly": "每两周",
@@ -420,9 +389,6 @@
   },
   "more": {
     "title": "更多",
-    "schedule": "日程",
-    "calendar": "日历",
-    "calendarSubtitle": "家庭日程与安排",
     "settings": "设置",
     "settingsSubtitle": "家庭、账号与偏好设置",
     "contactSupport": "联系客服",
@@ -528,9 +494,6 @@
     "householdCurrencyFailed": "家庭货币未更改"
   },
   "balances": {
-    "owedToYou": "别人欠你的",
-    "youOwe": "你欠的",
-    "settled": "已结清",
     "totalBalance": "总余额"
   },
   "widgets": {
@@ -549,9 +512,7 @@
     "swipeDelete": "在任何项目上向左滑动即可将其删除",
     "tapEdit": "点击任意项目即可编辑其详细信息",
     "clickEdit": "单击任意项目可编辑其详细信息",
-    "selectMode": "选择多个项目进行批量操作",
-    "clearCompleted": "一次性清除所有已完成的项目",
-    "inviteShare": "分享你的邀请码以添加家庭成员"
+    "selectMode": "选择多个项目进行批量操作"
   },
   "onboarding": {
     "step5Title": "随时随地",
@@ -651,7 +612,6 @@
   "tabs": {
     "home": "首页",
     "lists": "清单",
-    "chores": "家务",
     "calendar": "日历",
     "finances": "财务",
     "more": "更多",
@@ -701,25 +661,8 @@
     "points": "分",
     "you": "你"
   },
-  "roles": {
-    "admin": "管理员",
-    "member": "成员",
-    "limited": "受限",
-    "changeRole": "更改角色",
-    "onlyAdmins": "只有管理员可以更改角色",
-    "lastAdmin": "无法移除最后一个管理员"
-  },
   "export": {
-    "fullExport": "导出所有数据",
-    "fullExportDesc": "以 JSON 格式下载所有家庭数据",
-    "exporting": "导出中…"
-  },
-  "calendarSync": {
-    "connectGoogle": "连接 Google 日历",
-    "syncNow": "立即同步",
-    "lastSynced": "上次同步",
-    "syncing": "同步中…",
-    "syncSuccess": "日历同步成功"
+    "fullExport": "导出所有数据"
   },
   "leaveHouseholdPage": {
     "title": "离开家庭",
@@ -788,7 +731,6 @@
       "unknownDevice": "新设备"
     },
     "screen": {
-      "title": "访问与安全",
       "keyRotated": "加密密钥版本：{{epoch}}",
       "pending": "待批准（{{count}}）",
       "people": "成员",

@@ -1,0 +1,8 @@
+{
+  "ios": {
+    "NSCalendarsUsageDescription": "Wohnly pokazuje wydarzenia z wybranych kalendarzy obok kalendarza Twojego domu. Tylko je odczytuje i nigdy ich nie zmienia.",
+    "NSCalendarsFullAccessUsageDescription": "Wohnly pokazuje wydarzenia z wybranych kalendarzy obok kalendarza Twojego domu. Tylko je odczytuje i nigdy ich nie zmienia.",
+    "NSCameraUsageDescription": "Wohnly używa aparatu do skanowania paragonów i dołączania zdjęć do wydatków, abyś mógł prowadzić zapis wydatków domowych.",
+    "NSPhotoLibraryUsageDescription": "Wohnly korzysta z biblioteki zdjęć, abyś mógł dołączać do wydatków istniejące zdjęcia paragonów lub inne obrazy."
+  }
+}

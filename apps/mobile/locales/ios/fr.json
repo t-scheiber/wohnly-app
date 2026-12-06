@@ -1,0 +1,8 @@
+{
+  "ios": {
+    "NSCalendarsUsageDescription": "Wohnly affiche les événements des calendriers que vous choisissez à côté du calendrier de votre foyer. Il les lit uniquement et ne les modifie jamais.",
+    "NSCalendarsFullAccessUsageDescription": "Wohnly affiche les événements des calendriers que vous choisissez à côté du calendrier de votre foyer. Il les lit uniquement et ne les modifie jamais.",
+    "NSCameraUsageDescription": "Wohnly utilise l'appareil photo pour scanner des tickets et joindre des photos aux dépenses, afin de garder une trace des dépenses de votre foyer.",
+    "NSPhotoLibraryUsageDescription": "Wohnly accède à votre photothèque pour vous permettre de joindre des photos de tickets ou des images existantes à vos dépenses."
+  }
+}

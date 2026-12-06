@@ -10,10 +10,7 @@
     "loading": "Ielādē...",
     "error": "Kaut kas nogāja greizi",
     "retry": "Mēģini vēlreiz",
-    "confirm": "Apstiprināt",
     "search": "Meklēt",
-    "noResults": "Nav rezultātu",
-    "pullToRefresh": "Velc uz leju, lai atjauninātu",
     "seeAll": "Skatīt visu",
     "gotIt": "Sapratu",
     "downloadOnThe": "Lejupielādēt no",
@@ -41,18 +38,10 @@
     "unknown": "Nezināms"
   },
   "auth": {
-    "signIn": "Pieteikties",
-    "signUp": "Reģistrēties",
-    "signOut": "Izrakstīties",
     "email": "E-pasts",
-    "password": "Parole",
     "name": "Pilns vārds",
     "continueWithGoogle": "Turpināt ar Google",
     "continueWithApple": "Turpināt ar Apple",
-    "noAccount": "Nav konta?",
-    "hasAccount": "Jau ir konts?",
-    "createAccount": "Izveidot kontu",
-    "forgotPassword": "Aizmirsi paroli?",
     "helpFaq": "Palīdzība un BUJ",
     "signInFailed": "Pieteikšanās neizdevās",
     "signInFailedRetry": "Pieteikšanās neizdevās. Mēģini vēlreiz.",
@@ -61,12 +50,7 @@
   },
   "dashboard": {
     "welcome": "Sveiki",
-    "title": "Sākums",
-    "quickActions": "Ātrās darbības",
-    "balances": "Bilances",
     "noHousehold": "Vēl nav mājsaimniecības",
-    "noHouseholdDescription": "Izveido jaunu mājsaimniecību vai pievienojies esošai ar uzaicinājuma kodu.",
-    "recentActivity": "Nesenā aktivitāte",
     "gettingStartedCardDesc": "Dažas ātras darbības, lai iestatītu tavu mājsaimniecību.",
     "inviteLinkCopied": "Uzaicinājuma saite nokopēta starpliktuvē!",
     "loadError": "Neizdevās ielādēt tavu mājsaimniecību. Pārbaudi savienojumu un mēģini vēlreiz."
@@ -88,7 +72,6 @@
     "members": "Dalībnieki",
     "inviteMembers": "Uzaicināt dalībniekus",
     "leaveHousehold": "Pamest mājsaimniecību",
-    "deleteHousehold": "Dzēst mājsaimniecību",
     "linkDevice": "Piesaisti šo ierīci",
     "detectedHousehold": "Atradām tavu mājsaimniecību: {{name}}",
     "linkDeviceDescription": "Tu jau esi dalībnieks! Pieskaries zemāk, lai reģistrētu šo ierīci un piekļūtu saviem kopīgajiem datiem.",
@@ -161,15 +144,9 @@
     "biweekly": "Ik pa divām nedēļām",
     "monthly": "Katru mēnesi",
     "fairShare": "Taisnīgs sadalījums",
-    "thisWeek": "Šī nedēļa",
-    "thisMonth": "Šis mēnesis",
-    "allTime": "Viss periods",
-    "tasks": "uzdevumi",
     "noAnalytics": "Vēl nav neviena izdarīta mājas darba. Atzīmē darbus kā izdarītus, lai redzētu statistiku.",
     "effortLevel": "Piepūles līmenis",
     "breakMode": "Pārtraukuma režīms",
-    "breakModeActive": "Mājas darbi ir apturēti",
-    "breakModeUntil": "līdz {{date}}",
     "deleteChore": "Dzēst darbu",
     "deleteConfirm": "Vai esi pārliecināts?",
     "dueToday": "Šodien",
@@ -222,11 +199,8 @@
   "events": {
     "title": "Kalendārs",
     "addEvent": "Pievienot notikumu",
-    "empty": "Vēl nav notikumu",
     "allDay": "Visas dienas notikums",
     "startDate": "Sākuma datums",
-    "endDate": "Beigu datums",
-    "location": "Vieta",
     "attendees": "Dalībnieki",
     "visibility": "Kas to redzēs?",
     "personal": "Tikai es",
@@ -278,7 +252,6 @@
     "splitType": "Dalīšanas veids",
     "equal": "Vienādi",
     "percentage": "Procenti",
-    "fixed": "Fiksēts",
     "date": "Datums",
     "selectDate": "Izvēlēties datumu",
     "editExpense": "Rediģēt izdevumu",
@@ -306,12 +279,9 @@
     },
     "allCategories": "Visi",
     "settleUp": "Norēķināties",
-    "settleUpDescription": "Minimāli maksājumi visu parādu segšanai",
-    "noDebts": "Viss nokārtots!",
     "markAsPaid": "Atzīmēt kā samaksātu",
     "export": "Eksportēt",
     "exportExpenses": "Eksportēt izdevumus",
-    "exportFormat": "Formāts",
     "exportDateRange": "Datumu diapazons",
     "exportFrom": "No",
     "exportTo": "Līdz",
@@ -405,7 +375,6 @@
     "monthlyCost": "Ikmēneša izmaksas",
     "frequency": "Biežums",
     "inactive": "Neaktīvs",
-    "billingDate": "Norēķinu datums",
     "billingDateOptional": "Norēķinu datums (nav obligāts)",
     "addFailed": "Neizdevās pievienot abonementu",
     "biweekly": "Ik pēc 2 nedēļām",
@@ -426,9 +395,6 @@
   },
   "more": {
     "title": "Vairāk",
-    "schedule": "Grafiks",
-    "calendar": "Kalendārs",
-    "calendarSubtitle": "Mājsaimniecības notikumi un grafiki",
     "settings": "Iestatījumi",
     "settingsSubtitle": "Mājsaimniecība, konts un preferences",
     "contactSupport": "Sazināties ar atbalstu",
@@ -534,9 +500,6 @@
     "householdCurrencyFailed": "Mājsaimniecības valūta nav mainīta"
   },
   "balances": {
-    "owedToYou": "Parādā tev",
-    "youOwe": "Tu esi parādā",
-    "settled": "Nokārtots",
     "totalBalance": "Kopējā bilance"
   },
   "widgets": {
@@ -555,9 +518,7 @@
     "swipeDelete": "Lai dzēstu vienumu, velc to pa kreisi",
     "tapEdit": "Pieskaries jebkuram vienumam, lai rediģētu tā informāciju",
     "clickEdit": "Noklikšķini uz jebkura vienuma, lai rediģētu tā informāciju",
-    "selectMode": "Atlasi vairākus vienumus, lai veiktu darbības ar visiem uzreiz",
-    "clearCompleted": "Notīri visus pabeigtos vienumus uzreiz",
-    "inviteShare": "Kopīgo savu uzaicinājuma kodu, lai pievienotu mājsaimniecības dalībniekus"
+    "selectMode": "Atlasi vairākus vienumus, lai veiktu darbības ar visiem uzreiz"
   },
   "onboarding": {
     "step5Title": "Visur kopā ar tevi",
@@ -657,7 +618,6 @@
   "tabs": {
     "home": "Sākums",
     "lists": "Saraksti",
-    "chores": "Mājas darbi",
     "calendar": "Kalendārs",
     "finances": "Finanses",
     "more": "Vairāk",
@@ -709,25 +669,8 @@
     "points": "pkt.",
     "you": "tu"
   },
-  "roles": {
-    "admin": "Administrators",
-    "member": "Dalībnieks",
-    "limited": "Ierobežots",
-    "changeRole": "Mainīt lomu",
-    "onlyAdmins": "Tikai administratori var mainīt lomas",
-    "lastAdmin": "Nevar noņemt pēdējo administratoru"
-  },
   "export": {
-    "fullExport": "Eksportēt visus datus",
-    "fullExportDesc": "Lejupielādēt visus mājsaimniecības datus kā JSON",
-    "exporting": "Eksportē..."
-  },
-  "calendarSync": {
-    "connectGoogle": "Savienot Google kalendāru",
-    "syncNow": "Sinhronizēt tagad",
-    "lastSynced": "Pēdējo reizi sinhronizēts",
-    "syncing": "Sinhronizē...",
-    "syncSuccess": "Kalendārs veiksmīgi sinhronizēts"
+    "fullExport": "Eksportēt visus datus"
   },
   "leaveHouseholdPage": {
     "title": "Pamest mājsaimniecību",
@@ -796,7 +739,6 @@
       "unknownDevice": "Jauna ierīce"
     },
     "screen": {
-      "title": "Piekļuve",
       "keyRotated": "Šifrēšanas atslēgas versija: {{epoch}}",
       "pending": "Gaida ({{count}})",
       "people": "Cilvēki",

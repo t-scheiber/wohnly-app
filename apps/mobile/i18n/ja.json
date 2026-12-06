@@ -10,10 +10,7 @@
     "loading": "読み込み中…",
     "error": "エラーが発生しました",
     "retry": "もう一度試す",
-    "confirm": "確認",
     "search": "検索",
-    "noResults": "結果が見つかりませんでした",
-    "pullToRefresh": "引っ張って更新",
     "seeAll": "すべて見る",
     "gotIt": "了解",
     "downloadOnThe": "ダウンロード",
@@ -41,18 +38,10 @@
     "unknown": "不明"
   },
   "auth": {
-    "signIn": "ログイン",
-    "signUp": "新規登録",
-    "signOut": "ログアウト",
     "email": "メールアドレス",
-    "password": "パスワード",
     "name": "氏名",
     "continueWithGoogle": "Googleで続ける",
     "continueWithApple": "Appleで続ける",
-    "noAccount": "アカウントをお持ちでないですか？",
-    "hasAccount": "すでにアカウントをお持ちですか？",
-    "createAccount": "アカウント作成",
-    "forgotPassword": "パスワードをお忘れですか？",
     "helpFaq": "ヘルプとFAQ",
     "signInFailed": "ログインに失敗しました",
     "signInFailedRetry": "ログインに失敗しました。もう一度お試しください。",
@@ -61,12 +50,7 @@
   },
   "dashboard": {
     "welcome": "ようこそ",
-    "title": "ダッシュボード",
-    "quickActions": "クイックアクション",
-    "balances": "残高",
     "noHousehold": "まだハウスホールドがありません",
-    "noHouseholdDescription": "新しいハウスホールドを作成するか、招待コードで既存のハウスホールドに参加してください。",
-    "recentActivity": "最近のアクティビティ",
     "gettingStartedCardDesc": "あと数ステップでハウスホールドのセットアップが完了します。",
     "inviteLinkCopied": "招待リンクをコピーしました！",
     "loadError": "ハウスホールドを読み込めませんでした。接続を確認して、もう一度お試しください。"
@@ -88,7 +72,6 @@
     "members": "メンバー",
     "inviteMembers": "メンバーを招待",
     "leaveHousehold": "ハウスホールドから退出",
-    "deleteHousehold": "ハウスホールドを削除",
     "linkDevice": "このデバイスをリンクする",
     "detectedHousehold": "ハウスホールドが見つかりました：{{name}}",
     "linkDeviceDescription": "すでにメンバーです！下のボタンをタップしてこのデバイスを登録すると、共有データにアクセスできます。",
@@ -159,15 +142,9 @@
     "biweekly": "隔週",
     "monthly": "毎月",
     "fairShare": "公平な分担",
-    "thisWeek": "今週",
-    "thisMonth": "今月",
-    "allTime": "全期間",
-    "tasks": "タスク",
     "noAnalytics": "まだ完了した家事はありません。家事を完了して分析を確認しましょう。",
     "effortLevel": "労力レベル",
     "breakMode": "お休みモード",
-    "breakModeActive": "家事は一時停止中",
-    "breakModeUntil": "{{date}}まで",
     "deleteChore": "家事を削除",
     "deleteConfirm": "本当に削除しますか？",
     "dueToday": "今日が期限",
@@ -218,11 +195,8 @@
   "events": {
     "title": "カレンダー",
     "addEvent": "イベントを追加",
-    "empty": "まだイベントはありません",
     "allDay": "終日イベント",
     "startDate": "開始日",
-    "endDate": "終了日",
-    "location": "場所",
     "attendees": "参加者",
     "visibility": "公開範囲",
     "personal": "自分だけ",
@@ -274,7 +248,6 @@
     "splitType": "分け方",
     "equal": "均等",
     "percentage": "割合",
-    "fixed": "固定額",
     "date": "日付",
     "selectDate": "日付を選択",
     "editExpense": "支出を編集",
@@ -302,12 +275,9 @@
     },
     "allCategories": "すべて",
     "settleUp": "精算",
-    "settleUpDescription": "最小限の支払いで貸し借りをすべて精算",
-    "noDebts": "すべて精算済み！",
     "markAsPaid": "支払い済みにする",
     "export": "エクスポート",
     "exportExpenses": "支出をエクスポート",
-    "exportFormat": "フォーマット",
     "exportDateRange": "期間",
     "exportFrom": "開始日",
     "exportTo": "終了日",
@@ -399,7 +369,6 @@
     "monthlyCost": "月額費用",
     "frequency": "頻度",
     "inactive": "無効",
-    "billingDate": "請求日",
     "billingDateOptional": "請求日（任意）",
     "addFailed": "サブスクリプションを追加できませんでした",
     "biweekly": "2週間ごと",
@@ -420,9 +389,6 @@
   },
   "more": {
     "title": "その他",
-    "schedule": "スケジュール",
-    "calendar": "カレンダー",
-    "calendarSubtitle": "ハウスホールドのイベントとスケジュール",
     "settings": "設定",
     "settingsSubtitle": "ハウスホールド、アカウント、環境設定",
     "contactSupport": "サポートに連絡",
@@ -528,9 +494,6 @@
     "householdCurrencyFailed": "ハウスホールドの通貨を変更できませんでした"
   },
   "balances": {
-    "owedToYou": "もらえるお金",
-    "youOwe": "払うお金",
-    "settled": "精算済み",
     "totalBalance": "合計残高"
   },
   "widgets": {
@@ -549,9 +512,7 @@
     "swipeDelete": "アイテムを左にスワイプすると削除できます",
     "tapEdit": "アイテムをタップすると詳細を編集できます",
     "clickEdit": "アイテムをクリックすると詳細を編集できます",
-    "selectMode": "複数のアイテムを選択して、一括操作できます",
-    "clearCompleted": "完了したアイテムをまとめて削除できます",
-    "inviteShare": "招待コードを共有して、ハウスホールドのメンバーを追加できます"
+    "selectMode": "複数のアイテムを選択して、一括操作できます"
   },
   "onboarding": {
     "step5Title": "いつでもどこでも",
@@ -651,7 +612,6 @@
   "tabs": {
     "home": "ホーム",
     "lists": "リスト",
-    "chores": "家事",
     "calendar": "カレンダー",
     "finances": "家計",
     "more": "その他",
@@ -701,25 +661,8 @@
     "points": "pt",
     "you": "あなた"
   },
-  "roles": {
-    "admin": "管理者",
-    "member": "メンバー",
-    "limited": "制限付き",
-    "changeRole": "役割を変更",
-    "onlyAdmins": "管理者のみが役割を変更できます",
-    "lastAdmin": "最後の管理者は削除できません"
-  },
   "export": {
-    "fullExport": "全データをエクスポート",
-    "fullExportDesc": "ハウスホールドのすべてのデータをJSONでダウンロード",
-    "exporting": "エクスポート中…"
-  },
-  "calendarSync": {
-    "connectGoogle": "Googleカレンダーを接続",
-    "syncNow": "今すぐ同期",
-    "lastSynced": "最終同期",
-    "syncing": "同期中…",
-    "syncSuccess": "カレンダーを同期しました"
+    "fullExport": "全データをエクスポート"
   },
   "leaveHouseholdPage": {
     "title": "ハウスホールドから退出",
@@ -788,7 +731,6 @@
       "unknownDevice": "新しいデバイス"
     },
     "screen": {
-      "title": "アクセス",
       "keyRotated": "暗号化キーのバージョン：{{epoch}}",
       "pending": "承認待ち（{{count}}）",
       "people": "メンバー",

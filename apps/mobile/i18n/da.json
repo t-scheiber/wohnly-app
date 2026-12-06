@@ -10,10 +10,7 @@
     "loading": "Indlæser...",
     "error": "Noget gik galt",
     "retry": "Prøv igen",
-    "confirm": "Bekræft",
     "search": "Søg",
-    "noResults": "Ingen resultater fundet",
-    "pullToRefresh": "Træk ned for at opdatere",
     "seeAll": "Se alle",
     "gotIt": "Forstået",
     "downloadOnThe": "Hent i",
@@ -41,18 +38,10 @@
     "unknown": "Ukendt"
   },
   "auth": {
-    "signIn": "Log ind",
-    "signUp": "Opret konto",
-    "signOut": "Log ud",
     "email": "E-mail",
-    "password": "Adgangskode",
     "name": "Fulde navn",
     "continueWithGoogle": "Fortsæt med Google",
     "continueWithApple": "Fortsæt med Apple",
-    "noAccount": "Har du ikke en konto?",
-    "hasAccount": "Har du allerede en konto?",
-    "createAccount": "Opret konto",
-    "forgotPassword": "Glemt adgangskode?",
     "helpFaq": "Hjælp og FAQ",
     "signInFailed": "Login mislykkedes",
     "signInFailedRetry": "Login mislykkedes. Prøv igen.",
@@ -61,12 +50,7 @@
   },
   "dashboard": {
     "welcome": "Velkommen",
-    "title": "Overblik",
-    "quickActions": "Hurtige handlinger",
-    "balances": "Saldi",
     "noHousehold": "Ingen husstand endnu",
-    "noHouseholdDescription": "Opret en ny husstand eller deltag i en eksisterende med en invitationskode.",
-    "recentActivity": "Seneste aktivitet",
     "gettingStartedCardDesc": "Et par hurtige trin til at sætte din husstand op.",
     "inviteLinkCopied": "Invitationslink kopieret til udklipsholderen!",
     "loadError": "Vi kunne ikke indlæse din husstand. Tjek din forbindelse, og prøv igen."
@@ -88,7 +72,6 @@
     "members": "Medlemmer",
     "inviteMembers": "Inviter medlemmer",
     "leaveHousehold": "Forlad husstand",
-    "deleteHousehold": "Slet husstand",
     "linkDevice": "Link denne enhed",
     "detectedHousehold": "Vi fandt din husstand: {{name}}",
     "linkDeviceDescription": "Du er allerede medlem! Tryk nedenfor for at registrere denne enhed og få adgang til dine delte data.",
@@ -160,15 +143,9 @@
     "biweekly": "Hver anden uge",
     "monthly": "Månedligt",
     "fairShare": "Retfærdig fordeling",
-    "thisWeek": "Denne uge",
-    "thisMonth": "Denne måned",
-    "allTime": "Hele perioden",
-    "tasks": "opgaver",
     "noAnalytics": "Ingen færdige pligter endnu. Begynd at fuldføre pligter for at se analyser.",
     "effortLevel": "Indsatsniveau",
     "breakMode": "Pausetilstand",
-    "breakModeActive": "Pligterne er sat på pause",
-    "breakModeUntil": "indtil {{date}}",
     "deleteChore": "Slet pligt",
     "deleteConfirm": "Er du sikker?",
     "dueToday": "Forfalder i dag",
@@ -220,11 +197,8 @@
   "events": {
     "title": "Kalender",
     "addEvent": "Tilføj begivenhed",
-    "empty": "Ingen begivenheder endnu",
     "allDay": "Heldagsbegivenhed",
     "startDate": "Startdato",
-    "endDate": "Slutdato",
-    "location": "Sted",
     "attendees": "Deltagere",
     "visibility": "Hvem kan se dette?",
     "personal": "Kun mig",
@@ -276,7 +250,6 @@
     "splitType": "Delingstype",
     "equal": "Ligeligt",
     "percentage": "Procent",
-    "fixed": "Fast",
     "date": "Dato",
     "selectDate": "Vælg dato",
     "editExpense": "Rediger udgift",
@@ -304,12 +277,9 @@
     },
     "allCategories": "Alle",
     "settleUp": "Gør op",
-    "settleUpDescription": "Minimale betalinger for at udligne al gæld",
-    "noDebts": "Alt er udlignet!",
     "markAsPaid": "Marker som betalt",
     "export": "Eksporter",
     "exportExpenses": "Eksporter udgifter",
-    "exportFormat": "Format",
     "exportDateRange": "Datointerval",
     "exportFrom": "Fra",
     "exportTo": "Til",
@@ -402,7 +372,6 @@
     "monthlyCost": "Månedlig pris",
     "frequency": "Hyppighed",
     "inactive": "Inaktiv",
-    "billingDate": "Faktureringsdato",
     "billingDateOptional": "Faktureringsdato (valgfri)",
     "addFailed": "Abonnementet kunne ikke tilføjes",
     "biweekly": "Hver anden uge",
@@ -423,9 +392,6 @@
   },
   "more": {
     "title": "Mere",
-    "schedule": "Tidsplan",
-    "calendar": "Kalender",
-    "calendarSubtitle": "Husstandsbegivenheder og tidsplaner",
     "settings": "Indstillinger",
     "settingsSubtitle": "Husstand, konto og præferencer",
     "contactSupport": "Kontakt support",
@@ -531,9 +497,6 @@
     "householdCurrencyFailed": "Husstandens valuta blev ikke ændret"
   },
   "balances": {
-    "owedToYou": "Skylder dig",
-    "youOwe": "Du skylder",
-    "settled": "Udlignet",
     "totalBalance": "Samlet saldo"
   },
   "widgets": {
@@ -552,9 +515,7 @@
     "swipeDelete": "Stryg til venstre på ethvert element for at slette det",
     "tapEdit": "Tryk på et element for at redigere det",
     "clickEdit": "Klik på et element for at redigere det",
-    "selectMode": "Vælg flere elementer til massehandlinger",
-    "clearCompleted": "Ryd alle færdige elementer på én gang",
-    "inviteShare": "Del din invitationskode for at tilføje husstandsmedlemmer"
+    "selectMode": "Vælg flere elementer til massehandlinger"
   },
   "onboarding": {
     "step5Title": "Overalt hvor du er",
@@ -654,7 +615,6 @@
   "tabs": {
     "home": "Hjem",
     "lists": "Lister",
-    "chores": "Pligter",
     "calendar": "Kalender",
     "finances": "Økonomi",
     "more": "Mere",
@@ -705,25 +665,8 @@
     "points": "point",
     "you": "dig"
   },
-  "roles": {
-    "admin": "Admin",
-    "member": "Medlem",
-    "limited": "Begrænset",
-    "changeRole": "Skift rolle",
-    "onlyAdmins": "Kun administratorer kan ændre roller",
-    "lastAdmin": "Kan ikke fjerne den sidste administrator"
-  },
   "export": {
-    "fullExport": "Eksporter alle data",
-    "fullExportDesc": "Download alle husstandsdata som JSON",
-    "exporting": "Eksporterer..."
-  },
-  "calendarSync": {
-    "connectGoogle": "Forbind Google Kalender",
-    "syncNow": "Synkroniser nu",
-    "lastSynced": "Sidst synkroniseret",
-    "syncing": "Synkroniserer...",
-    "syncSuccess": "Kalender synkroniseret"
+    "fullExport": "Eksporter alle data"
   },
   "leaveHouseholdPage": {
     "title": "Forlad husstand",
@@ -792,7 +735,6 @@
       "unknownDevice": "En ny enhed"
     },
     "screen": {
-      "title": "Adgang",
       "keyRotated": "Krypteringsnøglens version: {{epoch}}",
       "pending": "Afventer ({{count}})",
       "people": "Personer",

@@ -128,9 +128,11 @@ export default function PrivacyPolicyScreen() {
             expire automatically.
           </Paragraph>
           <Paragraph colors={colors}>
-            Wohnly supports end-to-end encryption (E2EE) for sensitive household data using
-            X25519 key exchange and sealed cryptographic envelopes. When E2EE is enabled, your
-            encrypted data cannot be read by our servers.
+            What you add to your household, like item names, titles, notes, recipes and
+            receipt photos, is end-to-end encrypted (E2EE) on your device before it is sent,
+            using X25519 key exchange and sealed cryptographic envelopes. Our servers cannot
+            read it. Amounts, dates, categories and the names of households and members are
+            not end-to-end encrypted, so the server can work out balances and sort by date.
           </Paragraph>
           <Paragraph colors={colors}>
             New devices are approved by another of your own devices using a 6-digit code that
@@ -145,10 +147,10 @@ export default function PrivacyPolicyScreen() {
 
         <Section title="5. Calendar & Device Permissions" colors={colors}>
           <Paragraph colors={colors}>
-            Wohnly requests access to your device calendar only when you choose to sync
-            household events. This permission is optional. We read and write calendar events
-            solely for the purpose of keeping your household schedule in sync. We do not
-            access other calendar data unrelated to Wohnly.
+            Wohnly asks for access to your device calendar only when you choose to show your
+            own calendars next to the household calendar. This permission is optional. Wohnly
+            only reads events from the calendars you select and never changes or adds events.
+            Those events stay on your device and are not sent to our servers.
           </Paragraph>
         </Section>
 
