@@ -34,7 +34,7 @@
     "test": "tsx --test apps/api/scripts/*.test.ts apps/mobile/lib/**/*.test.ts"
   },
   "optionalDependencies": {
-    "sharp": "^0.35.0"
+    "sharp": "^0.35.5"
   },
   "overrides": {
     "react": "19.2.8",
@@ -44,7 +44,7 @@
     },
     "postcss": "8.5.23",
     "uuid": "11.1.1",
-    "shell-quote": "1.10.0",
+    "shell-quote": "1.12.0",
     "ws": "8.23.0",
     "@babel/core": "7.29.7",
     "image-size": "2.0.4",
