@@ -45,3 +45,17 @@ jobs:
           target: "/var/www/wohnly-web"
           strip_components: 3
           overwrite: true
+
+      # The upload overwrites current files but never deletes old hashed
+      # bundles. Every deploy rewrites all current files, so anything not
+      # touched for 14 days belongs to an old build.
+      - name: Remove old web bundles
+        uses: appleboy/ssh-action@v1
+        with:
+          host: ${{ secrets.VPS_HOST }}
+          username: ${{ secrets.VPS_USER }}
+          key: ${{ secrets.VPS_SSH_KEY }}
+          script: |
+            set -euo pipefail
+            find /var/www/wohnly-web/_expo /var/www/wohnly-web/assets -type f -mtime +14 -delete
+            find /var/www/wohnly-web/_expo /var/www/wohnly-web/assets -mindepth 1 -type d -empty -delete
