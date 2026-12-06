@@ -12,7 +12,7 @@
   },
   "dependencies": {
     "@bacons/apple-targets": "^4.0.6",
-    "@better-auth/expo": "^1.5.5",
+    "@better-auth/expo": "^1.7.29",
     "@expo/vector-icons": "^15.0.3",
     "@hookform/resolvers": "^5.2.2",
     "@react-native-async-storage/async-storage": "3.1.1",
