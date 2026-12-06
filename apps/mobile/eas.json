@@ -5,6 +5,9 @@
       "developmentClient": true,
       "distribution": "internal",
       "node": "24.19.0",
+      "ios": {
+        "image": "macos-tahoe-26.6-xcode-27.2"
+      },
       "env": {
         "EXPO_NO_CAPABILITY_SYNC": "1"
       }
@@ -12,6 +15,9 @@
     "preview": {
       "distribution": "internal",
       "node": "24.19.0",
+      "ios": {
+        "image": "macos-tahoe-26.6-xcode-27.2"
+      },
       "env": {
         "EXPO_NO_CAPABILITY_SYNC": "1"
       }
@@ -19,6 +25,9 @@
     "production": {
       "autoIncrement": true,
       "node": "24.19.0",
+      "ios": {
+        "image": "macos-tahoe-26.6-xcode-27.2"
+      },
       "env": {
         "EXPO_NO_CAPABILITY_SYNC": "1",
         "EXPO_PUBLIC_REVENUECAT_IOS_KEY": "appl_RAWeWdPXRbUnvPgaegDJzmpHCwO",
