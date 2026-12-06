@@ -1,7 +1,7 @@
 {
   "name": "@wohnly/mobile",
   "main": "expo-router/entry",
-  "version": "1.5.0",
+  "version": "1.5.1",
   "scripts": {
     "start": "cross-env EXPO_UNSTABLE_MCP_SERVER=1 expo start",
     "android": "expo run:android",
