@@ -1,4 +1,5 @@
 import { useMemo } from "react";
+import { useTranslation } from "react-i18next";
 import { startOfMonth, endOfMonth, format, isSameDay, eachDayOfInterval, max, min, startOfDay } from "date-fns";
 import { useEvents, useChores, useSubscriptions } from "@/lib/api/queries";
 import { getChoreOccurrences, getSubscriptionBillingDates } from "@wohnly/shared";
@@ -24,6 +25,7 @@ interface DeviceEvent {
 }
 
 export function useCalendarData(month: Date, filters: Filters, deviceEvents?: DeviceEvent[]) {
+  const { t } = useTranslation();
   const monthStart = startOfMonth(month);
   const monthEnd = endOfMonth(month);
 
@@ -96,7 +98,7 @@ export function useCalendarData(month: Date, filters: Filters, deviceEvents?: De
               id: `chore-${chore.id}-${dateStr}`,
               type: "chore",
               title: chore.title,
-              subtitle: chore.frequency,
+              subtitle: t(`chores.${chore.frequency}`, { defaultValue: chore.frequency }),
               done: isDone,
             },
           });
@@ -155,7 +157,7 @@ export function useCalendarData(month: Date, filters: Filters, deviceEvents?: De
     }
 
     return { markedDates: marks, allItems: items };
-  }, [eventsData, choresData, subsData, deviceEvents, filters, monthStart.getTime(), monthEnd.getTime()]);
+  }, [eventsData, choresData, subsData, deviceEvents, filters, monthStart.getTime(), monthEnd.getTime(), t]);
 
   const getItemsForDate = (date: Date): CalendarItem[] => {
     const dateStr = format(date, "yyyy-MM-dd");
