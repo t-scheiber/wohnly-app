@@ -98,11 +98,19 @@ jobs:
       github.event_name == 'push' ||
       inputs.platform == 'all' ||
       inputs.platform == 'macos'
-    runs-on: macos-latest
+    # App Store Connect requires the macOS/iOS 27 SDK from April 2027.
+    runs-on: xcode-27
     steps:
       - uses: actions/checkout@v7
         with:
           fetch-depth: 0
+
+      - name: Select newest Xcode 27
+        run: |
+          XCODE=$(ls -d /Applications/Xcode_27*.app | sort -V | tail -1)
+          sudo xcode-select -s "$XCODE"
+          xcodebuild -version
+          echo "macOS SDK: $(xcrun --sdk macosx --show-sdk-version)"
 
       - uses: actions/download-artifact@v8
         with:
@@ -230,6 +238,13 @@ jobs:
             exit 1
           fi
           echo "Verified MAS bundle: $ACTUAL_VERSION ($ACTUAL_BUILD)"
+          BINARY=$(find "$APP/Contents/MacOS" -type f -perm -u+x | head -1)
+          SDK=$(xcrun vtool -show-build "$BINARY" | awk '$1 == "sdk" { print $2; exit }')
+          if [ "${SDK%%.*}" -lt 27 ]; then
+            echo "Error: MAS binary was built with macOS SDK $SDK; App Store Connect requires 27 or later"
+            exit 1
+          fi
+          echo "Verified MAS binary SDK: $SDK"
           if grep -R -a -q "desktop-latest/latest.json" "$APP"; then
             echo "Error: Mac App Store flavor still contains the external updater endpoint"
             exit 1
@@ -254,7 +269,7 @@ jobs:
     name: Package Mac App Store candidate
     needs: build-macos
     if: needs.build-macos.result == 'success'
-    runs-on: macos-latest
+    runs-on: xcode-27
     steps:
       - uses: actions/checkout@v7
 
