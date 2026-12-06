@@ -10,10 +10,7 @@
     "loading": "Caricamento...",
     "error": "Qualcosa è andato storto",
     "retry": "Riprova",
-    "confirm": "Conferma",
     "search": "Cerca",
-    "noResults": "Nessun risultato trovato",
-    "pullToRefresh": "Tira per aggiornare",
     "seeAll": "Vedi tutto",
     "gotIt": "Capito",
     "downloadOnThe": "Scarica su",
@@ -41,18 +38,10 @@
     "unknown": "Sconosciuto"
   },
   "auth": {
-    "signIn": "Accedi",
-    "signUp": "Registrati",
-    "signOut": "Esci",
     "email": "E-mail",
-    "password": "Password",
     "name": "Nome completo",
     "continueWithGoogle": "Continua con Google",
     "continueWithApple": "Continua con Apple",
-    "noAccount": "Non hai un account?",
-    "hasAccount": "Hai già un account?",
-    "createAccount": "Crea account",
-    "forgotPassword": "Hai dimenticato la password?",
     "helpFaq": "Aiuto e FAQ",
     "signInFailed": "Accesso non riuscito",
     "signInFailedRetry": "Accesso non riuscito. Riprova.",
@@ -61,12 +50,7 @@
   },
   "dashboard": {
     "welcome": "Ciao",
-    "title": "Dashboard",
-    "quickActions": "Azioni rapide",
-    "balances": "Saldi",
     "noHousehold": "Ancora nessuna casa",
-    "noHouseholdDescription": "Crea una nuova casa o unisciti a una esistente con un codice di invito.",
-    "recentActivity": "Attività recente",
     "gettingStartedCardDesc": "Pochi passaggi rapidi per configurare la tua casa.",
     "inviteLinkCopied": "Link di invito copiato negli appunti!",
     "loadError": "Non siamo riusciti a caricare la tua casa. Controlla la connessione e riprova."
@@ -88,7 +72,6 @@
     "members": "Membri",
     "inviteMembers": "Invita membri",
     "leaveHousehold": "Lascia la casa",
-    "deleteHousehold": "Elimina casa",
     "linkDevice": "Collega questo dispositivo",
     "detectedHousehold": "Abbiamo trovato la tua casa: {{name}}",
     "linkDeviceDescription": "Sei già un membro! Tocca di seguito per registrare questo dispositivo e accedere ai tuoi dati condivisi.",
@@ -161,15 +144,9 @@
     "biweekly": "Ogni 2 settimane",
     "monthly": "Mensile",
     "fairShare": "Quota equa",
-    "thisWeek": "Questa settimana",
-    "thisMonth": "Questo mese",
-    "allTime": "Da sempre",
-    "tasks": "attività",
     "noAnalytics": "Nessuna faccenda completata. Inizia a completare le faccende per vedere le statistiche.",
     "effortLevel": "Livello di impegno",
     "breakMode": "Modalità pausa",
-    "breakModeActive": "Le faccende sono in pausa",
-    "breakModeUntil": "fino al giorno {{date}}",
     "deleteChore": "Elimina faccenda",
     "deleteConfirm": "Confermi l'eliminazione?",
     "dueToday": "Da fare oggi",
@@ -222,11 +199,8 @@
   "events": {
     "title": "Calendario",
     "addEvent": "Aggiungi evento",
-    "empty": "Ancora nessun evento",
     "allDay": "Tutto il giorno",
     "startDate": "Data di inizio",
-    "endDate": "Data di fine",
-    "location": "Luogo",
     "attendees": "Partecipanti",
     "visibility": "Chi può vederlo?",
     "personal": "Solo io",
@@ -278,7 +252,6 @@
     "splitType": "Tipo di divisione",
     "equal": "In parti uguali",
     "percentage": "Percentuale",
-    "fixed": "Fisso",
     "date": "Data",
     "selectDate": "Seleziona data",
     "editExpense": "Modifica spesa",
@@ -306,12 +279,9 @@
     },
     "allCategories": "Tutte",
     "settleUp": "Salda i conti",
-    "settleUpDescription": "Pagamenti minimi per saldare tutti i debiti",
-    "noDebts": "Tutto saldato!",
     "markAsPaid": "Segna come pagato",
     "export": "Esporta",
     "exportExpenses": "Esporta spese",
-    "exportFormat": "Formato",
     "exportDateRange": "Intervallo di date",
     "exportFrom": "Da",
     "exportTo": "A",
@@ -405,7 +375,6 @@
     "monthlyCost": "Costo mensile",
     "frequency": "Frequenza",
     "inactive": "Inattivo",
-    "billingDate": "Data di fatturazione",
     "billingDateOptional": "Data di fatturazione (facoltativa)",
     "addFailed": "Impossibile aggiungere l'abbonamento",
     "biweekly": "Ogni 2 settimane",
@@ -426,9 +395,6 @@
   },
   "more": {
     "title": "Altro",
-    "schedule": "Programma",
-    "calendar": "Calendario",
-    "calendarSubtitle": "Eventi e programmi della casa",
     "settings": "Impostazioni",
     "settingsSubtitle": "Casa, account e preferenze",
     "contactSupport": "Contatta l'assistenza",
@@ -534,9 +500,6 @@
     "householdCurrencyFailed": "Valuta della casa non modificata"
   },
   "balances": {
-    "owedToYou": "Ti devono",
-    "youOwe": "Devi",
-    "settled": "Saldato",
     "totalBalance": "Saldo totale"
   },
   "widgets": {
@@ -555,9 +518,7 @@
     "swipeDelete": "Scorri verso sinistra su qualsiasi elemento per eliminarlo",
     "tapEdit": "Tocca qualsiasi elemento per modificarne i dettagli",
     "clickEdit": "Fai clic su qualsiasi elemento per modificarne i dettagli",
-    "selectMode": "Seleziona più elementi per azioni collettive",
-    "clearCompleted": "Cancella tutti gli elementi completati in una volta",
-    "inviteShare": "Condividi il tuo codice di invito per aggiungere membri della casa"
+    "selectMode": "Seleziona più elementi per azioni collettive"
   },
   "onboarding": {
     "step5Title": "Ovunque tu sia",
@@ -657,7 +618,6 @@
   "tabs": {
     "home": "Home",
     "lists": "Liste",
-    "chores": "Faccende",
     "calendar": "Calendario",
     "finances": "Finanze",
     "more": "Altro",
@@ -709,25 +669,8 @@
     "points": "punti",
     "you": "tu"
   },
-  "roles": {
-    "admin": "Amministratore",
-    "member": "Membro",
-    "limited": "Limitato",
-    "changeRole": "Cambia ruolo",
-    "onlyAdmins": "Solo gli amministratori possono cambiare i ruoli",
-    "lastAdmin": "Impossibile rimuovere l'ultimo amministratore"
-  },
   "export": {
-    "fullExport": "Esporta tutti i dati",
-    "fullExportDesc": "Scarica tutti i dati della casa come JSON",
-    "exporting": "Esportazione..."
-  },
-  "calendarSync": {
-    "connectGoogle": "Collega Google Calendar",
-    "syncNow": "Sincronizza ora",
-    "lastSynced": "Ultima sincronizzazione",
-    "syncing": "Sincronizzazione...",
-    "syncSuccess": "Calendario sincronizzato con successo"
+    "fullExport": "Esporta tutti i dati"
   },
   "leaveHouseholdPage": {
     "title": "Lascia la casa",
@@ -796,7 +739,6 @@
       "unknownDevice": "Un nuovo dispositivo"
     },
     "screen": {
-      "title": "Accesso",
       "keyRotated": "Versione della chiave di crittografia: {{epoch}}",
       "pending": "In sospeso ({{count}})",
       "people": "Persone",

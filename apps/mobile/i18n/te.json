@@ -10,10 +10,7 @@
     "loading": "లోడ్ అవుతోంది...",
     "error": "ఏదో తప్పు జరిగింది",
     "retry": "మళ్ళీ ప్రయత్నించు",
-    "confirm": "నిర్ధారించు",
     "search": "వెతుకు",
-    "noResults": "ఫలితాలు దొరకలేదు",
-    "pullToRefresh": "రిఫ్రెష్ చేయడానికి లాగు",
     "seeAll": "అన్నీ చూడు",
     "gotIt": "అర్థమైంది",
     "downloadOnThe": "డౌన్‌లోడ్ చెయ్యి",
@@ -41,18 +38,10 @@
     "unknown": "తెలియని వ్యక్తి"
   },
   "auth": {
-    "signIn": "సైన్ ఇన్",
-    "signUp": "సైన్ అప్",
-    "signOut": "సైన్ అవుట్",
     "email": "ఈమెయిల్",
-    "password": "పాస్‌వర్డ్",
     "name": "పూర్తి పేరు",
     "continueWithGoogle": "Google తో కొనసాగించు",
     "continueWithApple": "Apple తో కొనసాగించు",
-    "noAccount": "అకౌంట్ లేదా?",
-    "hasAccount": "ఇప్పటికే అకౌంట్ ఉందా?",
-    "createAccount": "అకౌంట్ తయారు చెయ్యి",
-    "forgotPassword": "పాస్‌వర్డ్ మర్చిపోయావా?",
     "helpFaq": "సహాయం & FAQ",
     "signInFailed": "సైన్ ఇన్ కాలేదు",
     "signInFailedRetry": "సైన్ ఇన్ కాలేదు. మళ్ళీ ప్రయత్నించు.",
@@ -61,12 +50,7 @@
   },
   "dashboard": {
     "welcome": "స్వాగతం",
-    "title": "డాష్‌బోర్డ్",
-    "quickActions": "క్విక్ యాక్షన్స్",
-    "balances": "బ్యాలెన్స్‌లు",
     "noHousehold": "ఇంకా ఇల్లు లేదు",
-    "noHouseholdDescription": "కొత్త ఇల్లు తయారు చెయ్యి లేదా ఇన్వైట్ కోడ్‌తో ఒకదానిలో చేరు.",
-    "recentActivity": "ఇటీవలి కార్యకలాపాలు",
     "gettingStartedCardDesc": "నీ ఇంటిని సెట్ చేయడానికి కొన్ని సులువైన స్టెప్స్.",
     "inviteLinkCopied": "ఇన్వైట్ లింక్ కాపీ అయింది!",
     "loadError": "నీ ఇల్లు లోడ్ కాలేదు. కనెక్షన్ చెక్ చేసి మళ్ళీ ప్రయత్నించు."
@@ -88,7 +72,6 @@
     "members": "సభ్యులు",
     "inviteMembers": "సభ్యులను ఇన్వైట్ చెయ్యి",
     "leaveHousehold": "ఇంటిని వదిలి వెళ్ళు",
-    "deleteHousehold": "ఇల్లు తొలగించు",
     "linkDevice": "ఈ డివైస్‌ని లింక్ చెయ్యి",
     "detectedHousehold": "నీ ఇల్లు దొరికింది: {{name}}",
     "linkDeviceDescription": "నువ్వు ఇప్పటికే ఈ ఇంట్లో ఉన్నావు! ఈ డివైస్‌ని జోడించి, షేర్ చేసిన డేటా చూడటానికి కింద నొక్కు.",
@@ -160,15 +143,9 @@
     "biweekly": "రెండు వారాలకోసారి",
     "monthly": "నెలకోసారి",
     "fairShare": "న్యాయమైన వాటా",
-    "thisWeek": "ఈ వారం",
-    "thisMonth": "ఈ నెల",
-    "allTime": "ఇప్పటివరకు",
-    "tasks": "పనులు",
     "noAnalytics": "ఇంకా ఏ పనీ పూర్తి కాలేదు. గణాంకాలు చూడటానికి పనులు పూర్తి చేయడం మొదలుపెట్టు.",
     "effortLevel": "ప్రయత్న స్థాయి",
     "breakMode": "విరామ మోడ్",
-    "breakModeActive": "పనులకు విరామం ఉంది",
-    "breakModeUntil": "{{date}} వరకు",
     "deleteChore": "పని తొలగించు",
     "deleteConfirm": "ఖచ్చితంగా?",
     "dueToday": "ఈరోజు చేయాల్సింది",
@@ -220,11 +197,8 @@
   "events": {
     "title": "క్యాలెండర్",
     "addEvent": "ఈవెంట్ జోడించు",
-    "empty": "ఇంకా ఈవెంట్‌లు లేవు",
     "allDay": "రోజంతా ఈవెంట్",
     "startDate": "మొదలయ్యే తేదీ",
-    "endDate": "ముగిసే తేదీ",
-    "location": "ప్రదేశం",
     "attendees": "హాజరయ్యేవారు",
     "visibility": "ఎవరు చూడగలరు?",
     "personal": "నేను మాత్రమే",
@@ -276,7 +250,6 @@
     "splitType": "విభజన రకం",
     "equal": "సమానంగా",
     "percentage": "శాతం",
-    "fixed": "స్థిరం",
     "date": "తేదీ",
     "selectDate": "తేదీ ఎంచుకో",
     "editExpense": "ఖర్చు మార్చు",
@@ -304,12 +277,9 @@
     },
     "allCategories": "అన్నీ",
     "settleUp": "సెటిల్ చెయ్యి",
-    "settleUpDescription": "అన్ని అప్పులు తీర్చడానికి కనీస చెల్లింపులు",
-    "noDebts": "అన్నీ సెటిల్ అయ్యాయి!",
     "markAsPaid": "చెల్లింపు అయింది",
     "export": "ఎగుమతి",
     "exportExpenses": "ఖర్చులను ఎగుమతి చెయ్యి",
-    "exportFormat": "ఫార్మాట్",
     "exportDateRange": "తేదీ పరిధి",
     "exportFrom": "నుండి",
     "exportTo": "వరకు",
@@ -402,7 +372,6 @@
     "monthlyCost": "నెలవారీ ఖర్చు",
     "frequency": "ఎంత తరచుగా",
     "inactive": "నిష్క్రియం",
-    "billingDate": "బిల్లింగ్ తేదీ",
     "billingDateOptional": "బిల్లింగ్ తేదీ (ఐచ్ఛికం)",
     "addFailed": "సబ్‌స్క్రిప్షన్ జోడించడం కుదరలేదు",
     "biweekly": "రెండు వారాలకు ఒకసారి",
@@ -423,9 +392,6 @@
   },
   "more": {
     "title": "మరింత",
-    "schedule": "షెడ్యూల్",
-    "calendar": "క్యాలెండర్",
-    "calendarSubtitle": "ఇంటి ఈవెంట్‌లు & షెడ్యూల్‌లు",
     "settings": "సెట్టింగ్స్",
     "settingsSubtitle": "ఇల్లు, అకౌంట్ & ప్రాధాన్యతలు",
     "contactSupport": "సపోర్ట్‌ని సంప్రదించు",
@@ -531,9 +497,6 @@
     "householdCurrencyFailed": "ఇంటి కరెన్సీ మారలేదు"
   },
   "balances": {
-    "owedToYou": "నీకు రావాల్సింది",
-    "youOwe": "నువ్వు ఇవ్వాల్సింది",
-    "settled": "సెటిల్ అయింది",
     "totalBalance": "మొత్తం బ్యాలెన్స్"
   },
   "widgets": {
@@ -552,9 +515,7 @@
     "swipeDelete": "ఏదైనా వస్తువును తొలగించడానికి దానిపై ఎడమవైపు స్వైప్ చెయ్యి",
     "tapEdit": "ఏదైనా వస్తువు వివరాలు మార్చడానికి దాన్ని నొక్కు",
     "clickEdit": "ఏదైనా వస్తువు వివరాలు మార్చడానికి దానిపై క్లిక్ చెయ్యి",
-    "selectMode": "ఒకేసారి చాలా వాటిపై పని చేయడానికి వస్తువులను ఎంచుకో",
-    "clearCompleted": "పూర్తయిన వస్తువులన్నీ ఒకేసారి తీసేయి",
-    "inviteShare": "ఇంటికి సభ్యులను జోడించడానికి నీ ఇన్వైట్ కోడ్ షేర్ చెయ్యి"
+    "selectMode": "ఒకేసారి చాలా వాటిపై పని చేయడానికి వస్తువులను ఎంచుకో"
   },
   "onboarding": {
     "step5Title": "నువ్వు ఎక్కడ ఉన్నా",
@@ -654,7 +615,6 @@
   "tabs": {
     "home": "హోమ్",
     "lists": "లిస్ట్‌లు",
-    "chores": "పనులు",
     "calendar": "క్యాలెండర్",
     "finances": "ఫైనాన్స్",
     "more": "మరింత",
@@ -705,25 +665,8 @@
     "points": "పాయింట్లు",
     "you": "నువ్వు"
   },
-  "roles": {
-    "admin": "అడ్మిన్",
-    "member": "సభ్యులు",
-    "limited": "పరిమితం",
-    "changeRole": "పాత్ర మార్చు",
-    "onlyAdmins": "అడ్మిన్‌లు మాత్రమే పాత్రలను మార్చగలరు",
-    "lastAdmin": "చివరి అడ్మిన్‌ను తీసేయలేం"
-  },
   "export": {
-    "fullExport": "మొత్తం డేటా ఎగుమతి చెయ్యి",
-    "fullExportDesc": "ఇంటి డేటా అంతా JSON గా డౌన్‌లోడ్ చెయ్యి",
-    "exporting": "ఎగుమతి చేస్తోంది..."
-  },
-  "calendarSync": {
-    "connectGoogle": "Google Calendar ని కనెక్ట్ చెయ్యి",
-    "syncNow": "ఇప్పుడే సింక్ చెయ్యి",
-    "lastSynced": "చివరిగా సింక్ అయింది",
-    "syncing": "సింక్ చేస్తోంది...",
-    "syncSuccess": "క్యాలెండర్ సింక్ అయింది"
+    "fullExport": "మొత్తం డేటా ఎగుమతి చెయ్యి"
   },
   "leaveHouseholdPage": {
     "title": "ఇంటిని వదిలి వెళ్ళు",
@@ -792,7 +735,6 @@
       "unknownDevice": "ఒక కొత్త డివైస్"
     },
     "screen": {
-      "title": "యాక్సెస్",
       "keyRotated": "ఎన్‌క్రిప్షన్ కీ వెర్షన్: {{epoch}}",
       "pending": "పెండింగ్ ({{count}})",
       "people": "వ్యక్తులు",

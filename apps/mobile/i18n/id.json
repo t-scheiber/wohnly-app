@@ -10,10 +10,7 @@
     "loading": "Memuat...",
     "error": "Terjadi kesalahan",
     "retry": "Coba lagi",
-    "confirm": "Konfirmasi",
     "search": "Cari",
-    "noResults": "Tidak ada hasil",
-    "pullToRefresh": "Tarik untuk memperbarui",
     "seeAll": "Lihat semua",
     "gotIt": "Mengerti",
     "downloadOnThe": "Unduh di",
@@ -41,18 +38,10 @@
     "unknown": "Tidak diketahui"
   },
   "auth": {
-    "signIn": "Masuk",
-    "signUp": "Daftar",
-    "signOut": "Keluar",
     "email": "Email",
-    "password": "Kata sandi",
     "name": "Nama lengkap",
     "continueWithGoogle": "Lanjutkan dengan Google",
     "continueWithApple": "Lanjutkan dengan Apple",
-    "noAccount": "Belum punya akun?",
-    "hasAccount": "Sudah punya akun?",
-    "createAccount": "Buat akun",
-    "forgotPassword": "Lupa kata sandi?",
     "helpFaq": "Bantuan & FAQ",
     "signInFailed": "Gagal masuk",
     "signInFailedRetry": "Gagal masuk. Coba lagi ya.",
@@ -61,12 +50,7 @@
   },
   "dashboard": {
     "welcome": "Selamat datang",
-    "title": "Dasbor",
-    "quickActions": "Aksi Cepat",
-    "balances": "Saldo",
     "noHousehold": "Belum Ada Rumah Tangga",
-    "noHouseholdDescription": "Buat rumah tangga baru atau gabung ke yang sudah ada dengan kode undangan.",
-    "recentActivity": "Aktivitas Terbaru",
     "gettingStartedCardDesc": "Beberapa langkah singkat untuk menyiapkan rumah tanggamu.",
     "inviteLinkCopied": "Tautan undangan disalin ke papan klip!",
     "loadError": "Rumah tanggamu tidak bisa dimuat. Periksa koneksimu lalu coba lagi."
@@ -88,7 +72,6 @@
     "members": "Anggota",
     "inviteMembers": "Undang Anggota",
     "leaveHousehold": "Keluar dari Rumah Tangga",
-    "deleteHousehold": "Hapus Rumah Tangga",
     "linkDevice": "Tautkan Perangkat Ini",
     "detectedHousehold": "Rumah tanggamu ditemukan: {{name}}",
     "linkDeviceDescription": "Kamu sudah jadi anggota! Ketuk di bawah untuk mendaftarkan perangkat ini dan mengakses data bersama.",
@@ -159,15 +142,9 @@
     "biweekly": "Dua mingguan",
     "monthly": "Bulanan",
     "fairShare": "Pembagian adil",
-    "thisWeek": "Minggu ini",
-    "thisMonth": "Bulan ini",
-    "allTime": "Sepanjang waktu",
-    "tasks": "tugas",
     "noAnalytics": "Belum ada tugas rumah yang selesai. Mulai selesaikan tugas rumah untuk melihat analitik.",
     "effortLevel": "Tingkat usaha",
     "breakMode": "Mode istirahat",
-    "breakModeActive": "Tugas rumah dijeda",
-    "breakModeUntil": "sampai {{date}}",
     "deleteChore": "Hapus Tugas Rumah",
     "deleteConfirm": "Kamu yakin?",
     "dueToday": "Hari Ini",
@@ -218,11 +195,8 @@
   "events": {
     "title": "Kalender",
     "addEvent": "Tambah Acara",
-    "empty": "Belum ada acara",
     "allDay": "Acara Seharian",
     "startDate": "Tanggal Mulai",
-    "endDate": "Tanggal Selesai",
-    "location": "Lokasi",
     "attendees": "Peserta",
     "visibility": "Siapa yang bisa lihat?",
     "personal": "Hanya Saya",
@@ -274,7 +248,6 @@
     "splitType": "Cara Bagi",
     "equal": "Sama rata",
     "percentage": "Persentase",
-    "fixed": "Tetap",
     "date": "Tanggal",
     "selectDate": "Pilih Tanggal",
     "editExpense": "Edit pengeluaran",
@@ -302,12 +275,9 @@
     },
     "allCategories": "Semua",
     "settleUp": "Lunasi",
-    "settleUpDescription": "Pembayaran sesedikit mungkin untuk melunasi semua utang",
-    "noDebts": "Semua lunas!",
     "markAsPaid": "Tandai lunas",
     "export": "Ekspor",
     "exportExpenses": "Ekspor pengeluaran",
-    "exportFormat": "Format",
     "exportDateRange": "Rentang tanggal",
     "exportFrom": "Dari",
     "exportTo": "Sampai",
@@ -399,7 +369,6 @@
     "monthlyCost": "Biaya Bulanan",
     "frequency": "Frekuensi",
     "inactive": "Tidak Aktif",
-    "billingDate": "Tanggal Tagihan",
     "billingDateOptional": "Tanggal Tagihan (opsional)",
     "addFailed": "Gagal menambahkan langganan",
     "biweekly": "Dua mingguan",
@@ -420,9 +389,6 @@
   },
   "more": {
     "title": "Lainnya",
-    "schedule": "Jadwal",
-    "calendar": "Kalender",
-    "calendarSubtitle": "Acara & jadwal rumah tangga",
     "settings": "Pengaturan",
     "settingsSubtitle": "Rumah tangga, akun & preferensi",
     "contactSupport": "Hubungi dukungan",
@@ -528,9 +494,6 @@
     "householdCurrencyFailed": "Mata uang rumah tangga tidak diubah"
   },
   "balances": {
-    "owedToYou": "Orang lain berutang padamu",
-    "youOwe": "Kamu utang",
-    "settled": "Lunas",
     "totalBalance": "Total Saldo"
   },
   "widgets": {
@@ -549,9 +512,7 @@
     "swipeDelete": "Gesek ke kiri pada item mana saja untuk menghapusnya",
     "tapEdit": "Ketuk item mana pun untuk mengedit detailnya",
     "clickEdit": "Klik item mana pun untuk mengedit detailnya",
-    "selectMode": "Pilih beberapa item untuk tindakan massal",
-    "clearCompleted": "Hapus semua item yang sudah selesai sekaligus",
-    "inviteShare": "Bagikan kode undanganmu untuk menambah anggota rumah tangga"
+    "selectMode": "Pilih beberapa item untuk tindakan massal"
   },
   "onboarding": {
     "step5Title": "Di Mana Pun Kamu Berada",
@@ -651,7 +612,6 @@
   "tabs": {
     "home": "Beranda",
     "lists": "Daftar",
-    "chores": "Tugas Rumah",
     "calendar": "Kalender",
     "finances": "Keuangan",
     "more": "Lainnya",
@@ -701,25 +661,8 @@
     "points": "poin",
     "you": "kamu"
   },
-  "roles": {
-    "admin": "Admin",
-    "member": "Anggota",
-    "limited": "Terbatas",
-    "changeRole": "Ubah peran",
-    "onlyAdmins": "Hanya admin yang dapat mengubah peran",
-    "lastAdmin": "Tidak dapat menghapus admin terakhir"
-  },
   "export": {
-    "fullExport": "Ekspor semua data",
-    "fullExportDesc": "Unduh semua data rumah tangga sebagai JSON",
-    "exporting": "Mengekspor..."
-  },
-  "calendarSync": {
-    "connectGoogle": "Hubungkan Google Calendar",
-    "syncNow": "Sinkronkan sekarang",
-    "lastSynced": "Terakhir disinkronkan",
-    "syncing": "Menyinkronkan...",
-    "syncSuccess": "Kalender berhasil disinkronkan"
+    "fullExport": "Ekspor semua data"
   },
   "leaveHouseholdPage": {
     "title": "Keluar dari rumah tangga",
@@ -788,7 +731,6 @@
       "unknownDevice": "Perangkat baru"
     },
     "screen": {
-      "title": "Akses",
       "keyRotated": "Versi kunci enkripsi: {{epoch}}",
       "pending": "Tertunda ({{count}})",
       "people": "Orang",

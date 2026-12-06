@@ -10,10 +10,7 @@
     "loading": "Učitavanje...",
     "error": "Nešto je pošlo po krivu",
     "retry": "Pokušaj ponovno",
-    "confirm": "Potvrdi",
     "search": "Pretraži",
-    "noResults": "Nema rezultata",
-    "pullToRefresh": "Povuci za osvježavanje",
     "seeAll": "Prikaži sve",
     "gotIt": "Razumijem",
     "downloadOnThe": "Preuzmi na",
@@ -41,18 +38,10 @@
     "unknown": "Nepoznato"
   },
   "auth": {
-    "signIn": "Prijavi se",
-    "signUp": "Registriraj se",
-    "signOut": "Odjavi se",
     "email": "E-mail",
-    "password": "Lozinka",
     "name": "Ime i prezime",
     "continueWithGoogle": "Nastavi s Googleom",
     "continueWithApple": "Nastavi s Appleom",
-    "noAccount": "Nemaš račun?",
-    "hasAccount": "Već imaš račun?",
-    "createAccount": "Stvori račun",
-    "forgotPassword": "Zaboravljena lozinka?",
     "helpFaq": "Pomoć i česta pitanja",
     "signInFailed": "Prijava nije uspjela",
     "signInFailedRetry": "Prijava nije uspjela. Pokušaj ponovno.",
@@ -61,12 +50,7 @@
   },
   "dashboard": {
     "welcome": "Pozdrav",
-    "title": "Pregled",
-    "quickActions": "Brze akcije",
-    "balances": "Stanja",
     "noHousehold": "Još nema kućanstva",
-    "noHouseholdDescription": "Stvori novo kućanstvo ili se pridruži postojećem s kodom pozivnice.",
-    "recentActivity": "Nedavna aktivnost",
     "gettingStartedCardDesc": "Nekoliko brzih koraka za postavljanje kućanstva.",
     "inviteLinkCopied": "Poveznica pozivnice kopirana je u međuspremnik!",
     "loadError": "Kućanstvo se nije moglo učitati. Provjeri vezu i pokušaj ponovno."
@@ -88,7 +72,6 @@
     "members": "Članovi",
     "inviteMembers": "Pozovi članove",
     "leaveHousehold": "Napusti kućanstvo",
-    "deleteHousehold": "Obriši kućanstvo",
     "linkDevice": "Poveži ovaj uređaj",
     "detectedHousehold": "Pronašli smo tvoje kućanstvo: {{name}}",
     "linkDeviceDescription": "Već si član! Dodirni ispod da registriraš ovaj uređaj i pristupiš dijeljenim podacima.",
@@ -161,15 +144,9 @@
     "biweekly": "Svaka dva tjedna",
     "monthly": "Mjesečno",
     "fairShare": "Pravedan udio",
-    "thisWeek": "Ovaj tjedan",
-    "thisMonth": "Ovaj mjesec",
-    "allTime": "Cijelo razdoblje",
-    "tasks": "zadaci",
     "noAnalytics": "Još nitko nije obavio nijedan kućanski posao. Kad počneš obavljati poslove, ovdje ćeš vidjeti statistiku.",
     "effortLevel": "Razina truda",
     "breakMode": "Način pauze",
-    "breakModeActive": "Kućanski poslovi su pauzirani",
-    "breakModeUntil": "do {{date}}",
     "deleteChore": "Obriši posao",
     "deleteConfirm": "Jesi li siguran/na?",
     "dueToday": "Za danas",
@@ -222,11 +199,8 @@
   "events": {
     "title": "Kalendar",
     "addEvent": "Dodaj događaj",
-    "empty": "Još nema događaja",
     "allDay": "Cjelodnevni događaj",
     "startDate": "Datum početka",
-    "endDate": "Datum završetka",
-    "location": "Lokacija",
     "attendees": "Sudionici",
     "visibility": "Tko ovo može vidjeti?",
     "personal": "Samo ja",
@@ -278,7 +252,6 @@
     "splitType": "Način dijeljenja",
     "equal": "Jednako",
     "percentage": "Postotak",
-    "fixed": "Fiksno",
     "date": "Datum",
     "selectDate": "Odaberi datum",
     "editExpense": "Uredi trošak",
@@ -306,12 +279,9 @@
     },
     "allCategories": "Sve",
     "settleUp": "Podmiri",
-    "settleUpDescription": "Minimalna plaćanja za podmirenje svih dugova",
-    "noDebts": "Sve podmireno!",
     "markAsPaid": "Označi kao plaćeno",
     "export": "Izvezi",
     "exportExpenses": "Izvezi troškove",
-    "exportFormat": "Format",
     "exportDateRange": "Raspon datuma",
     "exportFrom": "Od",
     "exportTo": "Do",
@@ -405,7 +375,6 @@
     "monthlyCost": "Mjesečni trošak",
     "frequency": "Učestalost",
     "inactive": "Neaktivna",
-    "billingDate": "Datum naplate",
     "billingDateOptional": "Datum naplate (neobavezno)",
     "addFailed": "Pretplatu nije moguće dodati",
     "biweekly": "Svaka dva tjedna",
@@ -426,9 +395,6 @@
   },
   "more": {
     "title": "Više",
-    "schedule": "Raspored",
-    "calendar": "Kalendar",
-    "calendarSubtitle": "Događaji i rasporedi kućanstva",
     "settings": "Postavke",
     "settingsSubtitle": "Kućanstvo, račun i preferencije",
     "contactSupport": "Kontaktiraj podršku",
@@ -534,9 +500,6 @@
     "householdCurrencyFailed": "Valuta kućanstva nije promijenjena"
   },
   "balances": {
-    "owedToYou": "Duguju ti",
-    "youOwe": "Duguješ",
-    "settled": "Podmireno",
     "totalBalance": "Ukupno stanje"
   },
   "widgets": {
@@ -555,9 +518,7 @@
     "swipeDelete": "Prijeđi prstom ulijevo po stavci da je obrišeš",
     "tapEdit": "Dodirni stavku da urediš njezine detalje",
     "clickEdit": "Klikni stavku da urediš njezine detalje",
-    "selectMode": "Odaberi više stavki za skupne radnje",
-    "clearCompleted": "Obriši sve dovršene stavke odjednom",
-    "inviteShare": "Podijeli kod pozivnice da dodaš članove kućanstva"
+    "selectMode": "Odaberi više stavki za skupne radnje"
   },
   "onboarding": {
     "step5Title": "Svugdje s tobom",
@@ -657,7 +618,6 @@
   "tabs": {
     "home": "Početna",
     "lists": "Popisi",
-    "chores": "Poslovi",
     "calendar": "Kalendar",
     "finances": "Financije",
     "more": "Više",
@@ -709,25 +669,8 @@
     "points": "bod.",
     "you": "ti"
   },
-  "roles": {
-    "admin": "Administrator",
-    "member": "Član",
-    "limited": "Ograničen",
-    "changeRole": "Promijeni ulogu",
-    "onlyAdmins": "Samo administratori mogu mijenjati uloge",
-    "lastAdmin": "Ne može se ukloniti posljednji administrator"
-  },
   "export": {
-    "fullExport": "Izvezi sve podatke",
-    "fullExportDesc": "Preuzmi sve podatke kućanstva kao JSON",
-    "exporting": "Izvoz..."
-  },
-  "calendarSync": {
-    "connectGoogle": "Poveži Google kalendar",
-    "syncNow": "Sinkroniziraj sada",
-    "lastSynced": "Zadnja sinkronizacija",
-    "syncing": "Sinkronizacija...",
-    "syncSuccess": "Kalendar uspješno sinkroniziran"
+    "fullExport": "Izvezi sve podatke"
   },
   "leaveHouseholdPage": {
     "title": "Napusti kućanstvo",
@@ -796,7 +739,6 @@
       "unknownDevice": "Novi uređaj"
     },
     "screen": {
-      "title": "Pristup",
       "keyRotated": "Verzija ključa za šifriranje: {{epoch}}",
       "pending": "Na čekanju ({{count}})",
       "people": "Osobe",

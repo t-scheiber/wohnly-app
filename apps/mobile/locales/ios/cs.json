@@ -1,0 +1,8 @@
+{
+  "ios": {
+    "NSCalendarsUsageDescription": "Wohnly zobrazuje události z kalendářů, které vyberete, vedle kalendáře domácnosti. Pouze je čte a nikdy je nemění.",
+    "NSCalendarsFullAccessUsageDescription": "Wohnly zobrazuje události z kalendářů, které vyberete, vedle kalendáře domácnosti. Pouze je čte a nikdy je nemění.",
+    "NSCameraUsageDescription": "Wohnly používá fotoaparát ke skenování účtenek a přikládání fotek k výdajům, abyste měli přehled o výdajích domácnosti.",
+    "NSPhotoLibraryUsageDescription": "Wohnly přistupuje k vaší knihovně fotek, abyste mohli k výdajům přiložit existující fotky účtenek nebo obrázky."
+  }
+}

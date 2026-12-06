@@ -31,6 +31,14 @@ test("the fallback class behaves like Intl.PluralRules for i18next", () => {
   assert.throws(() => new WohnlyPluralRules("xx"));
 });
 
+test("European Portuguese treats 0 as plural, unlike the Brazilian default", () => {
+  const icu = new Intl.PluralRules("pt-PT");
+  for (const n of SAMPLES) assert.equal(selectPlural("pt-PT", n), icu.select(n), `pt-PT ${n}`);
+  assert.deepEqual([...pluralCategories("pt-PT")].sort(), [...icu.resolvedOptions().pluralCategories].sort());
+  assert.equal(new WohnlyPluralRules("pt-PT").select(0), "other");
+  assert.equal(new WohnlyPluralRules("pt").select(0), "one");
+});
+
 function flat(obj: Record<string, unknown>, prefix = ""): Record<string, string> {
   const out: Record<string, string> = {};
   for (const [k, v] of Object.entries(obj)) {

@@ -6,7 +6,7 @@ import { useHouseholdMembers } from "@/lib/api/queries";
 import { Colors } from "@/constants/Colors";
 import { useColorScheme } from "@/hooks/use-color-scheme";
 import { useTranslation } from "react-i18next";
-import { formatCurrency } from "@wohnly/shared";
+import { formatCurrency } from "@/lib/format/currency";
 import { Plus, Trash2 } from "lucide-react-native";
 import { KeyboardAwareScrollView } from "../ui/KeyboardAware";
 

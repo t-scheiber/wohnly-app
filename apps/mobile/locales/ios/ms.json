@@ -1,0 +1,8 @@
+{
+  "ios": {
+    "NSCalendarsUsageDescription": "Wohnly memaparkan acara daripada kalendar yang anda pilih di sebelah kalendar isi rumah. Ia hanya membacanya dan tidak pernah mengubahnya.",
+    "NSCalendarsFullAccessUsageDescription": "Wohnly memaparkan acara daripada kalendar yang anda pilih di sebelah kalendar isi rumah. Ia hanya membacanya dan tidak pernah mengubahnya.",
+    "NSCameraUsageDescription": "Wohnly menggunakan kamera untuk mengimbas resit dan melampirkan foto pada perbelanjaan, supaya anda boleh merekod perbelanjaan isi rumah.",
+    "NSPhotoLibraryUsageDescription": "Wohnly mengakses pustaka foto anda supaya anda boleh melampirkan foto resit atau imej sedia ada pada perbelanjaan."
+  }
+}

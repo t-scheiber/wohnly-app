@@ -1,0 +1,8 @@
+{
+  "ios": {
+    "NSCalendarsUsageDescription": "Wohnly näitab sinu valitud kalendrite sündmusi leibkonna kalendri kõrval. Rakendus ainult loeb neid ega muuda neid kunagi.",
+    "NSCalendarsFullAccessUsageDescription": "Wohnly näitab sinu valitud kalendrite sündmusi leibkonna kalendri kõrval. Rakendus ainult loeb neid ega muuda neid kunagi.",
+    "NSCameraUsageDescription": "Wohnly kasutab kaamerat tšekkide skannimiseks ja fotode lisamiseks kuludele, et saaksid leibkonna kulusid jälgida.",
+    "NSPhotoLibraryUsageDescription": "Wohnly kasutab sinu fototeeki, et saaksid kuludele lisada olemasolevaid tšekifotosid või pilte."
+  }
+}

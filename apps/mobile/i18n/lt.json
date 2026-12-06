@@ -10,10 +10,7 @@
     "loading": "Įkeliama...",
     "error": "Kažkas nutiko ne taip",
     "retry": "Bandyk dar kartą",
-    "confirm": "Patvirtinti",
     "search": "Ieškoti",
-    "noResults": "Rezultatų nerasta",
-    "pullToRefresh": "Patrauk žemyn, kad atnaujintum",
     "seeAll": "Žiūrėti viską",
     "gotIt": "Supratau",
     "downloadOnThe": "Atsisiųsk iš",
@@ -41,18 +38,10 @@
     "unknown": "Nežinoma"
   },
   "auth": {
-    "signIn": "Prisijungti",
-    "signUp": "Registruotis",
-    "signOut": "Atsijungti",
     "email": "El. paštas",
-    "password": "Slaptažodis",
     "name": "Vardas ir pavardė",
     "continueWithGoogle": "Tęsti su Google",
     "continueWithApple": "Tęsti su Apple",
-    "noAccount": "Neturi paskyros?",
-    "hasAccount": "Jau turi paskyrą?",
-    "createAccount": "Sukurti paskyrą",
-    "forgotPassword": "Pamiršai slaptažodį?",
     "helpFaq": "Pagalba ir DUK",
     "signInFailed": "Nepavyko prisijungti",
     "signInFailedRetry": "Nepavyko prisijungti. Bandyk dar kartą.",
@@ -61,12 +50,7 @@
   },
   "dashboard": {
     "welcome": "Labas",
-    "title": "Pradžia",
-    "quickActions": "Greiti veiksmai",
-    "balances": "Balansai",
     "noHousehold": "Dar nėra namų ūkio",
-    "noHouseholdDescription": "Sukurk naują namų ūkį arba prisijunk prie esamo su kvietimo kodu.",
-    "recentActivity": "Paskutinė veikla",
     "gettingStartedCardDesc": "Keli greiti žingsniai namų ūkiui nustatyti.",
     "inviteLinkCopied": "Kvietimo nuoroda nukopijuota į iškarpinę!",
     "loadError": "Nepavyko įkelti tavo namų ūkio. Patikrink ryšį ir bandyk dar kartą."
@@ -88,7 +72,6 @@
     "members": "Nariai",
     "inviteMembers": "Pakviesti narius",
     "leaveHousehold": "Palikti namų ūkį",
-    "deleteHousehold": "Ištrinti namų ūkį",
     "linkDevice": "Susieti šį įrenginį",
     "detectedHousehold": "Radome tavo namų ūkį: {{name}}",
     "linkDeviceDescription": "Jau esi narys! Bakstelėk toliau, kad užregistruotum šį įrenginį ir pasiektum bendrinamus duomenis.",
@@ -162,15 +145,9 @@
     "biweekly": "Kas dvi savaites",
     "monthly": "Kas mėnesį",
     "fairShare": "Teisingas paskirstymas",
-    "thisWeek": "Šią savaitę",
-    "thisMonth": "Šį mėnesį",
-    "allTime": "Visas laikotarpis",
-    "tasks": "užduotys",
     "noAnalytics": "Dar nėra atliktų namų ruošos darbų. Pradėk atlikti darbus, kad matytum statistiką.",
     "effortLevel": "Pastangų lygis",
     "breakMode": "Pertraukos režimas",
-    "breakModeActive": "Namų ruošos darbai pristabdyti",
-    "breakModeUntil": "iki {{date}}",
     "deleteChore": "Ištrinti darbą",
     "deleteConfirm": "Ar tikrai?",
     "dueToday": "Šiandien",
@@ -224,11 +201,8 @@
   "events": {
     "title": "Kalendorius",
     "addEvent": "Pridėti įvykį",
-    "empty": "Dar nėra įvykių",
     "allDay": "Visos dienos įvykis",
     "startDate": "Pradžios data",
-    "endDate": "Pabaigos data",
-    "location": "Vieta",
     "attendees": "Dalyviai",
     "visibility": "Kas tai matys?",
     "personal": "Tik aš",
@@ -280,7 +254,6 @@
     "splitType": "Dalijimo tipas",
     "equal": "Lygiomis",
     "percentage": "Procentais",
-    "fixed": "Fiksuota",
     "date": "Data",
     "selectDate": "Pasirinkti datą",
     "editExpense": "Redaguoti išlaidą",
@@ -308,12 +281,9 @@
     },
     "allCategories": "Visi",
     "settleUp": "Atsiskaityti",
-    "settleUpDescription": "Mažiausiai mokėjimų, kad būtų padengtos visos skolos",
-    "noDebts": "Viskas atsiskaityta!",
     "markAsPaid": "Pažymėti kaip apmokėtą",
     "export": "Eksportuoti",
     "exportExpenses": "Eksportuoti išlaidas",
-    "exportFormat": "Formatas",
     "exportDateRange": "Datų intervalas",
     "exportFrom": "Nuo",
     "exportTo": "Iki",
@@ -408,7 +378,6 @@
     "monthlyCost": "Mėnesinė kaina",
     "frequency": "Dažnumas",
     "inactive": "Neaktyvi",
-    "billingDate": "Apmokėjimo data",
     "billingDateOptional": "Apmokėjimo data (neprivaloma)",
     "addFailed": "Nepavyko pridėti prenumeratos",
     "biweekly": "Kas dvi savaites",
@@ -429,9 +398,6 @@
   },
   "more": {
     "title": "Daugiau",
-    "schedule": "Tvarkaraštis",
-    "calendar": "Kalendorius",
-    "calendarSubtitle": "Namų ūkio įvykiai ir tvarkaraščiai",
     "settings": "Nustatymai",
     "settingsSubtitle": "Namų ūkis, paskyra ir nuostatos",
     "contactSupport": "Susisiekti su pagalba",
@@ -537,9 +503,6 @@
     "householdCurrencyFailed": "Namų ūkio valiuta nepakeista"
   },
   "balances": {
-    "owedToYou": "Skolingi tau",
-    "youOwe": "Tu skolingas",
-    "settled": "Atsiskaityta",
     "totalBalance": "Bendras balansas"
   },
   "widgets": {
@@ -558,9 +521,7 @@
     "swipeDelete": "Perbrauk elementą kairėn, kad jį ištrintum",
     "tapEdit": "Bakstelėk bet kurį elementą, kad redaguotum jo informaciją",
     "clickEdit": "Spustelėk bet kurį elementą, kad redaguotum jo informaciją",
-    "selectMode": "Pažymėk kelis elementus ir atlik veiksmus su visais iš karto",
-    "clearCompleted": "Išvalyk visus atliktus elementus vienu kartu",
-    "inviteShare": "Pasidalink kvietimo kodu, kad pridėtum namų ūkio narių"
+    "selectMode": "Pažymėk kelis elementus ir atlik veiksmus su visais iš karto"
   },
   "onboarding": {
     "step5Title": "Visur, kur esi",
@@ -660,7 +621,6 @@
   "tabs": {
     "home": "Pradžia",
     "lists": "Sąrašai",
-    "chores": "Ruoša",
     "calendar": "Kalendorius",
     "finances": "Finansai",
     "more": "Daugiau",
@@ -713,25 +673,8 @@
     "points": "tšk.",
     "you": "tu"
   },
-  "roles": {
-    "admin": "Administratorius",
-    "member": "Narys",
-    "limited": "Ribotas",
-    "changeRole": "Keisti vaidmenį",
-    "onlyAdmins": "Tik administratoriai gali keisti vaidmenis",
-    "lastAdmin": "Negalima pašalinti paskutinio administratoriaus"
-  },
   "export": {
-    "fullExport": "Eksportuoti visus duomenis",
-    "fullExportDesc": "Atsisiųsk visus namų ūkio duomenis JSON formatu",
-    "exporting": "Eksportuojama..."
-  },
-  "calendarSync": {
-    "connectGoogle": "Prijungti Google kalendorių",
-    "syncNow": "Sinchronizuoti dabar",
-    "lastSynced": "Paskutinė sinchronizacija",
-    "syncing": "Sinchronizuojama...",
-    "syncSuccess": "Kalendorius sėkmingai sinchronizuotas"
+    "fullExport": "Eksportuoti visus duomenis"
   },
   "leaveHouseholdPage": {
     "title": "Palikti namų ūkį",
@@ -800,7 +743,6 @@
       "unknownDevice": "Naujas įrenginys"
     },
     "screen": {
-      "title": "Prieiga",
       "keyRotated": "Šifravimo rakto versija: {{epoch}}",
       "pending": "Laukiama ({{count}})",
       "people": "Žmonės",

@@ -1,0 +1,8 @@
+{
+  "ios": {
+    "NSCalendarsUsageDescription": "Wohnly は、選択したカレンダーの予定を世帯のカレンダーと並べて表示します。読み取るだけで、変更することはありません。",
+    "NSCalendarsFullAccessUsageDescription": "Wohnly は、選択したカレンダーの予定を世帯のカレンダーと並べて表示します。読み取るだけで、変更することはありません。",
+    "NSCameraUsageDescription": "Wohnly はカメラを使ってレシートをスキャンし、支出に写真を添付します。世帯の支出を記録できます。",
+    "NSPhotoLibraryUsageDescription": "Wohnly は写真ライブラリにアクセスし、既存のレシートの写真や画像を支出に添付できるようにします。"
+  }
+}

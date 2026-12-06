@@ -2,7 +2,7 @@
   "expo": {
     "name": "Wohnly",
     "slug": "wohnly",
-    "version": "1.5.0",
+    "version": "1.5.1",
     "orientation": "default",
     "icon": "./assets/images/icon.png",
     "scheme": "wohnly",
@@ -18,7 +18,8 @@
         "NSCameraUsageDescription": "Wohnly uses the camera to scan receipts and attach photos to expenses, so you can keep a visual record of your household spending.",
         "NSPhotoLibraryUsageDescription": "Wohnly accesses your photo library to let you attach existing receipt photos or images to expenses for record-keeping.",
         "ITSAppUsesNonExemptEncryption": false,
-        "UIRequiredDeviceCapabilities": []
+        "UIRequiredDeviceCapabilities": [],
+        "CFBundleAllowMixedLocalizations": true
       },
       "privacyManifests": {
         "NSPrivacyAccessedAPITypes": [
@@ -201,6 +202,50 @@
       },
       "apiUrl": "https://api.wohnly.app"
     },
-    "owner": "toxi9"
+    "owner": "toxi9",
+    "locales": {
+      "en": "./locales/ios/en.json",
+      "bg": "./locales/ios/bg.json",
+      "bn": "./locales/ios/bn.json",
+      "cs": "./locales/ios/cs.json",
+      "da": "./locales/ios/da.json",
+      "de": "./locales/ios/de.json",
+      "el": "./locales/ios/el.json",
+      "es": "./locales/ios/es.json",
+      "et": "./locales/ios/et.json",
+      "fi": "./locales/ios/fi.json",
+      "fil": "./locales/ios/fil.json",
+      "fr": "./locales/ios/fr.json",
+      "hi": "./locales/ios/hi.json",
+      "hr": "./locales/ios/hr.json",
+      "hu": "./locales/ios/hu.json",
+      "id": "./locales/ios/id.json",
+      "is": "./locales/ios/is.json",
+      "it": "./locales/ios/it.json",
+      "ja": "./locales/ios/ja.json",
+      "ko": "./locales/ios/ko.json",
+      "lt": "./locales/ios/lt.json",
+      "lv": "./locales/ios/lv.json",
+      "mr": "./locales/ios/mr.json",
+      "ms": "./locales/ios/ms.json",
+      "nb": "./locales/ios/nb.json",
+      "nl": "./locales/ios/nl.json",
+      "pl": "./locales/ios/pl.json",
+      "pt": "./locales/ios/pt.json",
+      "ro": "./locales/ios/ro.json",
+      "ru": "./locales/ios/ru.json",
+      "sk": "./locales/ios/sk.json",
+      "sl": "./locales/ios/sl.json",
+      "sr": "./locales/ios/sr.json",
+      "sv": "./locales/ios/sv.json",
+      "sw": "./locales/ios/sw.json",
+      "ta": "./locales/ios/ta.json",
+      "te": "./locales/ios/te.json",
+      "th": "./locales/ios/th.json",
+      "tr": "./locales/ios/tr.json",
+      "uk": "./locales/ios/uk.json",
+      "vi": "./locales/ios/vi.json",
+      "zh-Hans": "./locales/ios/zh-Hans.json"
+    }
   }
 }

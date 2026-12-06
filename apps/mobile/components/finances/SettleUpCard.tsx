@@ -3,7 +3,7 @@ import { useSettleUp, useCreateExpense, useHouseholdMembers } from "@/lib/api/qu
 import { Colors } from "@/constants/Colors";
 import { useColorScheme } from "@/hooks/use-color-scheme";
 import { useTranslation } from "react-i18next";
-import { formatCurrency } from "@wohnly/shared";
+import { formatCurrency } from "@/lib/format/currency";
 import { ArrowRight, Check, Handshake } from "lucide-react-native";
 import {
   currentMemberId,

@@ -10,10 +10,7 @@
     "loading": "Načítání...",
     "error": "Něco se pokazilo",
     "retry": "Zkusit znovu",
-    "confirm": "Potvrdit",
     "search": "Hledat",
-    "noResults": "Nic jsme nenašli",
-    "pullToRefresh": "Potáhni pro obnovení",
     "seeAll": "Zobrazit vše",
     "gotIt": "Rozumím",
     "downloadOnThe": "Stáhnout z",
@@ -41,18 +38,10 @@
     "unknown": "Neznámé"
   },
   "auth": {
-    "signIn": "Přihlásit se",
-    "signUp": "Registrovat se",
-    "signOut": "Odhlásit se",
     "email": "E-mail",
-    "password": "Heslo",
     "name": "Celé jméno",
     "continueWithGoogle": "Pokračovat přes Google",
     "continueWithApple": "Pokračovat přes Apple",
-    "noAccount": "Nemáš ještě účet?",
-    "hasAccount": "Už máš účet?",
-    "createAccount": "Vytvořit účet",
-    "forgotPassword": "Zapomněl/a jsi heslo?",
     "helpFaq": "Nápověda a FAQ",
     "signInFailed": "Přihlášení se nezdařilo",
     "signInFailedRetry": "Přihlášení se nezdařilo. Zkus to prosím znovu.",
@@ -61,12 +50,7 @@
   },
   "dashboard": {
     "welcome": "Vítej",
-    "title": "Přehled",
-    "quickActions": "Rychlé akce",
-    "balances": "Zůstatky",
     "noHousehold": "Zatím žádná domácnost",
-    "noHouseholdDescription": "Vytvoř novou domácnost nebo se připoj k existující pomocí kódu pozvánky.",
-    "recentActivity": "Poslední aktivita",
     "gettingStartedCardDesc": "Pár rychlých kroků k nastavení domácnosti.",
     "inviteLinkCopied": "Odkaz na pozvánku zkopírován do schránky!",
     "loadError": "Domácnost se nepodařilo načíst. Zkontroluj připojení a zkus to znovu."
@@ -88,7 +72,6 @@
     "members": "Členové",
     "inviteMembers": "Pozvat členy",
     "leaveHousehold": "Opustit domácnost",
-    "deleteHousehold": "Smazat domácnost",
     "linkDevice": "Propojit toto zařízení",
     "detectedHousehold": "Našli jsme tvou domácnost: {{name}}",
     "linkDeviceDescription": "Už jsi členem! Klepni níže, zaregistruj toto zařízení a získáš přístup ke sdíleným datům.",
@@ -162,15 +145,9 @@
     "biweekly": "Každé dva týdny",
     "monthly": "Měsíčně",
     "fairShare": "Spravedlivý podíl",
-    "thisWeek": "Tento týden",
-    "thisMonth": "Tento měsíc",
-    "allTime": "Celé období",
-    "tasks": "úkoly",
     "noAnalytics": "Zatím nikdo nesplnil žádnou domácí práci. Jakmile začneš práce plnit, uvidíš tu statistiky.",
     "effortLevel": "Úroveň námahy",
     "breakMode": "Režim pauzy",
-    "breakModeActive": "Domácí práce jsou pozastaveny",
-    "breakModeUntil": "do {{date}}",
     "deleteChore": "Smazat práci",
     "deleteConfirm": "Opravdu chceš smazat?",
     "dueToday": "Na dnešek",
@@ -224,11 +201,8 @@
   "events": {
     "title": "Kalendář",
     "addEvent": "Přidat událost",
-    "empty": "Zatím žádné události",
     "allDay": "Celodenní událost",
     "startDate": "Datum začátku",
-    "endDate": "Datum konce",
-    "location": "Místo",
     "attendees": "Účastníci",
     "visibility": "Kdo to uvidí?",
     "personal": "Jen já",
@@ -280,7 +254,6 @@
     "splitType": "Typ rozdělení",
     "equal": "Rovným dílem",
     "percentage": "Procentuálně",
-    "fixed": "Pevná částka",
     "date": "Datum",
     "selectDate": "Vybrat datum",
     "editExpense": "Upravit výdaj",
@@ -308,12 +281,9 @@
     },
     "allCategories": "Vše",
     "settleUp": "Vyrovnat",
-    "settleUpDescription": "Minimální platby pro vyrovnání všech dluhů",
-    "noDebts": "Vše vyrovnáno!",
     "markAsPaid": "Označit jako zaplaceno",
     "export": "Exportovat",
     "exportExpenses": "Exportovat výdaje",
-    "exportFormat": "Formát",
     "exportDateRange": "Období",
     "exportFrom": "Od",
     "exportTo": "Do",
@@ -408,7 +378,6 @@
     "monthlyCost": "Měsíční náklady",
     "frequency": "Frekvence",
     "inactive": "Neaktivní",
-    "billingDate": "Datum platby",
     "billingDateOptional": "Datum platby (volitelné)",
     "addFailed": "Předplatné se nepodařilo přidat",
     "biweekly": "Každé dva týdny",
@@ -429,9 +398,6 @@
   },
   "more": {
     "title": "Více",
-    "schedule": "Rozvrh",
-    "calendar": "Kalendář",
-    "calendarSubtitle": "Události a rozvrhy domácnosti",
     "settings": "Nastavení",
     "settingsSubtitle": "Domácnost, účet a předvolby",
     "contactSupport": "Kontaktovat podporu",
@@ -537,9 +503,6 @@
     "householdCurrencyFailed": "Měna domácnosti se nezměnila"
   },
   "balances": {
-    "owedToYou": "Dluží ti",
-    "youOwe": "Dlužíš",
-    "settled": "Vyrovnáno",
     "totalBalance": "Celkový zůstatek"
   },
   "widgets": {
@@ -558,9 +521,7 @@
     "swipeDelete": "Položku smažeš přejetím prstem doleva",
     "tapEdit": "Klepnutím na položku upravíš její podrobnosti",
     "clickEdit": "Kliknutím na položku upravíš její podrobnosti",
-    "selectMode": "Vyber více položek pro hromadné akce",
-    "clearCompleted": "Vymaž všechny dokončené položky najednou",
-    "inviteShare": "Sdílej kód pozvánky a přidej členy domácnosti"
+    "selectMode": "Vyber více položek pro hromadné akce"
   },
   "onboarding": {
     "step5Title": "Všude s tebou",
@@ -660,7 +621,6 @@
   "tabs": {
     "home": "Domů",
     "lists": "Seznamy",
-    "chores": "Práce",
     "calendar": "Kalendář",
     "finances": "Finance",
     "more": "Více",
@@ -713,25 +673,8 @@
     "points": "b.",
     "you": "ty"
   },
-  "roles": {
-    "admin": "Správce",
-    "member": "Člen",
-    "limited": "Omezený",
-    "changeRole": "Změnit roli",
-    "onlyAdmins": "Pouze správci mohou měnit role",
-    "lastAdmin": "Nelze odebrat posledního správce"
-  },
   "export": {
-    "fullExport": "Exportovat všechna data",
-    "fullExportDesc": "Stáhni všechna data domácnosti jako JSON",
-    "exporting": "Exportování..."
-  },
-  "calendarSync": {
-    "connectGoogle": "Připojit Kalendář Google",
-    "syncNow": "Synchronizovat nyní",
-    "lastSynced": "Naposledy synchronizováno",
-    "syncing": "Synchronizace...",
-    "syncSuccess": "Kalendář úspěšně synchronizován"
+    "fullExport": "Exportovat všechna data"
   },
   "leaveHouseholdPage": {
     "title": "Opustit domácnost",
@@ -800,7 +743,6 @@
       "unknownDevice": "Nové zařízení"
     },
     "screen": {
-      "title": "Přístup",
       "keyRotated": "Verze šifrovacího klíče: {{epoch}}",
       "pending": "Čekající ({{count}})",
       "people": "Lidé",

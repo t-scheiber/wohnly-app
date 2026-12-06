@@ -1,0 +1,8 @@
+{
+  "ios": {
+    "NSCalendarsUsageDescription": "Wohnly menampilkan acara dari kalender yang kamu pilih di samping kalender rumah tangga. Wohnly hanya membacanya dan tidak pernah mengubahnya.",
+    "NSCalendarsFullAccessUsageDescription": "Wohnly menampilkan acara dari kalender yang kamu pilih di samping kalender rumah tangga. Wohnly hanya membacanya dan tidak pernah mengubahnya.",
+    "NSCameraUsageDescription": "Wohnly menggunakan kamera untuk memindai struk dan melampirkan foto ke pengeluaran, agar kamu bisa mencatat pengeluaran rumah tangga.",
+    "NSPhotoLibraryUsageDescription": "Wohnly mengakses galeri foto agar kamu bisa melampirkan foto struk atau gambar yang sudah ada ke pengeluaran."
+  }
+}

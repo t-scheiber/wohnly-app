@@ -18,7 +18,8 @@ import { confirmAction } from "@/lib/utils/confirm";
 import { notifyWarning } from "@/lib/utils/haptics";
 import { Colors } from "@/constants/Colors";
 import { useColorScheme } from "@/hooks/use-color-scheme";
-import { formatCurrency, formatDate } from "@wohnly/shared";
+import { formatDate } from "@wohnly/shared";
+import { formatCurrency } from "@/lib/format/currency";
 import { AdBanner } from "@/components/common/AdBanner";
 import { HelpCircle, Info, TrendingUp, Wallet, Download, Paperclip, BarChart3 } from "lucide-react-native";
 import * as LucideIcons from "lucide-react-native";
@@ -423,7 +424,7 @@ export default function FinancesScreen() {
           <Text style={{ color: colors.primaryForeground, opacity: 0.85, fontSize: 14 }}>{t("expenses.totalExpenses")}</Text>
           {Object.keys(expenseTotals).length === 0 ? (
             <Text maxFontSizeMultiplier={TITLE_MAX_FONT_SCALE} numberOfLines={1} adjustsFontSizeToFit minimumFontScale={0.7} style={{ color: colors.primaryForeground, fontSize: 28, fontWeight: "bold", marginTop: 4 }}>
-              {formatCurrency(0)}
+              {formatCurrency(0, balances?.baseCurrency)}
             </Text>
           ) : (
             Object.entries(expenseTotals).map(([currency, total]) => (
@@ -438,7 +439,7 @@ export default function FinancesScreen() {
           <Text style={{ color: "rgba(255,255,255,0.9)", fontSize: 14 }}>{t("subscriptions.monthlyCost")}</Text>
           {Object.keys(subTotals).length === 0 ? (
             <Text maxFontSizeMultiplier={TITLE_MAX_FONT_SCALE} numberOfLines={1} adjustsFontSizeToFit minimumFontScale={0.7} style={{ color: "#fff", fontSize: 28, fontWeight: "bold", marginTop: 4 }}>
-              {formatCurrency(0)}
+              {formatCurrency(0, balances?.baseCurrency)}
             </Text>
           ) : (
             Object.entries(subTotals).map(([currency, total]) => (
@@ -555,7 +556,7 @@ export default function FinancesScreen() {
                 <View key={member.memberId} style={{ flexDirection: "row", justifyContent: "space-between", marginBottom: 8 }}>
                   <Text style={{ color: colors.text }}>{membersData?.members?.find(m => m.id === member.memberId)?.nickname || member.displayName}</Text>
                   <Text style={{ fontWeight: "600", color: member.totalBalance > 0 ? colors.success : member.totalBalance < 0 ? colors.destructive : colors.textSecondary }}>
-                    {formatCurrency(member.totalBalance)}
+                    {formatCurrency(member.totalBalance, balances?.baseCurrency)}
                   </Text>
                 </View>
               ))}

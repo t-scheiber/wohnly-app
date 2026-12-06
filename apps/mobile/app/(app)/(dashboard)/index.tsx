@@ -18,7 +18,7 @@ import { Spinner } from "@/components/ui/Spinner";
 import { Button } from "@/components/ui/Button";
 import { Colors } from "@/constants/Colors";
 import { useColorScheme } from "@/hooks/use-color-scheme";
-import { formatCurrency } from "@wohnly/shared";
+import { formatCurrency } from "@/lib/format/currency";
 import { useResponsiveLayout } from "@/lib/hooks/useResponsiveLayout";
 import { TITLE_MAX_FONT_SCALE } from "@/constants/typography";
 import { openInTab } from "@/lib/utils/tabNavigation";
@@ -255,7 +255,7 @@ export default function DashboardScreen() {
                   }}
                 >
                   {member.totalBalance > 0 ? "+" : ""}
-                  {formatCurrency(member.totalBalance)}
+                  {formatCurrency(member.totalBalance, balances?.baseCurrency)}
                 </Text>
               </View>
             ))}

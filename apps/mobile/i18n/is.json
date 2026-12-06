@@ -10,10 +10,7 @@
     "loading": "Hleður...",
     "error": "Eitthvað fór úrskeiðis",
     "retry": "Reyna aftur",
-    "confirm": "Staðfesta",
     "search": "Leita",
-    "noResults": "Engar niðurstöður fundust",
-    "pullToRefresh": "Dragðu niður til að uppfæra",
     "seeAll": "Sjá allt",
     "gotIt": "Skil",
     "downloadOnThe": "Sæktu í",
@@ -41,18 +38,10 @@
     "unknown": "Óþekkt"
   },
   "auth": {
-    "signIn": "Skrá inn",
-    "signUp": "Nýskrá",
-    "signOut": "Skrá út",
     "email": "Netfang",
-    "password": "Lykilorð",
     "name": "Fullt nafn",
     "continueWithGoogle": "Halda áfram með Google",
     "continueWithApple": "Halda áfram með Apple",
-    "noAccount": "Ertu ekki með aðgang?",
-    "hasAccount": "Ertu nú þegar með aðgang?",
-    "createAccount": "Stofna aðgang",
-    "forgotPassword": "Gleymt lykilorð?",
     "helpFaq": "Hjálp og algengar spurningar",
     "signInFailed": "Innskráning mistókst",
     "signInFailedRetry": "Innskráning mistókst. Reyndu aftur.",
@@ -61,12 +50,7 @@
   },
   "dashboard": {
     "welcome": "Velkomin",
-    "title": "Yfirlit",
-    "quickActions": "Flýtiaðgerðir",
-    "balances": "Stöður",
     "noHousehold": "Ekkert heimili ennþá",
-    "noHouseholdDescription": "Stofnaðu nýtt heimili eða gakktu í heimili sem fyrir er með boðskóða.",
-    "recentActivity": "Nýleg virkni",
     "gettingStartedCardDesc": "Nokkur fljótleg skref til að setja upp heimilið þitt.",
     "inviteLinkCopied": "Boðstengill afritaður á klippiborð!",
     "loadError": "Ekki tókst að hlaða heimilinu þínu. Athugaðu tenginguna og reyndu aftur."
@@ -88,7 +72,6 @@
     "members": "Meðlimir",
     "inviteMembers": "Bjóða meðlimum",
     "leaveHousehold": "Yfirgefa heimili",
-    "deleteHousehold": "Eyða heimili",
     "linkDevice": "Tengja þetta tæki",
     "detectedHousehold": "Við fundum heimilið þitt: {{name}}",
     "linkDeviceDescription": "Þú ert nú þegar meðlimur! Pikkaðu hér að neðan til að skrá þetta tæki og fá aðgang að sameiginlegu gögnunum þínum.",
@@ -160,15 +143,9 @@
     "biweekly": "Aðra hverja viku",
     "monthly": "Mánaðarlega",
     "fairShare": "Sanngjörn skipting",
-    "thisWeek": "Þessi vika",
-    "thisMonth": "Þessi mánuður",
-    "allTime": "Allan tíma",
-    "tasks": "verkefni",
     "noAnalytics": "Engu húsverki hefur verið lokið enn. Ljúktu húsverkum til að sjá tölfræði.",
     "effortLevel": "Áreynslustig",
     "breakMode": "Frí frá húsverkum",
-    "breakModeActive": "Húsverk eru í bið",
-    "breakModeUntil": "til {{date}}",
     "deleteChore": "Eyða húsverki",
     "deleteConfirm": "Ertu viss?",
     "dueToday": "Á dagskrá í dag",
@@ -220,11 +197,8 @@
   "events": {
     "title": "Dagatal",
     "addEvent": "Bæta við viðburði",
-    "empty": "Engir viðburðir ennþá",
     "allDay": "Allan daginn",
     "startDate": "Upphafsdagur",
-    "endDate": "Lokadagur",
-    "location": "Staðsetning",
     "attendees": "Þátttakendur",
     "visibility": "Hver getur séð þetta?",
     "personal": "Aðeins ég",
@@ -276,7 +250,6 @@
     "splitType": "Tegund skiptingar",
     "equal": "Jafnt",
     "percentage": "Hlutfall",
-    "fixed": "Fast",
     "date": "Dagsetning",
     "selectDate": "Velja dagsetningu",
     "editExpense": "Breyta útgjöldum",
@@ -304,12 +277,9 @@
     },
     "allCategories": "Allt",
     "settleUp": "Gera upp",
-    "settleUpDescription": "Fæstar mögulegar greiðslur til að gera upp allar skuldir",
-    "noDebts": "Allt uppgert!",
     "markAsPaid": "Merkja sem greitt",
     "export": "Flytja út",
     "exportExpenses": "Flytja út útgjöld",
-    "exportFormat": "Snið",
     "exportDateRange": "Tímabil",
     "exportFrom": "Frá",
     "exportTo": "Til",
@@ -402,7 +372,6 @@
     "monthlyCost": "Mánaðarlegur kostnaður",
     "frequency": "Tíðni",
     "inactive": "Óvirk",
-    "billingDate": "Reikningsdagur",
     "billingDateOptional": "Reikningsdagur (valfrjálst)",
     "addFailed": "Ekki tókst að bæta við áskrift",
     "biweekly": "Á tveggja vikna fresti",
@@ -423,9 +392,6 @@
   },
   "more": {
     "title": "Meira",
-    "schedule": "Áætlun",
-    "calendar": "Dagatal",
-    "calendarSubtitle": "Viðburðir og áætlanir heimilis",
     "settings": "Stillingar",
     "settingsSubtitle": "Heimili, aðgangur og kjörstillingar",
     "contactSupport": "Hafa samband",
@@ -531,9 +497,6 @@
     "householdCurrencyFailed": "Gjaldmiðli heimilisins var ekki breytt"
   },
   "balances": {
-    "owedToYou": "Skulda þér",
-    "youOwe": "Þú skuldar",
-    "settled": "Uppgert",
     "totalBalance": "Heildarstaða"
   },
   "widgets": {
@@ -552,9 +515,7 @@
     "swipeDelete": "Strjúktu til vinstri á atriði til að eyða því",
     "tapEdit": "Pikkaðu á hvaða hlut sem er til að breyta upplýsingum um hann",
     "clickEdit": "Smelltu á hvaða hlut sem er til að breyta upplýsingum um hann",
-    "selectMode": "Veldu mörg atriði fyrir fjöldaaðgerðir",
-    "clearCompleted": "Hreinsaðu öll lokin atriði í einu",
-    "inviteShare": "Deildu boðskóðanum þínum til að bæta við heimilismeðlimum"
+    "selectMode": "Veldu mörg atriði fyrir fjöldaaðgerðir"
   },
   "onboarding": {
     "step5Title": "Alls staðar sem þú ert",
@@ -654,7 +615,6 @@
   "tabs": {
     "home": "Heim",
     "lists": "Listar",
-    "chores": "Húsverk",
     "calendar": "Dagatal",
     "finances": "Fjármál",
     "more": "Meira",
@@ -705,25 +665,8 @@
     "points": "stig",
     "you": "þú"
   },
-  "roles": {
-    "admin": "Stjórnandi",
-    "member": "Meðlimur",
-    "limited": "Takmarkaður",
-    "changeRole": "Breyta hlutverki",
-    "onlyAdmins": "Aðeins stjórnendur geta breytt hlutverkum",
-    "lastAdmin": "Ekki er hægt að fjarlægja síðasta stjórnandann"
-  },
   "export": {
-    "fullExport": "Flytja út öll gögn",
-    "fullExportDesc": "Hala niður öllum gögnum heimilisins sem JSON",
-    "exporting": "Flytur út..."
-  },
-  "calendarSync": {
-    "connectGoogle": "Tengja Google-dagatal",
-    "syncNow": "Samstilla núna",
-    "lastSynced": "Síðast samstillt",
-    "syncing": "Samstillir...",
-    "syncSuccess": "Dagatal samstillt"
+    "fullExport": "Flytja út öll gögn"
   },
   "leaveHouseholdPage": {
     "title": "Yfirgefa heimili",
@@ -792,7 +735,6 @@
       "unknownDevice": "Nýtt tæki"
     },
     "screen": {
-      "title": "Aðgangur",
       "keyRotated": "Útgáfa dulkóðunarlykils: {{epoch}}",
       "pending": "Í bið ({{count}})",
       "people": "Fólk",

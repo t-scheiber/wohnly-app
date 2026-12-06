@@ -1,0 +1,8 @@
+{
+  "ios": {
+    "NSCalendarsUsageDescription": "Wohnly visar händelser från de kalendrar du väljer bredvid hushållets kalender. Appen läser dem bara och ändrar dem aldrig.",
+    "NSCalendarsFullAccessUsageDescription": "Wohnly visar händelser från de kalendrar du väljer bredvid hushållets kalender. Appen läser dem bara och ändrar dem aldrig.",
+    "NSCameraUsageDescription": "Wohnly använder kameran för att skanna kvitton och bifoga foton till utgifter, så att du kan hålla koll på hushållets utgifter.",
+    "NSPhotoLibraryUsageDescription": "Wohnly använder ditt bildbibliotek så att du kan bifoga befintliga kvittofoton eller bilder till utgifter."
+  }
+}

@@ -10,10 +10,7 @@
     "loading": "लोड हो रहा है...",
     "error": "कुछ गड़बड़ हो गई",
     "retry": "फिर से कोशिश करो",
-    "confirm": "पक्का करो",
     "search": "खोजो",
-    "noResults": "कुछ नहीं मिला",
-    "pullToRefresh": "रिफ्रेश के लिए नीचे खींचो",
     "seeAll": "सब देखो",
     "gotIt": "ठीक है",
     "downloadOnThe": "डाउनलोड करो",
@@ -41,18 +38,10 @@
     "unknown": "अज्ञात"
   },
   "auth": {
-    "signIn": "साइन इन",
-    "signUp": "साइन अप",
-    "signOut": "साइन आउट",
     "email": "ईमेल",
-    "password": "पासवर्ड",
     "name": "पूरा नाम",
     "continueWithGoogle": "Google से जारी रखो",
     "continueWithApple": "Apple से जारी रखो",
-    "noAccount": "अकाउंट नहीं है?",
-    "hasAccount": "पहले से अकाउंट है?",
-    "createAccount": "अकाउंट बनाओ",
-    "forgotPassword": "पासवर्ड भूल गए?",
     "helpFaq": "मदद और FAQ",
     "signInFailed": "साइन इन नहीं हो सका",
     "signInFailedRetry": "साइन इन नहीं हो सका। कृपया फिर से कोशिश करो।",
@@ -61,12 +50,7 @@
   },
   "dashboard": {
     "welcome": "स्वागत है",
-    "title": "डैशबोर्ड",
-    "quickActions": "क्विक एक्शन",
-    "balances": "बैलेंस",
     "noHousehold": "अभी कोई हाउसहोल्ड नहीं है",
-    "noHouseholdDescription": "नया हाउसहोल्ड बनाओ या इनवाइट कोड से किसी मौजूदा हाउसहोल्ड में शामिल हो जाओ।",
-    "recentActivity": "हाल की गतिविधि",
     "gettingStartedCardDesc": "अपना हाउसहोल्ड सेट करने के कुछ आसान स्टेप।",
     "inviteLinkCopied": "इनवाइट लिंक कॉपी हो गया!",
     "loadError": "तुम्हारा हाउसहोल्ड लोड नहीं हो सका। अपना कनेक्शन चेक करो और फिर से कोशिश करो।"
@@ -88,7 +72,6 @@
     "members": "मेंबर्स",
     "inviteMembers": "मेंबर्स को इनवाइट करो",
     "leaveHousehold": "हाउसहोल्ड छोड़ो",
-    "deleteHousehold": "हाउसहोल्ड डिलीट करो",
     "linkDevice": "इस डिवाइस को लिंक करो",
     "detectedHousehold": "तुम्हारा हाउसहोल्ड मिल गया: {{name}}",
     "linkDeviceDescription": "तुम पहले से मेंबर हो! इस डिवाइस को जोड़ने और अपना शेयर किया हुआ डेटा देखने के लिए नीचे टैप करो।",
@@ -160,15 +143,9 @@
     "biweekly": "दो हफ्ते में एक बार",
     "monthly": "महीने में एक बार",
     "fairShare": "उचित हिस्सा",
-    "thisWeek": "इस सप्ताह",
-    "thisMonth": "इस महीने",
-    "allTime": "अब तक",
-    "tasks": "कार्य",
     "noAnalytics": "अभी तक कोई काम पूरा नहीं हुआ। आँकड़े देखने के लिए काम पूरे करना शुरू करो।",
     "effortLevel": "प्रयास स्तर",
     "breakMode": "ब्रेक मोड",
-    "breakModeActive": "काम रुके हुए हैं",
-    "breakModeUntil": "{{date}} तक",
     "deleteChore": "काम हटाओ",
     "deleteConfirm": "क्या तुम्हें यकीन है?",
     "dueToday": "आज के लिए",
@@ -220,11 +197,8 @@
   "events": {
     "title": "कैलेंडर",
     "addEvent": "इवेंट जोड़ो",
-    "empty": "अभी कोई इवेंट नहीं है",
     "allDay": "पूरे दिन का इवेंट",
     "startDate": "शुरू होने की तारीख",
-    "endDate": "खत्म होने की तारीख",
-    "location": "जगह",
     "attendees": "शामिल लोग",
     "visibility": "कौन देख सकता है?",
     "personal": "सिर्फ मैं",
@@ -276,7 +250,6 @@
     "splitType": "बाँटने का तरीका",
     "equal": "बराबर",
     "percentage": "प्रतिशत",
-    "fixed": "फिक्स्ड",
     "date": "तारीख",
     "selectDate": "तारीख चुनो",
     "editExpense": "खर्चा एडिट करो",
@@ -304,12 +277,9 @@
     },
     "allCategories": "सभी",
     "settleUp": "हिसाब चुकता करो",
-    "settleUpDescription": "सारा उधार चुकाने के लिए कम से कम भुगतान",
-    "noDebts": "सब निपटा दिया!",
     "markAsPaid": "चुका दिया",
     "export": "एक्सपोर्ट",
     "exportExpenses": "खर्चे एक्सपोर्ट करो",
-    "exportFormat": "फ़ॉर्मेट",
     "exportDateRange": "तारीख सीमा",
     "exportFrom": "से",
     "exportTo": "तक",
@@ -402,7 +372,6 @@
     "monthlyCost": "मासिक खर्चा",
     "frequency": "कितनी बार",
     "inactive": "बंद है",
-    "billingDate": "बिलिंग तारीख",
     "billingDateOptional": "बिलिंग तारीख (वैकल्पिक)",
     "addFailed": "सब्सक्रिप्शन नहीं जुड़ सका",
     "biweekly": "दो हफ्ते में एक बार",
@@ -423,9 +392,6 @@
   },
   "more": {
     "title": "और देखो",
-    "schedule": "शेड्यूल",
-    "calendar": "कैलेंडर",
-    "calendarSubtitle": "हाउसहोल्ड इवेंट्स और शेड्यूल",
     "settings": "सेटिंग्स",
     "settingsSubtitle": "हाउसहोल्ड, अकाउंट और प्राथमिकताएं",
     "contactSupport": "सपोर्ट से बात करो",
@@ -531,9 +497,6 @@
     "householdCurrencyFailed": "हाउसहोल्ड की करेंसी नहीं बदली"
   },
   "balances": {
-    "owedToYou": "तुम्हें मिलने हैं",
-    "youOwe": "तुम्हें देने हैं",
-    "settled": "चुकता",
     "totalBalance": "कुल बैलेंस"
   },
   "widgets": {
@@ -552,9 +515,7 @@
     "swipeDelete": "किसी आइटम को हटाने के लिए उस पर बाईं ओर स्वाइप करो",
     "tapEdit": "किसी आइटम की डिटेल एडिट करने के लिए उस पर टैप करो",
     "clickEdit": "किसी आइटम की डिटेल एडिट करने के लिए उस पर क्लिक करो",
-    "selectMode": "एक साथ कई आइटम संभालने के लिए उन्हें चुनो",
-    "clearCompleted": "सारे पूरे हुए आइटम एक बार में हटाओ",
-    "inviteShare": "हाउसहोल्ड में मेंबर्स जोड़ने के लिए अपना इनवाइट कोड शेयर करो"
+    "selectMode": "एक साथ कई आइटम संभालने के लिए उन्हें चुनो"
   },
   "onboarding": {
     "step5Title": "तुम जहाँ भी हो",
@@ -654,7 +615,6 @@
   "tabs": {
     "home": "होम",
     "lists": "लिस्ट",
-    "chores": "काम",
     "calendar": "कैलेंडर",
     "finances": "वित्त",
     "more": "और",
@@ -705,25 +665,8 @@
     "points": "अंक",
     "you": "तुम"
   },
-  "roles": {
-    "admin": "एडमिन",
-    "member": "मेंबर",
-    "limited": "सीमित",
-    "changeRole": "रोल बदलो",
-    "onlyAdmins": "सिर्फ एडमिन रोल बदल सकते हैं",
-    "lastAdmin": "आखिरी एडमिन को हटाया नहीं जा सकता"
-  },
   "export": {
-    "fullExport": "सारा डेटा एक्सपोर्ट करो",
-    "fullExportDesc": "हाउसहोल्ड का सारा डेटा JSON में डाउनलोड करो",
-    "exporting": "एक्सपोर्ट हो रहा है..."
-  },
-  "calendarSync": {
-    "connectGoogle": "Google कैलेंडर कनेक्ट करो",
-    "syncNow": "अभी सिंक करो",
-    "lastSynced": "आखिरी सिंक",
-    "syncing": "सिंक हो रहा है...",
-    "syncSuccess": "कैलेंडर सिंक हो गया"
+    "fullExport": "सारा डेटा एक्सपोर्ट करो"
   },
   "leaveHouseholdPage": {
     "title": "हाउसहोल्ड छोड़ो",
@@ -792,7 +735,6 @@
       "unknownDevice": "एक नया डिवाइस"
     },
     "screen": {
-      "title": "एक्सेस",
       "keyRotated": "एन्क्रिप्शन कुंजी का वर्ज़न: {{epoch}}",
       "pending": "इंतज़ार में ({{count}})",
       "people": "लोग",

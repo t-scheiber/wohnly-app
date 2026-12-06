@@ -1,0 +1,8 @@
+{
+  "ios": {
+    "NSCalendarsUsageDescription": "Wohnly rāda notikumus no jūsu izvēlētajiem kalendāriem blakus mājsaimniecības kalendāram. Tā tos tikai lasa un nekad nemaina.",
+    "NSCalendarsFullAccessUsageDescription": "Wohnly rāda notikumus no jūsu izvēlētajiem kalendāriem blakus mājsaimniecības kalendāram. Tā tos tikai lasa un nekad nemaina.",
+    "NSCameraUsageDescription": "Wohnly izmanto kameru, lai skenētu čekus un pievienotu fotoattēlus izdevumiem, lai jūs varētu sekot mājsaimniecības izdevumiem.",
+    "NSPhotoLibraryUsageDescription": "Wohnly izmanto jūsu fotoattēlu bibliotēku, lai jūs varētu pievienot izdevumiem esošus čeku fotoattēlus vai attēlus."
+  }
+}

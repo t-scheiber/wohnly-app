@@ -227,6 +227,7 @@ app.get("/balances", async (c) => {
   return c.json({
     householdId,
     householdName: member.household.name,
+    baseCurrency: member.household.baseCurrency ?? "EUR",
     members: balances,
   });
 });

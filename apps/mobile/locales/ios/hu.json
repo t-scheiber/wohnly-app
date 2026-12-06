@@ -1,0 +1,8 @@
+{
+  "ios": {
+    "NSCalendarsUsageDescription": "A Wohnly a kiválasztott naptárak eseményeit a háztartás naptára mellett jeleníti meg. Csak olvassa őket, soha nem módosítja.",
+    "NSCalendarsFullAccessUsageDescription": "A Wohnly a kiválasztott naptárak eseményeit a háztartás naptára mellett jeleníti meg. Csak olvassa őket, soha nem módosítja.",
+    "NSCameraUsageDescription": "A Wohnly a kamerával nyugtákat olvas be és fotókat csatol a kiadásokhoz, így nyomon követheted a háztartás kiadásait.",
+    "NSPhotoLibraryUsageDescription": "A Wohnly hozzáfér a fotókönyvtáradhoz, hogy meglévő nyugtafotókat vagy képeket csatolhass a kiadásokhoz."
+  }
+}

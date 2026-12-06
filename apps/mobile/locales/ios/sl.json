@@ -1,0 +1,8 @@
+{
+  "ios": {
+    "NSCalendarsUsageDescription": "Wohnly prikazuje dogodke iz koledarjev, ki jih izbereš, poleg koledarja gospodinjstva. Samo jih bere in jih nikoli ne spreminja.",
+    "NSCalendarsFullAccessUsageDescription": "Wohnly prikazuje dogodke iz koledarjev, ki jih izbereš, poleg koledarja gospodinjstva. Samo jih bere in jih nikoli ne spreminja.",
+    "NSCameraUsageDescription": "Wohnly uporablja kamero za skeniranje računov in dodajanje fotografij stroškom, da lahko spremljaš stroške gospodinjstva.",
+    "NSPhotoLibraryUsageDescription": "Wohnly dostopa do tvoje knjižnice fotografij, da lahko stroškom dodaš obstoječe fotografije računov ali slike."
+  }
+}

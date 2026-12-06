@@ -10,10 +10,7 @@
     "loading": "Laden...",
     "error": "Er is iets misgegaan",
     "retry": "Opnieuw proberen",
-    "confirm": "Bevestigen",
     "search": "Zoeken",
-    "noResults": "Geen resultaten gevonden",
-    "pullToRefresh": "Trek om te vernieuwen",
     "seeAll": "Alles bekijken",
     "gotIt": "Begrepen",
     "downloadOnThe": "Download in de",
@@ -41,18 +38,10 @@
     "unknown": "Onbekend"
   },
   "auth": {
-    "signIn": "Inloggen",
-    "signUp": "Registreren",
-    "signOut": "Uitloggen",
     "email": "E-mail",
-    "password": "Wachtwoord",
     "name": "Volledige naam",
     "continueWithGoogle": "Doorgaan met Google",
     "continueWithApple": "Doorgaan met Apple",
-    "noAccount": "Heb je nog geen account?",
-    "hasAccount": "Heb je al een account?",
-    "createAccount": "Account aanmaken",
-    "forgotPassword": "Wachtwoord vergeten?",
     "helpFaq": "Hulp & FAQ",
     "signInFailed": "Inloggen mislukt",
     "signInFailedRetry": "Inloggen mislukt. Probeer het opnieuw.",
@@ -61,12 +50,7 @@
   },
   "dashboard": {
     "welcome": "Welkom",
-    "title": "Dashboard",
-    "quickActions": "Snelle acties",
-    "balances": "Saldi",
     "noHousehold": "Nog geen huishouden",
-    "noHouseholdDescription": "Maak een nieuw huishouden aan of sluit je aan bij een bestaand huishouden met een uitnodigingscode.",
-    "recentActivity": "Recente activiteit",
     "gettingStartedCardDesc": "Een paar snelle stappen om je huishouden in te richten.",
     "inviteLinkCopied": "Uitnodigingslink gekopieerd naar klembord!",
     "loadError": "We konden je huishouden niet laden. Controleer je verbinding en probeer het opnieuw."
@@ -88,7 +72,6 @@
     "members": "Leden",
     "inviteMembers": "Leden uitnodigen",
     "leaveHousehold": "Huishouden verlaten",
-    "deleteHousehold": "Huishouden verwijderen",
     "linkDevice": "Koppel dit apparaat",
     "detectedHousehold": "We hebben je huishouden gevonden: {{name}}",
     "linkDeviceDescription": "Je bent al lid! Tik hieronder om dit apparaat te registreren en toegang te krijgen tot je gedeelde gegevens.",
@@ -160,15 +143,9 @@
     "biweekly": "Tweewekelijks",
     "monthly": "Maandelijks",
     "fairShare": "Eerlijk aandeel",
-    "thisWeek": "Deze week",
-    "thisMonth": "Deze maand",
-    "allTime": "Hele periode",
-    "tasks": "taken",
     "noAnalytics": "Nog geen klusjes voltooid. Begin klusjes af te ronden om analyses te zien.",
     "effortLevel": "Inspanningsniveau",
     "breakMode": "Pauzemodus",
-    "breakModeActive": "Klusjes zijn gepauzeerd",
-    "breakModeUntil": "tot {{date}}",
     "deleteChore": "Klusje verwijderen",
     "deleteConfirm": "Weet je het zeker?",
     "dueToday": "Vandaag te doen",
@@ -220,11 +197,8 @@
   "events": {
     "title": "Kalender",
     "addEvent": "Evenement toevoegen",
-    "empty": "Nog geen evenementen",
     "allDay": "Hele dag",
     "startDate": "Startdatum",
-    "endDate": "Einddatum",
-    "location": "Locatie",
     "attendees": "Deelnemers",
     "visibility": "Wie kan dit zien?",
     "personal": "Alleen ik",
@@ -276,7 +250,6 @@
     "splitType": "Verdeeltype",
     "equal": "Gelijk",
     "percentage": "Percentage",
-    "fixed": "Vast",
     "date": "Datum",
     "selectDate": "Datum selecteren",
     "editExpense": "Uitgave bewerken",
@@ -304,12 +277,9 @@
     },
     "allCategories": "Alles",
     "settleUp": "Vereffenen",
-    "settleUpDescription": "Minimale betalingen om alle schulden te vereffenen",
-    "noDebts": "Alles vereffend!",
     "markAsPaid": "Markeer als betaald",
     "export": "Exporteren",
     "exportExpenses": "Uitgaven exporteren",
-    "exportFormat": "Formaat",
     "exportDateRange": "Datumbereik",
     "exportFrom": "Van",
     "exportTo": "Tot",
@@ -402,7 +372,6 @@
     "monthlyCost": "Maandelijkse kosten",
     "frequency": "Frequentie",
     "inactive": "Inactief",
-    "billingDate": "Factuurdatum",
     "billingDateOptional": "Factuurdatum (optioneel)",
     "addFailed": "Abonnement toevoegen mislukt",
     "biweekly": "Tweewekelijks",
@@ -423,9 +392,6 @@
   },
   "more": {
     "title": "Meer",
-    "schedule": "Schema",
-    "calendar": "Kalender",
-    "calendarSubtitle": "Evenementen en planning van het huishouden",
     "settings": "Instellingen",
     "settingsSubtitle": "Huishouden, account en voorkeuren",
     "contactSupport": "Contact opnemen",
@@ -531,9 +497,6 @@
     "householdCurrencyFailed": "Valuta van het huishouden niet gewijzigd"
   },
   "balances": {
-    "owedToYou": "Aan jou verschuldigd",
-    "youOwe": "Je moet nog betalen",
-    "settled": "Verrekend",
     "totalBalance": "Totaal saldo"
   },
   "widgets": {
@@ -552,9 +515,7 @@
     "swipeDelete": "Veeg naar links over een item om het te verwijderen",
     "tapEdit": "Tik op een item om de details ervan te bewerken",
     "clickEdit": "Klik op een item om de details ervan te bewerken",
-    "selectMode": "Selecteer meerdere items voor bulkacties",
-    "clearCompleted": "Wis alle voltooide items in één keer",
-    "inviteShare": "Deel je uitnodigingscode om leden aan het huishouden toe te voegen"
+    "selectMode": "Selecteer meerdere items voor bulkacties"
   },
   "onboarding": {
     "step5Title": "Overal waar je bent",
@@ -654,7 +615,6 @@
   "tabs": {
     "home": "Start",
     "lists": "Lijsten",
-    "chores": "Klusjes",
     "calendar": "Kalender",
     "finances": "Financiën",
     "more": "Meer",
@@ -705,25 +665,8 @@
     "points": "ptn",
     "you": "jij"
   },
-  "roles": {
-    "admin": "Beheerder",
-    "member": "Lid",
-    "limited": "Beperkt",
-    "changeRole": "Rol wijzigen",
-    "onlyAdmins": "Alleen beheerders kunnen rollen wijzigen",
-    "lastAdmin": "De laatste beheerder kan niet worden verwijderd"
-  },
   "export": {
-    "fullExport": "Alle gegevens exporteren",
-    "fullExportDesc": "Download alle huishoudgegevens als JSON",
-    "exporting": "Exporteren..."
-  },
-  "calendarSync": {
-    "connectGoogle": "Google Agenda verbinden",
-    "syncNow": "Nu synchroniseren",
-    "lastSynced": "Laatst gesynchroniseerd",
-    "syncing": "Synchroniseren...",
-    "syncSuccess": "Kalender gesynchroniseerd"
+    "fullExport": "Alle gegevens exporteren"
   },
   "leaveHouseholdPage": {
     "title": "Huishouden verlaten",
@@ -792,7 +735,6 @@
       "unknownDevice": "Een nieuw apparaat"
     },
     "screen": {
-      "title": "Toegang",
       "keyRotated": "Versie van de versleutelingssleutel: {{epoch}}",
       "pending": "In afwachting ({{count}})",
       "people": "Mensen",

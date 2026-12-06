@@ -1,0 +1,8 @@
+{
+  "ios": {
+    "NSCalendarsUsageDescription": "Wohnly hiển thị sự kiện từ các lịch bạn chọn bên cạnh lịch của hộ gia đình. Ứng dụng chỉ đọc và không bao giờ thay đổi chúng.",
+    "NSCalendarsFullAccessUsageDescription": "Wohnly hiển thị sự kiện từ các lịch bạn chọn bên cạnh lịch của hộ gia đình. Ứng dụng chỉ đọc và không bao giờ thay đổi chúng.",
+    "NSCameraUsageDescription": "Wohnly dùng camera để quét hóa đơn và đính kèm ảnh vào chi tiêu, giúp bạn theo dõi chi tiêu của hộ gia đình.",
+    "NSPhotoLibraryUsageDescription": "Wohnly truy cập thư viện ảnh để bạn có thể đính kèm ảnh hóa đơn hoặc hình ảnh có sẵn vào chi tiêu."
+  }
+}

@@ -10,10 +10,7 @@
     "loading": "लोड होतंय...",
     "error": "काहीतरी चुकलं",
     "retry": "पुन्हा प्रयत्न करा",
-    "confirm": "पक्कं करा",
     "search": "शोधा",
-    "noResults": "काही सापडलं नाही",
-    "pullToRefresh": "रिफ्रेश करायला खेचा",
     "seeAll": "सर्व पहा",
     "gotIt": "समजलं",
     "downloadOnThe": "डाउनलोड करा",
@@ -41,18 +38,10 @@
     "unknown": "अज्ञात"
   },
   "auth": {
-    "signIn": "साइन इन",
-    "signUp": "साइन अप",
-    "signOut": "साइन आउट",
     "email": "ईमेल",
-    "password": "पासवर्ड",
     "name": "पूर्ण नाव",
     "continueWithGoogle": "Google ने पुढे जा",
     "continueWithApple": "Apple ने पुढे जा",
-    "noAccount": "अकाउंट नाही?",
-    "hasAccount": "आधीच अकाउंट आहे?",
-    "createAccount": "अकाउंट बनवा",
-    "forgotPassword": "पासवर्ड विसरलात?",
     "helpFaq": "मदत आणि FAQ",
     "signInFailed": "साइन इन झालं नाही",
     "signInFailedRetry": "साइन इन झालं नाही. कृपया पुन्हा प्रयत्न करा.",
@@ -61,12 +50,7 @@
   },
   "dashboard": {
     "welcome": "स्वागत आहे",
-    "title": "डॅशबोर्ड",
-    "quickActions": "झटपट ॲक्शन्स",
-    "balances": "बॅलन्स",
     "noHousehold": "अजून घर नाही",
-    "noHouseholdDescription": "नवीन घर बनवा किंवा इन्व्हाइट कोडने एखाद्यात सामील व्हा.",
-    "recentActivity": "अलीकडील हालचाली",
     "gettingStartedCardDesc": "तुमचं घर सेट करण्यासाठी काही सोपे टप्पे.",
     "inviteLinkCopied": "इन्व्हाइट लिंक कॉपी झाली!",
     "loadError": "तुमचं घर लोड होऊ शकलं नाही. तुमचं कनेक्शन तपासा आणि पुन्हा प्रयत्न करा."
@@ -88,7 +72,6 @@
     "members": "सदस्य",
     "inviteMembers": "सदस्यांना बोलवा",
     "leaveHousehold": "घर सोडा",
-    "deleteHousehold": "घर हटवा",
     "linkDevice": "या डिव्हाइसला लिंक करा",
     "detectedHousehold": "तुमचं घर सापडलं: {{name}}",
     "linkDeviceDescription": "तुम्ही आधीच सदस्य आहात! हे डिव्हाइस जोडण्यासाठी आणि शेअर केलेला डेटा पाहण्यासाठी खाली टॅप करा.",
@@ -160,15 +143,9 @@
     "biweekly": "दोन आठवड्यांतून एकदा",
     "monthly": "दर महिन्याला",
     "fairShare": "न्याय्य वाटा",
-    "thisWeek": "या आठवड्यात",
-    "thisMonth": "या महिन्यात",
-    "allTime": "आतापर्यंत",
-    "tasks": "कार्ये",
     "noAnalytics": "अजून एकही काम पूर्ण झालं नाही. आकडेवारी पाहण्यासाठी कामं पूर्ण करायला सुरुवात करा.",
     "effortLevel": "प्रयत्न पातळी",
     "breakMode": "सुट्टी मोड",
-    "breakModeActive": "कामं थांबवली आहेत",
-    "breakModeUntil": "{{date}} पर्यंत",
     "deleteChore": "काम काढा",
     "deleteConfirm": "नक्की?",
     "dueToday": "आजचं",
@@ -220,11 +197,8 @@
   "events": {
     "title": "कॅलेंडर",
     "addEvent": "इव्हेंट जोडा",
-    "empty": "अजून इव्हेंट नाहीत",
     "allDay": "दिवसभराचा इव्हेंट",
     "startDate": "सुरुवातीची तारीख",
-    "endDate": "शेवटची तारीख",
-    "location": "ठिकाण",
     "attendees": "उपस्थित लोक",
     "visibility": "कोणाला दिसेल?",
     "personal": "फक्त मला",
@@ -276,7 +250,6 @@
     "splitType": "वाटणीचा प्रकार",
     "equal": "समान",
     "percentage": "टक्केवारी",
-    "fixed": "ठरलेलं",
     "date": "तारीख",
     "selectDate": "तारीख निवडा",
     "editExpense": "खर्च बदला",
@@ -304,12 +277,9 @@
     },
     "allCategories": "सर्व",
     "settleUp": "हिशोब मिटवा",
-    "settleUpDescription": "सगळी देणी मिटवण्यासाठी कमीत कमी पेमेंट्स",
-    "noDebts": "सगळा हिशोब मिटला!",
     "markAsPaid": "दिले म्हणून मार्क करा",
     "export": "एक्सपोर्ट",
     "exportExpenses": "खर्च एक्सपोर्ट करा",
-    "exportFormat": "फॉरमॅट",
     "exportDateRange": "तारीख श्रेणी",
     "exportFrom": "पासून",
     "exportTo": "पर्यंत",
@@ -402,7 +372,6 @@
     "monthlyCost": "मासिक खर्च",
     "frequency": "किती वेळा",
     "inactive": "निष्क्रिय",
-    "billingDate": "बिलिंग तारीख",
     "billingDateOptional": "बिलिंग तारीख (ऐच्छिक)",
     "addFailed": "सबस्क्रिप्शन जोडता आलं नाही",
     "biweekly": "दर दोन आठवड्यांनी",
@@ -423,9 +392,6 @@
   },
   "more": {
     "title": "अजून",
-    "schedule": "वेळापत्रक",
-    "calendar": "कॅलेंडर",
-    "calendarSubtitle": "घरचे इव्हेंट्स आणि वेळापत्रक",
     "settings": "सेटिंग्ज",
     "settingsSubtitle": "घर, अकाउंट आणि प्राधान्यं",
     "contactSupport": "सपोर्टशी संपर्क करा",
@@ -531,9 +497,6 @@
     "householdCurrencyFailed": "घराचं चलन बदललं नाही"
   },
   "balances": {
-    "owedToYou": "तुम्हाला मिळायचे आहेत",
-    "youOwe": "तुम्हाला द्यायचे आहेत",
-    "settled": "मिटलं",
     "totalBalance": "एकूण बॅलन्स"
   },
   "widgets": {
@@ -552,9 +515,7 @@
     "swipeDelete": "कोणताही आयटम हटवण्यासाठी त्यावर डावीकडे स्वाइप करा",
     "tapEdit": "कोणत्याही आयटमचे तपशील बदलण्यासाठी त्यावर टॅप करा",
     "clickEdit": "कोणत्याही आयटमचे तपशील बदलण्यासाठी त्यावर क्लिक करा",
-    "selectMode": "अनेक आयटमवर एकदम काम करण्यासाठी ते निवडा",
-    "clearCompleted": "पूर्ण झालेले सगळे आयटम एकाच वेळी काढा",
-    "inviteShare": "घरात सदस्य जोडण्यासाठी तुमचा इन्व्हाइट कोड शेअर करा"
+    "selectMode": "अनेक आयटमवर एकदम काम करण्यासाठी ते निवडा"
   },
   "onboarding": {
     "step5Title": "तुम्ही जिथे असाल तिथे",
@@ -654,7 +615,6 @@
   "tabs": {
     "home": "होम",
     "lists": "याद्या",
-    "chores": "घरकाम",
     "calendar": "कॅलेंडर",
     "finances": "हिशोब",
     "more": "अजून",
@@ -705,25 +665,8 @@
     "points": "गुण",
     "you": "तुम्ही"
   },
-  "roles": {
-    "admin": "ॲडमिन",
-    "member": "सदस्य",
-    "limited": "मर्यादित",
-    "changeRole": "भूमिका बदला",
-    "onlyAdmins": "फक्त ॲडमिन भूमिका बदलू शकतात",
-    "lastAdmin": "शेवटचा ॲडमिन काढता येत नाही"
-  },
   "export": {
-    "fullExport": "सगळा डेटा एक्सपोर्ट करा",
-    "fullExportDesc": "घराचा सगळा डेटा JSON म्हणून डाउनलोड करा",
-    "exporting": "एक्सपोर्ट होत आहे..."
-  },
-  "calendarSync": {
-    "connectGoogle": "Google कॅलेंडर जोडा",
-    "syncNow": "आता सिंक करा",
-    "lastSynced": "शेवटचे सिंक",
-    "syncing": "सिंक होत आहे...",
-    "syncSuccess": "कॅलेंडर सिंक झालं"
+    "fullExport": "सगळा डेटा एक्सपोर्ट करा"
   },
   "leaveHouseholdPage": {
     "title": "घर सोडा",
@@ -792,7 +735,6 @@
       "unknownDevice": "एक नवीन डिव्हाइस"
     },
     "screen": {
-      "title": "ॲक्सेस",
       "keyRotated": "एन्क्रिप्शन कीची आवृत्ती: {{epoch}}",
       "pending": "प्रलंबित ({{count}})",
       "people": "लोक",

@@ -1,0 +1,8 @@
+{
+  "ios": {
+    "NSCalendarsUsageDescription": "Wohnly mostra gli eventi dei calendari che scegli accanto al calendario della tua casa. Li legge soltanto e non li modifica mai.",
+    "NSCalendarsFullAccessUsageDescription": "Wohnly mostra gli eventi dei calendari che scegli accanto al calendario della tua casa. Li legge soltanto e non li modifica mai.",
+    "NSCameraUsageDescription": "Wohnly usa la fotocamera per scansionare gli scontrini e allegare foto alle spese, così puoi tenere traccia delle spese della tua casa.",
+    "NSPhotoLibraryUsageDescription": "Wohnly accede alla tua libreria foto per permetterti di allegare alle spese foto di scontrini o immagini già esistenti."
+  }
+}
