@@ -1,9 +1,11 @@
-import { useState } from "react";
-import { View, Text, Alert } from "react-native";
+import { useMemo, useState } from "react";
+import { View, Text, Alert, Switch } from "react-native";
 import { Button } from "../ui/Button";
 import { Input } from "../ui/Input";
 import { DatePicker } from "../ui/DatePicker";
-import { useCreateSubscription, useUpdateSubscription } from "@/lib/api/queries";
+import { useCreateSubscription, useUpdateSubscription, useHouseholdMembers } from "@/lib/api/queries";
+import { SplitEditor, splitErrorMessage } from "../finances/SplitEditor";
+import { billSplitFromSaved, checkBillSplit, type BillSplitState } from "@/lib/utils/savedSplit";
 import { Colors } from "@/constants/Colors";
 import { useColorScheme } from "@/hooks/use-color-scheme";
 import { useTranslation } from "react-i18next";
@@ -43,6 +45,26 @@ export function AddSubscriptionForm({ onSuccess, onCancel, editItem }: AddSubscr
 
   const createSubscription = useCreateSubscription();
   const updateSubscription = useUpdateSubscription();
+  const { data: membersData } = useHouseholdMembers();
+  const members = useMemo(
+    () => (membersData?.members ?? []).map((m) => ({ id: m.id, name: m.nickname || m.displayName || m.email || t("common.member", "Member") })),
+    [membersData, t],
+  );
+  // Saved people and weights of this bill. Null until the member list loads.
+  const [split, setSplit] = useState<BillSplitState | null>(null);
+  const splitState = split ?? (members.length
+    ? billSplitFromSaved(editItem?.splitType, editItem?.splits, members.map((m) => m.id))
+    : null);
+  const [includeNewMembers, setIncludeNewMembers] = useState<boolean>(
+    editItem ? !!editItem.includeNewMembers : true,
+  );
+  const [splitError, setSplitError] = useState<string | undefined>();
+  const parsedAmount = parseFloat(amount.replace(",", "."));
+  const totalCents = Number.isFinite(parsedAmount) && parsedAmount > 0 ? Math.round(parsedAmount * 100) : 0;
+  const updateSplit = (next: BillSplitState) => {
+    setSplit(next);
+    if (splitError) setSplitError(splitErrorMessage(t, checkBillSplit(next, totalCents), editItem?.currency ?? "EUR"));
+  };
 
   const handleSubmit = async () => {
     if (!name.trim() || !amount || !category.trim()) {
@@ -56,6 +78,15 @@ export function AddSubscriptionForm({ onSuccess, onCancel, editItem }: AddSubscr
       return;
     }
 
+    // Only send the split when there is more than one person to split with,
+    // or the user changed it; a one-person household keeps the server default.
+    const check = splitState ? checkBillSplit(splitState, Math.round(numAmount * 100)) : null;
+    const sendSplit = !!check && (members.length > 1 || split !== null);
+    if (sendSplit && check && !check.ok) {
+      setSplitError(splitErrorMessage(t, check, editItem?.currency ?? "EUR"));
+      return;
+    }
+
     try {
       const payload = {
         name: name.trim(),
@@ -63,6 +94,11 @@ export function AddSubscriptionForm({ onSuccess, onCancel, editItem }: AddSubscr
         frequency,
         category: category.trim(),
         billingDate: billingDate ? billingDate.toISOString() : undefined,
+        ...(sendSplit && check?.ok && {
+          splitType: check.payload.splitType,
+          splits: check.payload.splits,
+          includeNewMembers: check.payload.splitType === "equal" && includeNewMembers,
+        }),
       };
       if (isEditing) {
         await updateSubscription.mutateAsync({ id: editItem.id, ...payload });
@@ -124,6 +160,41 @@ export function AddSubscriptionForm({ onSuccess, onCancel, editItem }: AddSubscr
         optional
         onClear={() => setBillingDate(undefined)}
       />
+
+      {members.length > 1 && splitState && (
+        <>
+          <SplitEditor
+            members={members}
+            totalCents={totalCents}
+            currency={editItem?.currency ?? "EUR"}
+            state={splitState}
+            onChange={updateSplit}
+            error={splitError}
+          />
+          {splitState.mode === "equal" && (
+            <View style={{ flexDirection: "row", alignItems: "center", justifyContent: "space-between", gap: 12, marginBottom: 12 }}>
+              <View style={{ flex: 1 }}>
+                <Text style={{ fontSize: 15, color: colors.text }}>{t("financeSplit.includeNewMembers", "Add people who move in later")}</Text>
+                <Text style={{ fontSize: 13, color: colors.textSecondary }}>
+                  {t("financeSplit.includeNewMembersHint", "They join this bill and everyone's part is recalculated.")}
+                </Text>
+              </View>
+              <Switch
+                value={includeNewMembers}
+                onValueChange={setIncludeNewMembers}
+                accessibilityLabel={t("financeSplit.includeNewMembers", "Add people who move in later")}
+                trackColor={{ false: colors.border, true: colors.primary }}
+                thumbColor="#fff"
+              />
+            </View>
+          )}
+          {isEditing && (
+            <Text style={{ fontSize: 13, color: colors.textSecondary, marginBottom: 12 }}>
+              {t("financeSplit.pastUnchanged", "Changes apply from now on. Expenses you already recorded stay as they are.")}
+            </Text>
+          )}
+        </>
+      )}
 
       <View style={{ flexDirection: "row", gap: 12, marginTop: 8 }}>
         {onCancel && <Button variant="ghost" onPress={onCancel} style={{ flex: 1 }}>{t("common.cancel")}</Button>}

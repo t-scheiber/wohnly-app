@@ -64,6 +64,8 @@ export interface ShoppingItem {
   encrypted?: boolean;
   nonce?: string | null;
   encryptionEpoch?: number | null;
+  /** Set when a chore's "last spare" answer added this item. */
+  sourceChoreId?: string | null;
   createdAt: Date;
   updatedAt: Date;
 }
@@ -85,6 +87,75 @@ export interface Chore {
   createdAt: Date;
   updatedAt: Date;
   assignments?: ChoreAssignment[];
+  rotate?: boolean;
+  rotateIndex?: number;
+  currentAssignee?: HouseholdMember | null;
+  /** The accepted swap covering the current turn, if any. */
+  currentSwap?: {
+    id: string;
+    side: "main" | "return";
+    date: string | null;
+    fromMemberId: string;
+    toMemberId: string;
+  } | null;
+  /** Opt-in: ask "was that the last spare?" on completion. */
+  restockEnabled?: boolean;
+  /** Decrypted on the device; the API stores a shopping item cipher. */
+  restockName?: string | null;
+  restockQuantity?: string | null;
+  restockEncrypted?: boolean;
+  restockNonce?: string | null;
+  restockEncryptionEpoch?: number | null;
+  hasRestockImage?: boolean;
+}
+
+/** One-time hand-off of a chore turn. Dates are calendar days (yyyy-MM-dd). */
+export interface ChoreSwap {
+  id: string;
+  householdId: string;
+  choreId: string;
+  occurrenceDate: string;
+  fromMemberId: string;
+  toMemberId: string;
+  returnChoreId?: string | null;
+  returnDate?: string | null;
+  requestedById: string;
+  status: "pending" | "accepted" | "declined" | "cancelled";
+  respondedAt?: string | null;
+  fulfilledAt?: string | null;
+  returnFulfilledAt?: string | null;
+  fromMember?: { id: string; displayName?: string | null; email?: string | null };
+  toMember?: { id: string; displayName?: string | null; email?: string | null };
+}
+
+export interface ChoreWorkloadOccurrence {
+  choreId: string;
+  date: string;
+  memberIds: string[];
+  scheduledMemberIds: string[];
+  effortEach: number;
+  effortWeight: number;
+  swapId?: string;
+  pendingSwapId?: string;
+}
+
+export interface ChoreWorkload {
+  from: string;
+  to: string;
+  days: number;
+  occurrences: ChoreWorkloadOccurrence[];
+  members: { memberId: string; effort: number; turns: number }[];
+  unassignedEffort: number;
+  suggestion: {
+    choreId: string;
+    date: string;
+    fromMemberId: string;
+    toMemberId: string;
+    effort: number;
+    spreadBefore: number;
+    spreadAfter: number;
+  } | null;
+  people: { id: string; displayName?: string | null; email?: string | null; isMe: boolean }[];
 }
 
 export interface ChoreCompletion {
@@ -226,6 +297,8 @@ export interface Subscription {
   active: boolean;
   paidById: string;
   splitType: SplitType;
+  /** Equal bills only: people who join the household later are added. */
+  includeNewMembers?: boolean;
   encrypted?: boolean;
   nonce?: string | null;
   encryptionEpoch?: number | null;
@@ -246,7 +319,50 @@ export interface SubscriptionSplit {
   subscriptionId: string;
   memberId: string;
   amount: string; // Decimal as string
-  percentage?: number | null;
+  percentage?: number | string | null;
+  /** Saved weight for "shares" bills (Decimal as string). */
+  shares?: number | string | null;
+}
+
+/** How a recurring bill is split. Equal bills may include people who join later. */
+export type SubscriptionSplitType = "equal" | "fixed" | "percentage" | "shares";
+
+/** Money back to the household: a refund for a purchase or a bottle deposit. */
+export type ExpenseCreditKind = "refund" | "deposit";
+
+export interface ExpenseCredit {
+  id: string;
+  householdId: string;
+  kind: ExpenseCreditKind;
+  /** The purchase a refund belongs to. Deposits have none. */
+  expenseId?: string | null;
+  title: string;
+  description?: string | null;
+  amount: string; // Decimal as string, always positive
+  currency: string;
+  category?: string | null;
+  /** User id of the member who got the money, like Expense.paidById. */
+  receivedById: string;
+  splitType: "proportional" | "member" | "custom" | "equal";
+  date: Date | string;
+  encrypted?: boolean;
+  nonce?: string | null;
+  encryptionEpoch?: number | null;
+  createdAt: Date | string;
+  splits: ExpenseCreditSplit[];
+}
+
+export interface ExpenseCreditSplit {
+  id: string;
+  creditId: string;
+  memberId: string;
+  amount: string; // Decimal as string, the part of the money that is theirs
+}
+
+/** The household's starting split for new one-off expenses. */
+export interface ExpenseSplitDefault {
+  splitType: "equal" | "percentage" | "shares";
+  members: { memberId: string; percentage?: string | number | null; shares?: string | number | null }[];
 }
 
 export type MealType = "breakfast" | "lunch" | "dinner" | "snack";

@@ -4,11 +4,18 @@ import { View, Text, SectionList, TouchableOpacity, RefreshControl, Pressable } 
 import { AppModal } from "@/components/ui/AppModal";
 import { ListEmpty } from "@/components/ui/ListEmpty";
 import { startOfDay, isSameDay } from "date-fns";
-import { useChores, useCompleteChore, useDeleteChore, useBreakMode, useNudgeChore } from "@/lib/api/queries";
+import { useChores, useDeleteChore, useBreakMode, useNudgeChore, useHouseholdMembers } from "@/lib/api/queries";
+import { useCompleteChoreOnce, newRequestId } from "@/lib/api/chore-planning";
+import { ChoreWorkloadCard } from "@/components/chores/ChoreWorkloadCard";
+import { ChoreSwapList } from "@/components/chores/ChoreSwapList";
+import { ChoreSwapSheet, type SwapDraft } from "@/components/chores/ChoreSwapSheet";
+import { LastSpareDialog } from "@/components/chores/LastSpareDialog";
+import { personName } from "@/lib/chores/planning";
+import { useLiveRefresh } from "@/lib/hooks/useLiveRefresh";
 import { AddChoreForm } from "@/components/forms/AddChoreForm";
 import { ChoreAnalytics } from "@/components/chores/ChoreAnalytics";
 import { Leaderboard } from "@/components/chores/Leaderboard";
-import { Bell, PauseCircle, Plus } from "lucide-react-native";
+import { ArrowLeftRight, Bell, PauseCircle, Plus, X } from "lucide-react-native";
 import SwipeableListItem from "@/components/list/SwipeableListItem";
 import SelectModeBar from "@/components/list/SelectModeBar";
 import { useSelectMode } from "@/hooks/useSelectMode";
@@ -75,7 +82,14 @@ export default function ChoresScreen() {
   const { t, i18n } = useTranslation();
 
   const { data, refetch, isLoading, isError } = useChores();
-  const completeChore = useCompleteChore();
+  useLiveRefresh(["chores", "chore-swaps"], 15_000);
+  const completeChore = useCompleteChoreOnce();
+  const { data: membersData } = useHouseholdMembers();
+  const members = membersData?.members ?? [];
+  const myId = members.find((m) => m.isCurrentUser)?.id;
+  const [swapDraft, setSwapDraft] = useState<SwapDraft | null>(null);
+  const [lastSpareChore, setLastSpareChore] = useState<Chore | null>(null);
+  const [notice, setNotice] = useState<string | null>(null);
   const deleteChore = useDeleteChore();
   const { data: breakModeData } = useBreakMode();
   const nudgeChore = useNudgeChore();
@@ -110,10 +124,37 @@ export default function ChoresScreen() {
     return result;
   }, [data?.chores, t]);
 
-  const handleComplete = async (id: string) => {
-    notifySuccess();
-    completeChore.mutate(id);
+  /** One request ID per tap; React Query retries reuse it, so nothing runs twice. */
+  const finishChore = async (chore: Chore, lastSpare?: boolean) => {
+    const requestId = await newRequestId();
+    completeChore.mutate(
+      { choreId: chore.id, requestId, lastSpare },
+      {
+        onSuccess: (res) => {
+          notifySuccess();
+          setLastSpareChore(null);
+          const item = chore.restockName ?? "";
+          if (res.restock.status === "added") setNotice(t("chorePlanning.restockAdded", { item }));
+          else if (res.restock.status === "already_listed") setNotice(t("chorePlanning.restockAlready", { item }));
+        },
+        onError: (err) => {
+          setLastSpareChore(null);
+          setNotice(err instanceof Error ? err.message : t("common.error"));
+        },
+      },
+    );
   };
+
+  const handleComplete = (chore: Chore) => {
+    if (chore.restockEnabled && chore.restockName) {
+      setLastSpareChore(chore);
+      return;
+    }
+    void finishChore(chore);
+  };
+
+  const canSwap = (chore: Chore) =>
+    !!myId && !isBreakActive && members.length > 1 && !!chore.assignments?.some((a) => a.memberId === myId);
 
   const handleDelete = (id: string) => {
     confirmAction(t("chores.deleteChore"), t("chores.deleteConfirm"), () => {
@@ -183,14 +224,14 @@ export default function ChoresScreen() {
 
           {item.assignments && item.assignments.length > 0 && (
             <View style={{ flexDirection: "row", alignItems: "center", marginTop: 8, flexWrap: "wrap" }}>
-              {(item as any).currentAssignee ? (
+              {item.currentAssignee ? (
                 <>
                   <Text style={{ fontSize: 14, color: colors.primary, fontWeight: "600" }}>
-                    {(item as any).currentAssignee.displayName ?? t("common.member", "Member")}
+                    {personName(item.currentAssignee.id, members, item.currentAssignee.displayName ?? t("common.member", "Member"))}
                   </Text>
                   <Text style={{ fontSize: 14, color: colors.textSecondary }}>{t("chores.turn")}</Text>
                   <Text style={{ fontSize: 12, color: colors.textSecondary, marginLeft: 6 }}>
-                    {t("chores.rotating")}
+                    {item.currentSwap ? t("chorePlanning.swappedTurn") : t("chores.rotating")}
                   </Text>
                 </>
               ) : (
@@ -199,6 +240,18 @@ export default function ChoresScreen() {
                 </Text>
               )}
             </View>
+          )}
+
+          {!isToday && canSwap(item) && (
+            <Pressable
+              onPress={() => setSwapDraft({ choreId: item.id, mode: "give" })}
+              accessibilityRole="button"
+              accessibilityLabel={`${t("chorePlanning.swapTitle")}: ${item.title}`}
+              style={{ flexDirection: "row", alignItems: "center", gap: 6, alignSelf: "flex-start", minHeight: 44 }}
+            >
+              <ArrowLeftRight size={16} color={colors.primary} />
+              <Text style={{ fontSize: 14, color: colors.primary, fontWeight: "600" }}>{t("chorePlanning.swapTitle")}</Text>
+            </Pressable>
           )}
 
           {!isToday && item.lastDone && (
@@ -210,7 +263,7 @@ export default function ChoresScreen() {
           {isToday && !isBreakActive && (
             <View style={{ flexDirection: "row", gap: 8, marginTop: 12 }}>
               <TouchableOpacity
-                onPress={() => handleComplete(item.id)}
+                onPress={() => handleComplete(item)}
                 accessibilityRole="button"
                 accessibilityLabel={`${t("chores.markDone")}: ${item.title}`}
                 style={{
@@ -223,6 +276,24 @@ export default function ChoresScreen() {
               >
                 <Text style={{ color: "#fff", fontWeight: "600" }}>{t("chores.markDone")}</Text>
               </TouchableOpacity>
+              {canSwap(item) && (
+                <TouchableOpacity
+                  onPress={() => setSwapDraft({ choreId: item.id, mode: "give" })}
+                  accessibilityRole="button"
+                  accessibilityLabel={`${t("chorePlanning.swapTitle")}: ${item.title}`}
+                  style={{
+                    backgroundColor: colors.muted,
+                    borderRadius: 8,
+                    padding: 10,
+                    minWidth: 44,
+                    minHeight: 44,
+                    alignItems: "center",
+                    justifyContent: "center",
+                  }}
+                >
+                  <ArrowLeftRight size={18} color={colors.textSecondary} />
+                </TouchableOpacity>
+              )}
               {item.assignments && item.assignments.length > 0 && (
                 <TouchableOpacity
                   onPress={() => nudgeChore.mutate(item.id)}
@@ -342,6 +413,41 @@ export default function ChoresScreen() {
 
       <SectionList keyboardShouldPersistTaps="handled"
         sections={sections}
+        ListHeaderComponent={
+          allChores.length > 0 ? (
+            <View>
+              {notice && (
+                <View
+                  accessibilityLiveRegion="polite"
+                  style={{ flexDirection: "row", alignItems: "center", gap: 8, backgroundColor: colors.success + "18", borderRadius: 12, paddingLeft: 12, marginBottom: 12 }}
+                >
+                  <Text style={{ flex: 1, color: colors.text, fontSize: 14, paddingVertical: 10 }}>{notice}</Text>
+                  <Pressable
+                    onPress={() => setNotice(null)}
+                    accessibilityRole="button"
+                    accessibilityLabel={t("common.close", "Close")}
+                    style={{ minWidth: 44, minHeight: 44, alignItems: "center", justifyContent: "center" }}
+                  >
+                    <X size={16} color={colors.textSecondary} />
+                  </Pressable>
+                </View>
+              )}
+              <ChoreSwapList chores={allChores} members={members} />
+              <ChoreWorkloadCard
+                chores={allChores}
+                members={members}
+                myId={myId}
+                onSuggestSwap={(s) => setSwapDraft({
+                  choreId: s.choreId,
+                  mode: s.mode,
+                  date: s.date,
+                  fromMemberId: s.fromMemberId,
+                  toMemberId: s.toMemberId,
+                })}
+              />
+            </View>
+          ) : null
+        }
         renderItem={renderItem}
         renderSectionHeader={({ section }: { section: { title: string; data: Chore[] } }) => (
           <View style={{ paddingHorizontal: 16, paddingTop: 12, paddingBottom: 6, backgroundColor: colors.background }}>
@@ -372,6 +478,25 @@ export default function ChoresScreen() {
         stickySectionHeadersEnabled={false}
       />
       <AdBanner />
+
+      <ChoreSwapSheet
+        draft={swapDraft}
+        onClose={() => setSwapDraft(null)}
+        onSent={(name) => {
+          setSwapDraft(null);
+          setNotice(t("chorePlanning.requestSent", { name }));
+        }}
+        chores={allChores}
+        members={members}
+        myId={myId}
+      />
+
+      <LastSpareDialog
+        itemName={lastSpareChore?.restockName ?? null}
+        busy={completeChore.isPending}
+        onAnswer={(lastSpare) => lastSpareChore && void finishChore(lastSpareChore, lastSpare)}
+        onCancel={() => setLastSpareChore(null)}
+      />
 
       <AppModal visible={isModalVisible} animationType="slide" presentationStyle="pageSheet" onRequestClose={handleCloseModal}>
         <View style={{ flex: 1, backgroundColor: colors.background }}>

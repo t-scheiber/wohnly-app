@@ -1,6 +1,8 @@
 import i18n from "i18next";
 import { initReactI18next } from "react-i18next";
 import { installPluralRulesIfMissing } from "@/lib/i18n/pluralRules";
+import { withFinanceStrings } from "@/lib/i18n/financeStrings";
+import { withChorePlanning } from "./chore-planning";
 import { getLocales } from "expo-localization";
 import AsyncStorage from "@react-native-async-storage/async-storage";
 import en from "./en.json";
@@ -156,7 +158,7 @@ const initI18n = async () => {
     : (SUPPORTED_CODES.includes(deviceLang) ? deviceLang : "en");
 
   await i18n.use(initReactI18next).init({
-    resources,
+    resources: withChorePlanning(withFinanceStrings(resources)),
     lng: initialLang,
     fallbackLng: "en",
     interpolation: { escapeValue: false },

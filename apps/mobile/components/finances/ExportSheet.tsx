@@ -7,6 +7,7 @@ import { useColorScheme } from "@/hooks/use-color-scheme";
 import { useTranslation } from "react-i18next";
 import { apiText } from "@/lib/api/client";
 import { useExpenses } from "@/lib/api/queries";
+import { useExpenseCredits } from "@/lib/api/queries-finance";
 import { fillEncryptedTitles } from "@/lib/utils/csvTitles";
 import { Download } from "lucide-react-native";
 import { File, Paths } from "expo-file-system";
@@ -33,6 +34,7 @@ export function ExportSheet({ onClose }: ExportSheetProps) {
   // Titles decrypted on this device, for rows the server can only mark
   // "[encrypted]" in the export.
   const expenses = useExpenses();
+  const credits = useExpenseCredits();
 
   const handleExport = async () => {
     setLoading(true);
@@ -52,9 +54,11 @@ export function ExportSheet({ onClose }: ExportSheetProps) {
       // The export endpoint returns text/csv, so read it as text, not JSON
       const raw = await apiText(`/api/expenses/export?${params}`);
       const list = expenses.data?.expenses ?? (await expenses.refetch()).data?.expenses ?? [];
+      // Refunds and deposits are rows of their own, with their own titles.
+      const creditList = credits.data?.credits ?? (await credits.refetch()).data?.credits ?? [];
       const csv = fillEncryptedTitles(
         raw,
-        new Map(list.map((e) => [e.id, e.title] as [string, string])),
+        new Map([...list, ...creditList].map((e) => [e.id, e.title] as [string, string])),
       );
       const filename = `wohnly-expenses-${new Date().toISOString().split("T")[0]}.csv`;
 

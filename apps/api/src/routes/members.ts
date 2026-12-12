@@ -8,6 +8,7 @@ import type { AppEnv } from "../types.js";
 import { triggerRotation } from "./epochs.js";
 
 import { resolveMemberDisplayName } from "../lib/member-name.js";
+import { applyCreditsToTally } from "../lib/expense-credits.js";
 
 const app = new Hono<AppEnv>();
 
@@ -178,9 +179,18 @@ app.get("/balances", async (c) => {
     include: { splits: true },
   });
 
+  // Refunds and bottle deposits: the receiver's "paid" and each split
+  // member's "owed" go down by their part.
+  const credits = await prisma.expenseCredit.findMany({
+    where: { householdId },
+    include: { splits: true },
+  });
+  const creditTally = new Map<string, { paid: number; owed: number }>();
+  applyCreditsToTally(credits, new Map(members.map((m) => [m.userId, m.id])), (amount) => amount, creditTally);
+
   const balances = members.map((m) => {
-    let expensesPaid = 0;
-    let expensesOwed = 0;
+    let expensesPaid = creditTally.get(m.id)?.paid ?? 0;
+    let expensesOwed = creditTally.get(m.id)?.owed ?? 0;
     let subscriptionsOwed = 0;
 
     for (const exp of expenses) {

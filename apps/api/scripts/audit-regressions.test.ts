@@ -91,14 +91,14 @@ test("expense amount edits atomically update the stored splits",async()=>{
   session();
   stub(prisma.expense,"findFirst",async()=>({id:"e1",amount:new Decimal(10),splitType:"equal",splits:[{memberId:"a",amount:new Decimal(5)},{memberId:"b",amount:new Decimal(5)}]}));
   let sum=new Decimal(0);
-  const tx={expenseSplit:{updateMany:async({data}:any)=>{sum=sum.add(data.amount)}},expense:{update:async({data}:any)=>({id:"e1",...data})}};
+  const tx={$queryRaw:async()=>[],expenseCredit:{findMany:async()=>[]},expenseSplit:{updateMany:async({data}:any)=>{sum=sum.add(data.amount)}},expense:{update:async({data}:any)=>({id:"e1",...data})}};
   stub(prisma,"$transaction",async(fn:any)=>fn(tx));
   const res=await expenses.request("/e1",req({amount:15.01},"PATCH"));
   assert.equal(res.status,200); assert.equal(sum.toString(),"15.01");
 });
 test("departing last owner promotes remaining member and deletes only private records",async()=>{
   const calls:any[]=[];
-  const tx:any={todo:{deleteMany:async(a:any)=>calls.push(a)},shoppingItem:{deleteMany:async(a:any)=>calls.push(a)},event:{deleteMany:async(a:any)=>calls.push(a)},householdMember:{findFirst:async(a:any)=>a.where.role?null:{id:"next"},update:async(a:any)=>calls.push(a)}};
+  const tx:any={todo:{deleteMany:async(a:any)=>calls.push(a)},shoppingItem:{deleteMany:async(a:any)=>calls.push(a)},event:{deleteMany:async(a:any)=>calls.push(a)},householdMember:{findFirst:async(a:any)=>a.where.role?null:{id:"next"},findMany:async()=>[],update:async(a:any)=>calls.push(a)},subscription:{findMany:async()=>[]},expenseSplitDefault:{findUnique:async()=>null}};
   await cleanMemberDeparture(tx,"h1","u1");
   assert.equal(calls[0].where.isPersonal,true); assert.equal(calls[0].where.creatorId,"u1");
   assert.equal(calls[2].where.visibility,"personal"); assert.deepEqual(calls[3],{where:{id:"next"},data:{role:"OWNER"}});
@@ -122,7 +122,7 @@ test("expense edits replace split settings and currency in the same transaction"
   stub(prisma.expense,"findFirst",async()=>({id:"e1",amount:new Decimal(10),splitType:"equal",splits:[]}));
   stub(prisma.householdMember,"findMany",async()=>[{id:"a"},{id:"b"}]);
   let created:any, updated:any;
-  const tx={expenseSplit:{deleteMany:async()=>{},createMany:async({data}:any)=>{created=data}},expenseLineItem:{deleteMany:async()=>{}},expense:{update:async({data}:any)=>{updated=data;return data}}};
+  const tx={$queryRaw:async()=>[],expenseCredit:{findMany:async()=>[]},expenseSplit:{deleteMany:async()=>{},createMany:async({data}:any)=>{created=data}},expenseLineItem:{deleteMany:async()=>{}},expense:{update:async({data}:any)=>{updated=data;return data}}};
   stub(prisma,"$transaction",async(fn:any)=>fn(tx));
   const res=await expenses.request("/e1",req({amount:20,currency:"USD",splitType:"fixed",splits:[{memberId:"a",amount:7},{memberId:"b",amount:13}]},"PATCH"));
   assert.equal(res.status,200);assert.equal(updated.currency,"USD");assert.equal(updated.splitType,"fixed");assert.deepEqual(created.map((s:any)=>s.amount.toString()),["7","13"]);
@@ -132,7 +132,8 @@ test("household export scopes personal lists and calendar entries to the request
   session();
   stub(prisma.householdMember,"findFirst",async()=>({householdId:"h1",household:{name:"Test",baseCurrency:"EUR"}}));
   const captured:Record<string,any>={};
-  for(const model of ["householdMember","todo","chore","expense","subscription","event","shoppingItem","mealPlan"] as const) stub(prisma[model],"findMany",async({where}:any)=>{captured[model]=where;return []});
+  for(const model of ["householdMember","todo","chore","expense","subscription","event","shoppingItem","mealPlan","expenseCredit"] as const) stub(prisma[model],"findMany",async({where}:any)=>{captured[model]=where;return []});
+  stub(prisma.expenseSplitDefault,"findUnique",async()=>null);
   const {default:households}=await import("../src/routes/households.js");
   assert.equal((await households.request("/export")).status,200);
   assert.deepEqual(captured.todo.OR,[{isPersonal:false},{creatorId:"u1"}]);

@@ -61,6 +61,7 @@ app.post(
       await tx.shoppingItem.deleteMany({ where: { householdId } });
       await tx.chore.deleteMany({ where: { householdId } });
       await tx.event.deleteMany({ where: { householdId } });
+      await tx.expenseCredit.deleteMany({ where: { householdId } });
       await tx.expense.deleteMany({ where: { householdId } });
       await tx.subscription.deleteMany({ where: { householdId } });
       await tx.mealPlan.deleteMany({ where: { householdId } });

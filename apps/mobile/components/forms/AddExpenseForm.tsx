@@ -16,9 +16,12 @@ import { Camera, Image as ImageIcon } from "lucide-react-native";
 import { ExpenseAttachments } from "../finances/ExpenseAttachments";
 import { isScanAvailable, scanReceipt } from "@/lib/ocr/receipt-scanner";
 import { ItemizedSplitForm, type LineItem } from "./ItemizedSplitForm";
-import type { Expense } from "@wohnly/shared";
+import type { Expense, ExpenseCredit } from "@wohnly/shared";
 import { KeyboardAwareScrollView } from "../ui/KeyboardAware";
 import { CONTROL_MAX_FONT_SCALE } from "@/constants/typography";
+import { RefundForm } from "../finances/RefundForm";
+import { useClearSplitDefault, useRefundable, useSaveSplitDefault, useSplitDefault } from "@/lib/api/queries-finance";
+import { defaultPayloadFromPercents, expenseFormFromDefault } from "@/lib/utils/savedSplit";
 import {
   evenPercentages,
   formatPercent,
@@ -95,6 +98,38 @@ export function AddExpenseForm({ onSuccess, onCancel, editItem }: AddExpenseForm
   const createExpense = useCreateExpense();
   const updateExpense = useUpdateExpense();
   const { data: membersData } = useHouseholdMembers();
+
+  // ── Household default split ──
+  // New expenses start with the saved default. Picking another split type
+  // changes only this expense.
+  const { data: splitDefaultData } = useSplitDefault();
+  const saveSplitDefault = useSaveSplitDefault();
+  const clearSplitDefault = useClearSplitDefault();
+  const [defaultChecked, setDefaultChecked] = useState(false);
+  const [usingDefault, setUsingDefault] = useState(false);
+  // Applied once, during render, as soon as members and the saved default have loaded.
+  if (!isEditing && !defaultChecked && membersData?.members?.length && splitDefaultData !== undefined) {
+    setDefaultChecked(true);
+    const form = expenseFormFromDefault(splitDefaultData.splitDefault, membersData.members.map((m) => m.id));
+    if (form && form.mode !== "equal") {
+      if (form.mode === "percentage") {
+        setMemberPercents(form.percents);
+        setSplitMode("percentage");
+      } else {
+        setMemberShares(membersData.members.map((m) => ({
+          memberId: m.id,
+          name: m.nickname || m.displayName || m.email || t("common.member", "Member"),
+          shares: form.shares[m.id] ?? 0,
+        })));
+        setSplitMode("shares");
+      }
+      setUsingDefault(true);
+    }
+  }
+
+  // ── Refunds for this purchase (edit only) ──
+  const { data: refundInfo } = useRefundable(isEditing ? editItem?.id : null);
+  const [refundTarget, setRefundTarget] = useState<{ credit?: ExpenseCredit } | null>(null);
 
   const handleScan = async (source: "camera" | "gallery") => {
     setScanning(true);
@@ -229,6 +264,31 @@ export function AddExpenseForm({ onSuccess, onCancel, editItem }: AddExpenseForm
     const rest = Math.round((total - othersTotal) * 100) / 100;
     if (rest >= 0) {
       updateMemberSplit(memberId, rest.toFixed(2));
+    }
+  };
+
+  const currentSplitAsDefault = () => {
+    const ids = (membersData?.members ?? []).map((m) => m.id);
+    if (splitMode === "equal") return { splitType: "equal" as const, members: ids.map((memberId) => ({ memberId })) };
+    if (splitMode === "percentage") return percentCheck.ok ? defaultPayloadFromPercents(ids, memberPercents) : null;
+    if (splitMode === "shares") {
+      const rows = memberShares.filter((s) => s.shares > 0).map((s) => ({ memberId: s.memberId, shares: s.shares }));
+      return rows.length ? { splitType: "shares" as const, members: rows } : null;
+    }
+    return null;
+  };
+
+  const handleSaveDefault = async () => {
+    const payload = currentSplitAsDefault();
+    if (!payload) {
+      if (splitMode === "percentage") setPercentError(percentErrorMessage(percentCheck));
+      return;
+    }
+    try {
+      await saveSplitDefault.mutateAsync(payload);
+      Alert.alert(t("splitDefault.savedTitle", "Default saved"), t("splitDefault.savedMessage", "New expenses start with this split. You can still change it for any single expense."));
+    } catch (err) {
+      Alert.alert(t("common.errorTitle", "Error"), err instanceof Error ? err.message : t("splitDefault.saveFailed", "Couldn't save the default split."));
     }
   };
 
@@ -528,6 +588,7 @@ export function AddExpenseForm({ onSuccess, onCancel, editItem }: AddExpenseForm
                   if (mode === "shares") initShares();
                   if (mode === "percentage" && splitMode !== "percentage") initPercentages();
                   setSplitMode(mode);
+                  setUsingDefault(false);
                 }}
                 accessibilityRole="button"
                 accessibilityLabel={
@@ -565,6 +626,44 @@ export function AddExpenseForm({ onSuccess, onCancel, editItem }: AddExpenseForm
               </TouchableOpacity>
             ))}
           </View>
+        </View>
+      )}
+
+      {/* Default split: where it came from, and saving the current one */}
+      {membersData?.members && membersData.members.length > 1 && (
+        <View style={{ marginTop: -4, marginBottom: 12, gap: 2 }}>
+          {usingDefault && (
+            <Text style={{ fontSize: 13, color: colors.textSecondary }}>
+              {t("splitDefault.using", "Starting with your household's default split. Changes here apply to this expense only.")}
+            </Text>
+          )}
+          {(splitMode === "equal" || splitMode === "percentage" || splitMode === "shares") && (
+            <View style={{ flexDirection: "row", flexWrap: "wrap", columnGap: 16 }}>
+              <TouchableOpacity
+                onPress={handleSaveDefault}
+                disabled={saveSplitDefault.isPending}
+                accessibilityRole="button"
+                accessibilityHint={t("splitDefault.saveHint", "New expenses will start with this split")}
+                style={{ minHeight: 44, justifyContent: "center" }}
+              >
+                <Text style={{ color: colors.primary, fontWeight: "600", fontSize: 14 }}>
+                  {t("splitDefault.save", "Save as default split")}
+                </Text>
+              </TouchableOpacity>
+              {splitDefaultData?.splitDefault && (
+                <TouchableOpacity
+                  onPress={() => clearSplitDefault.mutate()}
+                  disabled={clearSplitDefault.isPending}
+                  accessibilityRole="button"
+                  style={{ minHeight: 44, justifyContent: "center" }}
+                >
+                  <Text style={{ color: colors.textSecondary, fontWeight: "600", fontSize: 14 }}>
+                    {t("splitDefault.clear", "Remove default")}
+                  </Text>
+                </TouchableOpacity>
+              )}
+            </View>
+          )}
         </View>
       )}
 
@@ -811,6 +910,38 @@ export function AddExpenseForm({ onSuccess, onCancel, editItem }: AddExpenseForm
         </View>
       )}
 
+      {/* Money back for this purchase */}
+      {isEditing && editItem?.id && (
+        <View style={{ marginTop: 12 }}>
+          <Text style={{ fontSize: 14, fontWeight: "500", color: colors.text, marginBottom: 8 }}>
+            {t("refunds.sectionTitle", "Refunds")}
+          </Text>
+          {(refundInfo?.credits ?? []).map((credit) => (
+            <TouchableOpacity
+              key={credit.id}
+              onPress={() => setRefundTarget({ credit })}
+              accessibilityRole="button"
+              style={{ flexDirection: "row", justifyContent: "space-between", alignItems: "center", minHeight: 44, paddingVertical: 6, borderBottomWidth: 1, borderBottomColor: colors.border }}
+            >
+              <Text style={{ flex: 1, fontSize: 14, color: colors.text }} numberOfLines={1}>{credit.title}</Text>
+              <Text style={{ fontSize: 14, fontWeight: "600", color: colors.success }}>
+                −{formatCurrency(credit.amount, credit.currency)}
+              </Text>
+            </TouchableOpacity>
+          ))}
+          {refundInfo && Number(refundInfo.refundable) > 0 && (
+            <Button variant="outline" size="sm" onPress={() => setRefundTarget({})} style={{ marginTop: 8, alignSelf: "flex-start" }}>
+              {t("refunds.addTitle", "Record a refund")}
+            </Button>
+          )}
+          {refundInfo && refundInfo.credits.length > 0 && (
+            <Text style={{ fontSize: 13, color: colors.textSecondary, marginTop: 6 }}>
+              {t("refunds.editHint", "This purchase has refunds, so its currency stays fixed and its total can't go below what was refunded.")}
+            </Text>
+          )}
+        </View>
+      )}
+
       <View style={{ flexDirection: "row", gap: 12, marginTop: 8 }}>
         {onCancel && (
           <Button variant="ghost" onPress={onCancel} style={{ flex: 1 }}>
@@ -887,6 +1018,15 @@ export function AddExpenseForm({ onSuccess, onCancel, editItem }: AddExpenseForm
             />
           </Pressable>
         </Pressable>
+      </AppModal>
+
+      {/* Refund Modal */}
+      <AppModal visible={refundTarget !== null} animationType="slide" presentationStyle="pageSheet" onRequestClose={() => setRefundTarget(null)}>
+        <View style={{ flex: 1, backgroundColor: colors.background }}>
+          {editItem && refundTarget && (
+            <RefundForm expense={editItem} editCredit={refundTarget.credit} onDone={() => setRefundTarget(null)} />
+          )}
+        </View>
       </AppModal>
 
       {/* Itemized Split Modal */}
