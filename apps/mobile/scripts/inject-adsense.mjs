@@ -2,12 +2,17 @@
  * Post-export script: injects SEO meta tags and structured data into dist/index.html.
  * Run after `npx expo export --platform web`.
  */
-import { readFileSync, writeFileSync } from "fs";
+import { copyFileSync, mkdirSync, readFileSync, writeFileSync } from "fs";
 import { resolve, dirname } from "path";
 import { fileURLToPath } from "url";
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
 const htmlPath = resolve(__dirname, "../dist/index.html");
+
+// Expo hashes imported assets. Keep a stable URL for the manifest and Apple touch icon.
+const iconDir = resolve(__dirname, "../dist/assets/images");
+mkdirSync(iconDir, { recursive: true });
+copyFileSync(resolve(__dirname, "../assets/images/icon.png"), resolve(iconDir, "icon.png"));
 
 let html = readFileSync(htmlPath, "utf8");
 
@@ -64,7 +69,7 @@ const seoTags = `
 
     <!-- PWA -->
     <link rel="manifest" href="/manifest.json" />
-    <link rel="apple-touch-icon" href="/assets/images/icon.823129a840f6625d43c4f94965b0b468.png" />
+    <link rel="apple-touch-icon" href="/assets/images/icon.png" />
     <meta name="apple-mobile-web-app-capable" content="yes" />
     <meta name="apple-mobile-web-app-status-bar-style" content="default" />
     <meta name="apple-mobile-web-app-title" content="Wohnly" />
@@ -97,5 +102,11 @@ if (!html.includes('og:title')) {
   html = html.replace("</head>", `${injection}</head>`);
 }
 
+// Missing assets may return the SPA's HTML with a 200 response in production.
+const manifest = JSON.parse(readFileSync(resolve(__dirname, "../dist/manifest.json"), "utf8"));
+if (!manifest.icons.some(icon => icon.src === "/assets/images/icon.png") ||
+    !html.includes('rel="apple-touch-icon" href="/assets/images/icon.png"')) {
+  throw new Error("The web install icons must reference the exported icon.png");
+}
 writeFileSync(htmlPath, html);
 console.log("Applied viewport and metadata to dist/index.html");

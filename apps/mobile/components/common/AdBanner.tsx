@@ -79,7 +79,7 @@ interface AdBannerProps {
 }
 
 export function AdBanner({ style }: AdBannerProps) {
-  const { isPro, isLoading } = usePro();
+  const { canShowAds } = usePro();
   // Native banners wait until consent was gathered and the SDK started.
   const adsReady = useAdsReady();
 
@@ -89,9 +89,8 @@ export function AdBanner({ style }: AdBannerProps) {
     return null;
   }
 
-  // Only hide ads for confirmed Pro users.
-  // Show ads while loading (default to showing ads).
-  if (isPro && !isLoading) {
+  // Neither a pending check nor a failed request confirms a free account.
+  if (!canShowAds) {
     return null;
   }
 

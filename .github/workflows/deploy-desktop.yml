@@ -522,7 +522,10 @@ jobs:
   release:
     name: Create GitHub release
     needs: [build-macos]
-    if: needs.build-macos.result == 'success'
+    # Keep the published desktop artifacts intact on shared-code changes.
+    if: >-
+      needs.build-macos.result == 'success' &&
+      (github.event_name == 'workflow_dispatch' || needs.build-macos.outputs.should_submit == 'true')
     runs-on: ubuntu-latest
     permissions:
       contents: write

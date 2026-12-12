@@ -254,10 +254,23 @@ export async function getPaywallPriceString(): Promise<string | null> {
   return target.product.priceString;
 }
 
-/**
- * Initialize RevenueCat. Call once on app start after auth.
- */
-export async function initRevenueCat(userId: string) {
+// Multiple banners and the app root can mount together. Serialize SDK identity
+// changes and share the same initialization across hooks for the current user.
+let pending: { userId: string; ready: Promise<void> } | undefined;
+
+export function initRevenueCat(userId: string): Promise<void> {
+  if (pending?.userId === userId) return pending.ready;
+  const ready = (pending?.ready ?? Promise.resolve())
+    .catch(() => {})
+    .then(() => configureRevenueCat(userId));
+  pending = { userId, ready };
+  void ready.catch(() => {
+    if (pending?.ready === ready) pending = undefined;
+  });
+  return ready;
+}
+
+async function configureRevenueCat(userId: string) {
   if (Platform.OS === "web") return;
 
   Purchases.setLogLevel(__DEV__ ? LOG_LEVEL.DEBUG : LOG_LEVEL.ERROR);
