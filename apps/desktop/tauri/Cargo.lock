@@ -3855,9 +3855,9 @@ dependencies = [
 
 [[package]]
 name = "swift-rs"
-version = "1.0.7"
+version = "1.0.9"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "4057c98e2e852d51fdcfca832aac7b571f6b351ad159f9eda5db1655f8d0c4d7"
+checksum = "cefd87076fd385308ee4aff597256c902f1fbb4d031de1558efc12f8ffefadd9"
 dependencies = [
  "base64 0.21.7",
  "serde",
@@ -4170,8 +4170,6 @@ dependencies = [
 [[package]]
 name = "tauri-plugin-iap"
 version = "0.10.0-rc.8"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "878b1b1cb4788092dd480cae3cf9f2d9359367c9ab2e180f20ec9133bb695863"
 dependencies = [
  "base64 0.22.1",
  "log",
@@ -4237,8 +4235,6 @@ dependencies = [
 [[package]]
 name = "tauri-plugin-siwa"
 version = "1.0.0"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "5dcba3d6329e004a5750cc88575c511f0971012ffab34bf1d10de540798ac069"
 dependencies = [
  "serde",
  "serde_json",

@@ -34,3 +34,17 @@ tauri-plugin-single-instance = { version = "2.4.2", features = ["deep-link"] }
 tauri-plugin-auth-session = "0.2.2"
 tauri-plugin-iap = "0.10.0-rc.8"
 tauri-plugin-siwa = "1.0.0"
+
+[patch.crates-io]
+# tauri-plugin-iap 0.10.0-rc.8 with upstream's build.rs from
+# Choochmeque/tauri-plugin-iap#319 (merged, not yet released). Xcode 27's
+# SwiftPM uses the swiftbuild backend, which puts the Swift library in a
+# different folder and hides the swift-bridge symbols in release builds, so
+# the released build script fails to link on macOS. Remove this patch once a
+# release after 0.10.0-rc.10 ships that fix.
+tauri-plugin-iap = { path = "vendor/tauri-plugin-iap" }
+# tauri-plugin-siwa 1.0.0 with its Package.resolved pinned to swift-rs 1.0.9
+# instead of 1.0.7. swift-rs 1.0.9 makes its Swift runtime helpers public
+# (Brendonovich/swift-rs#85), which Xcode 27 release builds need to link.
+# Remove this patch once a tauri-plugin-siwa release pins swift-rs >= 1.0.9.
+tauri-plugin-siwa = { path = "vendor/tauri-plugin-siwa" }

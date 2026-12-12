@@ -106,11 +106,13 @@ jobs:
           fetch-depth: 0
 
       - name: Select newest Xcode 27
+        id: xcode
         run: |
           XCODE=$(ls -d /Applications/Xcode_27*.app | sort -V | tail -1)
           sudo xcode-select -s "$XCODE"
           xcodebuild -version
           echo "macOS SDK: $(xcrun --sdk macosx --show-sdk-version)"
+          echo "build=$(xcodebuild -version | awk '/Build version/ {print $3}')" >> "$GITHUB_OUTPUT"
 
       - uses: actions/download-artifact@v8
         with:
@@ -162,11 +164,18 @@ jobs:
 
       - name: Setup Rust
         uses: dtolnay/rust-toolchain@stable
+        with:
+          # swift-rs uses llvm-objcopy to keep Xcode 27's Swift exports global.
+          # Without it the build only warns and the link fails later.
+          components: llvm-tools
 
       - name: Rust cache
         uses: swatinem/rust-cache@v2
         with:
           workspaces: apps/desktop/tauri
+          # Swift build scripts bake Xcode paths into cached build output.
+          # A new Xcode must not reuse it, or the link looks in the old Xcode.
+          key: xcode-${{ steps.xcode.outputs.build }}
 
       - name: Import Apple signing certificate
         env:

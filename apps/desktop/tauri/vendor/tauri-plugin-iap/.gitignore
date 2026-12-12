@@ -17,3 +17,6 @@ dist-js
 dist
 
 /coverage
+
+# Written by build.rs during macOS builds
+macos/Sources/generated/
