@@ -125,6 +125,7 @@
         {
           "androidAppId": "ca-app-pub-9336334259937355~5526321352",
           "iosAppId": "ca-app-pub-9336334259937355~3678887210",
+          "delayAppMeasurementInit": true,
           "skAdNetworkItems": [
             "22mmun2rn5.skadnetwork",
             "2fnua5tdw4.skadnetwork",

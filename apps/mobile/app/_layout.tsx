@@ -193,15 +193,13 @@ function NamePromptModal({
 }
 
 function AdSenseLoader({ enabled }: { enabled: boolean }) {
-  const { canShowAds } = usePro();
-
   useEffect(() => {
     if (Platform.OS !== "web" || isTauri()) return;
 
     const scriptId = "adsense-script";
     const existingScript = document.getElementById(scriptId);
 
-    if (enabled && canShowAds) {
+    if (enabled) {
       if (!existingScript) {
         const script = document.createElement("script");
         script.id = scriptId;
@@ -215,7 +213,7 @@ function AdSenseLoader({ enabled }: { enabled: boolean }) {
         existingScript.remove();
       }
     }
-  }, [enabled, canShowAds]);
+  }, [enabled]);
 
   return null;
 }
@@ -230,7 +228,10 @@ function AuthGate({ children }: { children: React.ReactNode }) {
   const [namePromptDismissedFor, setNamePromptDismissedFor] = useState<
     string | null
   >(null);
-  useConsent(); // GDPR consent for AdMob — runs once on app start
+  // GDPR consent for AdMob. It waits until the account is confirmed free,
+  // so paid and still-loading accounts never see the form or start the SDK.
+  const { canShowAds } = usePro();
+  useConsent(canShowAds);
 
   // Reset dismissal when the session user changes (new login) — done as a
   // render-time state adjustment (React docs pattern) instead of an effect.
@@ -333,7 +334,7 @@ function AuthGate({ children }: { children: React.ReactNode }) {
 
   return (
     <>
-      <AdSenseLoader enabled={Boolean(session)} />
+      <AdSenseLoader enabled={Boolean(session) && canShowAds} />
       {children}
       {needsName && (
         <NamePromptModal
