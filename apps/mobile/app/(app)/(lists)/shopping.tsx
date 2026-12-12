@@ -14,7 +14,7 @@ import {
 import { AppModal } from "@/components/ui/AppModal";
 import { useLiveRefresh } from "@/lib/hooks/useLiveRefresh";
 import { ListEmpty } from "@/components/ui/ListEmpty";
-import { useShoppingList, usePersonalShoppingList, useCreateShoppingItem, useToggleShoppingItem, useDeleteShoppingItem, useUpdateShoppingItem, useClearCheckedShopping, useShoppingSuggestions } from "@/lib/api/queries";
+import { useShoppingList, usePersonalShoppingList, useCreateShoppingItem, useToggleShoppingItem, useDeleteShoppingItem, useUpdateShoppingItem, useClearCheckedShopping, useShoppingSuggestions, useChores } from "@/lib/api/queries";
 import { AdBanner } from "@/components/common/AdBanner";
 import { Colors } from "@/constants/Colors";
 import { useColorScheme } from "@/hooks/use-color-scheme";
@@ -30,6 +30,8 @@ import type { ShoppingItem } from "@wohnly/shared";
 import { KeyboardAwareView } from "@/components/ui/KeyboardAware";
 import { useResponsiveLayout } from "@/lib/hooks/useResponsiveLayout";
 import { CONTROL_MAX_FONT_SCALE } from "@/constants/typography";
+import { RestockPhotoModal } from "@/components/chores/RestockPhotoModal";
+import { ImageIcon } from "lucide-react-native";
 
 export default function ShoppingScreen() {
   const colorScheme = useColorScheme() ?? "light";
@@ -53,6 +55,12 @@ export default function ShoppingScreen() {
   const deleteItem = useDeleteShoppingItem();
   const updateItem = useUpdateShoppingItem();
   const clearChecked = useClearCheckedShopping();
+
+  // Items added by a chore's "last spare" answer can show that chore's reference photo.
+  const { data: choresData } = useChores();
+  const [photoItem, setPhotoItem] = useState<ShoppingItem | null>(null);
+  const hasPhoto = (item: ShoppingItem) =>
+    !!item.sourceChoreId && !!choresData?.chores.some((c) => c.id === item.sourceChoreId && c.hasRestockImage);
 
   const { data: suggestionsData } = useShoppingSuggestions();
   const suggestions = suggestionsData?.suggestions ?? [];
@@ -208,6 +216,17 @@ export default function ShoppingScreen() {
 
         {item.quantity && (
           <Text style={{ fontSize: 14, color: colors.textSecondary }}>{item.quantity}</Text>
+        )}
+
+        {!selectMode.isSelectMode && hasPhoto(item) && (
+          <Pressable
+            onPress={() => setPhotoItem(item)}
+            accessibilityRole="button"
+            accessibilityLabel={`${t("chorePlanning.referencePhoto")}: ${item.name}`}
+            style={{ minWidth: 44, minHeight: 44, alignItems: "center", justifyContent: "center", marginLeft: 4, marginVertical: -12 }}
+          >
+            <ImageIcon size={18} color={colors.primary} />
+          </Pressable>
         )}
       </View>
     );
@@ -402,6 +421,12 @@ export default function ShoppingScreen() {
           </Text>
         </Pressable>
       </View>
+
+      <RestockPhotoModal
+        choreId={photoItem?.sourceChoreId ?? null}
+        itemName={photoItem?.name}
+        onClose={() => setPhotoItem(null)}
+      />
 
       {/* Edit modal */}
       <AppModal

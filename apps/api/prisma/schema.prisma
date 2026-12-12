@@ -110,6 +110,8 @@ model Household {
   deletionRequest HouseholdDeletionRequest?
   accessRequests  AccessRequest[]
   epochRotations  EpochRotation[]
+  expenseCredits  ExpenseCredit[]
+  splitDefault    ExpenseSplitDefault?
 
   @@index([createdBy])
 }
@@ -137,7 +139,11 @@ model HouseholdMember {
   leaveConfirmation   LeaveConfirmation?
   deletionApprovals   HouseholdDeletionApproval[]
   choreCompletions    ChoreCompletion[]
+  choreSwapsGiven     ChoreSwap[]                 @relation("ChoreSwapFrom")
+  choreSwapsTaken     ChoreSwap[]                 @relation("ChoreSwapTo")
   lineItemAssignments ExpenseLineItemAssignment[]
+  expenseCreditSplits ExpenseCreditSplit[]
+  splitDefaultShares  ExpenseSplitDefaultMember[]
 
   @@unique([userId, householdId])
   @@index([userId])
@@ -278,13 +284,18 @@ model ShoppingItem {
   encrypted       Boolean  @default(false)
   nonce           String?
   encryptionEpoch Int      @default(1)
+  // Set when a "last spare" chore completion added this item. The item keeps
+  // its own copy of the encrypted name, so deleting the chore only clears this.
+  sourceChoreId   String?
   createdAt       DateTime @default(now())
   updatedAt       DateTime @updatedAt
 
-  household Household @relation(fields: [householdId], references: [id], onDelete: Cascade)
+  household   Household @relation(fields: [householdId], references: [id], onDelete: Cascade)
+  sourceChore Chore?    @relation(fields: [sourceChoreId], references: [id], onDelete: SetNull)
 
   @@index([householdId, checked])
   @@index([householdId, isPersonal, checked])
+  @@index([sourceChoreId, checked])
 }
 
 // ── Chores ──────────────────────────────────────────────────────────
@@ -306,23 +317,39 @@ model Chore {
   encrypted       Boolean   @default(false)
   nonce           String?
   encryptionEpoch Int       @default(1)
+  // Opt-in restock: completing the chore asks "was that the last spare?" and a
+  // yes adds this item to the shared shopping list once. Name and quantity use
+  // the shopping item cipher format, so the server copies them without reading.
+  restockEnabled         Boolean  @default(false)
+  restockName            String?
+  restockQuantity        String?
+  restockEncrypted       Boolean  @default(false)
+  restockNonce           String?
+  restockEncryptionEpoch Int      @default(1)
   createdAt       DateTime  @default(now())
   updatedAt       DateTime  @updatedAt
 
-  household   Household         @relation(fields: [householdId], references: [id], onDelete: Cascade)
-  assignments ChoreAssignment[]
-  completions ChoreCompletion[]
+  household    Household          @relation(fields: [householdId], references: [id], onDelete: Cascade)
+  assignments  ChoreAssignment[]
+  completions  ChoreCompletion[]
+  restockImage ChoreRestockImage?
+  restockItems ShoppingItem[]
+  swaps        ChoreSwap[]        @relation("ChoreSwapChore")
+  returnSwaps  ChoreSwap[]        @relation("ChoreSwapReturnChore")
 
   @@index([householdId])
   @@index([householdId, completed])
 }
 
 model ChoreCompletion {
-  id           String   @id @default(cuid())
-  choreId      String
-  memberId     String
-  effortWeight Int // Snapshot of chore effort at completion time
-  completedAt  DateTime @default(now())
+  // Completions sent with a client request ID use a derived ID, so a retried
+  // request finds the first row instead of logging the chore twice.
+  id               String   @id @default(cuid())
+  choreId          String
+  memberId         String
+  effortWeight     Int // Snapshot of chore effort at completion time
+  restockRequested Boolean  @default(false)
+  completedAt      DateTime @default(now())
 
   chore  Chore           @relation(fields: [choreId], references: [id], onDelete: Cascade)
   member HouseholdMember @relation(fields: [memberId], references: [id], onDelete: Cascade)
@@ -330,6 +357,50 @@ model ChoreCompletion {
   @@index([choreId])
   @@index([memberId])
   @@index([completedAt])
+}
+
+// Optional reference photo for a chore's restock item, encrypted on the device
+// with the household key. Kept out of the chore row so lists stay small.
+model ChoreRestockImage {
+  choreId         String   @id
+  content         String   @db.Text
+  mimeType        String
+  nonce           String
+  encryptionEpoch Int      @default(1)
+  createdAt       DateTime @default(now())
+  updatedAt       DateTime @updatedAt
+
+  chore Chore @relation(fields: [choreId], references: [id], onDelete: Cascade)
+}
+
+// One-time hand-off of a single chore turn. The other member must accept.
+// Optionally the requester takes one of the other member's turns in return.
+// Rotation keeps counting as usual, so the turn after the swap is unchanged.
+model ChoreSwap {
+  id              String    @id @default(cuid())
+  householdId     String
+  choreId         String
+  occurrenceDate  String // yyyy-MM-dd turn being handed over
+  fromMemberId    String // member whose turn it was
+  toMemberId      String // member who takes it
+  returnChoreId   String?
+  returnDate      String? // yyyy-MM-dd turn of toMember that fromMember takes
+  requestedById   String // fromMemberId or toMemberId; the other one consents
+  status          String    @default("pending") // pending | accepted | declined | cancelled
+  respondedAt     DateTime?
+  fulfilledAt     DateTime?
+  returnFulfilledAt DateTime?
+  createdAt       DateTime  @default(now())
+  updatedAt       DateTime  @updatedAt
+
+  chore       Chore           @relation("ChoreSwapChore", fields: [choreId], references: [id], onDelete: Cascade)
+  returnChore Chore?          @relation("ChoreSwapReturnChore", fields: [returnChoreId], references: [id], onDelete: Cascade)
+  fromMember  HouseholdMember @relation("ChoreSwapFrom", fields: [fromMemberId], references: [id], onDelete: Cascade)
+  toMember    HouseholdMember @relation("ChoreSwapTo", fields: [toMemberId], references: [id], onDelete: Cascade)
+
+  @@index([householdId, status])
+  @@index([choreId, status])
+  @@index([returnChoreId])
 }
 
 model ChoreAssignment {
@@ -457,6 +528,7 @@ model Expense {
   splits      ExpenseSplit[]
   attachments ExpenseAttachment[]
   lineItems   ExpenseLineItem[]
+  credits     ExpenseCredit[]
 
   @@index([householdId])
   @@index([householdId, date])
@@ -537,7 +609,9 @@ model Subscription {
   category        String
   createdBy       String
   active          Boolean   @default(true)
-  splitType       String    @default("equal")
+  splitType       String    @default("equal") // "equal" | "fixed" | "percentage" | "shares"
+  // Equal bills only: add people who join the household later to this bill.
+  includeNewMembers Boolean   @default(false)
   encrypted       Boolean   @default(false)
   nonce           String?
   encryptionEpoch Int       @default(1)
@@ -558,6 +632,8 @@ model SubscriptionSplit {
   memberId       String
   amount         Decimal  @db.Decimal(10, 2)
   percentage     Decimal? @db.Decimal(5, 2)
+  // Saved weight for "shares" bills, so a new total splits the same way.
+  shares         Decimal? @db.Decimal(8, 2)
   createdAt      DateTime @default(now())
   updatedAt      DateTime @updatedAt
 
@@ -566,6 +642,81 @@ model SubscriptionSplit {
 
   @@unique([subscriptionId, memberId])
   @@index([subscriptionId])
+  @@index([memberId])
+}
+
+// Money that comes back to the household: a refund linked to a purchase, or a
+// bottle deposit (Pfand) credit with no receipt. Amounts stay positive; the
+// balance code subtracts them. Expense rows keep their meaning unchanged.
+model ExpenseCredit {
+  id              String   @id @default(cuid())
+  householdId     String
+  kind            String // "refund" | "deposit"
+  expenseId       String?
+  title           String
+  description     String?
+  amount          Decimal  @db.Decimal(10, 2)
+  currency        String   @default("EUR")
+  category        String?
+  receivedById    String // user id of the member who got the money, like Expense.paidById
+  splitType       String   @default("proportional") // "proportional" | "member" | "custom" | "equal"
+  date            DateTime @default(now())
+  clientRequestId String? // Retrying the same request returns the first credit
+  createdBy       String
+  encrypted       Boolean  @default(false)
+  nonce           String?
+  encryptionEpoch Int      @default(1)
+  createdAt       DateTime @default(now())
+  updatedAt       DateTime @updatedAt
+
+  household Household            @relation(fields: [householdId], references: [id], onDelete: Cascade)
+  expense   Expense?             @relation(fields: [expenseId], references: [id], onDelete: Cascade)
+  splits    ExpenseCreditSplit[]
+
+  @@unique([householdId, clientRequestId])
+  @@index([householdId, date])
+  @@index([expenseId])
+}
+
+model ExpenseCreditSplit {
+  id       String  @id @default(cuid())
+  creditId String
+  memberId String
+  amount   Decimal @db.Decimal(10, 2)
+
+  credit ExpenseCredit   @relation(fields: [creditId], references: [id], onDelete: Cascade)
+  member HouseholdMember @relation(fields: [memberId], references: [id], onDelete: Cascade)
+
+  @@unique([creditId, memberId])
+  @@index([creditId])
+  @@index([memberId])
+}
+
+// The household's starting split for new one-off expenses. The form fills it
+// in and anyone can change it for a single expense.
+model ExpenseSplitDefault {
+  id          String   @id @default(cuid())
+  householdId String   @unique
+  splitType   String // "equal" | "percentage" | "shares"
+  updatedBy   String
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  household Household                   @relation(fields: [householdId], references: [id], onDelete: Cascade)
+  members   ExpenseSplitDefaultMember[]
+}
+
+model ExpenseSplitDefaultMember {
+  id         String   @id @default(cuid())
+  defaultId  String
+  memberId   String
+  percentage Decimal? @db.Decimal(5, 2)
+  shares     Decimal? @db.Decimal(8, 2)
+
+  splitDefault ExpenseSplitDefault @relation(fields: [defaultId], references: [id], onDelete: Cascade)
+  member       HouseholdMember     @relation(fields: [memberId], references: [id], onDelete: Cascade)
+
+  @@unique([defaultId, memberId])
   @@index([memberId])
 }
 

@@ -9,6 +9,8 @@ import { useColorScheme } from "@/hooks/use-color-scheme";
 import { useTranslation } from "react-i18next";
 import type { Chore } from "@wohnly/shared";
 import { KeyboardAwareScrollView } from "../ui/KeyboardAware";
+import { ChoreRestockFields, type PendingPhoto } from "../chores/ChoreRestockFields";
+import { useDeleteChoreRestockImage, useSaveChoreRestockImage } from "@/lib/api/chore-planning";
 
 interface AddChoreFormProps {
   onSuccess?: () => void;
@@ -50,7 +52,14 @@ export function AddChoreForm({ onSuccess, onCancel, editItem }: AddChoreFormProp
   );
   const [rotate, setRotate] = useState((editItem as any)?.rotate ?? false);
   const [effortWeight, setEffortWeight] = useState(editItem?.effortWeight ?? 2);
-  const [fieldErrors, setFieldErrors] = useState<{ title?: string }>({});
+  const [fieldErrors, setFieldErrors] = useState<{ title?: string; restockName?: string }>({});
+  const [restockEnabled, setRestockEnabled] = useState(editItem?.restockEnabled ?? false);
+  const [restockName, setRestockName] = useState(editItem?.restockName ?? "");
+  const [restockQuantity, setRestockQuantity] = useState(editItem?.restockQuantity ?? "");
+  const [restockPhoto, setRestockPhoto] = useState<PendingPhoto>(null);
+  const [removeRestockPhoto, setRemoveRestockPhoto] = useState(false);
+  const saveRestockImage = useSaveChoreRestockImage();
+  const deleteRestockImage = useDeleteChoreRestockImage();
 
   const createChore = useCreateChore();
   const updateChore = useUpdateChore();
@@ -64,6 +73,10 @@ export function AddChoreForm({ onSuccess, onCancel, editItem }: AddChoreFormProp
       setFieldErrors({ title: t("chores.enterTitle") });
       return;
     }
+    if (restockEnabled && !restockName.trim()) {
+      setFieldErrors({ restockName: t("chorePlanning.restockNeedsName") });
+      return;
+    }
 
     try {
       const payload = {
@@ -75,11 +88,28 @@ export function AddChoreForm({ onSuccess, onCancel, editItem }: AddChoreFormProp
         rotate: rotate && assigneeIds.length > 1 ? true : undefined,
         effortWeight,
         assigneeIds: assigneeIds.length > 0 ? assigneeIds : undefined,
+        // Only send restock fields when there is something to store or change.
+        ...((restockEnabled || editItem?.restockEnabled || editItem?.restockName) && {
+          restockEnabled,
+          restockName: restockName.trim() || null,
+          restockQuantity: restockQuantity.trim() || null,
+        }),
       };
+      let choreId = editItem?.id;
       if (isEditing) {
         await updateChore.mutateAsync({ id: editItem.id, ...payload });
       } else {
-        await createChore.mutateAsync(payload);
+        const created = await createChore.mutateAsync(payload);
+        choreId = created?.chore?.id;
+      }
+      // The chore is saved either way; a failed photo upload only shows a note.
+      if (choreId && (restockPhoto || removeRestockPhoto)) {
+        try {
+          if (restockPhoto) await saveRestockImage.mutateAsync({ choreId, base64: restockPhoto.base64, mimeType: "image/jpeg" });
+          else await deleteRestockImage.mutateAsync(choreId);
+        } catch {
+          Alert.alert(t("common.error"), t("chorePlanning.photoFailed"));
+        }
       }
       onSuccess?.();
     } catch (err: unknown) {
@@ -276,6 +306,25 @@ export function AddChoreForm({ onSuccess, onCancel, editItem }: AddChoreFormProp
         </View>
       </View>
 
+      <ChoreRestockFields
+        choreId={editItem?.id}
+        hasStoredPhoto={!!editItem?.hasRestockImage}
+        enabled={restockEnabled}
+        onEnabledChange={setRestockEnabled}
+        name={restockName}
+        onNameChange={(v) => {
+          setRestockName(v);
+          if (fieldErrors.restockName) setFieldErrors({});
+        }}
+        quantity={restockQuantity}
+        onQuantityChange={setRestockQuantity}
+        nameError={fieldErrors.restockName}
+        photo={restockPhoto}
+        onPhotoChange={setRestockPhoto}
+        removePhoto={removeRestockPhoto}
+        onRemovePhotoChange={setRemoveRestockPhoto}
+      />
+
       <View style={{ flexDirection: "row", gap: 12, marginTop: 8 }}>
         {onCancel && (
           <Button variant="ghost" onPress={onCancel} style={{ flex: 1 }}>
@@ -284,7 +333,7 @@ export function AddChoreForm({ onSuccess, onCancel, editItem }: AddChoreFormProp
         )}
         <Button
           onPress={handleSubmit}
-          loading={isEditing ? updateChore.isPending : createChore.isPending}
+          loading={(isEditing ? updateChore.isPending : createChore.isPending) || saveRestockImage.isPending || deleteRestockImage.isPending}
           disabled={!title.trim()}
           style={{ flex: 2 }}
         >

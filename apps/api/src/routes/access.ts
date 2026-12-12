@@ -12,6 +12,7 @@ import {
 import { publishEvent } from "../lib/events/publisher.js";
 import { rateLimit } from "../lib/rate-limit.js";
 import { sendAccessRequestPush } from "../lib/access-push.js";
+import { addMemberToFinanceSplits } from "../lib/finance-splits.js";
 import type { AppEnv } from "../types.js";
 
 const app = new Hono<AppEnv>();
@@ -390,7 +391,7 @@ app.post(
       }
 
       if (req.kind === "HOUSEHOLD_JOIN") {
-        await tx.householdMember.upsert({
+        const joined = await tx.householdMember.upsert({
           where: {
             userId_householdId: {
               userId: req.requesterUserId,
@@ -404,6 +405,7 @@ app.post(
           },
           update: {},
         });
+        await addMemberToFinanceSplits(tx, req.householdId, joined.id);
         if (req.invitationId) {
           await tx.householdInvitation.update({
             where: { id: req.invitationId },

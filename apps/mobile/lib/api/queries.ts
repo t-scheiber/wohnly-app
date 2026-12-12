@@ -21,6 +21,7 @@ import {
     encryptSubscription,
     encryptTodo,
 } from "@/lib/crypto/encrypt-service";
+import { decryptRestock, encryptRestock } from "@/lib/crypto/chore-restock";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import type {
     Chore,
@@ -473,14 +474,31 @@ export function useChores() {
     queryFn: async () => {
       const res = await api<{ chores: Chore[] }>("/api/chores");
       const chores = await Promise.all(
-        res.chores.map(async (c) => {
+        res.chores.map(async (c): Promise<Chore> => {
           const hk = (c.encrypted ? await resolveEncryptionKey(c.encryptionEpoch ?? 1) : null);
-          return hk ? decryptChore(c, hk) : c;
+          const decrypted = hk ? await decryptChore(c, hk) : c;
+          if (!decrypted.restockEncrypted) return decrypted;
+          // The restock item can carry an older key epoch than the chore title.
+          const rk = await resolveEncryptionKey(decrypted.restockEncryptionEpoch ?? 1).catch(() => null);
+          return rk ? decryptRestock<Chore>(decrypted, rk) : { ...decrypted, restockName: null, restockQuantity: null };
         }),
       );
       return { ...res, chores };
     },
   });
+}
+
+/** Restock settings as the form edits them; the hook encrypts the item. */
+type ChoreRestockInput = {
+  restockEnabled?: boolean;
+  restockName?: string | null;
+  restockQuantity?: string | null;
+};
+
+async function withEncryptedRestock<T extends ChoreRestockInput>(data: T, key: Uint8Array, epoch: number) {
+  if (data.restockName === undefined) return data;
+  const restock = await encryptRestock(data.restockName, data.restockQuantity ?? null, key, epoch);
+  return { ...data, ...restock };
 }
 
 export function useCreateChore() {
@@ -493,11 +511,13 @@ export function useCreateChore() {
       dayOfWeek?: number;
       dayOfMonth?: number;
       rotate?: boolean;
+      effortWeight?: number;
       assigneeIds?: string[];
-    }) => {
+    } & ChoreRestockInput) => {
       const { key: hk, epoch } = await resolveActiveEncryptionKey();
       const enc = await encryptChore(data, hk, epoch);
-      return apiPost("/api/chores", { ...data, ...enc });
+      const payload = await withEncryptedRestock(data, hk, epoch);
+      return apiPost<{ success: boolean; chore: Chore }>("/api/chores", { ...payload, ...enc });
     },
     onSuccess: () => qc.invalidateQueries({ queryKey: ["chores"] }),
   });
@@ -554,18 +574,20 @@ export function useUpdateChore() {
       dayOfWeek?: number;
       dayOfMonth?: number;
       rotate?: boolean;
+      effortWeight?: number;
       assigneeIds?: string[];
-    }) => {
+    } & ChoreRestockInput) => {
       const { key: hk, epoch } = await resolveActiveEncryptionKey();
+      const payload = await withEncryptedRestock(data, hk, epoch);
       if (data.title) {
         const enc = await encryptChore(
           data as { title: string; description?: string },
           hk,
           epoch,
         );
-        return apiPatch(`/api/chores/${id}`, { ...data, ...enc });
+        return apiPatch(`/api/chores/${id}`, { ...payload, ...enc });
       }
-      return apiPatch(`/api/chores/${id}`, data);
+      return apiPatch(`/api/chores/${id}`, payload);
     },
     onSuccess: () => qc.invalidateQueries({ queryKey: ["chores"] }),
   });
@@ -1028,6 +1050,8 @@ export function useExpenseAnalytics(
         baseCurrency: string;
         period: string;
         totalSpend: number;
+        /** Refunds and deposits in the period, already taken off totalSpend. Missing before 1.6. */
+        totalCredits?: number;
         averagePerDay: number;
         byCategory: { category: string; total: number; percentage: number }[];
         byMember: {
@@ -1081,6 +1105,9 @@ export function useDeleteExpense() {
     onSuccess: () => {
       qc.invalidateQueries({ queryKey: ["expenses"] });
       qc.invalidateQueries({ queryKey: ["balances"] });
+      // Refunds of a deleted purchase are deleted with it.
+      qc.invalidateQueries({ queryKey: ["expense-credits"] });
+      qc.invalidateQueries({ queryKey: ["settle-up"] });
     },
   });
 }
@@ -1109,6 +1136,8 @@ export function useUpdateExpense() {
     onSuccess: () => {
       qc.invalidateQueries({ queryKey: ["expenses"] });
       qc.invalidateQueries({ queryKey: ["balances"] });
+      qc.invalidateQueries({ queryKey: ["refundable"] });
+      qc.invalidateQueries({ queryKey: ["settle-up"] });
     },
   });
 }

@@ -7,6 +7,7 @@ import { Decimal } from "@prisma/client-runtime-utils";
 import { getExchangeRates, convertAmount } from "../lib/exchange-rates.js";
 import type { AppEnv } from "../types.js";
 import { csvCell, resolveMemberDisplayName } from "../lib/member-name.js";
+import { applyCreditsToTally, assertRefundsStillFit } from "../lib/expense-credits.js";
 
 const app = new Hono<AppEnv>();
 app.use("*", requireAuth);
@@ -110,14 +111,22 @@ app.get("/settle-up", async (c) => {
     where: { householdId },
     include: { splits: true },
   });
+  const credits = await prisma.expenseCredit.findMany({
+    where: { householdId },
+    include: { splits: true },
+  });
   const currency = member.household.baseCurrency ?? "EUR";
-  const rates = expenses.some(e => e.currency !== currency) ? await getExchangeRates(currency) : null;
+  const rates = [...expenses, ...credits].some(e => e.currency !== currency) ? await getExchangeRates(currency) : null;
   const convert = (amount: number, from: string) => from === currency ? amount : convertAmount(amount, from, currency, rates!.rates, currency);
+  // Refunds and deposits run the other way: the receiver holds money that
+  // belongs to the people in the credit's split.
+  const creditTally = new Map<string, { paid: number; owed: number }>();
+  applyCreditsToTally(credits, new Map(members.map(m => [m.userId, m.id])), convert, creditTally);
 
   // Calculate net balance per member (paid - owed)
   const balances = members.map((m) => {
-    let paid = 0;
-    let owed = 0;
+    let paid = creditTally.get(m.id)?.paid ?? 0;
+    let owed = creditTally.get(m.id)?.owed ?? 0;
 
     for (const exp of expenses) {
       if (exp.paidById === m.userId) paid += convert(Number(exp.amount), exp.currency);
@@ -216,6 +225,10 @@ app.get("/analytics", async (c) => {
     where: { householdId, date: { gte: since } },
     include: { splits: true },
   });
+  const credits = await prisma.expenseCredit.findMany({
+    where: { householdId, date: { gte: since } },
+    include: { splits: true },
+  });
 
   // Get exchange rates for conversion
   let rates: Record<string, number> = {};
@@ -271,19 +284,42 @@ app.get("/analytics", async (c) => {
     overTime.set(dateKey, (overTime.get(dateKey) || 0) + converted);
   }
 
+  // Money back lowers spending in the period it arrived: a refund counts
+  // against the purchase's category, a deposit against its own (default other).
+  let totalCredits = 0;
+  const creditTally = new Map<string, { paid: number; owed: number }>();
+  applyCreditsToTally(credits, new Map(members.map((m) => [m.userId, m.id])), (amount, currency) => convertAmount(amount, currency, baseCurrency, rates, baseCurrency), creditTally);
+  for (const [memberId, delta] of creditTally) {
+    const entry = byMember.get(memberId) || { paid: 0, owed: 0 };
+    entry.paid += delta.paid;
+    entry.owed += delta.owed;
+    byMember.set(memberId, entry);
+  }
+  for (const credit of credits) {
+    const converted = convertAmount(Number(credit.amount), credit.currency, baseCurrency, rates, baseCurrency);
+    totalCredits += converted;
+    totalSpend -= converted;
+    const cat = credit.category || "other";
+    byCategory.set(cat, (byCategory.get(cat) || 0) - converted);
+    const dateKey = new Date(credit.date).toISOString().split("T")[0];
+    overTime.set(dateKey, (overTime.get(dateKey) || 0) - converted);
+  }
+
   const days = Math.max(1, Math.ceil((now.getTime() - since.getTime()) / (24 * 60 * 60 * 1000)));
 
   return c.json({
     baseCurrency,
     period,
     totalSpend: Math.round(totalSpend * 100) / 100,
+    totalCredits: Math.round(totalCredits * 100) / 100,
     averagePerDay: Math.round((totalSpend / days) * 100) / 100,
     byCategory: [...byCategory.entries()]
       .map(([category, total]) => ({
         category,
         total: Math.round(total * 100) / 100,
-        percentage: totalSpend > 0 ? Math.round((total / totalSpend) * 100) : 0,
+        percentage: totalSpend > 0 && total > 0 ? Math.round((total / totalSpend) * 100) : 0,
       }))
+      .filter((c) => Math.abs(c.total) >= 0.005)
       .sort((a, b) => b.total - a.total),
     byMember: [...byMember.entries()].map(([memberId, data]) => {
       const m = memberMap.get(memberId);
@@ -320,6 +356,14 @@ app.get("/export", async (c) => {
       ...(Object.keys(dateFilter).length > 0 && { date: dateFilter }),
     },
     include: { splits: { include: { member: true } } },
+    orderBy: { date: "desc" },
+  });
+  const credits = await prisma.expenseCredit.findMany({
+    where: {
+      householdId: member.householdId,
+      ...(Object.keys(dateFilter).length > 0 && { date: dateFilter }),
+    },
+    include: { splits: true },
     orderBy: { date: "desc" },
   });
 
@@ -361,7 +405,36 @@ app.get("/export", async (c) => {
       ];
     });
 
-    const csv = [header.join(","), ...rows.map((r) => r.join(","))].join("\n");
+    // Refunds and deposits are money back, so they appear with negative
+    // amounts and "refund" or "deposit" in the Split Type column. "Paid By"
+    // is the person who received the money.
+    const creditRows = credits.map((cr) => {
+      const receiver = members.find((m) => m.userId === cr.receivedById);
+      const splitAmounts = members.map((m) => {
+        const split = cr.splits.find((s) => s.memberId === m.id);
+        return split ? (-Number(split.amount)).toFixed(2) : "0.00";
+      });
+      return {
+        date: cr.date,
+        cells: [
+          new Date(cr.date).toISOString().split("T")[0],
+          cr.encrypted ? "[encrypted]" : `"${cr.title.replace(/"/g, '""')}"`,
+          cr.category || "",
+          (-Number(cr.amount)).toFixed(2),
+          cr.currency,
+          csvCell(receiver ? resolveMemberDisplayName(receiver) : cr.receivedById),
+          cr.kind,
+          ...splitAmounts,
+          ...(withIds ? [cr.id] : []),
+        ],
+      };
+    });
+    const allRows = [
+      ...expenses.map((e, i) => ({ date: e.date, cells: rows[i] })),
+      ...creditRows,
+    ].sort((a, b) => new Date(b.date).getTime() - new Date(a.date).getTime()).map((r) => r.cells);
+
+    const csv = [header.join(","), ...allRows.map((r) => r.join(","))].join("\n");
 
     return new Response(csv, {
       headers: {
@@ -398,6 +471,15 @@ app.patch("/:id", async (c) => {
   const householdMembers = replacingSplits ? await prisma.householdMember.findMany({ where: { householdId: member.householdId } }) : [];
   const newSplits = replacingSplits ? expenseSplits(new Decimal(amount ?? existing.amount), householdMembers.map(m => m.id), nextType, splits, lineItems) : null;
   const expense = await prisma.$transaction(async tx => {
+    // Refunds already recorded against this purchase must still fit after the edit.
+    const rescaledSplits = !newSplits && amount !== undefined
+      ? allocateMoney(new Decimal(amount), existing.splits.map(s => ({ memberId: s.memberId, weight: s.amount })))
+      : null;
+    await assertRefundsStillFit(tx, expenseId, {
+      amount: amount !== undefined ? new Decimal(amount) : undefined,
+      currency,
+      splits: newSplits ?? rescaledSplits,
+    }, existing);
     if (newSplits) {
       await tx.expenseSplit.deleteMany({ where: { expenseId } });
       await tx.expenseSplit.createMany({ data: newSplits.map(split => ({ expenseId, ...split })) });

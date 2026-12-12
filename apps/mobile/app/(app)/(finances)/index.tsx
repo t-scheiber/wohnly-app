@@ -21,13 +21,19 @@ import { useColorScheme } from "@/hooks/use-color-scheme";
 import { formatDate } from "@wohnly/shared";
 import { formatCurrency } from "@/lib/format/currency";
 import { AdBanner } from "@/components/common/AdBanner";
-import { HelpCircle, Info, TrendingUp, Wallet, Download, Paperclip, BarChart3 } from "lucide-react-native";
+import { HelpCircle, Info, TrendingUp, Wallet, Download, Paperclip, BarChart3, Recycle, Undo2 } from "lucide-react-native";
+import { useExpenseCredits, useDeleteCredit } from "@/lib/api/queries-finance";
+import { DepositForm } from "@/components/finances/DepositForm";
+import { RefundForm } from "@/components/finances/RefundForm";
 import * as LucideIcons from "lucide-react-native";
 import { useTranslation } from "react-i18next";
 import { EXPENSE_CATEGORIES, getCategory } from "@wohnly/shared";
-import type { Expense, Subscription } from "@wohnly/shared";
+import type { Expense, ExpenseCredit, Subscription } from "@wohnly/shared";
 import { useResponsiveLayout } from "@/lib/hooks/useResponsiveLayout";
 import { CONTROL_MAX_FONT_SCALE, TITLE_MAX_FONT_SCALE } from "@/constants/typography";
+
+/** The expenses list shows purchases and money back (refunds, deposits) by date. */
+type FinanceRow = { type: "expense"; item: Expense } | { type: "credit"; item: ExpenseCredit };
 
 export default function FinancesScreen() {
   const colorScheme = useColorScheme() ?? "light";
@@ -61,6 +67,8 @@ export default function FinancesScreen() {
   const [categoryFilter, setCategoryFilter] = useState<string | null>(null);
   const [showExport, setShowExport] = useState(false);
   const [showAnalytics, setShowAnalytics] = useState(false);
+  const [showDepositForm, setShowDepositForm] = useState(false);
+  const [editingCredit, setEditingCredit] = useState<ExpenseCredit | null>(null);
 
   const expenseSelectMode = useSelectMode();
   const subscriptionSelectMode = useSelectMode();
@@ -71,23 +79,41 @@ export default function FinancesScreen() {
   const { data: membersData } = useHouseholdMembers();
   const deleteExpense = useDeleteExpense();
   const deleteSubscription = useDeleteSubscription();
+  const { data: creditData, refetch: refetchCredits } = useExpenseCredits();
+  const deleteCredit = useDeleteCredit();
 
   const [refreshing, setRefreshing] = useState(false);
   const onRefresh = useCallback(async () => {
     setRefreshing(true);
-    await (tab === "expenses" ? refetchExp() : refetchSub());
+    await (tab === "expenses" ? Promise.all([refetchExp(), refetchCredits()]) : refetchSub());
     setRefreshing(false);
-  }, [tab, refetchExp, refetchSub]);
+  }, [tab, refetchExp, refetchSub, refetchCredits]);
 
   const allExpenses = expData?.expenses ?? [];
   const expenses = categoryFilter
     ? allExpenses.filter((e) => e.category === categoryFilter)
     : allExpenses;
+  const allCredits = creditData?.credits ?? [];
+  const credits = categoryFilter ? allCredits.filter((c) => c.category === categoryFilter) : allCredits;
+  // Totals are net: refunds and deposits lower them in their own currency.
   const expenseTotals = expenses.reduce<Record<string, number>>((acc, e) => {
     const currency = e.currency || "EUR";
     acc[currency] = (acc[currency] || 0) + parseFloat(e.amount);
     return acc;
   }, {});
+  for (const c of credits) {
+    const currency = c.currency || "EUR";
+    expenseTotals[currency] = Math.round(((expenseTotals[currency] || 0) - parseFloat(c.amount)) * 100) / 100;
+  }
+  const refundsByExpense = allCredits.reduce<Record<string, number>>((acc, c) => {
+    if (c.expenseId) acc[c.expenseId] = (acc[c.expenseId] || 0) + parseFloat(c.amount);
+    return acc;
+  }, {});
+  const financeRows: FinanceRow[] = [
+    ...expenses.map((item) => ({ type: "expense" as const, item })),
+    ...credits.map((item) => ({ type: "credit" as const, item })),
+  ].sort((a, b) => new Date(b.item.date).getTime() - new Date(a.item.date).getTime()
+    || new Date(b.item.createdAt).getTime() - new Date(a.item.createdAt).getTime());
 
   const subscriptions = subData?.subscriptions ?? [];
   const subTotals = subscriptions
@@ -105,7 +131,10 @@ export default function FinancesScreen() {
     }, {});
 
   const handleDeleteExpense = (id: string) => {
-    confirmAction(t("expenses.deleteExpense", "Delete Expense"), t("expenses.deleteConfirm", "Are you sure?"), () => {
+    const message = refundsByExpense[id]
+      ? t("refunds.deleteExpenseWithRefunds", "Its refunds are deleted too, and balances change back.")
+      : t("expenses.deleteConfirm", "Are you sure?");
+    confirmAction(t("expenses.deleteExpense", "Delete Expense"), message, () => {
       notifyWarning();
       deleteExpense.mutate(id);
     });
@@ -190,6 +219,11 @@ export default function FinancesScreen() {
               {(item.attachments?.length ?? 0) > 0 && (
                 <Paperclip size={12} color={colors.textSecondary} />
               )}
+              {!!refundsByExpense[item.id] && (
+                <Text style={{ fontSize: 12, color: colors.success, fontWeight: "600" }}>
+                  {t("refunds.refundedAmount", { defaultValue: "{{amount}} refunded", amount: formatCurrency(refundsByExpense[item.id], item.currency) })}
+                </Text>
+              )}
             </View>
             <Text style={{ fontSize: 13, color: colors.textSecondary }}>{formatDate(item.date, i18n.language)}</Text>
           </View>
@@ -197,6 +231,53 @@ export default function FinancesScreen() {
       </SwipeableListItem>
     );
   };
+
+  const handleTapCredit = (credit: ExpenseCredit) => {
+    if (expenseSelectMode.isSelectMode) return;
+    setEditingCredit(credit);
+  };
+
+  const renderCredit = (item: ExpenseCredit) => {
+    const isRefund = item.kind === "refund";
+    const Icon = isRefund ? Undo2 : Recycle;
+    const receiver = membersData?.members?.find((m) => m.userId === item.receivedById);
+    const receiverName = receiver?.nickname || receiver?.displayName || receiver?.email;
+    return (
+      <SwipeableListItem
+        onDelete={() => deleteCredit.mutate(item.id)}
+        onPress={() => handleTapCredit(item)}
+        deleteConfirmTitle={isRefund ? t("refunds.deleteTitle", "Delete refund") : t("deposits.deleteTitle", "Delete deposit")}
+        deleteConfirmMessage={isRefund ? t("refunds.deleteMessage", "Balances go back to how they were before this refund.") : t("deposits.deleteMessage", "Balances go back to how they were before this deposit.")}
+      >
+        <View style={{ backgroundColor: colors.card, borderRadius: 12, padding: 16, marginBottom: 8, borderWidth: 1, borderColor: colors.border }}>
+          <View style={{ flexDirection: "row", justifyContent: "space-between", alignItems: "center" }}>
+            <View style={{ flexDirection: "row", alignItems: "center", gap: 10, flex: 1 }}>
+              <View style={{ width: 32, height: 32, borderRadius: 8, backgroundColor: colors.success + "18", alignItems: "center", justifyContent: "center" }}>
+                <Icon size={16} color={colors.success} />
+              </View>
+              <Text style={{ fontSize: 16, fontWeight: "600", color: colors.text, flex: 1 }}>{item.title}</Text>
+            </View>
+            <Text
+              accessibilityLabel={t("refunds.moneyBackAmount", { defaultValue: "{{amount}} back", amount: formatCurrency(item.amount, item.currency) })}
+              style={{ fontSize: 16, fontWeight: "bold", color: colors.success }}
+            >
+              −{formatCurrency(item.amount, item.currency)}
+            </Text>
+          </View>
+          <View style={{ flexDirection: "row", justifyContent: "space-between", marginTop: 4, paddingLeft: 42, gap: 8 }}>
+            <Text style={{ fontSize: 13, color: colors.textSecondary, flex: 1 }} numberOfLines={1}>
+              {isRefund ? t("refunds.badge", "Refund") : t("deposits.badge", "Deposit")}
+              {receiverName ? ` · ${t("refunds.receivedByName", { defaultValue: "{{name}} has it", name: receiverName })}` : ""}
+            </Text>
+            <Text style={{ fontSize: 13, color: colors.textSecondary }}>{formatDate(item.date as Date, i18n.language)}</Text>
+          </View>
+        </View>
+      </SwipeableListItem>
+    );
+  };
+
+  const renderFinanceRow = ({ item }: { item: FinanceRow }) =>
+    item.type === "expense" ? renderExpense({ item: item.item }) : renderCredit(item.item);
 
   const renderSubscription = ({ item }: { item: Subscription }) => (
     <SwipeableListItem
@@ -256,6 +337,23 @@ export default function FinancesScreen() {
         <View style={{ flexDirection: "row", gap: isSmallPhone ? 4 : 8 }}>
           {tab === "expenses" && (
             <>
+              <TouchableOpacity
+                onPress={() => setShowDepositForm(true)}
+                accessibilityRole="button"
+                accessibilityLabel={t("deposits.addTitle", "Bottle deposit")}
+                style={{
+                  backgroundColor: colors.muted,
+                  borderRadius: 10,
+                  paddingHorizontal: 10,
+                  paddingVertical: 8,
+                  minWidth: 44,
+                  minHeight: 44,
+                  alignItems: "center",
+                  justifyContent: "center",
+                }}
+              >
+                <Recycle size={18} color={colors.textSecondary} />
+              </TouchableOpacity>
               <TouchableOpacity
                 onPress={() => setShowAnalytics(true)}
                 accessibilityRole="button"
@@ -457,9 +555,9 @@ export default function FinancesScreen() {
       {/* List */}
       {tab === "expenses" ? (
         <FlatList keyboardShouldPersistTaps="handled"
-          data={expenses}
-          renderItem={renderExpense}
-          keyExtractor={(item: Expense) => item.id}
+          data={financeRows}
+          renderItem={renderFinanceRow}
+          keyExtractor={(row: FinanceRow) => `${row.type}:${row.item.id}`}
           contentContainerStyle={{ paddingHorizontal: screenPadding }}
           refreshControl={<RefreshControl refreshing={refreshing} onRefresh={onRefresh} tintColor={colors.primary} />}
           ListEmptyComponent={
@@ -593,6 +691,39 @@ export default function FinancesScreen() {
       <AppModal visible={showExport} animationType="slide" presentationStyle="pageSheet" onRequestClose={() => setShowExport(false)}>
         <View style={{ flex: 1, backgroundColor: colors.background }}>
           <ExportSheet onClose={() => setShowExport(false)} />
+        </View>
+      </AppModal>
+
+      {/* Bottle deposit (create + edit) */}
+      <AppModal
+        visible={showDepositForm || editingCredit?.kind === "deposit"}
+        animationType="slide"
+        presentationStyle="pageSheet"
+        onRequestClose={() => { setShowDepositForm(false); setEditingCredit(null); }}
+      >
+        <View style={{ flex: 1, backgroundColor: colors.background }}>
+          <DepositForm
+            key={editingCredit?.id ?? "new"}
+            editCredit={editingCredit?.kind === "deposit" ? editingCredit : undefined}
+            onDone={() => { setShowDepositForm(false); setEditingCredit(null); }}
+          />
+        </View>
+      </AppModal>
+
+      {/* Refund (edit from the list) */}
+      <AppModal
+        visible={editingCredit?.kind === "refund"}
+        animationType="slide"
+        presentationStyle="pageSheet"
+        onRequestClose={() => setEditingCredit(null)}
+      >
+        <View style={{ flex: 1, backgroundColor: colors.background }}>
+          {editingCredit?.kind === "refund" && (() => {
+            const purchase = allExpenses.find((e) => e.id === editingCredit.expenseId);
+            return purchase ? (
+              <RefundForm expense={purchase} editCredit={editingCredit} onDone={() => setEditingCredit(null)} />
+            ) : null;
+          })()}
         </View>
       </AppModal>
 

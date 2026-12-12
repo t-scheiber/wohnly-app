@@ -6,6 +6,7 @@ import { prisma } from "../lib/prisma.js";
 import { publishEvent } from "../lib/events/publisher.js";
 import { generateCode, hashCode } from "../lib/verification.js";
 import { sendAccessRequestPush } from "../lib/access-push.js";
+import { addMemberToFinanceSplits } from "../lib/finance-splits.js";
 import type { AppEnv } from "../types.js";
 
 const app = new Hono<AppEnv>();
@@ -200,6 +201,7 @@ app.post("/join", async (c) => {
           role: "MEMBER",
         },
       });
+      await addMemberToFinanceSplits(tx, inv.householdId, member.id);
       if (inv.id) {
         await tx.householdInvitation.update({
           where: { id: inv.id },
@@ -334,7 +336,7 @@ app.get("/export", async (c) => {
   const householdId = member.householdId;
 
   // Fetch all household data in parallel
-  const [members, todos, chores, expenses, subscriptions, events, shoppingItems, mealPlans] = await Promise.all([
+  const [members, todos, chores, expenses, subscriptions, events, shoppingItems, mealPlans, expenseCredits, expenseSplitDefault] = await Promise.all([
     prisma.householdMember.findMany({ where: { householdId }, select: { id: true, displayName: true, email: true, role: true, points: true, joinedAt: true } }),
     prisma.todo.findMany({ where: { householdId, OR: [{ isPersonal: false }, { creatorId: userId }] }, include: { assignments: true } }),
     prisma.chore.findMany({ where: { householdId }, include: { assignments: true } }),
@@ -343,6 +345,8 @@ app.get("/export", async (c) => {
     prisma.event.findMany({ where: { householdId, ...visibleEventsWhere(userId) }, include: { attendees: true, reminders: true } }),
     prisma.shoppingItem.findMany({ where: { householdId, OR: [{ isPersonal: false }, { addedBy: userId }] } }),
     prisma.mealPlan.findMany({ where: { householdId } }),
+    prisma.expenseCredit.findMany({ where: { householdId }, include: { splits: true } }),
+    prisma.expenseSplitDefault.findUnique({ where: { householdId }, include: { members: true } }),
   ]);
 
   const exportData = {
@@ -357,6 +361,9 @@ app.get("/export", async (c) => {
     chores,
     expenses,
     subscriptions,
+    // Refunds and bottle deposits, as positive amounts of money back.
+    expenseCredits,
+    expenseSplitDefault,
     events,
     shoppingItems,
     mealPlans,

@@ -2,10 +2,16 @@
  * GDPR consent management for Google Mobile Ads.
  * Required for EU users before showing personalized ads.
  * Uses Google's User Messaging Platform (UMP) SDK bundled with react-native-google-mobile-ads.
+ * The rules for when banners may load live in adConsentController.
  */
-import { useState, useEffect } from "react";
+import { useEffect, useSyncExternalStore } from "react";
 import { Platform } from "react-native";
 import { consentRequestOptions } from "@/lib/utils/consentOptions";
+import {
+  createAdConsentController,
+  type AdConsentController,
+  type AdConsentState,
+} from "@/lib/utils/adConsentController";
 
 let MobileAds: any = null;
 let AdsConsent: any = null;
@@ -25,59 +31,45 @@ if (Platform.OS !== "web") {
 // from anywhere. Store builds leave it unset and use the real location.
 const QA_CONSENT_DEBUG = process.env.EXPO_PUBLIC_ADMOB_QA === "true";
 
+const stateListeners = new Set<() => void>();
 
-let adsReady = false;
-const readyListeners = new Set<(v: boolean) => void>();
-function setAdsReady(value: boolean) {
-  adsReady = value;
-  readyListeners.forEach((l) => l(value));
+// Native only. Without the SDK module nothing may load, so ads stay off.
+const controller: AdConsentController | null =
+  Platform.OS !== "web" && AdsConsent
+    ? createAdConsentController(
+        {
+          gatherConsent: () =>
+            AdsConsent.gatherConsent(
+              consentRequestOptions(QA_CONSENT_DEBUG, AdsConsentDebugGeography?.EEA),
+            ),
+          getConsentInfo: () => AdsConsent.getConsentInfo(),
+          showPrivacyOptionsForm: () => AdsConsent.showPrivacyOptionsForm(),
+          initializeSdk: async () => {
+            if (!MobileAds) throw new Error("Google Mobile Ads SDK is unavailable.");
+            await MobileAds().initialize();
+          },
+        },
+        () => stateListeners.forEach((l) => l()),
+      )
+    : null;
+
+function subscribe(listener: () => void) {
+  stateListeners.add(listener);
+  return () => {
+    stateListeners.delete(listener);
+  };
 }
 
-let sdkStarted = false;
+function useConsentState<K extends keyof AdConsentState>(key: K, fallback: AdConsentState[K]) {
+  return useSyncExternalStore(subscribe, () => controller?.getState()[key] ?? fallback, () => fallback);
+}
+
 /**
- * Google's rule: request ads only when UMP says canRequestAds. A user who
- * declines in the EEA still gets canRequestAds (non-personalized or limited
- * ads); the SDK reads their TCF choices itself, so no extra flag is needed.
+ * True once a confirmed-free account has UMP permission to request ads and
+ * the SDK started. Web stays true because AdSense does not use this gate.
  */
-async function startAdsIfAllowed() {
-  let canRequestAds = true;
-  try {
-    const info = await AdsConsent.getConsentInfo();
-    canRequestAds = info?.canRequestAds !== false;
-    setPrivacyOptionsRequired(info?.privacyOptionsRequirementStatus === "REQUIRED");
-  } catch {
-    // No consent info (offline): UMP falls back to the last session's state.
-  }
-  if (!canRequestAds) {
-    setAdsReady(false);
-    return;
-  }
-  if (!sdkStarted) {
-    try {
-      if (MobileAds) await MobileAds().initialize();
-      sdkStarted = true;
-    } catch {}
-  }
-  setAdsReady(true);
-}
-
-/** True once consent was gathered and the SDK started, so banners may load. */
 export function useAdsReady() {
-  const [ready, setReady] = useState(adsReady || Platform.OS === "web" || !AdsConsent);
-  useEffect(() => {
-    readyListeners.add(setReady);
-    return () => {
-      readyListeners.delete(setReady);
-    };
-  }, []);
-  return ready;
-}
-
-let privacyOptionsRequired = false;
-const listeners = new Set<(v: boolean) => void>();
-function setPrivacyOptionsRequired(value: boolean) {
-  privacyOptionsRequired = value;
-  listeners.forEach((l) => l(value));
+  return useConsentState("adsReady", Platform.OS === "web");
 }
 
 /**
@@ -85,50 +77,26 @@ function setPrivacyOptionsRequired(value: boolean) {
  * requires an in-app way to change ad consent. Settings shows the entry then.
  */
 export function usePrivacyOptionsRequired() {
-  const [required, setRequired] = useState(privacyOptionsRequired);
-  useEffect(() => {
-    listeners.add(setRequired);
-    return () => {
-      listeners.delete(setRequired);
-    };
-  }, []);
-  return required;
+  return useConsentState("privacyOptionsRequired", false);
 }
 
 /** Re-opens Google's consent form so the user can change or withdraw ad consent. */
 export async function showAdPrivacyOptions(): Promise<void> {
-  if (!AdsConsent) return;
-  await AdsConsent.showPrivacyOptionsForm();
+  if (!controller) return;
   // A changed choice can turn ad requests on or off for this session.
-  await startAdsIfAllowed();
+  await controller.showPrivacyOptions();
 }
 
-export function useConsent() {
-  const [consentReady, setConsentReady] = useState(
-    Platform.OS === "web" || !AdsConsent,
-  );
-
+/**
+ * Gathers ad consent and starts the SDK once the account is confirmed free.
+ * Paid accounts and accounts whose status is still loading or failed never
+ * see the consent form or start the SDK; a change back hides ads at once.
+ */
+export function useConsent(canShowAds: boolean) {
   useEffect(() => {
-    if (Platform.OS === "web" || !AdsConsent) {
-      return;
-    }
-
-    (async () => {
-      try {
-        // Google's order: gather consent first (UMP shows the form only where
-        // it is required, e.g. the EEA), then start the SDK and load ads.
-        await AdsConsent.gatherConsent(
-          consentRequestOptions(QA_CONSENT_DEBUG, AdsConsentDebugGeography?.EEA),
-        );
-      } catch {
-        // Consent lookup failed (offline). UMP keeps the previous session's choice.
-      }
-      await startAdsIfAllowed();
-      setConsentReady(true);
-    })();
-  }, []);
-
-  return { consentReady };
+    void controller?.setFreeAccount(canShowAds);
+    return () => { void controller?.setFreeAccount(false); };
+  }, [canShowAds]);
 }
 
 /** Open Google's native ad diagnostics overlay in development builds. */

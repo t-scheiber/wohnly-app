@@ -107,6 +107,11 @@ export function SpendingCharts() {
           <Text maxFontSizeMultiplier={TITLE_MAX_FONT_SCALE} numberOfLines={1} adjustsFontSizeToFit minimumFontScale={0.65} style={{ color: colors.primaryForeground, fontSize: 36, fontWeight: "800", marginTop: 4, letterSpacing: -1 }}>
             {formatCurrency(data.totalSpend, baseCurrency)}
           </Text>
+          {!!data.totalCredits && data.totalCredits > 0 && (
+            <Text style={{ color: colors.primaryForeground, opacity: 0.85, fontSize: 13, marginTop: 4 }}>
+              {t("refunds.analyticsNet", { defaultValue: "After {{amount}} in refunds and deposits", amount: formatCurrency(data.totalCredits, baseCurrency) })}
+            </Text>
+          )}
         </View>
         <View style={{
           backgroundColor: colors.primary,
@@ -149,7 +154,7 @@ export function SpendingCharts() {
         {data.byCategory.map((cat, i) => {
           const catInfo = getCategory(cat.category);
           const CatIcon = (LucideIcons as Record<string, any>)[catInfo.icon];
-          const barWidth = (cat.total / maxCategoryTotal) * 100;
+          const barWidth = Math.max(0, (cat.total / maxCategoryTotal) * 100);
 
           return (
             <View key={cat.category} style={{ marginBottom: i < data.byCategory.length - 1 ? 16 : 0 }}>
@@ -287,7 +292,8 @@ export function SpendingCharts() {
             {(() => {
               const maxVal = Math.max(...data.overTime.map((d) => d.total), 1);
               return data.overTime.map((day, i) => {
-                const heightPct = (day.total / maxVal) * 100;
+                // A day with more money back than spending shows as empty, not negative.
+                const heightPct = Math.max(0, (day.total / maxVal) * 100);
                 return (
                   <View key={day.date} style={{ flex: 1, alignItems: "center", justifyContent: "flex-end", height: "100%" }}>
                     <View
