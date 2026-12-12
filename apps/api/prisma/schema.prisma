@@ -28,6 +28,7 @@ model User {
   devices              Device[]
   preferences          UserPreferences?
   subscription         UserSubscription?
+  storePurchases       RevenueCatPurchase[]
   pushTokens           PushToken[]
   householdMembers     HouseholdMember[]
   accessRequests       AccessRequest[]       @relation("AccessRequester")
@@ -749,6 +750,20 @@ model UserPreferences {
   onboardingDone  Boolean @default(false)
 
   user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+}
+
+// One lifetime transaction can be refunded without revoking another store purchase.
+model RevenueCatPurchase {
+  store         String
+  transactionId String
+  userId        String
+  active        Boolean
+  eventAt       DateTime
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@id([store, transactionId])
+  @@index([userId, active])
 }
 
 model UserSubscription {

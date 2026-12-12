@@ -1,3 +1,4 @@
+import { getEntitlements } from "../lib/entitlements.js";
 import { cleanMemberDeparture } from "../lib/member-departure.js";
 import { triggerRotation } from "./epochs.js";
 import { publishEvent } from "../lib/events/publisher.js";
@@ -66,15 +67,7 @@ app.patch("/preferences", async (c) => {
 app.get("/entitlements", async (c) => {
   const userId = c.get("userId") as string;
 
-  const sub = await prisma.userSubscription.findUnique({
-    where: { userId },
-  });
-
-  return c.json({
-    pro: sub?.status === "active",
-    plan: sub?.plan ?? "free",
-    provider: sub?.provider ?? null,
-  });
+  return c.json(await getEntitlements(userId));
 });
 
 // DELETE /api/user/account - Delete user account and all associated data

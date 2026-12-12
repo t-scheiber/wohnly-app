@@ -21,7 +21,6 @@ import {
     addNotificationListeners,
     registerForPushNotifications,
 } from "@/lib/notifications/setup";
-import { initRevenueCat } from "@/lib/payments/setup";
 import { QueryClient, QueryClientProvider, useQueryClient } from "@tanstack/react-query";
 import { Slot, Stack, useRouter, useSegments } from "expo-router";
 import { StatusBar } from "expo-status-bar";
@@ -194,7 +193,7 @@ function NamePromptModal({
 }
 
 function AdSenseLoader({ enabled }: { enabled: boolean }) {
-  const { isPro } = usePro();
+  const { canShowAds } = usePro();
 
   useEffect(() => {
     if (Platform.OS !== "web" || isTauri()) return;
@@ -202,7 +201,7 @@ function AdSenseLoader({ enabled }: { enabled: boolean }) {
     const scriptId = "adsense-script";
     const existingScript = document.getElementById(scriptId);
 
-    if (enabled && !isPro) {
+    if (enabled && canShowAds) {
       if (!existingScript) {
         const script = document.createElement("script");
         script.id = scriptId;
@@ -216,7 +215,7 @@ function AdSenseLoader({ enabled }: { enabled: boolean }) {
         existingScript.remove();
       }
     }
-  }, [enabled, isPro]);
+  }, [enabled, canShowAds]);
 
   return null;
 }
@@ -286,10 +285,6 @@ function AuthGate({ children }: { children: React.ReactNode }) {
       router.replace("/(auth)/sign-in");
     } else if (session && inAuthGroup) {
       router.replace("/(app)/(dashboard)");
-    }
-
-    if (session?.user?.id) {
-      void initRevenueCat(session.user.id).catch(() => {});
     }
   }, [session, isPending, segments, router]);
 

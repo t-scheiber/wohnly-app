@@ -1203,12 +1203,12 @@ export function usePreferences() {
   });
 }
 
-export function useEntitlements(enabled: boolean = true) {
+export function useEntitlements(userId: string | undefined) {
   return useQuery({
-    queryKey: ["entitlements"],
+    queryKey: ["entitlements", userId],
     queryFn: () => api<UserEntitlements>("/api/user/entitlements"),
     staleTime: 5 * 60 * 1000,
-    enabled,
+    enabled: !!userId,
   });
 }
 

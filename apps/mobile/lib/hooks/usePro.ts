@@ -1,6 +1,7 @@
-import { useState, useEffect, useCallback } from "react";
+import { useState, useEffect } from "react";
 import { Platform } from "react-native";
-import { REVENUECAT_ENTITLEMENT_ID } from "@/lib/payments/setup";
+import { resolveAccess } from "@/lib/payments/access";
+import { initRevenueCat, REVENUECAT_ENTITLEMENT_ID } from "@/lib/payments/setup";
 import Purchases from "react-native-purchases";
 import type { CustomerInfo } from "react-native-purchases";
 import { useEntitlements } from "@/lib/api/queries";
@@ -21,40 +22,41 @@ import {
  * A user is Pro if EITHER source says so.
  */
 export function usePro() {
-  const [rcPro, setRcPro] = useState(false);
-  const [rcLoading, setRcLoading] = useState(Platform.OS !== "web");
-  const [customerInfo, setCustomerInfo] = useState<CustomerInfo | null>(null);
+  const [customer, setCustomer] = useState<{ userId: string; info: CustomerInfo | null }>();
   const [desktopPro, setDesktopPro] = useState(false);
   const [desktopLoading, setDesktopLoading] = useState(isTauri());
 
   const { data: session } = authClient.useSession();
 
-  // API entitlements — works on all platforms, picks up Stripe + RevenueCat purchases
-  const { data: entitlements, isLoading: apiLoading } = useEntitlements(!!session);
-
-  const checkEntitlement = useCallback((info: CustomerInfo) => {
-    const active = info.entitlements.active[REVENUECAT_ENTITLEMENT_ID] !== undefined;
-    setRcPro(active);
-    setCustomerInfo(info);
-    setRcLoading(false);
-  }, []);
+  const userId = session?.user?.id;
+  const api = useEntitlements(userId);
+  const customerInfo = customer?.userId === userId ? customer?.info : undefined;
 
   useEffect(() => {
-    if (Platform.OS === "web") return;
-    if (!session) {
-      setRcPro(false);
-      setRcLoading(false);
-      return;
-    }
+    if (Platform.OS === "web" || !userId) return;
+    let disposed = false;
+    let listening = false;
+    let receivedUpdate = false;
+    const update = (info: CustomerInfo) => {
+      receivedUpdate = true;
+      if (!disposed) setCustomer({ userId, info });
+    };
 
-    // Initial check
-    Purchases.getCustomerInfo()
-      .then(checkEntitlement)
-      .catch(() => setRcLoading(false));
-
-    // Listen for changes (purchase, restore, etc.)
-    Purchases.addCustomerInfoUpdateListener(checkEntitlement);
-  }, [checkEntitlement, session]);
+    setCustomer(undefined);
+    void initRevenueCat(userId).then(async () => {
+      if (disposed) return;
+      Purchases.addCustomerInfoUpdateListener(update);
+      listening = true;
+      const info = await Purchases.getCustomerInfo();
+      if (!receivedUpdate) update(info);
+    }).catch(() => {
+      if (!disposed && !receivedUpdate) setCustomer({ userId, info: null });
+    });
+    return () => {
+      disposed = true;
+      if (listening) Purchases.removeCustomerInfoUpdateListener(update);
+    };
+  }, [userId]);
 
   useEffect(() => {
     if (!isTauri()) return;
@@ -75,9 +77,10 @@ export function usePro() {
     return () => window.removeEventListener(DESKTOP_PRO_CHANGED_EVENT, refresh);
   }, [session]);
 
-  // Pro if EITHER RevenueCat or the API says so
-  const isPro = rcPro || desktopPro || (entitlements?.pro ?? false);
-  const isLoading = rcLoading || desktopLoading || apiLoading;
-
-  return { isPro, isLoading, customerInfo };
+  const storePro = Platform.OS === "web" ? desktopPro :
+    customerInfo ? !!customerInfo.entitlements.active[REVENUECAT_ENTITLEMENT_ID] : undefined;
+  const access = resolveAccess(api.data?.pro, storePro, !!userId && !isTauri() && !api.isError);
+  const isLoading = api.isLoading || desktopLoading ||
+    (!!userId && Platform.OS !== "web" && customerInfo === undefined);
+  return { ...access, isLoading, customerInfo: customerInfo ?? null };
 }

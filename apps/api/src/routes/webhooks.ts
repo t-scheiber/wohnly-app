@@ -1,5 +1,6 @@
 import { Hono } from "hono";
 import { prisma } from "../lib/prisma.js";
+import { getEntitlements } from "../lib/entitlements.js";
 import { requireAuth } from "../middleware/auth.js";
 import type { AppEnv } from "../types.js";
 import Stripe from "stripe";
@@ -29,36 +30,40 @@ app.post("/revenuecat", async (c) => {
   }
 
   const payload = await c.req.json();
-  const event = payload.event ?? payload;
-  const userId = event.app_user_id;
-
-  if (!userId) return c.json({ error: "Missing app_user_id" }, 400);
-
-  switch (event.type) {
-    case "INITIAL_PURCHASE":
-    case "NON_RENEWING_PURCHASE":
-    case "RESTORATION":
-      await prisma.userSubscription.upsert({
-        where: { userId },
-        create: {
-          userId,
-          status: "active",
-          plan: "lifetime",
-          provider: "revenuecat",
-          providerSubId: event.id,
-        },
-        update: { status: "active", provider: "revenuecat" },
-      });
-      break;
-
-    case "REFUND":
-      await prisma.userSubscription.upsert({
-        where: { userId },
-        create: { userId, status: "expired" },
-        update: { status: "expired" },
-      });
-      break;
+  const event = payload?.event ?? payload;
+  if (event?.product_id !== "wohnly_pro_lifetime" ||
+      !["APP_STORE", "PLAY_STORE", "MAC_APP_STORE"].includes(event.store) ||
+      (process.env.NODE_ENV === "production" && event.environment !== "PRODUCTION")) {
+    return c.json({ ignored: true });
   }
+
+  const refunded = event.type === "CANCELLATION" || event.type === "REFUND";
+  if (!refunded && !["NON_RENEWING_PURCHASE", "INITIAL_PURCHASE", "RESTORATION", "REFUND_REVERSED"].includes(event.type)) {
+    return c.json({ ignored: true });
+  }
+
+  const userId = event.app_user_id;
+  const transactionId = event.original_transaction_id || event.transaction_id;
+  if (typeof userId !== "string" || !userId || typeof transactionId !== "string" || !transactionId ||
+      !Number.isSafeInteger(event.event_timestamp_ms) || event.event_timestamp_ms <= 0 ||
+      event.event_timestamp_ms > 8640000000000000) {
+    return c.json({ error: "Missing purchase identity or timestamp" }, 400);
+  }
+
+  // Delivery can be out of order. A refund arriving first must also block a late
+  // purchase retry. Only a newer refund reversal can reactivate that transaction.
+  // Never transfer a transaction between accounts or grant access to deleted users.
+  await prisma.$executeRaw`
+    INSERT INTO "RevenueCatPurchase" ("userId", "store", "transactionId", "active", "eventAt")
+    SELECT "id", ${event.store}, ${transactionId}, ${!refunded}, ${new Date(event.event_timestamp_ms)}
+    FROM "User" WHERE "id" = ${userId}
+    ON CONFLICT ("store", "transactionId") DO UPDATE
+    SET "active" = EXCLUDED."active", "eventAt" = EXCLUDED."eventAt"
+    WHERE "RevenueCatPurchase"."userId" = EXCLUDED."userId"
+      AND ("RevenueCatPurchase"."eventAt" < EXCLUDED."eventAt"
+        OR ("RevenueCatPurchase"."eventAt" = EXCLUDED."eventAt" AND NOT EXCLUDED."active"))
+      AND ("RevenueCatPurchase"."active" OR NOT EXCLUDED."active" OR ${event.type === "REFUND_REVERSED"})
+  `;
 
   return c.json({ ok: true });
 });
@@ -68,8 +73,7 @@ app.post("/stripe/checkout", requireAuth, async (c) => {
   const userId = c.get("userId") as string;
 
   // Check if already pro
-  const existing = await prisma.userSubscription.findUnique({ where: { userId } });
-  if (existing?.status === "active") {
+  if ((await getEntitlements(userId)).pro) {
     return c.json({ error: "Already pro" }, 400);
   }
 
