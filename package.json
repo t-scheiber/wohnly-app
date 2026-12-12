@@ -62,7 +62,8 @@
     },
     "expo-mcp": {
       "glob": "14.0.7"
-    }
+    },
+    "css-what": "8.1.0"
   },
   "devDependencies": {
     "@emnapi/core": "1.10.0",
