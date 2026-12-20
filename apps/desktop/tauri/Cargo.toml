@@ -48,3 +48,6 @@ tauri-plugin-iap = { path = "vendor/tauri-plugin-iap" }
 # (Brendonovich/swift-rs#85), which Xcode 27 release builds need to link.
 # Remove this patch once a tauri-plugin-siwa release pins swift-rs >= 1.0.9.
 tauri-plugin-siwa = { path = "vendor/tauri-plugin-siwa" }
+# GTK 3 requires glib 0.18. Drop the backport when the desktop dependency
+# tree no longer resolves an affected version. See vendor/glib-0.18.5/BACKPORT.md.
+glib = { path = "vendor/glib-0.18.5" }
