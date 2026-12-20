@@ -108,7 +108,7 @@ Versions below come from the manifests and the installed lockfile on 2026-11-12.
 | Encryption | libsodium (`react-native-libsodium` 1.7, `libsodium-wrappers` 0.8) |
 | Payments and ads | RevenueCat (`react-native-purchases` 10.4), Stripe 22, AdMob |
 | Hosting | API on a VPS with PM2 and Caddy, web export on the same VPS |
-| CI | GitHub Actions, EAS Build, Renovate |
+| CI | GitHub Actions, EAS Build, Dependabot |
 
 CI and EAS builds run on Node.js 24.
 
