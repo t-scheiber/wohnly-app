@@ -207,7 +207,7 @@ export default function TodosScreen() {
               justifyContent: "center",
             }}
           >
-            {isSelected && <Text style={{ color: "#fff", fontSize: 12 }}>✓</Text>}
+            {isSelected && <Text style={{ color: colors.primaryForeground, fontSize: 12 }}>✓</Text>}
           </TouchableOpacity>
         ) : (
           <TouchableOpacity
@@ -228,7 +228,7 @@ export default function TodosScreen() {
               justifyContent: "center",
             }}
           >
-            {item.completed && <Text style={{ color: "#fff", fontSize: 12 }}>✓</Text>}
+            {item.completed && <Text style={{ color: colors.primaryForeground, fontSize: 12 }}>✓</Text>}
           </TouchableOpacity>
         )}
 

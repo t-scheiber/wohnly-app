@@ -179,9 +179,9 @@ export default function DeleteAccountScreen() {
           })}
         >
           {loading ? (
-            <ActivityIndicator color="#fff" />
+            <ActivityIndicator color={canDelete ? colors.destructiveForeground : colors.textSecondary} />
           ) : (
-            <Text style={{ color: canDelete ? "#fff" : colors.textSecondary, fontSize: 16, fontWeight: "bold" }}>
+            <Text style={{ color: canDelete ? colors.destructiveForeground : colors.textSecondary, fontSize: 16, fontWeight: "bold" }}>
               {t("deleteAccount.permanentlyDelete", "Permanently Delete Account")}
             </Text>
           )}

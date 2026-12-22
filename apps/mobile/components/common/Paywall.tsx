@@ -143,7 +143,10 @@ export function Paywall({ onPurchased, onDismiss }: PaywallProps) {
       contentContainerStyle={{ padding: 24, gap: 20, paddingBottom: 40 }}
     >
       <View style={{ alignItems: "center" }}>
-        <Badge variant="success">{t("settings.paywallLifetimeBadge")}</Badge>
+        {/* Badge aligns itself to the start; the wrapper is what gets centered. */}
+        <View>
+          <Badge variant="success">{t("settings.paywallLifetimeBadge")}</Badge>
+        </View>
         <Text maxFontSizeMultiplier={TITLE_MAX_FONT_SCALE} style={{ fontSize: 28, fontWeight: "bold", color: colors.text, marginTop: 12 }}>
           {t("settings.paywallTitle")}
         </Text>

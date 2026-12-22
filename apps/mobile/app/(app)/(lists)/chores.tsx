@@ -229,7 +229,7 @@ export default function ChoresScreen() {
                 borderRadius: 12,
               }}
             >
-              <Text style={{ color: "#fff", fontSize: 12, fontWeight: "600" }}>
+              <Text style={{ color: frequencyColors[item.frequency] ? "#fff" : colors.text, fontSize: 12, fontWeight: "600" }}>
                 {formatSchedule(item, t)}
               </Text>
             </View>
@@ -287,7 +287,7 @@ export default function ChoresScreen() {
                   alignItems: "center",
                 }}
               >
-                <Text style={{ color: "#fff", fontWeight: "600" }}>{t("chores.markDone")}</Text>
+                <Text style={{ color: colors.primaryForeground, fontWeight: "600" }}>{t("chores.markDone")}</Text>
               </TouchableOpacity>
               {canSwap(item) && (
                 <TouchableOpacity

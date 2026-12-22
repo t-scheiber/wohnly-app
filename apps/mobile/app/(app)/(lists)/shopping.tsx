@@ -166,7 +166,7 @@ export default function ShoppingScreen() {
               justifyContent: "center",
             }}
           >
-            {isSelected && <Text style={{ color: "#fff", fontSize: 12 }}>✓</Text>}
+            {isSelected && <Text style={{ color: colors.primaryForeground, fontSize: 12 }}>✓</Text>}
           </TouchableOpacity>
         ) : (
           <TouchableOpacity
@@ -187,7 +187,7 @@ export default function ShoppingScreen() {
               justifyContent: "center",
             }}
           >
-            {item.checked && <Text style={{ color: "#fff", fontSize: 12 }}>✓</Text>}
+            {item.checked && <Text style={{ color: colors.primaryForeground, fontSize: 12 }}>✓</Text>}
           </TouchableOpacity>
         )}
 

@@ -397,6 +397,7 @@ export default function FinancesScreen() {
               borderRadius: 10,
               paddingHorizontal: isSmallPhone ? 10 : 16,
               paddingVertical: 8,
+              justifyContent: "center",
             }}
           >
             <Text maxFontSizeMultiplier={CONTROL_MAX_FONT_SCALE} numberOfLines={1} style={{ color: colors.primaryForeground, fontWeight: "600", fontSize: isSmallPhone ? 14 : 15 }}>+ {t("common.add")}</Text>
