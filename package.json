@@ -1,6 +1,6 @@
 {
   "name": "wohnly",
-  "version": "1.6.0",
+  "version": "1.7.0",
   "private": true,
   "workspaces": [
     "apps/*",
@@ -48,7 +48,8 @@
     "ws": "8.23.0",
     "@babel/core": "7.29.7",
     "image-size": "2.0.4",
-    "mysql2": "3.24.4",
+    "mysql2": "3.27.0",
+    "plist": "5.0.1",
     "@xmldom/xmldom": "0.8.15",
     "react-native-screens": "4.26.2",
     "decode-uri-component": "0.5.1",
