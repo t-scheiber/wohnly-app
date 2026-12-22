@@ -4,7 +4,7 @@ import { Colors } from "@/constants/Colors";
 import { useColorScheme } from "@/hooks/use-color-scheme";
 import { TITLE_MAX_FONT_SCALE } from "@/constants/typography";
 
-const EFFECTIVE_DATE = "2026-12-05";
+const EFFECTIVE_DATE = "2026-12-22";
 const CONTACT_EMAIL = "privacy@wohnly.app";
 
 function Section({ title, children, colors }: { title: string; children: React.ReactNode; colors: typeof Colors.light }) {
@@ -138,9 +138,12 @@ export default function PrivacyPolicyScreen() {
             New devices are approved by another of your own devices using a 6-digit code that
             you compare between screens. New household members are approved by a household
             owner (also with a 6-digit code), unless they sign in with a pre-authorised email
-            from the invitation, in which case they join immediately. When a member leaves or
-            is removed, Wohnly rotates the household&apos;s encryption key so any new content
-            is protected from them. Content they already viewed on their device cannot be
+            from the invitation, in which case they join immediately. When a member leaves
+            or a device is removed, our servers delete the copies of the household&apos;s
+            encryption key that were stored for those devices, and a member who left can no
+            longer load the household&apos;s data. The encryption key itself is not replaced, so
+            someone who copied it from a device beforehand could still open content that is
+            encrypted with it. Content they already viewed on their device cannot be
             revoked. That&apos;s a limit of end-to-end encryption, not a choice we made.
           </Paragraph>
         </Section>
