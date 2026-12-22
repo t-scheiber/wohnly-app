@@ -1,6 +1,7 @@
 import { View, Text, Pressable, Image, ActivityIndicator } from "react-native";
 import { useTranslation } from "react-i18next";
 import { AppModal } from "@/components/ui/AppModal";
+import { Button } from "@/components/ui/Button";
 import { Colors } from "@/constants/Colors";
 import { useColorScheme } from "@/hooks/use-color-scheme";
 import { useChoreRestockImage } from "@/lib/api/chore-planning";
@@ -21,8 +22,9 @@ export function RestockPhotoModal({ choreId, itemName, onClose }: Props) {
     <AppModal visible={!!choreId} transparent animationType="fade" onRequestClose={onClose}>
       <Pressable
         onPress={onClose}
-        accessibilityRole="button"
-        accessibilityLabel={t("common.close", "Close")}
+        accessible={false}
+        focusable={false}
+        onAccessibilityEscape={onClose}
         style={{ flex: 1, backgroundColor: "rgba(0,0,0,0.6)", justifyContent: "center", padding: 24 }}
       >
         <View style={{ backgroundColor: colors.card, borderRadius: 18, padding: 16, gap: 12, maxWidth: 480, width: "100%", alignSelf: "center" }}>
@@ -39,6 +41,7 @@ export function RestockPhotoModal({ choreId, itemName, onClose }: Props) {
               accessibilityLabel={itemName ?? t("chorePlanning.referencePhoto")}
             />
           )}
+          <Button variant="secondary" onPress={onClose}>{t("common.close", "Close")}</Button>
         </View>
       </Pressable>
     </AppModal>

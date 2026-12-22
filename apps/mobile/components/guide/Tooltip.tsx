@@ -41,8 +41,10 @@ export function Tooltip({ visible, message, position, onDismiss }: TooltipProps)
     <Pressable
       style={styles.backdrop}
       onPress={onDismiss}
-      accessibilityRole="button"
-      accessibilityLabel={t("common.dismiss", "Dismiss")}
+      // "Got it" is the button for screen readers; the backdrop would hide it.
+      accessible={false}
+      focusable={false}
+      onAccessibilityEscape={onDismiss}
     >
       <Animated.View
         style={[

@@ -963,8 +963,9 @@ export function AddExpenseForm({ onSuccess, onCancel, editItem }: AddExpenseForm
       <AppModal visible={currencyPickerOpen} transparent animationType="fade" avoidKeyboard onRequestClose={() => setCurrencyPickerOpen(false)}>
         <Pressable
           onPress={() => setCurrencyPickerOpen(false)}
-          accessibilityRole="button"
-          accessibilityLabel={t("common.close", "Close")}
+          accessible={false}
+          focusable={false}
+          onAccessibilityEscape={() => setCurrencyPickerOpen(false)}
           style={{ flex: 1, backgroundColor: "rgba(0,0,0,0.4)", justifyContent: "center", alignItems: "center" }}
         >
           <Pressable onPress={() => {}} accessible={false} style={{ backgroundColor: colors.card, borderRadius: 16, width: "85%", maxWidth: 360, maxHeight: "70%", overflow: "hidden" }}>

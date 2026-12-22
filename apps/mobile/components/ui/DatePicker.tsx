@@ -38,6 +38,8 @@ export function DatePicker({
   const reducedMotion = useReducedMotion();
 
   const [show, setShow] = useState(false);
+  // What the iPhone wheel shows before a date is set. "Done" picks it as is.
+  const [wheelStart, setWheelStart] = useState(() => new Date());
   // Android has no combined picker, so the date comes first, then the time.
   const [androidDate, setAndroidDate] = useState<Date | null>(null);
   // What is typed on web right now, while it isn't a complete date yet.
@@ -57,6 +59,14 @@ export function DatePicker({
     setShow(false);
     setAndroidDate(null);
     onChange(selected);
+  };
+
+  const open = () => {
+    let start = new Date();
+    if (minimumDate && start < minimumDate) start = minimumDate;
+    if (maximumDate && start > maximumDate) start = maximumDate;
+    setWheelStart(start);
+    setShow(true);
   };
 
   const formatValue = () => {
@@ -118,7 +128,7 @@ export function DatePicker({
         }}
       >
         {Platform.OS === "web" ? webInput() : <TouchableOpacity
-          onPress={() => setShow(true)}
+          onPress={open}
           accessibilityRole="button"
           accessibilityLabel={label ?? t("common.selectDate", "Select date")}
           accessibilityValue={value ? { text: formatValue() } : undefined}
@@ -170,13 +180,14 @@ export function DatePicker({
         >
           <Pressable
             onPress={() => setShow(false)}
-            accessibilityRole="button"
-            accessibilityLabel={t("common.close", "Close")}
+            // One accessible element would swallow the wheel and "Done" for VoiceOver.
+            accessible={false}
+            onAccessibilityEscape={() => setShow(false)}
             style={{ flex: 1, backgroundColor: "rgba(0,0,0,0.4)", justifyContent: "flex-end" }}
           >
             <Pressable
               onPress={() => {}}
-              accessibilityRole="none"
+              accessible={false}
               accessibilityViewIsModal
               style={{
                 backgroundColor: colors.card,
@@ -187,7 +198,10 @@ export function DatePicker({
             >
               <View style={{ flexDirection: "row", justifyContent: "flex-end", padding: 16 }}>
                 <TouchableOpacity
-                  onPress={() => setShow(false)}
+                  onPress={() => {
+                    if (!value) onChange(wheelStart);
+                    setShow(false);
+                  }}
                   accessibilityRole="button"
                   accessibilityLabel={t("common.done", "Done")}
                   style={{ minHeight: 44, minWidth: 44, justifyContent: "center", alignItems: "center" }}
@@ -198,7 +212,7 @@ export function DatePicker({
                 </TouchableOpacity>
               </View>
               <DateTimePicker
-                value={value ?? new Date()}
+                value={value ?? wheelStart}
                 mode={mode}
                 display="spinner"
                 onChange={(_event, selected) => {
@@ -207,7 +221,7 @@ export function DatePicker({
                 minimumDate={minimumDate}
                 maximumDate={maximumDate}
                 themeVariant={colorScheme}
-                style={{ height: 200 }}
+                style={{ height: 200, alignSelf: "center" }}
               />
             </Pressable>
           </Pressable>
