@@ -144,7 +144,7 @@ export function AddEventForm({ onSuccess, onCancel, editItem }: AddEventFormProp
 
   return (
     <KeyboardAwareScrollView contentContainerStyle={{ padding: 16, gap: 4 }}>
-      <Text style={{ fontSize: 20, fontWeight: "bold", color: colors.text, marginBottom: 8 }}>
+      <Text accessibilityRole="header" style={{ fontSize: 20, fontWeight: "bold", color: colors.text, marginBottom: 8 }}>
         {isEditing ? t("events.editEvent", "Edit Event") : t("events.addEvent")}
       </Text>
 

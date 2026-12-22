@@ -151,7 +151,7 @@ export function RefundForm({ expense, editCredit, onDone }: RefundFormProps) {
 
   return (
     <KeyboardAwareScrollView contentContainerStyle={{ padding: 16, gap: 4 }}>
-      <Text style={{ fontSize: 20, fontWeight: "bold", color: colors.text, marginBottom: 4 }}>
+      <Text accessibilityRole="header" style={{ fontSize: 20, fontWeight: "bold", color: colors.text, marginBottom: 4 }}>
         {editCredit ? t("refunds.editTitle", "Edit refund") : t("refunds.addTitle", "Record a refund")}
       </Text>
       <Text style={{ fontSize: 14, color: colors.textSecondary, marginBottom: 12 }}>

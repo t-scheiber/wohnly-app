@@ -147,7 +147,7 @@ export function Paywall({ onPurchased, onDismiss }: PaywallProps) {
         <View>
           <Badge variant="success">{t("settings.paywallLifetimeBadge")}</Badge>
         </View>
-        <Text maxFontSizeMultiplier={TITLE_MAX_FONT_SCALE} style={{ fontSize: 28, fontWeight: "bold", color: colors.text, marginTop: 12 }}>
+        <Text accessibilityRole="header" maxFontSizeMultiplier={TITLE_MAX_FONT_SCALE} style={{ fontSize: 28, fontWeight: "bold", color: colors.text, marginTop: 12 }}>
           {t("settings.paywallTitle")}
         </Text>
         <Text style={{ fontSize: 16, color: colors.textSecondary, textAlign: "center", marginTop: 8 }}>

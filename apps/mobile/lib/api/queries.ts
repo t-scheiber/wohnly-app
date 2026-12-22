@@ -1,7 +1,9 @@
 import {
+    openEntry,
     resolveEncryptionKey,
     resolveActiveEncryptionKey,
 } from "@/lib/crypto/active-household";
+import { assertEntryReadable, isEntryLocked, markEntryLocked } from "@/lib/crypto/locked-entry";
 import { resolvePersonalEncryptionKey } from "@/lib/crypto/personal-key";
 import {
     decryptAttachment,
@@ -110,10 +112,7 @@ export function useTodos() {
       }
       res.todos = [...new Map(res.todos.map(todo => [todo.id, todo])).values()];
       const todos = await Promise.all(
-        res.todos.map(async (t) => {
-          const hk = (t.encrypted ? await resolveEncryptionKey(t.encryptionEpoch ?? 1) : null);
-          return hk ? decryptTodo(t, hk) : t;
-        }),
+        res.todos.map((t) => openEntry(t, decryptTodo)),
       );
       return { ...res, todos };
     },
@@ -250,6 +249,7 @@ export function useUpdateTodo() {
       }
       const { key: hk, epoch } = await resolveActiveEncryptionKey();
       if (data.title) {
+        assertEntryReadable(id);
         const enc = await encryptTodo(
           data as { title: string; description?: string },
           hk,
@@ -300,10 +300,7 @@ export function useShoppingList() {
     queryFn: async () => {
       const res = await api<{ items: ShoppingItem[] }>("/api/shopping");
       const items = await Promise.all(
-        res.items.map(async (i) => {
-          const hk = (i.encrypted ? await resolveEncryptionKey(i.encryptionEpoch ?? 1) : null);
-          return hk ? decryptShoppingItem(i, hk) : i;
-        }),
+        res.items.map((i) => openEntry(i, decryptShoppingItem)),
       );
       return { ...res, items };
     },
@@ -446,6 +443,7 @@ export function useUpdateShoppingItem() {
       }
       const { key: hk, epoch } = await resolveActiveEncryptionKey();
       if (data.name) {
+        assertEntryReadable(id);
         const enc = await encryptShoppingItem(
           data as { name: string; quantity?: string },
           hk,
@@ -485,11 +483,11 @@ export function useChores() {
       const res = await api<{ chores: Chore[] }>("/api/chores");
       const chores = await Promise.all(
         res.chores.map(async (c): Promise<Chore> => {
-          const hk = (c.encrypted ? await resolveEncryptionKey(c.encryptionEpoch ?? 1) : null);
-          const decrypted = hk ? await decryptChore(c, hk) : c;
+          const decrypted: Chore = await openEntry<Chore>(c, decryptChore);
           if (!decrypted.restockEncrypted) return decrypted;
           // The restock item can carry an older key epoch than the chore title.
           const rk = await resolveEncryptionKey(decrypted.restockEncryptionEpoch ?? 1).catch(() => null);
+          if (!rk) markEntryLocked(c.id);
           return rk ? decryptRestock<Chore>(decrypted, rk) : { ...decrypted, restockName: null, restockQuantity: null };
         }),
       );
@@ -591,6 +589,7 @@ export function useUpdateChore() {
       const { key: hk, epoch } = await resolveActiveEncryptionKey();
       const payload = await withEncryptedRestock(data, hk, epoch);
       if (data.title) {
+        assertEntryReadable(id);
         const enc = await encryptChore(
           data as { title: string; description?: string },
           hk,
@@ -708,10 +707,7 @@ export function useMealPlans(from?: string, to?: string) {
     queryFn: async () => {
       const res = await api<{ meals: MealPlan[] }>(`/api/meals${query ? `?${query}` : ""}`);
       const meals = await Promise.all(
-        res.meals.map(async (m) => {
-          const hk = m.encrypted ? await resolveEncryptionKey(m.encryptionEpoch ?? 1) : null;
-          return hk ? decryptMealPlan(m, hk) : m;
-        }),
+        res.meals.map((m) => openEntry(m, decryptMealPlan)),
       );
       return { ...res, meals };
     },
@@ -743,8 +739,10 @@ export function useCreateMealPlan() {
 export function useUpdateMealPlan() {
   const qc = useQueryClient();
   return useMutation({
-    mutationFn: async ({ id, ...data }: MealPlanInput & { id: string }) =>
-      apiPatch(`/api/meals/${id}`, await encryptMealInput(data)),
+    mutationFn: async ({ id, ...data }: MealPlanInput & { id: string }) => {
+      assertEntryReadable(id);
+      return apiPatch(`/api/meals/${id}`, await encryptMealInput(data));
+    },
     onSuccess: () => qc.invalidateQueries({ queryKey: ["meals"] }),
   });
 }
@@ -813,13 +811,8 @@ export function useEvents(startDate?: string, endDate?: string) {
 
             // Personal events created before the per-user key used either the
             // household key or plaintext. Decrypt locally, then migrate them.
-            const legacyKey = e.encrypted
-              ? (e.encrypted ? await resolveEncryptionKey(e.encryptionEpoch ?? 1) : null)
-              : null;
-            if (e.encrypted && !legacyKey) return e;
-            const decrypted = legacyKey
-              ? await decryptEvent(e, legacyKey)
-              : e;
+            const decrypted = await openEntry(e, decryptEvent);
+            if (isEntryLocked(e.id)) return decrypted;
             try {
               const encrypted = await encryptEvent(
                 decrypted,
@@ -833,8 +826,7 @@ export function useEvents(startDate?: string, endDate?: string) {
             } catch {}
             return decrypted;
           }
-          const hk = (e.encrypted ? await resolveEncryptionKey(e.encryptionEpoch ?? 1) : null);
-          return hk ? decryptEvent(e, hk) : e;
+          return openEntry(e, decryptEvent);
         }),
       );
       return { ...res, events };
@@ -891,6 +883,7 @@ export function useUpdateEvent() {
           ? await resolvePersonalEncryptionKey()
           : await resolveActiveEncryptionKey();
       if (data.title) {
+        assertEntryReadable(id);
         const enc = await encryptEvent(
           {
             title: data.title as string,
@@ -922,15 +915,17 @@ export function useExpenses() {
       const res = await api<{ expenses: Expense[] }>("/api/expenses");
       const expenses = await Promise.all(
         res.expenses.map(async (e) => {
-          const hk = (e.encrypted ? await resolveEncryptionKey(e.encryptionEpoch ?? 1) : null);
-          const expense = hk ? await decryptExpense(e, hk) : e;
+          const expense = await openEntry(e, decryptExpense);
           const lineItems = await Promise.all((e.lineItems ?? []).map(async item => {
             // Old clients marked plaintext names with the parent nonce.
             if (!item.encrypted || item.nonce === e.nonce) return item;
-            const key = await resolveEncryptionKey(item.encryptionEpoch ?? 1);
-            const decrypted = await decryptTodo({ ...item, title: item.name }, key);
-            return { ...item, name: decrypted.title };
+            return openEntry(item, async (locked, key) => {
+              const decrypted = await decryptTodo({ ...locked, title: locked.name }, key);
+              return { ...locked, name: decrypted.title };
+            });
           }));
+          // Saving the expense rewrites all of its items.
+          if (lineItems.some((item) => isEntryLocked(item.id))) markEntryLocked(e.id);
           return { ...expense, lineItems };
         }),
       );
@@ -989,10 +984,7 @@ export function useExpenseAttachments(expenseId: string | null) {
         `/api/expenses/${expenseId}/attachments`,
       );
       const attachments = await Promise.all(
-        res.attachments.map(async (a) => {
-          const hk = (a.encrypted ? await resolveEncryptionKey(a.encryptionEpoch ?? 1) : null);
-          return hk ? decryptAttachment(a, hk) : a;
-        }),
+        res.attachments.map((a) => openEntry(a, decryptAttachment)),
       );
       return { ...res, attachments };
     },
@@ -1136,6 +1128,7 @@ export function useUpdateExpense() {
       ...data
     }: Record<string, unknown> & { id: string }) => {
       const { key: hk, epoch } = await resolveActiveEncryptionKey();
+      if (data.title || data.lineItems) assertEntryReadable(id);
       if (data.title) {
         const enc = await encryptExpense(
           {
@@ -1168,10 +1161,7 @@ export function useSubscriptions() {
         "/api/subscriptions",
       );
       const subscriptions = await Promise.all(
-        res.subscriptions.map(async (s) => {
-          const hk = (s.encrypted ? await resolveEncryptionKey(s.encryptionEpoch ?? 1) : null);
-          return hk ? decryptSubscription(s, hk) : s;
-        }),
+        res.subscriptions.map((s) => openEntry(s, decryptSubscription)),
       );
       return { ...res, subscriptions };
     },
@@ -1221,6 +1211,7 @@ export function useUpdateSubscription() {
     }: Record<string, unknown> & { id: string }) => {
       const { key: hk, epoch } = await resolveActiveEncryptionKey();
       if (data.name) {
+        assertEntryReadable(id);
         const enc = await encryptSubscription(
           {
             name: data.name as string,
@@ -1348,6 +1339,8 @@ export function useApproveAccessRequest() {
       id: string;
       verificationCode: string;
       sealedHK: string;
+      keyEpoch: number;
+      olderKeys: { epoch: number; sealedHK: string }[];
       sealedPersonalKey?: string;
     }) =>
       apiPost<{ ok: boolean; deviceId: string }>(
@@ -1355,6 +1348,8 @@ export function useApproveAccessRequest() {
         {
           verificationCode: args.verificationCode,
           sealedHK: args.sealedHK,
+          keyEpoch: args.keyEpoch,
+          olderKeys: args.olderKeys,
           sealedPersonalKey: args.sealedPersonalKey,
         },
       ),
@@ -1396,28 +1391,11 @@ export function useKeyState(householdId: string | undefined) {
         currentEpoch: number;
         myEpochs: number[];
         missingAtEpoch: { deviceId: string; epoch: number }[];
+        missingOlderKeys?: { deviceId: string; epoch: number }[];
         revokedDeviceIds?: string[];
       }>(`/api/households/${householdId}/key-state`),
     refetchOnReconnect: true,
     refetchInterval: 60_000,
-  });
-}
-
-export function useUploadEnvelope() {
-  const qc = useQueryClient();
-  return useMutation({
-    mutationFn: (args: {
-      householdId: string;
-      deviceId: string;
-      sealedHK: string;
-      keyEpoch: number;
-    }) =>
-      apiPost(`/api/households/${args.householdId}/envelopes`, {
-        deviceId: args.deviceId,
-        sealedHK: args.sealedHK,
-        keyEpoch: args.keyEpoch,
-      }),
-    onSuccess: () => qc.invalidateQueries({ queryKey: ["key-state"] }),
   });
 }
 

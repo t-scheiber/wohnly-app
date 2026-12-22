@@ -405,7 +405,13 @@
     "contactSupport": "Contact support",
     "contactSupportSubtitle": "FAQ, troubleshooting and email",
     "help": "Help",
-    "legalAndSupport": "Support and legal"
+    "legalAndSupport": "Support and legal",
+    "rateApp": "Rate Wohnly",
+    "rateAppSubtitle": "Opens the store page",
+    "shareApp": "Share Wohnly",
+    "shareAppSubtitle": "Send the link to someone you know",
+    "shareAppMessage": "Wohnly keeps shared expenses, chores and shopping lists in one place:",
+    "linkCopied": "Link copied"
   },
   "settings": {
     "title": "Settings",
@@ -513,8 +519,6 @@
     "financesBalance": "Expenses you add affect the household balances shown on the Dashboard"
   },
   "onboarding": {
-    "step1Title": "Create & Manage Lists",
-    "step1Desc": "Organize your household with shopping lists, todos, chores, and more. Everything syncs in real time across all members.",
     "step2TitleMobile": "Swipe to Delete",
     "step2DescMobile": "Swipe left on any item to quickly remove it from your lists.",
     "step2TitleWeb": "Select & Delete",
@@ -523,16 +527,9 @@
     "step3DescMobile": "Tap a chore, event or expense to edit it. For todos and shopping, a tap ticks the item off, and pressing and holding edits it.",
     "step3TitleWeb": "Change anything later",
     "step3DescWeb": "Click a chore, event or expense to edit it. For todos and shopping, a click ticks the item off, and the pencil edits it.",
-    "step4Title": "Invite Your Household",
     "step4Desc": "Share your invite code with family or roommates so everyone can collaborate on lists and tasks.",
-    "step5Title": "Everywhere You Are",
-    "step5Desc": "Wohnly is available on Android, iOS, Web, and Desktop. Your data stays in sync across all your devices.",
-    "skip": "Skip",
-    "next": "Next",
-    "done": "Get Started",
     "namePromptBody": "Your household members will see this name so they can identify you.",
     "namePromptTitle": "What's your name?",
-    "progressA11y": "Step {{current}} of {{total}}",
     "saveNameFailed": "Could not save your name. Try again.",
     "yourName": "Your name"
   },
@@ -772,7 +769,8 @@
     "errors": {
       "noKey": "Your encryption key isn't loaded yet. Try again in a moment.",
       "noPubKey": "This request is missing device key material.",
-      "notLinked": "This device isn't linked to your household yet. Open “{{tab}}” and tap “{{button}}”."
+      "notLinked": "This device isn't linked to your household yet. Open “{{tab}}” and tap “{{button}}”.",
+      "lockedEntry": "This entry was saved with an older key that this device doesn't have yet. Open Wohnly on another device in your household, then try again."
     },
     "help": {
       "invitePeople": {
@@ -815,13 +813,18 @@
       "ownerDescription": "Can invite people, approve new devices and change roles.",
       "memberDescription": "Can use everything the household shares.",
       "title": "Role for {{name}}"
-    }
+    },
+    "lockedEntry": "Locked entry"
   },
   "calendar": {
     "previousMonth": "Previous month",
     "nextMonth": "Next month",
     "allDay": "All day",
-    "deleteItemConfirm": "Delete \"{{title}}\"?"
+    "deleteItemConfirm": "Delete \"{{title}}\"?",
+    "typeEvent": "Event",
+    "typeChore": "Chore",
+    "typeBill": "Bill",
+    "typeCalendar": "Calendar"
   },
   "deleteAccount": {
     "confirmMessage": "This action is permanent and cannot be undone. All your data will be permanently deleted.",

@@ -74,7 +74,7 @@ export function AccessDevicesList({
 
   return (
     <View>
-      <Text style={[styles.section, { color: colors.textSecondary }]}>
+      <Text accessibilityRole="header" style={[styles.section, { color: colors.textSecondary }]}>
         {upperForLocale(t("access.screen.devices"))}
       </Text>
       <View style={[styles.card, { backgroundColor: colors.card, borderColor: colors.border }]}>

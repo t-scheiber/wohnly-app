@@ -92,7 +92,7 @@ export function AddMealForm({ onSuccess, onCancel, initialDate, meal }: AddMealF
 
   return (
     <KeyboardAwareScrollView contentContainerStyle={{ padding: 16, gap: 8 }}>
-      <Text style={{ fontSize: 20, fontWeight: "bold", color: colors.text, marginBottom: 8 }}>
+      <Text accessibilityRole="header" style={{ fontSize: 20, fontWeight: "bold", color: colors.text, marginBottom: 8 }}>
         {isEdit ? t("meals.editMeal", "Edit meal") : t("meals.addMeal", "Plan a Meal")}
       </Text>
 

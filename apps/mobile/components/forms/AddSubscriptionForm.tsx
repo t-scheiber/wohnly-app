@@ -121,7 +121,7 @@ export function AddSubscriptionForm({ onSuccess, onCancel, editItem }: AddSubscr
 
   return (
     <KeyboardAwareScrollView contentContainerStyle={{ padding: 16, gap: 4 }}>
-      <Text style={{ fontSize: 20, fontWeight: "bold", color: colors.text, marginBottom: 8 }}>
+      <Text accessibilityRole="header" style={{ fontSize: 20, fontWeight: "bold", color: colors.text, marginBottom: 8 }}>
         {isEditing ? t("subscriptions.editSubscription", "Edit Subscription") : t("subscriptions.addSubscription")}
       </Text>
 
@@ -144,6 +144,7 @@ export function AddSubscriptionForm({ onSuccess, onCancel, editItem }: AddSubscr
           <Button
             key={f}
             variant={frequency === f ? "primary" : "outline"}
+            selected={frequency === f}
             size="sm"
             onPress={() => setFrequency(f)}
           >

@@ -411,7 +411,13 @@
     "contactSupport": "Obrni se na podporo",
     "contactSupportSubtitle": "Pogosta vprašanja, odpravljanje težav in e-pošta",
     "help": "Pomoč",
-    "legalAndSupport": "Podpora in pravne informacije"
+    "legalAndSupport": "Podpora in pravne informacije",
+    "rateApp": "Oceni Wohnly",
+    "rateAppSubtitle": "Odpre stran v trgovini",
+    "shareApp": "Deli Wohnly",
+    "shareAppSubtitle": "Pošlji povezavo nekomu, ki ga poznaš",
+    "shareAppMessage": "Wohnly združuje skupne stroške, gospodinjska opravila in nakupovalne sezname na enem mestu:",
+    "linkCopied": "Povezava kopirana"
   },
   "settings": {
     "title": "Nastavitve",
@@ -530,10 +536,6 @@
     "selectMode": "Izberi več elementov za skupna dejanja"
   },
   "onboarding": {
-    "step5Title": "Povsod s tabo",
-    "step5Desc": "Wohnly je na voljo za Android, iOS, splet in računalnik. Tvoji podatki ostanejo sinhronizirani na vseh tvojih napravah.",
-    "step1Title": "Ustvarjaj in upravljaj sezname",
-    "step1Desc": "Organiziraj gospodinjstvo z nakupovalnimi seznami, nalogami, gospodinjskimi opravili in drugim. Vse se v realnem času sinhronizira z vsemi člani.",
     "step2TitleMobile": "Povleci za brisanje",
     "step2DescMobile": "Povleci levo po elementu, da ga hitro odstraniš s seznama.",
     "step2TitleWeb": "Izberi in izbriši",
@@ -542,14 +544,9 @@
     "step3DescMobile": "Tapni opravilo, dogodek ali strošek, da ga urediš. Pri nalogah in nakupih dotik odkljuka element, pridržanje pa odpre urejanje.",
     "step3TitleWeb": "Vse lahko spremeniš pozneje",
     "step3DescWeb": "Klikni opravilo, dogodek ali strošek, da ga urediš. Pri nalogah in nakupih klik odkljuka element, svinčnik pa odpre urejanje.",
-    "step4Title": "Povabi svoje gospodinjstvo",
     "step4Desc": "Deli kodo povabila z družino ali sostanovalci, da lahko vsi skupaj sodelujete pri seznamih in nalogah.",
-    "skip": "Preskoči",
-    "next": "Naprej",
-    "done": "Začni",
     "namePromptBody": "Člani tvojega gospodinjstva bodo videli to ime, da te prepoznajo.",
     "namePromptTitle": "Kako ti je ime?",
-    "progressA11y": "Korak {{current}} od {{total}}",
     "saveNameFailed": "Imena ni bilo mogoče shraniti. Poskusi znova.",
     "yourName": "Tvoje ime"
   },
@@ -775,7 +772,8 @@
     "errors": {
       "noKey": "Tvoj ključ za šifriranje še ni naložen. Poskusi čez trenutek.",
       "noPubKey": "Tej zahtevi manjka ključ naprave.",
-      "notLinked": "Ta naprava še ni povezana s tvojim gospodinjstvom. Odpri »{{tab}}« in tapni »{{button}}«."
+      "notLinked": "Ta naprava še ni povezana s tvojim gospodinjstvom. Odpri »{{tab}}« in tapni »{{button}}«.",
+      "lockedEntry": "Ta vnos je bil shranjen s starejšim ključem, ki ga ta naprava še nima. Odpri Wohnly v drugi napravi v svojem gospodinjstvu in poskusi znova."
     },
     "help": {
       "invitePeople": {
@@ -818,7 +816,8 @@
       "ownerDescription": "Lahko vabi ljudi, odobri nove naprave in spreminja vloge.",
       "memberDescription": "Lahko uporablja vse, kar gospodinjstvo deli.",
       "title": "Vloga: {{name}}"
-    }
+    },
+    "lockedEntry": "Zaklenjen vnos"
   },
   "forceUpdate": {
     "title": "Potrebna je posodobitev",
@@ -829,7 +828,11 @@
     "previousMonth": "Prejšnji mesec",
     "nextMonth": "Naslednji mesec",
     "allDay": "Ves dan",
-    "deleteItemConfirm": "Izbrisati »{{title}}«?"
+    "deleteItemConfirm": "Izbrisati »{{title}}«?",
+    "typeEvent": "Dogodek",
+    "typeChore": "Opravilo",
+    "typeBill": "Račun",
+    "typeCalendar": "Koledar"
   },
   "deleteAccount": {
     "confirmMessage": "To dejanje je trajno in ga ni mogoče razveljaviti. Vsi tvoji podatki bodo trajno izbrisani.",

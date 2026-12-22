@@ -4,7 +4,15 @@
  * Web: no swipe, delete handled by select mode.
  */
 import { useRef } from "react";
-import { View, Text, TouchableOpacity, Platform, StyleSheet } from "react-native";
+import {
+  Text,
+  TouchableOpacity,
+  Platform,
+  StyleSheet,
+  View,
+  type AccessibilityActionEvent,
+  type AccessibilityActionInfo,
+} from "react-native";
 import { Trash2 } from "lucide-react-native";
 import { useColorScheme } from "@/hooks/use-color-scheme";
 import { Colors } from "@/constants/Colors";
@@ -20,19 +28,37 @@ if (Platform.OS !== "web") {
   } catch {}
 }
 
+/** Spread onto the element that screen readers focus inside the row. */
+export interface RowAccessibility {
+  accessibilityActions?: AccessibilityActionInfo[];
+  onAccessibilityAction?: (event: AccessibilityActionEvent) => void;
+}
+
 interface Props {
-  children: React.ReactNode;
+  /**
+   * Rows with their own controls pass a function and spread its argument onto
+   * the main control. The wrapper then stays invisible to screen readers. As
+   * one accessible element it would hide those controls from VoiceOver.
+   */
+  children: React.ReactNode | ((row: RowAccessibility) => React.ReactNode);
   onDelete: () => void;
   onPress?: () => void;
+  /** Offers "Edit" as a screen reader action, for rows that open on a long press. */
+  onEdit?: () => void;
   deleteConfirmTitle?: string;
   deleteConfirmMessage?: string;
   enabled?: boolean;
+}
+
+function RowContent({ render, row }: { render: (row: RowAccessibility) => React.ReactNode; row: RowAccessibility }) {
+  return <>{render(row)}</>;
 }
 
 export default function SwipeableListItem({
   children,
   onDelete,
   onPress,
+  onEdit,
   deleteConfirmTitle: deleteConfirmTitleProp,
   deleteConfirmMessage: deleteConfirmMessageProp,
   enabled = true,
@@ -55,8 +81,11 @@ export default function SwipeableListItem({
   const renderRightActions = () => (
     <TouchableOpacity
       onPress={handleDelete}
-      accessibilityRole="button"
-      accessibilityLabel={deleteConfirmTitle}
+      // It sits behind every closed row, so screen readers would read it out
+      // before each one. They delete through the row's own action instead.
+      accessible={false}
+      accessibilityElementsHidden
+      importantForAccessibility="no-hide-descendants"
       style={styles.deleteAction}
       activeOpacity={0.8}
     >
@@ -65,24 +94,49 @@ export default function SwipeableListItem({
     </TouchableOpacity>
   );
 
-  const content = (
-    <TouchableOpacity
-      onPress={onPress}
-      activeOpacity={0.7}
-      disabled={!onPress}
-      accessibilityRole={onPress ? "button" : undefined}
-      accessibilityActions={
-        Platform.OS !== "web" && enabled
-          ? [{ name: "delete", label: deleteConfirmTitle }]
-          : undefined
-      }
-      onAccessibilityAction={(event) => {
-        if (event.nativeEvent.actionName === "delete") handleDelete();
-      }}
-    >
-      {children}
-    </TouchableOpacity>
-  );
+  const rowAccessibility: RowAccessibility =
+    Platform.OS !== "web" && enabled
+      ? {
+          accessibilityActions: [
+            ...(onEdit ? [{ name: "edit", label: t("common.edit") }] : []),
+            { name: "delete", label: deleteConfirmTitle },
+          ],
+          onAccessibilityAction: (event) => {
+            if (event.nativeEvent.actionName === "delete") handleDelete();
+            if (event.nativeEvent.actionName === "edit") onEdit?.();
+          },
+        }
+      : {};
+
+  // A touchable without onPress is announced as disabled in browsers, together
+  // with every button inside it.
+  if (Platform.OS === "web" && !onPress) {
+    return <View>{typeof children === "function" ? <RowContent render={children} row={rowAccessibility} /> : children}</View>;
+  }
+
+  const content =
+    typeof children === "function" ? (
+      <TouchableOpacity
+        onPress={onPress}
+        activeOpacity={0.7}
+        disabled={!onPress}
+        accessible={false}
+        focusable={false}
+        importantForAccessibility="no"
+      >
+        <RowContent render={children} row={rowAccessibility} />
+      </TouchableOpacity>
+    ) : (
+      <TouchableOpacity
+        onPress={onPress}
+        activeOpacity={0.7}
+        disabled={!onPress}
+        accessibilityRole={onPress ? "button" : undefined}
+        {...rowAccessibility}
+      >
+        {children}
+      </TouchableOpacity>
+    );
 
   // Web: no swipe, just render content
   if (Platform.OS === "web" || !Swipeable || !enabled) {

@@ -408,7 +408,13 @@
     "contactSupport": "Contatta l'assistenza",
     "contactSupportSubtitle": "FAQ, risoluzione dei problemi ed e-mail",
     "help": "Aiuto",
-    "legalAndSupport": "Assistenza e note legali"
+    "legalAndSupport": "Assistenza e note legali",
+    "rateApp": "Valuta Wohnly",
+    "rateAppSubtitle": "Apre la pagina dello store",
+    "shareApp": "Condividi Wohnly",
+    "shareAppSubtitle": "Invia il link a qualcuno che conosci",
+    "shareAppMessage": "Wohnly riunisce spese condivise, faccende e liste della spesa in un unico posto:",
+    "linkCopied": "Link copiato"
   },
   "settings": {
     "title": "Impostazioni",
@@ -527,10 +533,6 @@
     "selectMode": "Seleziona più elementi per azioni collettive"
   },
   "onboarding": {
-    "step5Title": "Ovunque tu sia",
-    "step5Desc": "Wohnly è disponibile su Android, iOS, Web e Desktop. I tuoi dati rimangono sincronizzati su tutti i tuoi dispositivi.",
-    "step1Title": "Crea e gestisci liste",
-    "step1Desc": "Organizza la tua casa con liste della spesa, cose da fare, faccende e altro ancora. Tutto si sincronizza in tempo reale tra tutti i membri.",
     "step2TitleMobile": "Scorri per eliminare",
     "step2DescMobile": "Scorri verso sinistra su qualsiasi elemento per rimuoverlo rapidamente dalle tue liste.",
     "step2TitleWeb": "Seleziona ed elimina",
@@ -539,14 +541,9 @@
     "step3DescMobile": "Tocca una faccenda, un evento o una spesa per modificarla. Nelle cose da fare e nella spesa, un tocco spunta la voce e tenendola premuta la modifichi.",
     "step3TitleWeb": "Cambia tutto quando vuoi",
     "step3DescWeb": "Fai clic su una faccenda, un evento o una spesa per modificarla. Nelle cose da fare e nella spesa, un clic spunta la voce e con la matita la modifichi.",
-    "step4Title": "Invita chi vive con te",
     "step4Desc": "Condividi il tuo codice di invito con la famiglia o i coinquilini, così tutti possono collaborare su liste e attività.",
-    "skip": "Salta",
-    "next": "Avanti",
-    "done": "Inizia",
     "namePromptBody": "I membri della tua casa vedranno questo nome per riconoscerti.",
     "namePromptTitle": "Come ti chiami?",
-    "progressA11y": "Passaggio {{current}} di {{total}}",
     "saveNameFailed": "Impossibile salvare il tuo nome. Riprova.",
     "yourName": "Il tuo nome"
   },
@@ -771,7 +768,8 @@
     "errors": {
       "noKey": "La tua chiave di crittografia non è ancora caricata. Riprova tra un momento.",
       "noPubKey": "In questa richiesta manca la chiave del dispositivo.",
-      "notLinked": "Questo dispositivo non è ancora collegato alla tua casa. Apri «{{tab}}» e tocca «{{button}}»."
+      "notLinked": "Questo dispositivo non è ancora collegato alla tua casa. Apri «{{tab}}» e tocca «{{button}}».",
+      "lockedEntry": "Questa voce è stata salvata con una chiave precedente che questo dispositivo non ha ancora. Apri Wohnly su un altro dispositivo della tua casa e riprova."
     },
     "help": {
       "invitePeople": {
@@ -814,7 +812,8 @@
       "ownerDescription": "Può invitare persone, approvare nuovi dispositivi e cambiare i ruoli.",
       "memberDescription": "Può usare tutto ciò che la casa condivide.",
       "title": "Ruolo di {{name}}"
-    }
+    },
+    "lockedEntry": "Voce bloccata"
   },
   "forceUpdate": {
     "title": "Aggiornamento richiesto",
@@ -825,7 +824,11 @@
     "previousMonth": "Mese precedente",
     "nextMonth": "Mese successivo",
     "allDay": "Tutto il giorno",
-    "deleteItemConfirm": "Eliminare \"{{title}}\"?"
+    "deleteItemConfirm": "Eliminare \"{{title}}\"?",
+    "typeEvent": "Evento",
+    "typeChore": "Faccenda",
+    "typeBill": "Bolletta",
+    "typeCalendar": "Calendario"
   },
   "deleteAccount": {
     "confirmMessage": "Questa azione è permanente e non può essere annullata. Tutti i tuoi dati verranno eliminati per sempre.",

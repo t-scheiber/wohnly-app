@@ -402,7 +402,13 @@
     "contactSupport": "Hubungi dukungan",
     "contactSupportSubtitle": "FAQ, pemecahan masalah, dan email",
     "help": "Bantuan",
-    "legalAndSupport": "Dukungan dan legal"
+    "legalAndSupport": "Dukungan dan legal",
+    "rateApp": "Beri nilai Wohnly",
+    "rateAppSubtitle": "Membuka halaman di toko aplikasi",
+    "shareApp": "Bagikan Wohnly",
+    "shareAppSubtitle": "Kirim tautan ke orang yang kamu kenal",
+    "shareAppMessage": "Wohnly menyatukan pengeluaran bersama, tugas rumah, dan daftar belanja di satu tempat:",
+    "linkCopied": "Tautan disalin"
   },
   "settings": {
     "title": "Pengaturan",
@@ -521,10 +527,6 @@
     "selectMode": "Pilih beberapa item untuk tindakan massal"
   },
   "onboarding": {
-    "step5Title": "Di Mana Pun Kamu Berada",
-    "step5Desc": "Wohnly tersedia di Android, iOS, Web, dan Desktop. Datamu tetap sinkron di semua perangkatmu.",
-    "step1Title": "Buat & Kelola Daftar",
-    "step1Desc": "Atur rumah tanggamu dengan daftar belanja, to-do, tugas rumah, dan banyak lagi. Semuanya tersinkron secara real time ke semua anggota.",
     "step2TitleMobile": "Gesek untuk Menghapus",
     "step2DescMobile": "Gesek ke kiri pada item mana pun untuk menghapusnya dengan cepat dari daftarmu.",
     "step2TitleWeb": "Pilih & Hapus",
@@ -533,14 +535,9 @@
     "step3DescMobile": "Ketuk tugas rumah, acara, atau pengeluaran untuk mengeditnya. Pada to-do dan belanja, ketukan mencentang item, sedangkan tekan dan tahan untuk mengedit.",
     "step3TitleWeb": "Semua bisa diubah nanti",
     "step3DescWeb": "Klik tugas rumah, acara, atau pengeluaran untuk mengeditnya. Pada to-do dan belanja, klik mencentang item, sedangkan ikon pensil untuk mengedit.",
-    "step4Title": "Undang Anggota Rumah Tangga",
     "step4Desc": "Bagikan kode undanganmu ke keluarga atau teman sekamar supaya semua orang bisa berkolaborasi di daftar dan tugas.",
-    "skip": "Lewati",
-    "next": "Selanjutnya",
-    "done": "Mulai",
     "namePromptBody": "Anggota rumah tanggamu akan melihat nama ini supaya bisa mengenalimu.",
     "namePromptTitle": "Siapa namamu?",
-    "progressA11y": "Langkah {{current}} dari {{total}}",
     "saveNameFailed": "Namamu tidak bisa disimpan. Coba lagi.",
     "yourName": "Namamu"
   },
@@ -763,7 +760,8 @@
     "errors": {
       "noKey": "Kunci enkripsimu belum dimuat. Coba lagi sebentar lagi.",
       "noPubKey": "Permintaan ini tidak menyertakan kunci perangkat.",
-      "notLinked": "Perangkat ini belum ditautkan ke rumah tanggamu. Buka “{{tab}}”, lalu ketuk “{{button}}”."
+      "notLinked": "Perangkat ini belum ditautkan ke rumah tanggamu. Buka “{{tab}}”, lalu ketuk “{{button}}”.",
+      "lockedEntry": "Entri ini disimpan dengan kunci lama yang belum dimiliki perangkat ini. Buka Wohnly di perangkat lain di rumah tanggamu, lalu coba lagi."
     },
     "help": {
       "invitePeople": {
@@ -806,7 +804,8 @@
       "ownerDescription": "Bisa mengundang orang, menyetujui perangkat baru, dan mengubah peran.",
       "memberDescription": "Bisa memakai semua yang dibagikan di rumah tangga.",
       "title": "Peran untuk {{name}}"
-    }
+    },
+    "lockedEntry": "Entri terkunci"
   },
   "forceUpdate": {
     "title": "Pembaruan diperlukan",
@@ -817,7 +816,11 @@
     "previousMonth": "Bulan sebelumnya",
     "nextMonth": "Bulan berikutnya",
     "allDay": "Seharian",
-    "deleteItemConfirm": "Hapus \"{{title}}\"?"
+    "deleteItemConfirm": "Hapus \"{{title}}\"?",
+    "typeEvent": "Acara",
+    "typeChore": "Tugas rumah",
+    "typeBill": "Tagihan",
+    "typeCalendar": "Kalender"
   },
   "deleteAccount": {
     "confirmMessage": "Tindakan ini permanen dan tidak bisa dibatalkan. Semua datamu akan dihapus secara permanen.",

@@ -21,6 +21,8 @@ interface ButtonProps {
   accessibilityLabel?: string;
   /** Extra context for screen readers when the action isn't obvious from the label */
   accessibilityHint?: string;
+  /** For a button that is one of several choices: tells screen readers it is the chosen one */
+  selected?: boolean;
 }
 
 const sizeStyles: Record<ButtonSize, { paddingVertical: number; paddingHorizontal: number; fontSize: number }> = {
@@ -41,6 +43,7 @@ export function Button({
   textStyle,
   accessibilityLabel,
   accessibilityHint,
+  selected,
 }: ButtonProps) {
   const colorScheme = useColorScheme() ?? "light";
   const colors = Colors[colorScheme];
@@ -77,7 +80,7 @@ export function Button({
         accessibilityLabel ?? (typeof children === "string" ? children : undefined)
       }
       accessibilityHint={accessibilityHint}
-      accessibilityState={{ disabled: disabled || loading, busy: loading }}
+      accessibilityState={{ disabled: disabled || loading, busy: loading, selected }}
       style={({ pressed }) => [
         {
           backgroundColor: variantStyle.bg,

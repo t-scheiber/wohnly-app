@@ -408,7 +408,13 @@
     "contactSupport": "Contactar o suporte",
     "contactSupportSubtitle": "FAQ, ajuda e e-mail",
     "help": "Ajuda",
-    "legalAndSupport": "Suporte e informações legais"
+    "legalAndSupport": "Suporte e informações legais",
+    "rateApp": "Avaliar o Wohnly",
+    "rateAppSubtitle": "Abre a página da loja",
+    "shareApp": "Partilhar o Wohnly",
+    "shareAppSubtitle": "Envia o link a alguém que conheças",
+    "shareAppMessage": "O Wohnly junta despesas partilhadas, tarefas domésticas e listas de compras num só lugar:",
+    "linkCopied": "Link copiado"
   },
   "settings": {
     "title": "Definições",
@@ -527,10 +533,6 @@
     "selectMode": "Seleciona vários itens para ações em massa"
   },
   "onboarding": {
-    "step5Title": "Onde quer que estejas",
-    "step5Desc": "O Wohnly está disponível para Android, iOS, Web e Desktop. Os teus dados ficam sincronizados em todos os teus dispositivos.",
-    "step1Title": "Cria e gere listas",
-    "step1Desc": "Organiza a tua casa com listas de compras, tarefas, tarefas domésticas e muito mais. Tudo é sincronizado em tempo real entre todos os membros.",
     "step2TitleMobile": "Desliza para apagar",
     "step2DescMobile": "Desliza para a esquerda em qualquer item para o removeres rapidamente das tuas listas.",
     "step2TitleWeb": "Seleciona e apaga",
@@ -539,14 +541,9 @@
     "step3DescMobile": "Toca numa tarefa doméstica, num evento ou numa despesa para editar. Nas tarefas e nas compras, um toque marca o item como feito e manter premido permite editá-lo.",
     "step3TitleWeb": "Muda o que quiseres mais tarde",
     "step3DescWeb": "Clica numa tarefa doméstica, num evento ou numa despesa para editar. Nas tarefas e nas compras, um clique marca o item como feito e o lápis permite editá-lo.",
-    "step4Title": "Convida a tua casa",
     "step4Desc": "Partilha o teu código de convite com a família ou com os colegas de casa para que todos possam colaborar nas listas e nas tarefas.",
-    "skip": "Saltar",
-    "next": "Seguinte",
-    "done": "Começar",
     "namePromptBody": "Os membros da tua casa vão ver este nome para te identificarem.",
     "namePromptTitle": "Como te chamas?",
-    "progressA11y": "Passo {{current}} de {{total}}",
     "saveNameFailed": "Não foi possível guardar o teu nome. Tenta novamente.",
     "yourName": "O teu nome"
   },
@@ -771,7 +768,8 @@
     "errors": {
       "noKey": "A tua chave de encriptação ainda não foi carregada. Tenta novamente daqui a um momento.",
       "noPubKey": "Este pedido não tem a chave do dispositivo.",
-      "notLinked": "Este dispositivo ainda não está associado ao teu agregado. Abre «{{tab}}» e toca em «{{button}}»."
+      "notLinked": "Este dispositivo ainda não está associado ao teu agregado. Abre «{{tab}}» e toca em «{{button}}».",
+      "lockedEntry": "Esta entrada foi guardada com uma chave mais antiga que este dispositivo ainda não tem. Abre o Wohnly noutro dispositivo do teu agregado e tenta novamente."
     },
     "help": {
       "invitePeople": {
@@ -814,7 +812,8 @@
       "ownerDescription": "Pode convidar pessoas, aprovar novos dispositivos e alterar funções.",
       "memberDescription": "Pode usar tudo o que a casa partilha.",
       "title": "Função de {{name}}"
-    }
+    },
+    "lockedEntry": "Entrada bloqueada"
   },
   "forceUpdate": {
     "title": "Atualização necessária",
@@ -825,7 +824,11 @@
     "previousMonth": "Mês anterior",
     "nextMonth": "Mês seguinte",
     "allDay": "Dia inteiro",
-    "deleteItemConfirm": "Apagar \"{{title}}\"?"
+    "deleteItemConfirm": "Apagar \"{{title}}\"?",
+    "typeEvent": "Evento",
+    "typeChore": "Tarefa doméstica",
+    "typeBill": "Fatura",
+    "typeCalendar": "Calendário"
   },
   "deleteAccount": {
     "confirmMessage": "Esta ação é permanente e não pode ser anulada. Todos os teus dados serão apagados definitivamente.",
