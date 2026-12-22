@@ -736,7 +736,8 @@
       "instruction": "Masukkan kode 6 digit yang tampil di layar mereka.",
       "approve": "Setujui",
       "reject": "Tolak",
-      "wrongCode": "Kode tidak cocok. Sisa percobaan: {{tries}}"
+      "wrongCode": "Kode tidak cocok. Sisa percobaan: {{tries}}",
+      "ended": "Permintaan ini sudah tidak berlaku. Minta kode baru."
     },
     "banner": {
       "joinPending": "{{name}} meminta bergabung",

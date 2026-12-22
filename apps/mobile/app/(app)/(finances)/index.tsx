@@ -73,8 +73,8 @@ export default function FinancesScreen() {
   const expenseSelectMode = useSelectMode();
   const subscriptionSelectMode = useSelectMode();
 
-  const { data: expData, refetch: refetchExp, isLoading: expLoading, isError: expError } = useExpenses();
-  const { data: subData, refetch: refetchSub, isLoading: subLoading, isError: subError } = useSubscriptions();
+  const { data: expData, refetch: refetchExp, isLoading: expLoading, error: expError } = useExpenses();
+  const { data: subData, refetch: refetchSub, isLoading: subLoading, error: subError } = useSubscriptions();
   const { data: balances } = useMemberBalances();
   const { data: membersData } = useHouseholdMembers();
   const deleteExpense = useDeleteExpense();
@@ -564,7 +564,7 @@ export default function FinancesScreen() {
             ) : (
               <ListEmpty
                 loading={expLoading}
-                error={expError && !expData}
+                error={!expData && expError}
                 onRetry={() => refetchExp()}
                 title={t("expenses.empty")}
                 description={t("expenses.emptyDescription", "Add a shared cost and Wohnly works out who owes whom.")}
@@ -584,7 +584,7 @@ export default function FinancesScreen() {
           ListEmptyComponent={
             <ListEmpty
               loading={subLoading}
-              error={subError && !subData}
+              error={!subData && subError}
               onRetry={() => refetchSub()}
               title={t("subscriptions.empty")}
               description={t("subscriptions.emptyDescription", "Track streaming, internet or rent that repeats, and see what the household pays each month.")}

@@ -736,7 +736,8 @@
       "instruction": "输入对方屏幕上显示的 6 位验证码。",
       "approve": "批准",
       "reject": "拒绝",
-      "wrongCode": "验证码不匹配。剩余尝试次数：{{tries}}"
+      "wrongCode": "验证码不匹配。剩余尝试次数：{{tries}}",
+      "ended": "此请求已失效。请索取新的验证码。"
     },
     "banner": {
       "joinPending": "{{name}} 正在请求加入",

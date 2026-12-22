@@ -736,7 +736,8 @@
       "instruction": "Masukkan kod 6 digit yang dipaparkan pada skrin mereka.",
       "approve": "Luluskan",
       "reject": "Tolak",
-      "wrongCode": "Kod itu tidak sepadan. Percubaan yang tinggal: {{tries}}"
+      "wrongCode": "Kod itu tidak sepadan. Percubaan yang tinggal: {{tries}}",
+      "ended": "Permintaan ini tidak lagi sah. Minta kod baharu."
     },
     "banner": {
       "joinPending": "{{name}} meminta untuk menyertai",

@@ -745,7 +745,8 @@
       "instruction": "Enter the 6-digit code shown on their screen.",
       "approve": "Approve",
       "reject": "Reject",
-      "wrongCode": "That code doesn't match. Attempts left: {{tries}}"
+      "wrongCode": "That code doesn't match. Attempts left: {{tries}}",
+      "ended": "This request is no longer valid. Ask for a new code."
     },
     "banner": {
       "joinPending": "{{name}} is asking to join",

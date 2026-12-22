@@ -740,7 +740,8 @@
       "instruction": "Nhập mã 6 chữ số hiện trên màn hình của họ.",
       "approve": "Duyệt",
       "reject": "Từ chối",
-      "wrongCode": "Mã không khớp. Số lần thử còn lại: {{tries}}"
+      "wrongCode": "Mã không khớp. Số lần thử còn lại: {{tries}}",
+      "ended": "Yêu cầu này không còn hiệu lực. Hãy xin mã mới."
     },
     "banner": {
       "joinPending": "{{name}} đang xin tham gia",

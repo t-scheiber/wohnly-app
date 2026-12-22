@@ -744,7 +744,8 @@
       "instruction": "Introdu codul din 6 cifre afișat pe celălalt ecran.",
       "approve": "Aprobă",
       "reject": "Respinge",
-      "wrongCode": "Codul nu se potrivește. Încercări rămase: {{tries}}"
+      "wrongCode": "Codul nu se potrivește. Încercări rămase: {{tries}}",
+      "ended": "Această cerere nu mai este valabilă. Cere un cod nou."
     },
     "banner": {
       "joinPending": "{{name}} cere să se alăture",

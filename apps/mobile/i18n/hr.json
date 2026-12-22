@@ -744,7 +744,8 @@
       "instruction": "Unesi 6-znamenkasti kod prikazan na zaslonu.",
       "approve": "Odobri",
       "reject": "Odbij",
-      "wrongCode": "Kod se ne podudara. Preostalo pokušaja: {{tries}}"
+      "wrongCode": "Kod se ne podudara. Preostalo pokušaja: {{tries}}",
+      "ended": "Ovaj zahtjev više ne vrijedi. Zatraži novi kod."
     },
     "banner": {
       "joinPending": "{{name}} traži pridruživanje",

@@ -740,7 +740,8 @@
       "instruction": "Voer de code van 6 cijfers in die op hun scherm staat.",
       "approve": "Goedkeuren",
       "reject": "Weigeren",
-      "wrongCode": "Die code klopt niet. Resterende pogingen: {{tries}}"
+      "wrongCode": "Die code klopt niet. Resterende pogingen: {{tries}}",
+      "ended": "Dit verzoek is niet meer geldig. Vraag om een nieuwe code."
     },
     "banner": {
       "joinPending": "{{name}} vraagt om lid te worden",

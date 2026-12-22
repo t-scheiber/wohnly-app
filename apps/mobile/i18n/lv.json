@@ -744,7 +744,8 @@
       "instruction": "Ievadi 6 ciparu kodu, kas redzams otras ierīces ekrānā.",
       "approve": "Apstiprināt",
       "reject": "Noraidīt",
-      "wrongCode": "Šis kods nesakrīt. Atlikušie mēģinājumi: {{tries}}"
+      "wrongCode": "Šis kods nesakrīt. Atlikušie mēģinājumi: {{tries}}",
+      "ended": "Šis pieprasījums vairs nav derīgs. Palūdz jaunu kodu."
     },
     "banner": {
       "joinPending": "{{name}} lūdz pievienoties",

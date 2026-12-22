@@ -740,7 +740,8 @@
       "instruction": "Skriv inn koden på 6 siffer som vises på skjermen deres.",
       "approve": "Godkjenn",
       "reject": "Avvis",
-      "wrongCode": "Koden stemmer ikke. Gjenstående forsøk: {{tries}}"
+      "wrongCode": "Koden stemmer ikke. Gjenstående forsøk: {{tries}}",
+      "ended": "Denne forespørselen gjelder ikke lenger. Be om en ny kode."
     },
     "banner": {
       "joinPending": "{{name}} ber om å få bli med",

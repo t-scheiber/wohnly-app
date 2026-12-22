@@ -740,7 +740,8 @@
       "instruction": "Indtast den 6-cifrede kode, der vises på deres skærm.",
       "approve": "Godkend",
       "reject": "Afvis",
-      "wrongCode": "Koden passer ikke. Resterende forsøg: {{tries}}"
+      "wrongCode": "Koden passer ikke. Resterende forsøg: {{tries}}",
+      "ended": "Denne anmodning gælder ikke længere. Bed om en ny kode."
     },
     "banner": {
       "joinPending": "{{name}} vil gerne deltage",

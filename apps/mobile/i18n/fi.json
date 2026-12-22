@@ -740,7 +740,8 @@
       "instruction": "Kirjoita hänen näytöllään näkyvä kuusinumeroinen koodi.",
       "approve": "Hyväksy",
       "reject": "Hylkää",
-      "wrongCode": "Koodi ei täsmää. Yrityksiä jäljellä: {{tries}}"
+      "wrongCode": "Koodi ei täsmää. Yrityksiä jäljellä: {{tries}}",
+      "ended": "Tämä pyyntö ei ole enää voimassa. Pyydä uusi koodi."
     },
     "banner": {
       "joinPending": "{{name}} pyytää liittymistä",

@@ -740,7 +740,8 @@
       "instruction": "Ilagay ang 6-digit code na nasa screen nila.",
       "approve": "I-approve",
       "reject": "I-reject",
-      "wrongCode": "Hindi tugma ang code. Natitirang subok: {{tries}}"
+      "wrongCode": "Hindi tugma ang code. Natitirang subok: {{tries}}",
+      "ended": "Hindi na valid ang request na ito. Humingi ng bagong code."
     },
     "banner": {
       "joinPending": "Humihingi ng pahintulot na sumali: {{name}}",

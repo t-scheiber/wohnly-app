@@ -80,7 +80,7 @@ export default function ChoresScreen() {
   const colors = Colors[colorScheme];
   const { t, i18n } = useTranslation();
 
-  const { data, refetch, isLoading, isError } = useChores();
+  const { data, refetch, isLoading, error } = useChores();
   useLiveRefresh(["chores", "chore-swaps"], 15_000);
   const completeChore = useCompleteChoreOnce();
   const { data: membersData } = useHouseholdMembers();
@@ -481,7 +481,7 @@ export default function ChoresScreen() {
         ListEmptyComponent={
           <ListEmpty
             loading={isLoading}
-            error={isError && !data}
+            error={!data && error}
             onRetry={() => refetch()}
             title={t("chores.empty")}
             description={t("chores.emptyDescription", "Add recurring tasks like cleaning or taking out the trash. Wohnly rotates them fairly between members.")}

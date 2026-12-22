@@ -736,7 +736,8 @@
       "instruction": "상대방 화면에 표시된 6자리 코드를 입력해 주세요.",
       "approve": "승인",
       "reject": "거부",
-      "wrongCode": "코드가 일치하지 않아요. 남은 시도 횟수: {{tries}}"
+      "wrongCode": "코드가 일치하지 않아요. 남은 시도 횟수: {{tries}}",
+      "ended": "이 요청은 더 이상 유효하지 않아요. 새 코드를 요청하세요."
     },
     "banner": {
       "joinPending": "{{name}} 님이 참여를 요청하고 있어요",

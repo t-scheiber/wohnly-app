@@ -1,5 +1,6 @@
 import { clearHouseholdKeyMemory } from "@/lib/crypto/household-key-cache";
 import { clearPersonalKeyMemory } from "@/lib/crypto/personal-key-cache";
+import { isKeyMissing } from "@/lib/crypto/not-linked-message";
 import { setActiveHouseholdId } from "@/lib/crypto/active-household";
 import { ForceUpdateModal } from "@/components/app-update/ForceUpdateModal";
 import { AlertHost } from "@/components/ui/AlertHost";
@@ -53,7 +54,8 @@ function IdentityQueryProvider({ children }: { children: React.ReactNode }) {
   defaultOptions: {
     queries: {
       staleTime: 1000 * 60,
-      retry: 2,
+      // Asking again doesn't help a device that has no key yet.
+      retry: (failures, error) => failures < 2 && !isKeyMissing(error),
     },
   },
 }));

@@ -740,7 +740,8 @@
       "instruction": "Sláðu inn sex tölustafa kóðann sem birtist á skjá viðkomandi.",
       "approve": "Samþykkja",
       "reject": "Hafna",
-      "wrongCode": "Kóðinn passar ekki. Tilraunir eftir: {{tries}}"
+      "wrongCode": "Kóðinn passar ekki. Tilraunir eftir: {{tries}}",
+      "ended": "Þessi beiðni gildir ekki lengur. Biddu um nýjan kóða."
     },
     "banner": {
       "joinPending": "{{name}} biður um að fá að vera með",

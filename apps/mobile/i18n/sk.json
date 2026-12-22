@@ -748,7 +748,8 @@
       "instruction": "Zadaj 6-miestny kód zobrazený na obrazovke.",
       "approve": "Schváliť",
       "reject": "Odmietnuť",
-      "wrongCode": "Kód nesedí. Zostáva pokusov: {{tries}}"
+      "wrongCode": "Kód nesedí. Zostáva pokusov: {{tries}}",
+      "ended": "Táto žiadosť už neplatí. Popros o nový kód."
     },
     "banner": {
       "joinPending": "{{name}} žiada o pripojenie",

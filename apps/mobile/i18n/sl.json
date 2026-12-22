@@ -748,7 +748,8 @@
       "instruction": "Vnesi 6-mestno kodo, prikazano na zaslonu.",
       "approve": "Odobri",
       "reject": "Zavrni",
-      "wrongCode": "Koda se ne ujema. Preostalo poskusov: {{tries}}"
+      "wrongCode": "Koda se ne ujema. Preostalo poskusov: {{tries}}",
+      "ended": "Ta zahteva ne velja več. Prosi za novo kodo."
     },
     "banner": {
       "joinPending": "{{name}} prosi za pridružitev",

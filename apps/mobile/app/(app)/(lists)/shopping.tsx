@@ -358,7 +358,7 @@ export default function ShoppingScreen() {
         ListEmptyComponent={
           <ListEmpty
             loading={data.isLoading}
-            error={data.isError && !data.data}
+            error={!data.data && data.error}
             onRetry={() => data.refetch()}
             title={t("shopping.empty")}
             description={t("shopping.emptyDescription", "Add what you need in the field below. Everyone in the household sees the list update.")}

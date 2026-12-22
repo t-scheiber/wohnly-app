@@ -748,7 +748,8 @@
       "instruction": "Įvesk 6 skaitmenų kodą, rodomą kito įrenginio ekrane.",
       "approve": "Patvirtinti",
       "reject": "Atmesti",
-      "wrongCode": "Kodas nesutampa. Liko bandymų: {{tries}}"
+      "wrongCode": "Kodas nesutampa. Liko bandymų: {{tries}}",
+      "ended": "Ši užklausa nebegalioja. Paprašyk naujo kodo."
     },
     "banner": {
       "joinPending": "{{name}} prašo prisijungti",

@@ -9,11 +9,13 @@ const API_BASE = Constants.expoConfig?.extra?.apiUrl ?? "https://api.wohnly.app"
 /** Regular web (not Tauri, not native) uses browser cookies */
 const isRegularWeb = () => Platform.OS === "web" && !isTauri();
 
-class ApiError extends Error {
+export class ApiError extends Error {
   constructor(
     public status: number,
     message: string,
-    public code?: string
+    public code?: string,
+    /** Wrong approval codes: how many tries are left. */
+    public triesLeft?: number
   ) {
     super(message);
     this.name = "ApiError";
@@ -69,7 +71,7 @@ async function authorizedFetch(
 
   if (!res.ok) {
     const error = await res.json().catch(() => ({ error: "Request failed" }));
-    throw new ApiError(res.status, error.error || "Request failed", error.code);
+    throw new ApiError(res.status, error.error || "Request failed", error.code, error.triesLeft);
   }
 
   return res;

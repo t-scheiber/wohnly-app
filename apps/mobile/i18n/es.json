@@ -744,7 +744,8 @@
       "instruction": "Introduce el código de 6 dígitos que aparece en su pantalla.",
       "approve": "Aprobar",
       "reject": "Rechazar",
-      "wrongCode": "Ese código no coincide. Intentos restantes: {{tries}}"
+      "wrongCode": "Ese código no coincide. Intentos restantes: {{tries}}",
+      "ended": "Esta solicitud ya no es válida. Pide un código nuevo."
     },
     "banner": {
       "joinPending": "{{name}} pide unirse",

@@ -740,7 +740,8 @@
       "instruction": "Sisesta 6-kohaline kood, mis on tema ekraanil.",
       "approve": "Kinnita",
       "reject": "Lükka tagasi",
-      "wrongCode": "See kood ei klapi. Katseid jäänud: {{tries}}"
+      "wrongCode": "See kood ei klapi. Katseid jäänud: {{tries}}",
+      "ended": "See taotlus enam ei kehti. Palu uut koodi."
     },
     "banner": {
       "joinPending": "{{name}} soovib liituda",

@@ -17,8 +17,27 @@ let _householdId: string | null = null;
 let _currentEpoch: number = 1;
 let _currentEpochReady = false;
 
+// A device without the key fails for every row of every list. One request
+// answers them all, and the answer holds for a few seconds.
+const MISS_MS = 5_000;
+let _lookup: { householdId: string; promise: Promise<boolean> } | null = null;
+let _lastMiss = 0;
+
+function lookUpKey(householdId: string): Promise<boolean> {
+  if (_lookup?.householdId === householdId) return _lookup.promise;
+  if (Date.now() - _lastMiss < MISS_MS) return Promise.resolve(false);
+  const promise = fetchAndCacheHouseholdKey(householdId)
+    .then((found) => {
+      if (!found) _lastMiss = Date.now();
+      return found;
+    })
+    .finally(() => { _lookup = null; });
+  _lookup = { householdId, promise };
+  return promise;
+}
+
 export function setActiveHouseholdId(id: string | null) {
-  if (id !== _householdId) { _currentEpochReady = false; _currentEpoch = 1; }
+  if (id !== _householdId) { _lastMiss = 0; _currentEpochReady = false; _currentEpoch = 1; }
   _householdId = id;
 }
 
@@ -83,7 +102,7 @@ export async function resolveEncryptionKey(
   // fetchAndCacheHouseholdKey resolves the current epoch. Avoid using it for a
   // historical write epoch, which could return a different key after rotation.
   if (epoch === _currentEpoch) {
-    await fetchAndCacheHouseholdKey(_householdId);
+    await lookUpKey(_householdId);
     const fetched = getCachedHouseholdKey(_householdId, epoch);
     if (fetched) return fetched;
   }

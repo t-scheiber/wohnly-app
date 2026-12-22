@@ -740,7 +740,8 @@
       "instruction": "Diğer ekranda görünen 6 haneli kodu gir.",
       "approve": "Onayla",
       "reject": "Reddet",
-      "wrongCode": "Kod eşleşmiyor. Kalan deneme: {{tries}}"
+      "wrongCode": "Kod eşleşmiyor. Kalan deneme: {{tries}}",
+      "ended": "Bu istek artık geçerli değil. Yeni bir kod iste."
     },
     "banner": {
       "joinPending": "{{name}} katılmak istiyor",

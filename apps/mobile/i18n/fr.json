@@ -744,7 +744,8 @@
       "instruction": "Saisis le code à 6 chiffres affiché sur son écran.",
       "approve": "Approuver",
       "reject": "Refuser",
-      "wrongCode": "Ce code ne correspond pas. Essais restants : {{tries}}"
+      "wrongCode": "Ce code ne correspond pas. Essais restants : {{tries}}",
+      "ended": "Cette demande n'est plus valable. Demande un nouveau code."
     },
     "banner": {
       "joinPending": "{{name}} demande à rejoindre le foyer",

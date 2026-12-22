@@ -745,7 +745,8 @@
       "instruction": "Add meg a 6 jegyű kódot, amely a másik eszköz képernyőjén látszik.",
       "approve": "Jóváhagyás",
       "reject": "Elutasítás",
-      "wrongCode": "A kód nem egyezik. Hátralévő próbálkozások: {{tries}}"
+      "wrongCode": "A kód nem egyezik. Hátralévő próbálkozások: {{tries}}",
+      "ended": "Ez a kérés már nem érvényes. Kérj új kódot."
     },
     "banner": {
       "joinPending": "{{name}} csatlakozni szeretne",

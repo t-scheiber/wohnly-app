@@ -744,7 +744,8 @@
       "instruction": "Unesi 6-cifreni kod prikazan na ekranu.",
       "approve": "Odobri",
       "reject": "Odbij",
-      "wrongCode": "Kod se ne poklapa. Preostalo pokušaja: {{tries}}"
+      "wrongCode": "Kod se ne poklapa. Preostalo pokušaja: {{tries}}",
+      "ended": "Ovaj zahtev više ne važi. Zatraži novi kod."
     },
     "banner": {
       "joinPending": "{{name}} traži pridruživanje",

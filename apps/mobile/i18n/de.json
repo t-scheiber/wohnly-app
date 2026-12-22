@@ -745,7 +745,8 @@
       "instruction": "Gib den 6-stelligen Code ein, der auf dem anderen Bildschirm angezeigt wird.",
       "approve": "Freigeben",
       "reject": "Ablehnen",
-      "wrongCode": "Der Code stimmt nicht. Verbleibende Versuche: {{tries}}"
+      "wrongCode": "Der Code stimmt nicht. Verbleibende Versuche: {{tries}}",
+      "ended": "Diese Anfrage gilt nicht mehr. Bitte um einen neuen Code."
     },
     "banner": {
       "joinPending": "{{name}} möchte beitreten",

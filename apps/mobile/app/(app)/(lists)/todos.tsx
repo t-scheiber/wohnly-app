@@ -374,7 +374,7 @@ export default function TodosScreen() {
         ListEmptyComponent={
           <ListEmpty
             loading={data.isLoading}
-            error={data.isError && !data.data}
+            error={!data.data && data.error}
             onRetry={() => data.refetch()}
             title={t("todos.empty")}
             description={t("todos.emptyDescription", "Add a task in the field below. Household todos are shared, personal ones only you can see.")}

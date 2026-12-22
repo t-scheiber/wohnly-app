@@ -748,7 +748,8 @@
       "instruction": "Wpisz 6-cyfrowy kod widoczny na ekranie.",
       "approve": "Zatwierdź",
       "reject": "Odrzuć",
-      "wrongCode": "Kod się nie zgadza. Pozostało prób: {{tries}}"
+      "wrongCode": "Kod się nie zgadza. Pozostało prób: {{tries}}",
+      "ended": "Ta prośba jest już nieważna. Poproś o nowy kod."
     },
     "banner": {
       "joinPending": "{{name}} prosi o dołączenie",

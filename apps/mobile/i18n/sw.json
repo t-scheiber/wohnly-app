@@ -740,7 +740,8 @@
       "instruction": "Weka msimbo wa tarakimu 6 unaoonekana kwenye skrini nyingine.",
       "approve": "Idhinisha",
       "reject": "Kataa",
-      "wrongCode": "Msimbo huo haulingani. Majaribio yaliyobaki: {{tries}}"
+      "wrongCode": "Msimbo huo haulingani. Majaribio yaliyobaki: {{tries}}",
+      "ended": "Ombi hili si halali tena. Omba msimbo mpya."
     },
     "banner": {
       "joinPending": "{{name}} anaomba kujiunga",

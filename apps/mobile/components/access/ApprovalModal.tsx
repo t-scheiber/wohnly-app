@@ -14,6 +14,7 @@ import {
   loadHouseholdKeyFromStorage,
 } from "@/lib/crypto/household-key-cache";
 import { Colors } from "@/constants/Colors";
+import { ApiError } from "@/lib/api/client";
 import { useTheme } from "@/lib/hooks/useTheme";
 import { authClient } from "@/lib/auth/client";
 import { deviceLabel } from "@/lib/utils/device-label";
@@ -87,10 +88,13 @@ export function ApprovalModal({
       setCode("");
       onClose();
     } catch (err: unknown) {
-      const msg = err instanceof Error ? err.message : String(err);
-      const match = /triesLeft[":\s]*(\d+)/.exec(msg);
-      if (match) setTriesLeft(Number(match[1]));
-      setError(msg);
+      if (!(err instanceof ApiError)) {
+        setError(err instanceof Error ? err.message : t("common.saveFailed"));
+        return;
+      }
+      if (err.triesLeft !== undefined) setTriesLeft(err.triesLeft);
+      // Expired, withdrawn, already decided, or five wrong codes.
+      setError(t([404, 409, 410].includes(err.status) ? "access.approve.ended" : "common.saveFailed"));
     }
   };
 

@@ -740,7 +740,8 @@
       "instruction": "Ange den sexsiffriga koden som visas på deras skärm.",
       "approve": "Godkänn",
       "reject": "Avvisa",
-      "wrongCode": "Koden stämmer inte. Återstående försök: {{tries}}"
+      "wrongCode": "Koden stämmer inte. Återstående försök: {{tries}}",
+      "ended": "Den här förfrågan gäller inte längre. Be om en ny kod."
     },
     "banner": {
       "joinPending": "{{name}} vill gå med",
