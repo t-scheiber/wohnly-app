@@ -2,6 +2,7 @@ import Constants from "expo-constants";
 import { Platform } from "react-native";
 import { authClient } from "../auth/client";
 import { isTauri, getTauriSessionToken } from "../auth/tauri";
+import i18n from "@/i18n";
 
 const API_BASE = Constants.expoConfig?.extra?.apiUrl ?? "https://api.wohnly.app";
 
@@ -54,6 +55,12 @@ async function authorizedFetch(
     ...options,
     headers,
     credentials,
+  }).catch((err: unknown) => {
+    // Forms show this message as it is, so a change made without a connection
+    // must not surface the runtime's own English text ("Failed to fetch").
+    const isWrite = !!options?.method && options.method !== "GET";
+    if (!isWrite || (err as Error)?.name === "AbortError") throw err;
+    throw new Error(i18n.t("common.saveFailed"), { cause: err });
   });
 
   if (res.status === 401) {
