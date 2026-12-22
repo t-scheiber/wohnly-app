@@ -89,8 +89,8 @@ Read from the stores and the live servers after the 1.7.0 release. The stores ar
 | Platform | Live before | 1.7.0 |
 | --- | --- | --- |
 | API and web | 1.6.0 | Live |
-| iPhone and iPad | 1.6.0 (39) | Build 40, waiting for review, goes live after approval |
-| Mac App Store | 1.6.0 (1.6.1) | Build 1.7.0 uploaded and in TestFlight, not submitted until sign-in is checked on a Mac |
+| iPhone and iPad | 1.6.0 (39) | Build 40, approved and live |
+| Mac App Store | 1.6.0 (1.6.1) | Build 1.7.0, submitted, waiting for review, goes live after approval. Submitted without a live sign-in test on a Mac |
 | Mac direct download | 1.5.1 | Live, automatic update tested from a 1.6.9 test build |
 | Android | 1.6.0 (38), closed test | versionCode 39 on the closed test "First Test", production not open yet |
 | Windows | 1.5.1 | Package 1.7.0.0 built, uploaded by hand (`docs/app-store/microsoft-store-update.md`) |
