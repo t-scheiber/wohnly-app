@@ -240,7 +240,8 @@
     "reminderStartsOn": "เริ่ม {{date}}",
     "reminderAllDayToday": "วันนี้ ทั้งวัน",
     "reminderAllDayOn": "ทั้งวัน {{date}}",
-    "reminderChannel": "การเตือนกิจกรรม"
+    "reminderChannel": "การเตือนกิจกรรม",
+    "endBeforeStart": "เวลาสิ้นสุดต้องไม่อยู่ก่อนเวลาเริ่มต้น"
   },
   "expenses": {
     "title": "ค่าใช้จ่าย",

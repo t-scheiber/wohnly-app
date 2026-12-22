@@ -242,7 +242,8 @@
     "reminderStartsOn": "{{date}} रोजी सुरू होतं",
     "reminderAllDayToday": "आज दिवसभर",
     "reminderAllDayOn": "दिवसभर, {{date}}",
-    "reminderChannel": "इव्हेंट रिमाइंडर"
+    "reminderChannel": "इव्हेंट रिमाइंडर",
+    "endBeforeStart": "समाप्तीची वेळ सुरुवातीच्या आधी असू शकत नाही."
   },
   "expenses": {
     "title": "खर्च",

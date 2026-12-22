@@ -242,7 +242,8 @@
     "reminderStartsOn": "Linaanza {{date}}",
     "reminderAllDayToday": "Siku nzima leo",
     "reminderAllDayOn": "Siku nzima, {{date}}",
-    "reminderChannel": "Vikumbusho vya matukio"
+    "reminderChannel": "Vikumbusho vya matukio",
+    "endBeforeStart": "Mwisho hauwezi kuwa kabla ya mwanzo."
   },
   "expenses": {
     "title": "Matumizi",

@@ -77,6 +77,10 @@ export function AddEventForm({ onSuccess, onCancel, editItem }: AddEventFormProp
       }
       return;
     }
+    if (endDate && endDate < startDate) {
+      Alert.alert(t("common.errorTitle", "Error"), t("events.endBeforeStart", "The end can't be before the start."));
+      return;
+    }
 
     try {
       const payload = {

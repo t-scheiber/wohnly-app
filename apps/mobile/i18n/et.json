@@ -242,7 +242,8 @@
     "reminderStartsOn": "Algab {{date}}",
     "reminderAllDayToday": "Täna terve päev",
     "reminderAllDayOn": "Terve päev, {{date}}",
-    "reminderChannel": "Sündmuste meeldetuletused"
+    "reminderChannel": "Sündmuste meeldetuletused",
+    "endBeforeStart": "Lõpp ei saa olla enne algust."
   },
   "expenses": {
     "title": "Kulud",

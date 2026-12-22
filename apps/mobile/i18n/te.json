@@ -242,7 +242,8 @@
     "reminderStartsOn": "మొదలయ్యే తేదీ: {{date}}",
     "reminderAllDayToday": "ఈ రోజు రోజంతా",
     "reminderAllDayOn": "రోజంతా, {{date}}",
-    "reminderChannel": "ఈవెంట్ రిమైండర్‌లు"
+    "reminderChannel": "ఈవెంట్ రిమైండర్‌లు",
+    "endBeforeStart": "ముగింపు సమయం ప్రారంభానికి ముందు ఉండకూడదు."
   },
   "expenses": {
     "title": "ఖర్చులు",

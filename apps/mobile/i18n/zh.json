@@ -240,7 +240,8 @@
     "reminderStartsOn": "{{date}} 开始",
     "reminderAllDayToday": "今天全天",
     "reminderAllDayOn": "全天，{{date}}",
-    "reminderChannel": "日程提醒"
+    "reminderChannel": "日程提醒",
+    "endBeforeStart": "结束时间不能早于开始时间。"
   },
   "expenses": {
     "title": "支出",

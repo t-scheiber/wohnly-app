@@ -242,7 +242,8 @@
     "reminderStartsOn": "Bắt đầu {{date}}",
     "reminderAllDayToday": "Cả ngày hôm nay",
     "reminderAllDayOn": "Cả ngày, {{date}}",
-    "reminderChannel": "Nhắc nhở sự kiện"
+    "reminderChannel": "Nhắc nhở sự kiện",
+    "endBeforeStart": "Thời gian kết thúc không thể trước thời gian bắt đầu."
   },
   "expenses": {
     "title": "Chi tiêu",

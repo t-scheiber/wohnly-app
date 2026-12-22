@@ -242,7 +242,8 @@
     "reminderStartsOn": "{{date}} அன்று தொடங்கும்",
     "reminderAllDayToday": "இன்று முழு நாள்",
     "reminderAllDayOn": "முழு நாள், {{date}}",
-    "reminderChannel": "நிகழ்வு நினைவூட்டல்கள்"
+    "reminderChannel": "நிகழ்வு நினைவூட்டல்கள்",
+    "endBeforeStart": "முடிவு நேரம் தொடக்க நேரத்திற்கு முன் இருக்க முடியாது."
   },
   "expenses": {
     "title": "செலவுகள்",

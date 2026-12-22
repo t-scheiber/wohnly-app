@@ -240,7 +240,8 @@
     "reminderStartsOn": "시작: {{date}}",
     "reminderAllDayToday": "오늘 종일",
     "reminderAllDayOn": "종일, {{date}}",
-    "reminderChannel": "일정 알림"
+    "reminderChannel": "일정 알림",
+    "endBeforeStart": "종료 시간은 시작 시간보다 빠를 수 없습니다."
   },
   "expenses": {
     "title": "지출",

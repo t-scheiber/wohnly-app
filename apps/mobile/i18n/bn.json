@@ -242,7 +242,8 @@
     "reminderStartsOn": "শুরু: {{date}}",
     "reminderAllDayToday": "আজ সারাদিন",
     "reminderAllDayOn": "সারাদিন, {{date}}",
-    "reminderChannel": "ইভেন্টের রিমাইন্ডার"
+    "reminderChannel": "ইভেন্টের রিমাইন্ডার",
+    "endBeforeStart": "শেষের সময় শুরুর আগে হতে পারে না।"
   },
   "expenses": {
     "title": "খরচ",

@@ -244,7 +244,8 @@
     "reminderStartsOn": "Începe: {{date}}",
     "reminderAllDayToday": "Toată ziua de azi",
     "reminderAllDayOn": "Toată ziua, {{date}}",
-    "reminderChannel": "Memento-uri pentru evenimente"
+    "reminderChannel": "Memento-uri pentru evenimente",
+    "endBeforeStart": "Sfârșitul nu poate fi înaintea începutului."
   },
   "expenses": {
     "title": "Cheltuieli",

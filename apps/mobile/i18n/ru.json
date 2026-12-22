@@ -246,7 +246,8 @@
     "reminderStartsOn": "Начало: {{date}}",
     "reminderAllDayToday": "Весь день сегодня",
     "reminderAllDayOn": "Весь день, {{date}}",
-    "reminderChannel": "Напоминания о событиях"
+    "reminderChannel": "Напоминания о событиях",
+    "endBeforeStart": "Окончание не может быть раньше начала."
   },
   "expenses": {
     "title": "Расходы",

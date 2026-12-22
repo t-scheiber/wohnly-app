@@ -242,7 +242,8 @@
     "reminderStartsOn": "Έναρξη: {{date}}",
     "reminderAllDayToday": "Ολοήμερο σήμερα",
     "reminderAllDayOn": "Ολοήμερο, {{date}}",
-    "reminderChannel": "Υπενθυμίσεις γεγονότων"
+    "reminderChannel": "Υπενθυμίσεις γεγονότων",
+    "endBeforeStart": "Η λήξη δεν μπορεί να είναι πριν από την έναρξη."
   },
   "expenses": {
     "title": "Έξοδα",

@@ -244,7 +244,8 @@
     "reminderStartsOn": "Inizio: {{date}}",
     "reminderAllDayToday": "Tutto il giorno, oggi",
     "reminderAllDayOn": "Tutto il giorno, {{date}}",
-    "reminderChannel": "Promemoria degli eventi"
+    "reminderChannel": "Promemoria degli eventi",
+    "endBeforeStart": "La fine non può precedere l'inizio."
   },
   "expenses": {
     "title": "Spese",

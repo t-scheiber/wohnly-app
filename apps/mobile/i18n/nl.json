@@ -242,7 +242,8 @@
     "reminderStartsOn": "Begint op {{date}}",
     "reminderAllDayToday": "Vandaag de hele dag",
     "reminderAllDayOn": "De hele dag, {{date}}",
-    "reminderChannel": "Herinneringen voor evenementen"
+    "reminderChannel": "Herinneringen voor evenementen",
+    "endBeforeStart": "Het einde kan niet voor het begin liggen."
   },
   "expenses": {
     "title": "Uitgaven",

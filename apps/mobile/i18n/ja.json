@@ -240,7 +240,8 @@
     "reminderStartsOn": "{{date}}に開始",
     "reminderAllDayToday": "今日は終日",
     "reminderAllDayOn": "終日、{{date}}",
-    "reminderChannel": "イベントのリマインダー"
+    "reminderChannel": "イベントのリマインダー",
+    "endBeforeStart": "終了は開始より前にできません。"
   },
   "expenses": {
     "title": "支出",

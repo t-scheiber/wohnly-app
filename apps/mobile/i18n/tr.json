@@ -242,7 +242,8 @@
     "reminderStartsOn": "{{date}} tarihinde başlıyor",
     "reminderAllDayToday": "Bugün tüm gün",
     "reminderAllDayOn": "Tüm gün, {{date}}",
-    "reminderChannel": "Etkinlik hatırlatıcıları"
+    "reminderChannel": "Etkinlik hatırlatıcıları",
+    "endBeforeStart": "Bitiş, başlangıçtan önce olamaz."
   },
   "expenses": {
     "title": "Harcamalar",

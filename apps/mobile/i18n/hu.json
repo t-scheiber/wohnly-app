@@ -242,7 +242,8 @@
     "reminderStartsOn": "Kezdés: {{date}}",
     "reminderAllDayToday": "Egész nap, ma",
     "reminderAllDayOn": "Egész nap, {{date}}",
-    "reminderChannel": "Esemény-emlékeztetők"
+    "reminderChannel": "Esemény-emlékeztetők",
+    "endBeforeStart": "A befejezés nem lehet a kezdés előtt."
   },
   "expenses": {
     "title": "Kiadások",

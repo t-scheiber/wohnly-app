@@ -242,7 +242,8 @@
     "reminderStartsOn": "Alkaa {{date}}",
     "reminderAllDayToday": "Koko päivä tänään",
     "reminderAllDayOn": "Koko päivä, {{date}}",
-    "reminderChannel": "Tapahtumamuistutukset"
+    "reminderChannel": "Tapahtumamuistutukset",
+    "endBeforeStart": "Loppu ei voi olla ennen alkua."
   },
   "expenses": {
     "title": "Kulut",

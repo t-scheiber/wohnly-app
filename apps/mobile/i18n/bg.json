@@ -242,7 +242,8 @@
     "reminderStartsOn": "Започва на {{date}}",
     "reminderAllDayToday": "Цял ден днес",
     "reminderAllDayOn": "Цял ден, {{date}}",
-    "reminderChannel": "Напомняния за събития"
+    "reminderChannel": "Напомняния за събития",
+    "endBeforeStart": "Краят не може да е преди началото."
   },
   "expenses": {
     "title": "Разходи",

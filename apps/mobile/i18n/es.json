@@ -244,7 +244,8 @@
     "reminderStartsOn": "Empieza el {{date}}",
     "reminderAllDayToday": "Todo el día de hoy",
     "reminderAllDayOn": "Todo el día, {{date}}",
-    "reminderChannel": "Recordatorios de eventos"
+    "reminderChannel": "Recordatorios de eventos",
+    "endBeforeStart": "El final no puede ser anterior al inicio."
   },
   "expenses": {
     "title": "Gastos",

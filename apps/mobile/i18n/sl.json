@@ -246,7 +246,8 @@
     "reminderStartsOn": "Začne se {{date}}",
     "reminderAllDayToday": "Danes ves dan",
     "reminderAllDayOn": "Ves dan, {{date}}",
-    "reminderChannel": "Opomniki za dogodke"
+    "reminderChannel": "Opomniki za dogodke",
+    "endBeforeStart": "Konec ne more biti pred začetkom."
   },
   "expenses": {
     "title": "Stroški",

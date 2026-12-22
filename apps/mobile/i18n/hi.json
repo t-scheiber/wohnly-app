@@ -242,7 +242,8 @@
     "reminderStartsOn": "{{date}} को शुरू होगा",
     "reminderAllDayToday": "आज पूरे दिन",
     "reminderAllDayOn": "पूरे दिन, {{date}}",
-    "reminderChannel": "इवेंट रिमाइंडर"
+    "reminderChannel": "इवेंट रिमाइंडर",
+    "endBeforeStart": "समाप्ति, शुरुआत से पहले नहीं हो सकती।"
   },
   "expenses": {
     "title": "खर्चे",

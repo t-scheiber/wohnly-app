@@ -242,7 +242,8 @@
     "reminderStartsOn": "Byrjar {{date}}",
     "reminderAllDayToday": "Allan daginn í dag",
     "reminderAllDayOn": "Allan daginn, {{date}}",
-    "reminderChannel": "Áminningar um viðburði"
+    "reminderChannel": "Áminningar um viðburði",
+    "endBeforeStart": "Lokin geta ekki verið á undan upphafinu."
   },
   "expenses": {
     "title": "Útgjöld",

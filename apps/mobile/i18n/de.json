@@ -242,7 +242,8 @@
     "reminderStartsOn": "Beginnt am {{date}}",
     "reminderAllDayToday": "Heute ganztägig",
     "reminderAllDayOn": "Ganztägig, {{date}}",
-    "reminderChannel": "Terminerinnerungen"
+    "reminderChannel": "Terminerinnerungen",
+    "endBeforeStart": "Das Ende darf nicht vor dem Beginn liegen."
   },
   "expenses": {
     "title": "Ausgaben",

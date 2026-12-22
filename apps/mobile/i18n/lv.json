@@ -244,7 +244,8 @@
     "reminderStartsOn": "Sākas {{date}}",
     "reminderAllDayToday": "Visu dienu šodien",
     "reminderAllDayOn": "Visu dienu, {{date}}",
-    "reminderChannel": "Notikumu atgādinājumi"
+    "reminderChannel": "Notikumu atgādinājumi",
+    "endBeforeStart": "Beigas nevar būt pirms sākuma."
   },
   "expenses": {
     "title": "Izdevumi",

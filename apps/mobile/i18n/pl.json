@@ -246,7 +246,8 @@
     "reminderStartsOn": "Zaczyna się {{date}}",
     "reminderAllDayToday": "Cały dzień dzisiaj",
     "reminderAllDayOn": "Cały dzień, {{date}}",
-    "reminderChannel": "Przypomnienia o wydarzeniach"
+    "reminderChannel": "Przypomnienia o wydarzeniach",
+    "endBeforeStart": "Koniec nie może być przed początkiem."
   },
   "expenses": {
     "title": "Wydatki",

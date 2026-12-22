@@ -240,7 +240,8 @@
     "reminderStartsOn": "Dimulai {{date}}",
     "reminderAllDayToday": "Seharian hari ini",
     "reminderAllDayOn": "Seharian, {{date}}",
-    "reminderChannel": "Pengingat acara"
+    "reminderChannel": "Pengingat acara",
+    "endBeforeStart": "Waktu selesai tidak boleh sebelum waktu mulai."
   },
   "expenses": {
     "title": "Pengeluaran",

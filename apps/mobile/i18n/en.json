@@ -242,7 +242,8 @@
     "reminderStartsOn": "Starts {{date}}",
     "reminderAllDayToday": "All day today",
     "reminderAllDayOn": "All day, {{date}}",
-    "reminderChannel": "Event reminders"
+    "reminderChannel": "Event reminders",
+    "endBeforeStart": "The end can't be before the start."
   },
   "expenses": {
     "title": "Expenses",

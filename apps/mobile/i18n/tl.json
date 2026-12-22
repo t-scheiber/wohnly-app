@@ -242,7 +242,8 @@
     "reminderStartsOn": "Magsisimula sa {{date}}",
     "reminderAllDayToday": "Buong araw ngayon",
     "reminderAllDayOn": "Buong araw, {{date}}",
-    "reminderChannel": "Mga paalala ng event"
+    "reminderChannel": "Mga paalala ng event",
+    "endBeforeStart": "Hindi puwedeng mauna ang pagtatapos sa simula."
   },
   "expenses": {
     "title": "Mga Gastos",

@@ -244,7 +244,8 @@
     "reminderStartsOn": "Počinje {{date}}",
     "reminderAllDayToday": "Cijeli dan danas",
     "reminderAllDayOn": "Cijeli dan, {{date}}",
-    "reminderChannel": "Podsjetnici na događaje"
+    "reminderChannel": "Podsjetnici na događaje",
+    "endBeforeStart": "Kraj ne može biti prije početka."
   },
   "expenses": {
     "title": "Troškovi",

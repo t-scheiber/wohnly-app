@@ -242,7 +242,8 @@
     "reminderStartsOn": "Starter {{date}}",
     "reminderAllDayToday": "Hele dagen i dag",
     "reminderAllDayOn": "Hele dagen, {{date}}",
-    "reminderChannel": "Påminnelser om hendelser"
+    "reminderChannel": "Påminnelser om hendelser",
+    "endBeforeStart": "Slutten kan ikke være før starten."
   },
   "expenses": {
     "title": "Utgifter",

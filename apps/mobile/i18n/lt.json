@@ -246,7 +246,8 @@
     "reminderStartsOn": "Prasideda {{date}}",
     "reminderAllDayToday": "Visą dieną šiandien",
     "reminderAllDayOn": "Visą dieną, {{date}}",
-    "reminderChannel": "Įvykių priminimai"
+    "reminderChannel": "Įvykių priminimai",
+    "endBeforeStart": "Pabaiga negali būti ankstesnė už pradžią."
   },
   "expenses": {
     "title": "Išlaidos",

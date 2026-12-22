@@ -246,7 +246,8 @@
     "reminderStartsOn": "Začína {{date}}",
     "reminderAllDayToday": "Dnes celý deň",
     "reminderAllDayOn": "Celý deň, {{date}}",
-    "reminderChannel": "Pripomienky udalostí"
+    "reminderChannel": "Pripomienky udalostí",
+    "endBeforeStart": "Koniec nemôže byť pred začiatkom."
   },
   "expenses": {
     "title": "Výdavky",
