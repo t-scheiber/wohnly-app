@@ -52,7 +52,7 @@ export default function ListsScreen() {
     <ScreenView style={{ flex: 1, backgroundColor: colors.background }} edges={["top"]}>
       <ScrollView keyboardShouldPersistTaps="handled">
         <View style={{ padding: isSmallPhone ? 16 : 20, paddingBottom: 16, flexDirection: "row", alignItems: "center", gap: 8 }}>
-          <Text maxFontSizeMultiplier={TITLE_MAX_FONT_SCALE} style={{ fontSize: titleFontSize, fontWeight: "bold", color: colors.text }}>{t("tabs.lists")}</Text>
+          <Text accessibilityRole="header" maxFontSizeMultiplier={TITLE_MAX_FONT_SCALE} style={{ fontSize: titleFontSize, fontWeight: "bold", color: colors.text }}>{t("tabs.lists")}</Text>
           <HelpButton />
         </View>
 

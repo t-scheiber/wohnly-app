@@ -402,7 +402,13 @@
     "contactSupport": "联系客服",
     "contactSupportSubtitle": "常见问题、故障排除和邮件",
     "help": "帮助",
-    "legalAndSupport": "支持与法律信息"
+    "legalAndSupport": "支持与法律信息",
+    "rateApp": "给 Wohnly 评分",
+    "rateAppSubtitle": "打开应用商店页面",
+    "shareApp": "分享 Wohnly",
+    "shareAppSubtitle": "把链接发给你认识的人",
+    "shareAppMessage": "Wohnly 把共同开销、家务和购物清单放在一处管理：",
+    "linkCopied": "链接已复制"
   },
   "settings": {
     "title": "设置",
@@ -521,10 +527,6 @@
     "selectMode": "选择多个项目进行批量操作"
   },
   "onboarding": {
-    "step5Title": "随时随地",
-    "step5Desc": "Wohnly 支持 Android、iOS、网页和桌面端。你的数据会在所有设备上保持同步。",
-    "step1Title": "创建和管理清单",
-    "step1Desc": "用购物清单、待办事项、家务等整理你的家庭。所有内容会在所有成员之间实时同步。",
     "step2TitleMobile": "滑动删除",
     "step2DescMobile": "在任何项目上向左滑动即可快速将其从清单中删除。",
     "step2TitleWeb": "选择并删除",
@@ -533,14 +535,9 @@
     "step3DescMobile": "点击家务、日程或支出即可编辑。在待办和购物清单中，点击表示勾选完成，长按可编辑。",
     "step3TitleWeb": "之后随时可以修改",
     "step3DescWeb": "单击家务、日程或支出即可编辑。在待办和购物清单中，单击表示勾选完成，铅笔图标用于编辑。",
-    "step4Title": "邀请家庭成员",
     "step4Desc": "与家人或室友分享你的邀请码，大家就能一起处理清单和任务。",
-    "skip": "跳过",
-    "next": "下一步",
-    "done": "开始使用",
     "namePromptBody": "家庭成员会看到这个名字，这样就能认出你。",
     "namePromptTitle": "你叫什么名字？",
-    "progressA11y": "第 {{current}} 步，共 {{total}} 步",
     "saveNameFailed": "无法保存你的名字，请重试。",
     "yourName": "你的名字"
   },
@@ -817,7 +814,11 @@
     "previousMonth": "上个月",
     "nextMonth": "下个月",
     "allDay": "全天",
-    "deleteItemConfirm": "删除“{{title}}”？"
+    "deleteItemConfirm": "删除“{{title}}”？",
+    "typeEvent": "日程",
+    "typeChore": "家务",
+    "typeBill": "账单",
+    "typeCalendar": "日历"
   },
   "deleteAccount": {
     "confirmMessage": "此操作是永久性的，无法撤销。你的所有数据都将被永久删除。",

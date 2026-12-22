@@ -188,6 +188,7 @@ function SettingsSection({
   return (
     <View style={{ marginBottom: 24 }}>
       <Text
+        accessibilityRole="header"
         style={{
           fontSize: 13,
           fontWeight: "600",
@@ -275,7 +276,7 @@ function SettingsRow({
       {right ??
         (value ? (
           <Text
-            numberOfLines={1}
+            numberOfLines={2}
             style={{ flexShrink: 1, textAlign: "right", fontSize: 16, color: colors.textSecondary }}
           >
             {value}

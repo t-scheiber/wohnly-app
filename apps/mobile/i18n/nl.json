@@ -405,7 +405,13 @@
     "contactSupport": "Contact opnemen",
     "contactSupportSubtitle": "FAQ, probleemoplossing en e-mail",
     "help": "Hulp",
-    "legalAndSupport": "Ondersteuning en juridisch"
+    "legalAndSupport": "Ondersteuning en juridisch",
+    "rateApp": "Wohnly beoordelen",
+    "rateAppSubtitle": "Opent de pagina in de store",
+    "shareApp": "Wohnly delen",
+    "shareAppSubtitle": "Stuur de link naar iemand die je kent",
+    "shareAppMessage": "Wohnly houdt gedeelde uitgaven, klusjes en boodschappenlijsten bij elkaar:",
+    "linkCopied": "Link gekopieerd"
   },
   "settings": {
     "title": "Instellingen",
@@ -524,10 +530,6 @@
     "selectMode": "Selecteer meerdere items voor bulkacties"
   },
   "onboarding": {
-    "step5Title": "Overal waar je bent",
-    "step5Desc": "Wohnly is beschikbaar op Android, iOS, het web en desktop. Je gegevens blijven synchroon op al je apparaten.",
-    "step1Title": "Lijsten maken en beheren",
-    "step1Desc": "Organiseer je huishouden met boodschappenlijsten, taken, klusjes en meer. Alles wordt in realtime gesynchroniseerd met alle leden.",
     "step2TitleMobile": "Veeg om te verwijderen",
     "step2DescMobile": "Veeg naar links over een item om het snel uit je lijsten te verwijderen.",
     "step2TitleWeb": "Selecteer en verwijder",
@@ -536,14 +538,9 @@
     "step3DescMobile": "Tik op een klusje, afspraak of uitgave om die te bewerken. Bij taken en boodschappen vink je met een tik iets af en met ingedrukt houden bewerk je het.",
     "step3TitleWeb": "Later alles aanpassen",
     "step3DescWeb": "Klik op een klusje, afspraak of uitgave om die te bewerken. Bij taken en boodschappen vink je met een klik iets af en met het potlood bewerk je het.",
-    "step4Title": "Nodig je huishouden uit",
     "step4Desc": "Deel je uitnodigingscode met familie of huisgenoten, zodat iedereen samen aan lijsten en taken kan werken.",
-    "skip": "Overslaan",
-    "next": "Volgende",
-    "done": "Aan de slag",
     "namePromptBody": "Je huisgenoten zien deze naam, zodat ze weten wie je bent.",
     "namePromptTitle": "Wat is je naam?",
-    "progressA11y": "Stap {{current}} van {{total}}",
     "saveNameFailed": "Je naam kon niet worden opgeslagen. Probeer het opnieuw.",
     "yourName": "Je naam"
   },
@@ -821,7 +818,11 @@
     "previousMonth": "Vorige maand",
     "nextMonth": "Volgende maand",
     "allDay": "Hele dag",
-    "deleteItemConfirm": "\"{{title}}\" verwijderen?"
+    "deleteItemConfirm": "\"{{title}}\" verwijderen?",
+    "typeEvent": "Evenement",
+    "typeChore": "Klusje",
+    "typeBill": "Rekening",
+    "typeCalendar": "Kalender"
   },
   "deleteAccount": {
     "confirmMessage": "Deze actie is permanent en kan niet ongedaan worden gemaakt. Al je gegevens worden definitief verwijderd.",

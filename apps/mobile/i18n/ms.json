@@ -402,7 +402,13 @@
     "contactSupport": "Hubungi sokongan",
     "contactSupportSubtitle": "Soalan lazim, penyelesaian masalah dan e-mel",
     "help": "Bantuan",
-    "legalAndSupport": "Sokongan dan perundangan"
+    "legalAndSupport": "Sokongan dan perundangan",
+    "rateApp": "Nilai Wohnly",
+    "rateAppSubtitle": "Membuka halaman di gedung aplikasi",
+    "shareApp": "Kongsi Wohnly",
+    "shareAppSubtitle": "Hantar pautan kepada seseorang yang anda kenal",
+    "shareAppMessage": "Wohnly mengumpulkan perbelanjaan bersama, kerja rumah dan senarai beli-belah di satu tempat:",
+    "linkCopied": "Pautan disalin"
   },
   "settings": {
     "title": "Tetapan",
@@ -521,10 +527,6 @@
     "selectMode": "Pilih berbilang item untuk tindakan pukal"
   },
   "onboarding": {
-    "step5Title": "Di Mana Sahaja Anda Berada",
-    "step5Desc": "Wohnly tersedia pada Android, iOS, Web, dan Desktop. Data anda kekal segerak di semua peranti anda.",
-    "step1Title": "Buat & Urus Senarai",
-    "step1Desc": "Susun rumah anda dengan senarai beli-belah, tugasan, kerja rumah dan banyak lagi. Semuanya disegerakkan dalam masa nyata kepada semua ahli.",
     "step2TitleMobile": "Leret untuk Padam",
     "step2DescMobile": "Leret ke kiri pada mana-mana item untuk mengalih keluarnya dengan cepat daripada senarai anda.",
     "step2TitleWeb": "Pilih & Padam",
@@ -533,14 +535,9 @@
     "step3DescMobile": "Ketik kerja rumah, acara atau perbelanjaan untuk menyuntingnya. Untuk tugasan dan beli-belah, ketikan menanda item sebagai siap, dan tekan lama untuk menyunting.",
     "step3TitleWeb": "Ubah apa-apa sahaja kemudian",
     "step3DescWeb": "Klik kerja rumah, acara atau perbelanjaan untuk menyuntingnya. Untuk tugasan dan beli-belah, klik menanda item sebagai siap, dan ikon pensel untuk menyunting.",
-    "step4Title": "Jemput Ahli Rumah Anda",
     "step4Desc": "Kongsi kod jemputan anda dengan keluarga atau rakan serumah supaya semua orang boleh bekerjasama dalam senarai dan tugasan.",
-    "skip": "Langkau",
-    "next": "Seterusnya",
-    "done": "Mulakan",
     "namePromptBody": "Ahli rumah anda akan melihat nama ini supaya mereka dapat mengenali anda.",
     "namePromptTitle": "Siapa nama anda?",
-    "progressA11y": "Langkah {{current}} daripada {{total}}",
     "saveNameFailed": "Nama anda tidak dapat disimpan. Cuba lagi.",
     "yourName": "Nama anda"
   },
@@ -817,7 +814,11 @@
     "previousMonth": "Bulan sebelumnya",
     "nextMonth": "Bulan seterusnya",
     "allDay": "Sepanjang hari",
-    "deleteItemConfirm": "Padam \"{{title}}\"?"
+    "deleteItemConfirm": "Padam \"{{title}}\"?",
+    "typeEvent": "Acara",
+    "typeChore": "Kerja rumah",
+    "typeBill": "Bil",
+    "typeCalendar": "Kalendar"
   },
   "deleteAccount": {
     "confirmMessage": "Tindakan ini kekal dan tidak boleh dibatalkan. Semua data anda akan dipadam secara kekal.",

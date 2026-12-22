@@ -158,7 +158,7 @@ export default function LeaveHouseholdScreen() {
 
   return container(
     <View>
-      <Text maxFontSizeMultiplier={TITLE_MAX_FONT_SCALE} style={{ fontSize: 26, fontWeight: "bold", color: colors.text, marginBottom: 16, textAlign: "center" }}>
+      <Text accessibilityRole="header" maxFontSizeMultiplier={TITLE_MAX_FONT_SCALE} style={{ fontSize: 26, fontWeight: "bold", color: colors.text, marginBottom: 16, textAlign: "center" }}>
         {t(`leaveHouseholdPage.${section}.heading`, { household: state.householdName })}
       </Text>
       <Text style={{ fontSize: 16, lineHeight: 24, color: colors.textSecondary, marginBottom: 16, textAlign: "center" }}>

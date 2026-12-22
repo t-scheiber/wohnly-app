@@ -532,7 +532,7 @@ export function HouseholdOnboarding({ userName, onCreated, onFinished, initialJo
           >
             <Home size={32} color={colors.primary} />
           </View>
-          <Text maxFontSizeMultiplier={TITLE_MAX_FONT_SCALE}
+          <Text accessibilityRole="header" maxFontSizeMultiplier={TITLE_MAX_FONT_SCALE}
             style={{ fontSize: 24, fontWeight: "bold", color: colors.text }}
           >
             {t("household.create")}
@@ -600,7 +600,7 @@ export function HouseholdOnboarding({ userName, onCreated, onFinished, initialJo
           >
             <UserPlus size={32} color="#3b82f6" />
           </View>
-          <Text maxFontSizeMultiplier={TITLE_MAX_FONT_SCALE}
+          <Text accessibilityRole="header" maxFontSizeMultiplier={TITLE_MAX_FONT_SCALE}
             style={{ fontSize: 24, fontWeight: "bold", color: colors.text }}
           >
             {t("household.join")}
@@ -678,6 +678,7 @@ export function HouseholdOnboarding({ userName, onCreated, onFinished, initialJo
       </View>
 
       <Text
+        accessibilityRole="header"
         style={{
           fontSize: isSmallPhone ? titleFontSize : 26,
           fontWeight: "bold",

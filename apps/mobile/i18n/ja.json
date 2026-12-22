@@ -402,7 +402,13 @@
     "contactSupport": "サポートに連絡",
     "contactSupportSubtitle": "FAQ、トラブルシューティング、メール",
     "help": "ヘルプ",
-    "legalAndSupport": "サポートと法的情報"
+    "legalAndSupport": "サポートと法的情報",
+    "rateApp": "Wohnly を評価",
+    "rateAppSubtitle": "ストアのページを開きます",
+    "shareApp": "Wohnly をシェア",
+    "shareAppSubtitle": "知り合いにリンクを送ります",
+    "shareAppMessage": "Wohnly なら、共有の支出、家事、買い物リストを1か所で管理できます：",
+    "linkCopied": "リンクをコピーしました"
   },
   "settings": {
     "title": "設定",
@@ -521,10 +527,6 @@
     "selectMode": "複数のアイテムを選択して、一括操作できます"
   },
   "onboarding": {
-    "step5Title": "いつでもどこでも",
-    "step5Desc": "WohnlyはAndroid、iOS、Web、デスクトップで利用できます。データはすべてのデバイスで同期されます。",
-    "step1Title": "リストの作成と管理",
-    "step1Desc": "買い物リスト、やること、家事などで、ハウスホールドをまとめて管理しましょう。すべてのメンバー間でリアルタイムに同期されます。",
     "step2TitleMobile": "スワイプして削除",
     "step2DescMobile": "アイテムを左にスワイプすると、リストからすぐに削除できます。",
     "step2TitleWeb": "選択して削除",
@@ -533,14 +535,9 @@
     "step3DescMobile": "家事、予定、支出はタップで編集できます。やることと買い物は、タップで完了チェック、長押しで編集です。",
     "step3TitleWeb": "後から何でも変更できます",
     "step3DescWeb": "家事、予定、支出はクリックで編集できます。やることと買い物は、クリックで完了チェック、鉛筆で編集です。",
-    "step4Title": "ハウスホールドのメンバーを招待",
     "step4Desc": "招待コードを家族やルームメイトと共有すると、みんなでリストややることを一緒に管理できます。",
-    "skip": "スキップ",
-    "next": "次へ",
-    "done": "はじめる",
     "namePromptBody": "ハウスホールドのメンバーにこの名前が表示されるので、あなたが誰かすぐに分かります。",
     "namePromptTitle": "お名前を教えてください",
-    "progressA11y": "ステップ{{current}}/{{total}}",
     "saveNameFailed": "名前を保存できませんでした。もう一度お試しください。",
     "yourName": "あなたの名前"
   },
@@ -817,7 +814,11 @@
     "previousMonth": "前の月",
     "nextMonth": "次の月",
     "allDay": "終日",
-    "deleteItemConfirm": "「{{title}}」を削除しますか？"
+    "deleteItemConfirm": "「{{title}}」を削除しますか？",
+    "typeEvent": "イベント",
+    "typeChore": "家事",
+    "typeBill": "請求",
+    "typeCalendar": "カレンダー"
   },
   "deleteAccount": {
     "confirmMessage": "この操作は永久的で、元に戻せません。あなたのデータはすべて完全に削除されます。",

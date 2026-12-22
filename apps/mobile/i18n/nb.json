@@ -405,7 +405,13 @@
     "contactSupport": "Kontakt support",
     "contactSupportSubtitle": "FAQ, feilsøking og e-post",
     "help": "Hjelp",
-    "legalAndSupport": "Support og juridisk"
+    "legalAndSupport": "Support og juridisk",
+    "rateApp": "Vurder Wohnly",
+    "rateAppSubtitle": "Åpner siden i butikken",
+    "shareApp": "Del Wohnly",
+    "shareAppSubtitle": "Send lenken til noen du kjenner",
+    "shareAppMessage": "Wohnly samler felles utgifter, husarbeid og handlelister på ett sted:",
+    "linkCopied": "Lenke kopiert"
   },
   "settings": {
     "title": "Innstillinger",
@@ -524,10 +530,6 @@
     "selectMode": "Velg flere elementer for massehandlinger"
   },
   "onboarding": {
-    "step5Title": "Overalt hvor du er",
-    "step5Desc": "Wohnly finnes for Android, iOS, nett og datamaskin. Dataene dine holdes synkronisert på alle enhetene dine.",
-    "step1Title": "Opprett og administrer lister",
-    "step1Desc": "Organiser husstanden din med handlelister, gjøremål, husarbeid og mer. Alt synkroniseres i sanntid mellom alle medlemmene.",
     "step2TitleMobile": "Sveip for å slette",
     "step2DescMobile": "Sveip til venstre på et hvilket som helst element for raskt å fjerne det fra listene dine.",
     "step2TitleWeb": "Velg og slett",
@@ -536,14 +538,9 @@
     "step3DescMobile": "Trykk på et husarbeid, en hendelse eller en utgift for å redigere. For gjøremål og handling huker et trykk av, og trykk og hold redigerer.",
     "step3TitleWeb": "Endre alt senere",
     "step3DescWeb": "Klikk på et husarbeid, en hendelse eller en utgift for å redigere. For gjøremål og handling huker et klikk av, og blyanten redigerer.",
-    "step4Title": "Inviter husstanden din",
     "step4Desc": "Del invitasjonskoden din med familie eller bofeller, slik at alle kan samarbeide om lister og gjøremål.",
-    "skip": "Hopp over",
-    "next": "Neste",
-    "done": "Kom i gang",
     "namePromptBody": "Medlemmene i husstanden din ser dette navnet, slik at de vet hvem du er.",
     "namePromptTitle": "Hva heter du?",
-    "progressA11y": "Steg {{current}} av {{total}}",
     "saveNameFailed": "Navnet ditt kunne ikke lagres. Prøv igjen.",
     "yourName": "Navnet ditt"
   },
@@ -821,7 +818,11 @@
     "previousMonth": "Forrige måned",
     "nextMonth": "Neste måned",
     "allDay": "Hele dagen",
-    "deleteItemConfirm": "Slette \"{{title}}\"?"
+    "deleteItemConfirm": "Slette \"{{title}}\"?",
+    "typeEvent": "Hendelse",
+    "typeChore": "Husarbeid",
+    "typeBill": "Regning",
+    "typeCalendar": "Kalender"
   },
   "deleteAccount": {
     "confirmMessage": "Denne handlingen er permanent og kan ikke angres. Alle dataene dine slettes for alltid.",

@@ -408,7 +408,13 @@
     "contactSupport": "Sazināties ar atbalstu",
     "contactSupportSubtitle": "BUJ, problēmu novēršana un e-pasts",
     "help": "Palīdzība",
-    "legalAndSupport": "Atbalsts un juridiskā informācija"
+    "legalAndSupport": "Atbalsts un juridiskā informācija",
+    "rateApp": "Novērtēt Wohnly",
+    "rateAppSubtitle": "Atver veikala lapu",
+    "shareApp": "Kopīgot Wohnly",
+    "shareAppSubtitle": "Nosūti saiti kādam pazīstamam",
+    "shareAppMessage": "Wohnly vienuviet glabā kopīgos izdevumus, mājas darbus un iepirkumu sarakstus:",
+    "linkCopied": "Saite nokopēta"
   },
   "settings": {
     "title": "Iestatījumi",
@@ -527,10 +533,6 @@
     "selectMode": "Atlasi vairākus vienumus, lai veiktu darbības ar visiem uzreiz"
   },
   "onboarding": {
-    "step5Title": "Visur kopā ar tevi",
-    "step5Desc": "Wohnly ir pieejams Android, iOS, tīmeklī un datorā. Tavi dati paliek sinhronizēti visās tavās ierīcēs.",
-    "step1Title": "Izveido un pārvaldi sarakstus",
-    "step1Desc": "Sakārto savu mājsaimniecību ar iepirkumu sarakstiem, uzdevumiem, mājas darbiem un citu. Viss reāllaikā sinhronizējas starp visiem dalībniekiem.",
     "step2TitleMobile": "Velc, lai dzēstu",
     "step2DescMobile": "Velc jebkuru vienumu pa kreisi, lai ātri noņemtu to no saraksta.",
     "step2TitleWeb": "Atlasi un dzēs",
@@ -539,14 +541,9 @@
     "step3DescMobile": "Pieskaries mājas darbam, notikumam vai izdevumam, lai to rediģētu. Uzdevumos un iepirkumos pieskāriens atzīmē, bet turēšana atver rediģēšanu.",
     "step3TitleWeb": "Visu var mainīt vēlāk",
     "step3DescWeb": "Noklikšķini uz mājas darba, notikuma vai izdevuma, lai to rediģētu. Uzdevumos un iepirkumos klikšķis atzīmē, bet zīmulis atver rediģēšanu.",
-    "step4Title": "Uzaicini savu mājsaimniecību",
     "step4Desc": "Kopīgo savu uzaicinājuma kodu ar ģimeni vai istabas biedriem, lai visi varētu kopā strādāt ar sarakstiem un uzdevumiem.",
-    "skip": "Izlaist",
-    "next": "Tālāk",
-    "done": "Sākt",
     "namePromptBody": "Tavas mājsaimniecības dalībnieki redzēs šo vārdu, lai tevi atpazītu.",
     "namePromptTitle": "Kā tevi sauc?",
-    "progressA11y": "{{current}}. solis no {{total}}",
     "saveNameFailed": "Neizdevās saglabāt tavu vārdu. Mēģini vēlreiz.",
     "yourName": "Tavs vārds"
   },
@@ -825,7 +822,11 @@
     "previousMonth": "Iepriekšējais mēnesis",
     "nextMonth": "Nākamais mēnesis",
     "allDay": "Visu dienu",
-    "deleteItemConfirm": "Dzēst „{{title}}“?"
+    "deleteItemConfirm": "Dzēst „{{title}}“?",
+    "typeEvent": "Notikums",
+    "typeChore": "Mājas darbs",
+    "typeBill": "Rēķins",
+    "typeCalendar": "Kalendārs"
   },
   "deleteAccount": {
     "confirmMessage": "Šī darbība ir neatgriezeniska, un to nevar atsaukt. Visi tavi dati tiks neatgriezeniski izdzēsti.",

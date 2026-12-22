@@ -408,7 +408,13 @@
     "contactSupport": "Contactar con soporte",
     "contactSupportSubtitle": "FAQ, ayuda y correo",
     "help": "Ayuda",
-    "legalAndSupport": "Soporte e información legal"
+    "legalAndSupport": "Soporte e información legal",
+    "rateApp": "Valorar Wohnly",
+    "rateAppSubtitle": "Abre la página de la tienda",
+    "shareApp": "Compartir Wohnly",
+    "shareAppSubtitle": "Envía el enlace a alguien que conozcas",
+    "shareAppMessage": "Wohnly reúne los gastos compartidos, las tareas del hogar y las listas de la compra en un solo lugar:",
+    "linkCopied": "Enlace copiado"
   },
   "settings": {
     "title": "Ajustes",
@@ -527,10 +533,6 @@
     "selectMode": "Selecciona varios elementos para acciones en bloque"
   },
   "onboarding": {
-    "step5Title": "Contigo en todas partes",
-    "step5Desc": "Wohnly está disponible en Android, iOS, Web y Desktop. Tus datos se mantienen sincronizados en todos tus dispositivos.",
-    "step1Title": "Crea y gestiona listas",
-    "step1Desc": "Organiza tu hogar con listas de la compra, tareas, tareas del hogar y más. Todo se sincroniza en tiempo real entre todos los miembros.",
     "step2TitleMobile": "Desliza para eliminar",
     "step2DescMobile": "Desliza hacia la izquierda cualquier elemento para eliminarlo rápidamente de tus listas.",
     "step2TitleWeb": "Selecciona y elimina",
@@ -539,14 +541,9 @@
     "step3DescMobile": "Toca una tarea del hogar, un evento o un gasto para editarlo. En las tareas y la compra, un toque marca el elemento como hecho y mantenerlo pulsado permite editarlo.",
     "step3TitleWeb": "Cambia lo que quieras más tarde",
     "step3DescWeb": "Haz clic en una tarea del hogar, un evento o un gasto para editarlo. En las tareas y la compra, un clic marca el elemento como hecho y el lápiz permite editarlo.",
-    "step4Title": "Invita a tu hogar",
     "step4Desc": "Comparte tu código de invitación con tu familia o tus compañeros de piso para que todos puedan colaborar en listas y tareas.",
-    "skip": "Saltar",
-    "next": "Siguiente",
-    "done": "Empezar",
     "namePromptBody": "Los miembros de tu hogar verán este nombre para identificarte.",
     "namePromptTitle": "¿Cómo te llamas?",
-    "progressA11y": "Paso {{current}} de {{total}}",
     "saveNameFailed": "No se pudo guardar tu nombre. Inténtalo de nuevo.",
     "yourName": "Tu nombre"
   },
@@ -825,7 +822,11 @@
     "previousMonth": "Mes anterior",
     "nextMonth": "Mes siguiente",
     "allDay": "Todo el día",
-    "deleteItemConfirm": "¿Eliminar \"{{title}}\"?"
+    "deleteItemConfirm": "¿Eliminar \"{{title}}\"?",
+    "typeEvent": "Evento",
+    "typeChore": "Tarea del hogar",
+    "typeBill": "Factura",
+    "typeCalendar": "Calendario"
   },
   "deleteAccount": {
     "confirmMessage": "Esta acción es permanente y no se puede deshacer. Todos tus datos se eliminarán para siempre.",

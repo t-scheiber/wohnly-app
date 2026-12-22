@@ -405,7 +405,13 @@
     "contactSupport": "Ota yhteyttä tukeen",
     "contactSupportSubtitle": "UKK, vianmääritys ja sähköposti",
     "help": "Ohje",
-    "legalAndSupport": "Tuki ja juridiikka"
+    "legalAndSupport": "Tuki ja juridiikka",
+    "rateApp": "Arvostele Wohnly",
+    "rateAppSubtitle": "Avaa kaupan sivun",
+    "shareApp": "Jaa Wohnly",
+    "shareAppSubtitle": "Lähetä linkki jollekin tutulle",
+    "shareAppMessage": "Wohnly kokoaa yhteiset menot, kotityöt ja ostoslistat yhteen paikkaan:",
+    "linkCopied": "Linkki kopioitu"
   },
   "settings": {
     "title": "Asetukset",
@@ -524,10 +530,6 @@
     "selectMode": "Valitse useita kohteita joukkotoimintoihin"
   },
   "onboarding": {
-    "step5Title": "Kaikkialla, missä olet",
-    "step5Desc": "Wohnly on saatavilla Androidille, iOS:lle, verkkoselaimelle ja työpöydälle. Tietosi pysyvät synkronoituina kaikilla laitteillasi.",
-    "step1Title": "Luo ja hallitse listoja",
-    "step1Desc": "Järjestä taloutesi ostoslistoilla, tehtävillä, kotitöillä ja muulla. Kaikki synkronoidaan reaaliajassa kaikkien jäsenten kesken.",
     "step2TitleMobile": "Poista pyyhkäisemällä",
     "step2DescMobile": "Pyyhkäise mitä tahansa kohdetta vasemmalle, niin poistat sen nopeasti listalta.",
     "step2TitleWeb": "Valitse ja poista",
@@ -536,14 +538,9 @@
     "step3DescMobile": "Muokkaa kotityötä, tapahtumaa tai kulua napauttamalla sitä. Tehtävissä ja ostoksissa napautus merkitsee kohteen tehdyksi ja pitkä painallus avaa muokkauksen.",
     "step3TitleWeb": "Muuta mitä vain myöhemmin",
     "step3DescWeb": "Muokkaa kotityötä, tapahtumaa tai kulua napsauttamalla sitä. Tehtävissä ja ostoksissa napsautus merkitsee kohteen tehdyksi ja kynä avaa muokkauksen.",
-    "step4Title": "Kutsu talouden jäsenet",
     "step4Desc": "Jaa kutsukoodisi perheen tai kämppisten kanssa, niin kaikki voivat käyttää listoja ja tehtäviä yhdessä.",
-    "skip": "Ohita",
-    "next": "Seuraava",
-    "done": "Aloita",
     "namePromptBody": "Taloutesi jäsenet näkevät tämän nimen, jotta he tunnistavat sinut.",
     "namePromptTitle": "Mikä sinun nimesi on?",
-    "progressA11y": "Vaihe {{current}} / {{total}}",
     "saveNameFailed": "Nimeäsi ei voitu tallentaa. Yritä uudelleen.",
     "yourName": "Nimesi"
   },
@@ -821,7 +818,11 @@
     "previousMonth": "Edellinen kuukausi",
     "nextMonth": "Seuraava kuukausi",
     "allDay": "Koko päivä",
-    "deleteItemConfirm": "Poistetaanko \"{{title}}\"?"
+    "deleteItemConfirm": "Poistetaanko \"{{title}}\"?",
+    "typeEvent": "Tapahtuma",
+    "typeChore": "Kotityö",
+    "typeBill": "Lasku",
+    "typeCalendar": "Kalenteri"
   },
   "deleteAccount": {
     "confirmMessage": "Tämä toiminto on pysyvä, eikä sitä voi peruuttaa. Kaikki tietosi poistetaan lopullisesti.",

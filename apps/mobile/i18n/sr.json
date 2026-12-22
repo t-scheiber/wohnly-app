@@ -408,7 +408,13 @@
     "contactSupport": "Kontaktiraj podršku",
     "contactSupportSubtitle": "Česta pitanja, rešavanje problema i e-mail",
     "help": "Pomoć",
-    "legalAndSupport": "Podrška i pravne informacije"
+    "legalAndSupport": "Podrška i pravne informacije",
+    "rateApp": "Oceni Wohnly",
+    "rateAppSubtitle": "Otvara stranicu u prodavnici",
+    "shareApp": "Podeli Wohnly",
+    "shareAppSubtitle": "Pošalji link nekome koga poznaješ",
+    "shareAppMessage": "Wohnly drži zajedničke troškove, kućne poslove i liste za kupovinu na jednom mestu:",
+    "linkCopied": "Link je kopiran"
   },
   "settings": {
     "title": "Podešavanja",
@@ -527,10 +533,6 @@
     "selectMode": "Izaberi više stavki za grupne radnje"
   },
   "onboarding": {
-    "step5Title": "Svuda sa tobom",
-    "step5Desc": "Wohnly je dostupan na Androidu, iOS-u, vebu i računaru. Tvoji podaci ostaju sinhronizovani na svim tvojim uređajima.",
-    "step1Title": "Pravi liste i upravljaj njima",
-    "step1Desc": "Organizuj domaćinstvo pomoću lista za kupovinu, zadataka, kućnih poslova i još mnogo toga. Sve se sinhronizuje u realnom vremenu među svim članovima.",
     "step2TitleMobile": "Prevuci za brisanje",
     "step2DescMobile": "Prevuci nalevo preko bilo koje stavke da je brzo ukloniš sa liste.",
     "step2TitleWeb": "Izaberi i obriši",
@@ -539,14 +541,9 @@
     "step3DescMobile": "Dodirni posao, događaj ili trošak da ga izmeniš. Kod zadataka i kupovine dodir označava stavku kao završenu, a dug pritisak otvara izmenu.",
     "step3TitleWeb": "Sve možeš kasnije da promeniš",
     "step3DescWeb": "Klikni na posao, događaj ili trošak da ga izmeniš. Kod zadataka i kupovine klik označava stavku kao završenu, a olovka otvara izmenu.",
-    "step4Title": "Pozovi svoje domaćinstvo",
     "step4Desc": "Podeli kod pozivnice sa porodicom ili cimerima da svi mogu zajedno da rade na listama i zadacima.",
-    "skip": "Preskoči",
-    "next": "Sledeće",
-    "done": "Započni",
     "namePromptBody": "Članovi tvog domaćinstva videće ovo ime da bi te prepoznali.",
     "namePromptTitle": "Kako se zoveš?",
-    "progressA11y": "Korak {{current}} od {{total}}",
     "saveNameFailed": "Ime nije moglo da se sačuva. Pokušaj ponovo.",
     "yourName": "Tvoje ime"
   },
@@ -825,7 +822,11 @@
     "previousMonth": "Prethodni mesec",
     "nextMonth": "Sledeći mesec",
     "allDay": "Ceo dan",
-    "deleteItemConfirm": "Obrisati „{{title}}“?"
+    "deleteItemConfirm": "Obrisati „{{title}}“?",
+    "typeEvent": "Događaj",
+    "typeChore": "Kućni posao",
+    "typeBill": "Račun",
+    "typeCalendar": "Kalendar"
   },
   "deleteAccount": {
     "confirmMessage": "Ova radnja je trajna i ne može se poništiti. Svi tvoji podaci biće trajno obrisani.",

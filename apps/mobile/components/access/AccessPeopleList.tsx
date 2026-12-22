@@ -79,7 +79,7 @@ export function AccessPeopleList({ members }: { members: AccessMember[] }) {
 
   return (
     <View>
-      <Text style={[styles.section, { color: colors.textSecondary }]}>
+      <Text accessibilityRole="header" style={[styles.section, { color: colors.textSecondary }]}>
         {upperForLocale(t("access.screen.people"))}
       </Text>
       <View style={[styles.card, { backgroundColor: colors.card, borderColor: colors.border }]}>

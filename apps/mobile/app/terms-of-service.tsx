@@ -11,7 +11,7 @@ const SUPPORT_EMAIL = "support@wohnly.app";
 function Section({ title, children, colors }: { title: string; children: React.ReactNode; colors: typeof Colors.light }) {
   return (
     <View style={{ marginBottom: 24 }}>
-      <Text style={{ fontSize: 18, fontWeight: "700", color: colors.text, marginBottom: 8 }}>{title}</Text>
+      <Text accessibilityRole="header" style={{ fontSize: 18, fontWeight: "700", color: colors.text, marginBottom: 8 }}>{title}</Text>
       {children}
     </View>
   );
@@ -59,7 +59,7 @@ export default function TermsOfServiceScreen() {
           </Link>
         )}
 
-        <Text maxFontSizeMultiplier={TITLE_MAX_FONT_SCALE} style={{ fontSize: 28, fontWeight: "800", color: colors.text, marginBottom: 4 }}>
+        <Text accessibilityRole="header" maxFontSizeMultiplier={TITLE_MAX_FONT_SCALE} style={{ fontSize: 28, fontWeight: "800", color: colors.text, marginBottom: 4 }}>
           Terms of Service
         </Text>
         <Text style={{ fontSize: 14, color: colors.textSecondary, marginBottom: 32 }}>

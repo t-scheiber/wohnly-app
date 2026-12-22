@@ -405,7 +405,13 @@
     "contactSupport": "Support kontaktieren",
     "contactSupportSubtitle": "FAQ, Fehlerbehebung und E-Mail",
     "help": "Hilfe",
-    "legalAndSupport": "Support und Rechtliches"
+    "legalAndSupport": "Support und Rechtliches",
+    "rateApp": "Wohnly bewerten",
+    "rateAppSubtitle": "Öffnet die Seite im Store",
+    "shareApp": "Wohnly teilen",
+    "shareAppSubtitle": "Schick den Link an jemanden, den du kennst",
+    "shareAppMessage": "Wohnly hält gemeinsame Ausgaben, Hausarbeit und Einkaufslisten an einem Ort zusammen:",
+    "linkCopied": "Link kopiert"
   },
   "settings": {
     "title": "Einstellungen",
@@ -513,8 +519,6 @@
     "financesBalance": "Hinzugefügte Ausgaben verändern die Haushaltssalden im Tab „Start“"
   },
   "onboarding": {
-    "step1Title": "Listen erstellen & verwalten",
-    "step1Desc": "Organisiere deinen Haushalt mit Einkaufslisten, Aufgaben, Hausarbeit und mehr. Alles wird in Echtzeit für alle Mitglieder synchronisiert.",
     "step2TitleMobile": "Wischen zum Löschen",
     "step2DescMobile": "Wische bei einem Eintrag nach links, um ihn schnell aus deinen Listen zu entfernen.",
     "step2TitleWeb": "Auswählen & Löschen",
@@ -523,16 +527,9 @@
     "step3DescMobile": "Tippe eine Hausarbeit, einen Termin oder eine Ausgabe an, um sie zu bearbeiten. In der Aufgaben- und Einkaufsliste hakt Tippen ab, gedrückt halten öffnet die Bearbeitung.",
     "step3TitleWeb": "Alles später ändern",
     "step3DescWeb": "Klicke eine Hausarbeit, einen Termin oder eine Ausgabe an, um sie zu bearbeiten. In der Aufgaben- und Einkaufsliste hakt ein Klick ab, der Stift öffnet die Bearbeitung.",
-    "step4Title": "Lade deinen Haushalt ein",
     "step4Desc": "Teile deinen Einladungscode mit deiner Familie oder WG, damit ihr gemeinsam Listen und Aufgaben organisiert.",
-    "step5Title": "Überall dabei",
-    "step5Desc": "Wohnly ist für Android, iOS, Web und Desktop verfügbar. Deine Daten bleiben auf allen Geräten synchron.",
-    "skip": "Überspringen",
-    "next": "Weiter",
-    "done": "Los geht's",
     "namePromptBody": "Die Mitglieder deines Haushalts sehen diesen Namen, damit sie dich erkennen.",
     "namePromptTitle": "Wie heißt du?",
-    "progressA11y": "Schritt {{current}} von {{total}}",
     "saveNameFailed": "Dein Name konnte nicht gespeichert werden. Versuche es erneut.",
     "yourName": "Dein Name"
   },
@@ -821,7 +818,11 @@
     "previousMonth": "Vorheriger Monat",
     "nextMonth": "Nächster Monat",
     "allDay": "Ganztägig",
-    "deleteItemConfirm": "„{{title}}“ löschen?"
+    "deleteItemConfirm": "„{{title}}“ löschen?",
+    "typeEvent": "Termin",
+    "typeChore": "Hausarbeit",
+    "typeBill": "Rechnung",
+    "typeCalendar": "Kalender"
   },
   "deleteAccount": {
     "confirmMessage": "Diese Aktion ist endgültig und kann nicht rückgängig gemacht werden. Alle deine Daten werden dauerhaft gelöscht.",

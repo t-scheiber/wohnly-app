@@ -405,7 +405,13 @@
     "contactSupport": "Võta ühendust toega",
     "contactSupportSubtitle": "KKK, tõrkeotsing ja e-post",
     "help": "Abi",
-    "legalAndSupport": "Tugi ja juriidiline info"
+    "legalAndSupport": "Tugi ja juriidiline info",
+    "rateApp": "Hinda Wohnlyt",
+    "rateAppSubtitle": "Avab poe lehe",
+    "shareApp": "Jaga Wohnlyt",
+    "shareAppSubtitle": "Saada link kellelegi, keda tunned",
+    "shareAppMessage": "Wohnly hoiab ühised kulud, kodutööd ja ostunimekirjad ühes kohas:",
+    "linkCopied": "Link kopeeritud"
   },
   "settings": {
     "title": "Seaded",
@@ -524,10 +530,6 @@
     "selectMode": "Vali hulgitoiminguteks mitu kirjet"
   },
   "onboarding": {
-    "step5Title": "Kõikjal, kus sa oled",
-    "step5Desc": "Wohnly on saadaval Androidis, iOS-is, veebis ja lauaarvutis. Sinu andmed püsivad sünkroonituna kõigis sinu seadmetes.",
-    "step1Title": "Loo ja halda nimekirju",
-    "step1Desc": "Korralda oma majapidamist ostunimekirjade, ülesannete, kodutööde ja muuga. Kõik sünkroonitakse kõigi liikmete vahel reaalajas.",
     "step2TitleMobile": "Pühi kustutamiseks",
     "step2DescMobile": "Pühi mis tahes kirjet vasakule, et see kiiresti nimekirjast eemaldada.",
     "step2TitleWeb": "Vali ja kustuta",
@@ -536,14 +538,9 @@
     "step3DescMobile": "Muutmiseks puuduta kodutööd, sündmust või kulu. Ülesannetes ja ostudes märgib puudutus kirje tehtuks ja pikk vajutus avab muutmise.",
     "step3TitleWeb": "Muuda kõike hiljem",
     "step3DescWeb": "Muutmiseks klõpsa kodutööl, sündmusel või kulul. Ülesannetes ja ostudes märgib klõps kirje tehtuks ja pliiats avab muutmise.",
-    "step4Title": "Kutsu oma majapidamine",
     "step4Desc": "Jaga oma kutsekoodi pere või korterikaaslastega, et kõik saaksid nimekirjade ja ülesannete kallal koos töötada.",
-    "skip": "Jäta vahele",
-    "next": "Edasi",
-    "done": "Alusta",
     "namePromptBody": "Sinu majapidamise liikmed näevad seda nime, et sind ära tunda.",
     "namePromptTitle": "Mis on sinu nimi?",
-    "progressA11y": "Samm {{current}}/{{total}}",
     "saveNameFailed": "Nime salvestamine ebaõnnestus. Proovi uuesti.",
     "yourName": "Sinu nimi"
   },
@@ -821,7 +818,11 @@
     "previousMonth": "Eelmine kuu",
     "nextMonth": "Järgmine kuu",
     "allDay": "Terve päev",
-    "deleteItemConfirm": "Kas kustutada „{{title}}“?"
+    "deleteItemConfirm": "Kas kustutada „{{title}}“?",
+    "typeEvent": "Sündmus",
+    "typeChore": "Kodutöö",
+    "typeBill": "Arve",
+    "typeCalendar": "Kalender"
   },
   "deleteAccount": {
     "confirmMessage": "See tegevus on jäädav ja seda ei saa tagasi võtta. Kõik sinu andmed kustutatakse jäädavalt.",

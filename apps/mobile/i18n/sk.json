@@ -411,7 +411,13 @@
     "contactSupport": "Kontaktovať podporu",
     "contactSupportSubtitle": "FAQ, riešenie problémov a e-mail",
     "help": "Pomoc",
-    "legalAndSupport": "Podpora a právne informácie"
+    "legalAndSupport": "Podpora a právne informácie",
+    "rateApp": "Ohodnotiť Wohnly",
+    "rateAppSubtitle": "Otvorí stránku v obchode",
+    "shareApp": "Zdieľať Wohnly",
+    "shareAppSubtitle": "Pošli odkaz niekomu, koho poznáš",
+    "shareAppMessage": "Wohnly drží spoločné výdavky, domáce práce a nákupné zoznamy na jednom mieste:",
+    "linkCopied": "Odkaz skopírovaný"
   },
   "settings": {
     "title": "Nastavenia",
@@ -530,10 +536,6 @@
     "selectMode": "Vyber viac položiek na hromadné akcie"
   },
   "onboarding": {
-    "step5Title": "Všade s tebou",
-    "step5Desc": "Wohnly je dostupné pre Android, iOS, web a desktop. Tvoje údaje zostávajú synchronizované na všetkých tvojich zariadeniach.",
-    "step1Title": "Vytváraj a spravuj zoznamy",
-    "step1Desc": "Usporiadaj si domácnosť pomocou nákupných zoznamov, úloh, domácich prác a ďalších vecí. Všetko sa v reálnom čase synchronizuje so všetkými členmi.",
     "step2TitleMobile": "Potiahnutím zmažeš",
     "step2DescMobile": "Potiahnutím prstom doľava po položke ju rýchlo odstrániš zo zoznamu.",
     "step2TitleWeb": "Vybrať a odstrániť",
@@ -542,14 +544,9 @@
     "step3DescMobile": "Klepnutím na prácu, udalosť alebo výdavok ich upravíš. Pri úlohách a nákupoch klepnutie položku odškrtne a dlhé stlačenie ju otvorí na úpravu.",
     "step3TitleWeb": "Všetko môžeš neskôr zmeniť",
     "step3DescWeb": "Kliknutím na prácu, udalosť alebo výdavok ich upravíš. Pri úlohách a nákupoch kliknutie položku odškrtne a ceruzka ju otvorí na úpravu.",
-    "step4Title": "Pozvi svoju domácnosť",
     "step4Desc": "Zdieľaj kód pozvánky s rodinou alebo spolubývajúcimi, aby ste mohli všetci spolu pracovať na zoznamoch a úlohách.",
-    "skip": "Preskočiť",
-    "next": "Ďalej",
-    "done": "Začať",
     "namePromptBody": "Členovia tvojej domácnosti uvidia toto meno, aby ťa spoznali.",
     "namePromptTitle": "Ako sa voláš?",
-    "progressA11y": "Krok {{current}} z {{total}}",
     "saveNameFailed": "Meno sa nepodarilo uložiť. Skús to znova.",
     "yourName": "Tvoje meno"
   },
@@ -829,7 +826,11 @@
     "previousMonth": "Predchádzajúci mesiac",
     "nextMonth": "Nasledujúci mesiac",
     "allDay": "Celý deň",
-    "deleteItemConfirm": "Zmazať „{{title}}“?"
+    "deleteItemConfirm": "Zmazať „{{title}}“?",
+    "typeEvent": "Udalosť",
+    "typeChore": "Domáca práca",
+    "typeBill": "Účet",
+    "typeCalendar": "Kalendár"
   },
   "deleteAccount": {
     "confirmMessage": "Táto akcia je trvalá a nie je možné ju vrátiť späť. Všetky tvoje údaje budú natrvalo zmazané.",

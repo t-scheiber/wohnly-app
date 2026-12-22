@@ -411,7 +411,13 @@
     "contactSupport": "Susisiekti su pagalba",
     "contactSupportSubtitle": "DUK, problemų sprendimas ir el. paštas",
     "help": "Pagalba",
-    "legalAndSupport": "Pagalba ir teisinė informacija"
+    "legalAndSupport": "Pagalba ir teisinė informacija",
+    "rateApp": "Įvertinti „Wohnly“",
+    "rateAppSubtitle": "Atidaro parduotuvės puslapį",
+    "shareApp": "Bendrinti „Wohnly“",
+    "shareAppSubtitle": "Nusiųsk nuorodą pažįstamam žmogui",
+    "shareAppMessage": "„Wohnly“ vienoje vietoje laiko bendras išlaidas, namų ruošos darbus ir pirkinių sąrašus:",
+    "linkCopied": "Nuoroda nukopijuota"
   },
   "settings": {
     "title": "Nustatymai",
@@ -530,10 +536,6 @@
     "selectMode": "Pažymėk kelis elementus ir atlik veiksmus su visais iš karto"
   },
   "onboarding": {
-    "step5Title": "Visur, kur esi",
-    "step5Desc": "Wohnly veikia Android, iOS, naršyklėje ir kompiuteryje. Tavo duomenys sinchronizuojami visuose tavo įrenginiuose.",
-    "step1Title": "Kurk ir tvarkyk sąrašus",
-    "step1Desc": "Tvarkyk namų ūkį su pirkinių sąrašais, užduotimis, namų ruošos darbais ir kt. Viskas realiuoju laiku sinchronizuojama tarp visų narių.",
     "step2TitleMobile": "Perbrauk, kad ištrintum",
     "step2DescMobile": "Perbrauk elementą kairėn, kad greitai pašalintum jį iš sąrašo.",
     "step2TitleWeb": "Pažymėk ir ištrink",
@@ -542,14 +544,9 @@
     "step3DescMobile": "Bakstelėk darbą, įvykį ar išlaidą, kad redaguotum. Užduotyse ir pirkiniuose bakstelėjimas pažymi, o palaikius paspaudus atsidaro redagavimas.",
     "step3TitleWeb": "Viską galima pakeisti vėliau",
     "step3DescWeb": "Spustelėk darbą, įvykį ar išlaidą, kad redaguotum. Užduotyse ir pirkiniuose spustelėjimas pažymi, o pieštukas atveria redagavimą.",
-    "step4Title": "Pakviesk namų ūkio narius",
     "step4Desc": "Pasidalink kvietimo kodu su šeima ar kambario draugais, kad visi galėtų kartu tvarkyti sąrašus ir užduotis.",
-    "skip": "Praleisti",
-    "next": "Toliau",
-    "done": "Pradėti",
     "namePromptBody": "Tavo namų ūkio nariai matys šį vardą, kad tave atpažintų.",
     "namePromptTitle": "Koks tavo vardas?",
-    "progressA11y": "Žingsnis {{current}} iš {{total}}",
     "saveNameFailed": "Nepavyko išsaugoti vardo. Bandyk dar kartą.",
     "yourName": "Tavo vardas"
   },
@@ -829,7 +826,11 @@
     "previousMonth": "Ankstesnis mėnuo",
     "nextMonth": "Kitas mėnuo",
     "allDay": "Visą dieną",
-    "deleteItemConfirm": "Ištrinti „{{title}}“?"
+    "deleteItemConfirm": "Ištrinti „{{title}}“?",
+    "typeEvent": "Įvykis",
+    "typeChore": "Namų ruoša",
+    "typeBill": "Sąskaita",
+    "typeCalendar": "Kalendorius"
   },
   "deleteAccount": {
     "confirmMessage": "Šis veiksmas yra negrįžtamas ir jo atšaukti negalima. Visi tavo duomenys bus visam laikui ištrinti.",

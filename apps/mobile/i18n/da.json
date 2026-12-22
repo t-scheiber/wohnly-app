@@ -405,7 +405,13 @@
     "contactSupport": "Kontakt support",
     "contactSupportSubtitle": "FAQ, fejlfinding og e-mail",
     "help": "Hjælp",
-    "legalAndSupport": "Support og jura"
+    "legalAndSupport": "Support og jura",
+    "rateApp": "Bedøm Wohnly",
+    "rateAppSubtitle": "Åbner siden i butikken",
+    "shareApp": "Del Wohnly",
+    "shareAppSubtitle": "Send linket til en, du kender",
+    "shareAppMessage": "Wohnly samler fælles udgifter, pligter og indkøbslister ét sted:",
+    "linkCopied": "Link kopieret"
   },
   "settings": {
     "title": "Indstillinger",
@@ -524,10 +530,6 @@
     "selectMode": "Vælg flere elementer til massehandlinger"
   },
   "onboarding": {
-    "step5Title": "Overalt hvor du er",
-    "step5Desc": "Wohnly findes til Android, iOS, web og computer. Dine data forbliver synkroniseret på tværs af alle dine enheder.",
-    "step1Title": "Opret og administrer lister",
-    "step1Desc": "Organiser din husstand med indkøbslister, opgaver, pligter og mere. Alt synkroniseres i realtid på tværs af alle medlemmer.",
     "step2TitleMobile": "Stryg for at slette",
     "step2DescMobile": "Stryg til venstre på et element for hurtigt at fjerne det fra dine lister.",
     "step2TitleWeb": "Vælg og slet",
@@ -536,14 +538,9 @@
     "step3DescMobile": "Tryk på en pligt, begivenhed eller udgift for at redigere den. For opgaver og indkøb krydser et tryk af, og tryk og hold redigerer.",
     "step3TitleWeb": "Ret alt senere",
     "step3DescWeb": "Klik på en pligt, begivenhed eller udgift for at redigere den. For opgaver og indkøb krydser et klik af, og blyanten redigerer.",
-    "step4Title": "Inviter din husstand",
     "step4Desc": "Del din invitationskode med familie eller bofæller, så alle kan samarbejde om lister og opgaver.",
-    "skip": "Spring over",
-    "next": "Næste",
-    "done": "Kom i gang",
     "namePromptBody": "Medlemmerne af din husstand kan se dette navn, så de ved, hvem du er.",
     "namePromptTitle": "Hvad hedder du?",
-    "progressA11y": "Trin {{current}} af {{total}}",
     "saveNameFailed": "Dit navn kunne ikke gemmes. Prøv igen.",
     "yourName": "Dit navn"
   },
@@ -821,7 +818,11 @@
     "previousMonth": "Forrige måned",
     "nextMonth": "Næste måned",
     "allDay": "Hele dagen",
-    "deleteItemConfirm": "Slet \"{{title}}\"?"
+    "deleteItemConfirm": "Slet \"{{title}}\"?",
+    "typeEvent": "Begivenhed",
+    "typeChore": "Pligt",
+    "typeBill": "Regning",
+    "typeCalendar": "Kalender"
   },
   "deleteAccount": {
     "confirmMessage": "Denne handling er permanent og kan ikke fortrydes. Alle dine data slettes for altid.",

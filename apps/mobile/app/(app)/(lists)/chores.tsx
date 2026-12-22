@@ -1,3 +1,4 @@
+import { noteSomethingDone } from "@/lib/rating";
 import { useState, useCallback, useMemo } from "react";
 import { Stack } from "expo-router";
 import { View, Text, SectionList, TouchableOpacity, RefreshControl, Pressable } from "react-native";
@@ -131,6 +132,7 @@ export default function ChoresScreen() {
       {
         onSuccess: (res) => {
           notifySuccess();
+          void noteSomethingDone();
           setLastSpareChore(null);
           const item = chore.restockName ?? "";
           if (res.restock.status === "added") setNotice(t("chorePlanning.restockAdded", { item }));
@@ -202,6 +204,7 @@ export default function ChoresScreen() {
         deleteConfirmTitle={t("chores.deleteChore")}
         deleteConfirmMessage={t("chores.deleteConfirm")}
       >
+        {(row) => (
         <View
           style={{
             backgroundColor: colors.card,
@@ -213,9 +216,10 @@ export default function ChoresScreen() {
           }}
         >
           <Pressable
-            onPress={hasInlineActions ? () => handleTapChore(item) : undefined}
-            accessibilityRole={hasInlineActions ? "button" : undefined}
-            accessibilityLabel={hasInlineActions ? `${t("common.edit", "Edit")}: ${item.title}` : undefined}
+            onPress={() => handleTapChore(item)}
+            accessibilityRole="button"
+            accessibilityLabel={`${t("common.edit", "Edit")}: ${item.title}, ${formatSchedule(item, t)}`}
+            {...row}
             style={{ flexDirection: "row", justifyContent: "space-between", alignItems: "center" }}
           >
             <Text style={{ fontSize: 18, fontWeight: "600", color: colors.text, flex: 1 }}>
@@ -312,7 +316,7 @@ export default function ChoresScreen() {
                   onPress={() => handleNudge(item)}
                   disabled={nudgeChore.isPending}
                   accessibilityRole="button"
-                  accessibilityLabel={t("chores.nudge", "Send a reminder")}
+                  accessibilityLabel={`${t("chores.nudge", "Send a reminder")}: ${item.title}`}
                   style={{
                     backgroundColor: colors.muted,
                     borderRadius: 8,
@@ -329,6 +333,7 @@ export default function ChoresScreen() {
             </View>
           )}
         </View>
+        )}
       </SwipeableListItem>
     );
   };
@@ -465,7 +470,7 @@ export default function ChoresScreen() {
         renderItem={renderItem}
         renderSectionHeader={({ section }: { section: { title: string; data: Chore[] } }) => (
           <View style={{ paddingHorizontal: 16, paddingTop: 12, paddingBottom: 6, backgroundColor: colors.background }}>
-            <Text style={{ fontSize: 13, fontWeight: "600", color: colors.textSecondary, letterSpacing: 0.5 }}>
+            <Text accessibilityRole="header" style={{ fontSize: 13, fontWeight: "600", color: colors.textSecondary, letterSpacing: 0.5 }}>
               {upperForLocale(section.title)}
               {section.title === t("chores.dueToday") && (
                 <Text style={{ color: colors.primary }}> ({section.data.length})</Text>

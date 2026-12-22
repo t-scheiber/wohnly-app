@@ -405,7 +405,13 @@
     "contactSupport": "Kontakin ang support",
     "contactSupportSubtitle": "FAQ, pag-troubleshoot, at email",
     "help": "Tulong",
-    "legalAndSupport": "Support at legal"
+    "legalAndSupport": "Support at legal",
+    "rateApp": "I-rate ang Wohnly",
+    "rateAppSubtitle": "Binubuksan ang page sa store",
+    "shareApp": "Ibahagi ang Wohnly",
+    "shareAppSubtitle": "Ipadala ang link sa kakilala mo",
+    "shareAppMessage": "Pinagsasama ng Wohnly ang mga gastusin, gawaing bahay at shopping list sa iisang lugar:",
+    "linkCopied": "Nakopya ang link"
   },
   "settings": {
     "title": "Settings",
@@ -524,10 +530,6 @@
     "selectMode": "Pumili ng maraming item para sa sabay-sabay na aksyon"
   },
   "onboarding": {
-    "step5Title": "Kahit Saan Ka Man",
-    "step5Desc": "Available ang Wohnly sa Android, iOS, Web, at Desktop. Naka-sync ang data mo sa lahat ng device mo.",
-    "step1Title": "Gumawa at Ayusin ang Listahan",
-    "step1Desc": "Ayusin ang bahay ninyo gamit ang shopping list, mga gagawin, gawaing bahay, at iba pa. Nagsi-sync nang real time ang lahat sa lahat ng miyembro.",
     "step2TitleMobile": "Mag-swipe para Tanggalin",
     "step2DescMobile": "Mag-swipe pakaliwa sa anumang item para mabilis itong alisin sa mga listahan mo.",
     "step2TitleWeb": "Piliin at Tanggalin",
@@ -536,14 +538,9 @@
     "step3DescMobile": "I-tap ang gawaing bahay, event, o gastos para i-edit ito. Sa mga gagawin at shopping, ang tap ay nagche-check sa item, at ang matagal na pagpindot ang nag-e-edit.",
     "step3TitleWeb": "Puwedeng baguhin ang lahat mamaya",
     "step3DescWeb": "I-click ang gawaing bahay, event, o gastos para i-edit ito. Sa mga gagawin at shopping, ang click ay nagche-check sa item, at ang lapis ang nag-e-edit.",
-    "step4Title": "I-invite ang Bahay Mo",
     "step4Desc": "I-share ang invite code mo sa pamilya o mga kasama sa bahay para makapag-collaborate ang lahat sa mga listahan at gawain.",
-    "skip": "Laktawan",
-    "next": "Susunod",
-    "done": "Magsimula",
     "namePromptBody": "Makikita ng mga miyembro ng bahay mo ang pangalang ito para makilala ka nila.",
     "namePromptTitle": "Ano'ng pangalan mo?",
-    "progressA11y": "Hakbang {{current}} sa {{total}}",
     "saveNameFailed": "Hindi na-save ang pangalan mo. Subukan ulit.",
     "yourName": "Pangalan mo"
   },
@@ -821,7 +818,11 @@
     "previousMonth": "Nakaraang buwan",
     "nextMonth": "Susunod na buwan",
     "allDay": "Buong araw",
-    "deleteItemConfirm": "Burahin ang \"{{title}}\"?"
+    "deleteItemConfirm": "Burahin ang \"{{title}}\"?",
+    "typeEvent": "Event",
+    "typeChore": "Gawaing Bahay",
+    "typeBill": "Bayarin",
+    "typeCalendar": "Kalendaryo"
   },
   "deleteAccount": {
     "confirmMessage": "Permanente ito at hindi na maibabalik. Permanenteng buburahin ang lahat ng data mo.",

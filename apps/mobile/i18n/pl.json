@@ -411,7 +411,13 @@
     "contactSupport": "Skontaktuj się z pomocą",
     "contactSupportSubtitle": "FAQ, rozwiązywanie problemów i e-mail",
     "help": "Pomoc",
-    "legalAndSupport": "Pomoc i informacje prawne"
+    "legalAndSupport": "Pomoc i informacje prawne",
+    "rateApp": "Oceń Wohnly",
+    "rateAppSubtitle": "Otwiera stronę w sklepie",
+    "shareApp": "Udostępnij Wohnly",
+    "shareAppSubtitle": "Wyślij link komuś znajomemu",
+    "shareAppMessage": "Wohnly zbiera wspólne wydatki, obowiązki domowe i listy zakupów w jednym miejscu:",
+    "linkCopied": "Link skopiowany"
   },
   "settings": {
     "title": "Ustawienia",
@@ -530,10 +536,6 @@
     "selectMode": "Wybierz wiele elementów do działań zbiorczych"
   },
   "onboarding": {
-    "step5Title": "Wszędzie z tobą",
-    "step5Desc": "Wohnly jest dostępne na Androida, iOS, w przeglądarce i na komputerze. Twoje dane są zsynchronizowane na wszystkich urządzeniach.",
-    "step1Title": "Twórz listy i zarządzaj nimi",
-    "step1Desc": "Uporządkuj swoje gospodarstwo domowe za pomocą list zakupów, zadań do wykonania, obowiązków domowych i nie tylko. Wszystko synchronizuje się w czasie rzeczywistym pomiędzy wszystkimi członkami.",
     "step2TitleMobile": "Przesuń, aby usunąć",
     "step2DescMobile": "Przesuń w lewo dowolny element, aby szybko usunąć go z list.",
     "step2TitleWeb": "Wybierz i usuń",
@@ -542,14 +544,9 @@
     "step3DescMobile": "Stuknij obowiązek, wydarzenie lub wydatek, aby go edytować. W zadaniach i zakupach stuknięcie odhacza pozycję, a przytrzymanie pozwala ją edytować.",
     "step3TitleWeb": "Wszystko można zmienić później",
     "step3DescWeb": "Kliknij obowiązek, wydarzenie lub wydatek, aby go edytować. W zadaniach i zakupach kliknięcie odhacza pozycję, a ołówek pozwala ją edytować.",
-    "step4Title": "Zaproś swoje gospodarstwo",
     "step4Desc": "Udostępnij kod zaproszenia rodzinie lub współlokatorom, aby wszyscy mogli razem pracować nad listami i zadaniami.",
-    "skip": "Pomiń",
-    "next": "Dalej",
-    "done": "Rozpocznij",
     "namePromptBody": "Członkowie twojego gospodarstwa zobaczą to imię, dzięki czemu cię rozpoznają.",
     "namePromptTitle": "Jak masz na imię?",
-    "progressA11y": "Krok {{current}} z {{total}}",
     "saveNameFailed": "Nie udało się zapisać imienia. Spróbuj ponownie.",
     "yourName": "Twoje imię"
   },
@@ -829,7 +826,11 @@
     "previousMonth": "Poprzedni miesiąc",
     "nextMonth": "Następny miesiąc",
     "allDay": "Cały dzień",
-    "deleteItemConfirm": "Usunąć „{{title}}”?"
+    "deleteItemConfirm": "Usunąć „{{title}}”?",
+    "typeEvent": "Wydarzenie",
+    "typeChore": "Obowiązek",
+    "typeBill": "Rachunek",
+    "typeCalendar": "Kalendarz"
   },
   "deleteAccount": {
     "confirmMessage": "Ta operacja jest trwała i nie można jej cofnąć. Wszystkie twoje dane zostaną trwale usunięte.",
