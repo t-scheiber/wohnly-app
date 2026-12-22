@@ -767,7 +767,8 @@
     },
     "errors": {
       "noKey": "Krypteringsnøkkelen din er ikke lastet ennå. Prøv igjen om et øyeblikk.",
-      "noPubKey": "Forespørselen mangler enhetens nøkkeldata."
+      "noPubKey": "Forespørselen mangler enhetens nøkkeldata.",
+      "notLinked": "Denne enheten er ikke koblet til husstanden din ennå. Åpne «{{tab}}» og trykk på «{{button}}»."
     },
     "help": {
       "invitePeople": {

@@ -767,7 +767,8 @@
     },
     "errors": {
       "noKey": "Je versleutelingssleutel is nog niet geladen. Probeer het over een moment opnieuw.",
-      "noPubKey": "Bij dit verzoek ontbreken de sleutelgegevens van het apparaat."
+      "noPubKey": "Bij dit verzoek ontbreken de sleutelgegevens van het apparaat.",
+      "notLinked": "Dit apparaat is nog niet aan je huishouden gekoppeld. Open ‘{{tab}}’ en tik op ‘{{button}}’."
     },
     "help": {
       "invitePeople": {

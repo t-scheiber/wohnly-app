@@ -23,6 +23,22 @@ export async function sendAccessRequestPush(input: AccessPushInput): Promise<voi
     recipientUserIds = [input.requesterUserId];
     title = "Approve new device?";
     body = `${input.requesterDeviceName ?? "A new device"} is waiting. Tap to approve.`;
+    // Without another device of their own, only an owner can let them back in.
+    const ownDevice = await prisma.householdKeyEnvelope.findFirst({
+      where: {
+        householdId: input.householdId,
+        device: { userId: input.requesterUserId, householdRevocations: { none: { householdId: input.householdId } } },
+      },
+      select: { id: true },
+    });
+    if (!ownDevice) {
+      const owners = await prisma.householdMember.findMany({
+        where: { householdId: input.householdId, role: "OWNER", userId: { not: input.requesterUserId } },
+        select: { userId: true },
+      });
+      recipientUserIds.push(...owners.map((o) => o.userId));
+      body = `${requester.name}: ${body}`;
+    }
   } else {
     const owners = await prisma.householdMember.findMany({
       where: { householdId: input.householdId, role: "OWNER" },

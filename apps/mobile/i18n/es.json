@@ -771,7 +771,8 @@
     },
     "errors": {
       "noKey": "Tu clave de cifrado aún no se ha cargado. Vuelve a intentarlo en un momento.",
-      "noPubKey": "A esta solicitud le falta la clave del dispositivo."
+      "noPubKey": "A esta solicitud le falta la clave del dispositivo.",
+      "notLinked": "Este dispositivo aún no está vinculado a tu hogar. Abre «{{tab}}» y toca «{{button}}»."
     },
     "help": {
       "invitePeople": {

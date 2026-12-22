@@ -771,7 +771,8 @@
     },
     "errors": {
       "noKey": "Ta clé de chiffrement n'est pas encore chargée. Réessaie dans un instant.",
-      "noPubKey": "Il manque la clé de l'appareil dans cette demande."
+      "noPubKey": "Il manque la clé de l'appareil dans cette demande.",
+      "notLinked": "Cet appareil n'est pas encore associé à ton foyer. Ouvre « {{tab}} » et appuie sur « {{button}} »."
     },
     "help": {
       "invitePeople": {

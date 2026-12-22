@@ -775,7 +775,8 @@
     },
     "errors": {
       "noKey": "Tvoj šifrovací kľúč sa ešte nenačítal. Skús to o chvíľu.",
-      "noPubKey": "V tejto žiadosti chýba kľúč zariadenia."
+      "noPubKey": "V tejto žiadosti chýba kľúč zariadenia.",
+      "notLinked": "Toto zariadenie ešte nie je prepojené s tvojou domácnosťou. Otvor „{{tab}}“ a klepni na „{{button}}“."
     },
     "help": {
       "invitePeople": {

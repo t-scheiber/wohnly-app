@@ -772,7 +772,8 @@
     },
     "errors": {
       "noKey": "A titkosítási kulcsod még nincs betöltve. Próbáld újra egy pillanat múlva.",
-      "noPubKey": "Ebből a kérésből hiányzik az eszköz kulcsadata."
+      "noPubKey": "Ebből a kérésből hiányzik az eszköz kulcsadata.",
+      "notLinked": "Ez az eszköz még nincs összekapcsolva a háztartásoddal. Nyisd meg ezt: „{{tab}}”, majd koppints erre: „{{button}}”."
     },
     "help": {
       "invitePeople": {

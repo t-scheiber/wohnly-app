@@ -771,7 +771,8 @@
     },
     "errors": {
       "noKey": "Cheia ta de criptare nu este încă încărcată. Încearcă din nou peste puțin timp.",
-      "noPubKey": "Cererii îi lipsește cheia dispozitivului."
+      "noPubKey": "Cererii îi lipsește cheia dispozitivului.",
+      "notLinked": "Acest dispozitiv nu este încă asociat cu gospodăria ta. Deschide „{{tab}}” și atinge „{{button}}”."
     },
     "help": {
       "invitePeople": {

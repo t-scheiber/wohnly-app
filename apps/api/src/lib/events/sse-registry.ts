@@ -55,13 +55,10 @@ class SseRegistry {
 
     switch (payload.type) {
       case "access.request.created":
-        if (payload.kind === "HOUSEHOLD_JOIN") {
-          members
-            .filter((m) => m.role === "OWNER")
-            .forEach((m) => recipients.add(m.userId));
-        } else {
-          recipients.add(payload.requesterUserId);
-        }
+        members
+          .filter((m) => m.role === "OWNER")
+          .forEach((m) => recipients.add(m.userId));
+        if (payload.kind === "DEVICE_ENROLLMENT") recipients.add(payload.requesterUserId);
         break;
       case "access.request.approved":
       case "access.request.rejected":

@@ -763,7 +763,8 @@
     },
     "errors": {
       "noKey": "Kunci enkripsimu belum dimuat. Coba lagi sebentar lagi.",
-      "noPubKey": "Permintaan ini tidak menyertakan kunci perangkat."
+      "noPubKey": "Permintaan ini tidak menyertakan kunci perangkat.",
+      "notLinked": "Perangkat ini belum ditautkan ke rumah tanggamu. Buka “{{tab}}”, lalu ketuk “{{button}}”."
     },
     "help": {
       "invitePeople": {

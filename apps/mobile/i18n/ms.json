@@ -763,7 +763,8 @@
     },
     "errors": {
       "noKey": "Kunci penyulitan anda belum dimuatkan. Cuba lagi sebentar lagi.",
-      "noPubKey": "Permintaan ini tiada maklumat kunci peranti."
+      "noPubKey": "Permintaan ini tiada maklumat kunci peranti.",
+      "notLinked": "Peranti ini belum dipautkan dengan isi rumah anda. Buka “{{tab}}” dan ketik “{{button}}”."
     },
     "help": {
       "invitePeople": {

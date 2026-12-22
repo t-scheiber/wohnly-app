@@ -775,7 +775,8 @@
     },
     "errors": {
       "noKey": "Twój klucz szyfrowania nie jest jeszcze wczytany. Spróbuj za chwilę.",
-      "noPubKey": "W tym żądaniu brakuje klucza urządzenia."
+      "noPubKey": "W tym żądaniu brakuje klucza urządzenia.",
+      "notLinked": "To urządzenie nie jest jeszcze połączone z Twoim gospodarstwem domowym. Otwórz „{{tab}}” i stuknij „{{button}}”."
     },
     "help": {
       "invitePeople": {

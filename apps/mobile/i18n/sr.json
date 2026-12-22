@@ -771,7 +771,8 @@
     },
     "errors": {
       "noKey": "Tvoj ključ za šifrovanje još nije učitan. Pokušaj za trenutak.",
-      "noPubKey": "Ovom zahtevu nedostaje ključ uređaja."
+      "noPubKey": "Ovom zahtevu nedostaje ključ uređaja.",
+      "notLinked": "Ovaj uređaj još nije povezan sa tvojim domaćinstvom. Otvori „{{tab}}“ i dodirni „{{button}}“."
     },
     "help": {
       "invitePeople": {

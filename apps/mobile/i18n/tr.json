@@ -767,7 +767,8 @@
     },
     "errors": {
       "noKey": "Şifreleme anahtarın henüz yüklenmedi. Birazdan tekrar dene.",
-      "noPubKey": "Bu istekte cihaz anahtarı bilgisi eksik."
+      "noPubKey": "Bu istekte cihaz anahtarı bilgisi eksik.",
+      "notLinked": "Bu cihaz henüz hanene bağlı değil. “{{tab}}” sekmesini aç ve “{{button}}” seçeneğine dokun."
     },
     "help": {
       "invitePeople": {

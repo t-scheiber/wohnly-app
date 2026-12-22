@@ -771,7 +771,8 @@
     },
     "errors": {
       "noKey": "A tua chave de encriptação ainda não foi carregada. Tenta novamente daqui a um momento.",
-      "noPubKey": "Este pedido não tem a chave do dispositivo."
+      "noPubKey": "Este pedido não tem a chave do dispositivo.",
+      "notLinked": "Este dispositivo ainda não está associado ao teu agregado. Abre «{{tab}}» e toca em «{{button}}»."
     },
     "help": {
       "invitePeople": {

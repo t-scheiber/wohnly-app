@@ -767,7 +767,8 @@
     },
     "errors": {
       "noKey": "Din krypteringsnøgle er ikke indlæst endnu. Prøv igen om et øjeblik.",
-      "noPubKey": "Anmodningen mangler enhedens nøgledata."
+      "noPubKey": "Anmodningen mangler enhedens nøgledata.",
+      "notLinked": "Denne enhed er ikke knyttet til din husstand endnu. Åbn “{{tab}}”, og tryk på “{{button}}”."
     },
     "help": {
       "invitePeople": {

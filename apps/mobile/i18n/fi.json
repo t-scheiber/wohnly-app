@@ -767,7 +767,8 @@
     },
     "errors": {
       "noKey": "Salausavaintasi ei ole vielä ladattu. Yritä hetken kuluttua uudelleen.",
-      "noPubKey": "Pyynnöstä puuttuu laitteen avaintieto."
+      "noPubKey": "Pyynnöstä puuttuu laitteen avaintieto.",
+      "notLinked": "Tätä laitetta ei ole vielä linkitetty kotitalouteesi. Avaa ”{{tab}}” ja napauta ”{{button}}”."
     },
     "help": {
       "invitePeople": {

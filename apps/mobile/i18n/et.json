@@ -767,7 +767,8 @@
     },
     "errors": {
       "noKey": "Sinu krüpteerimisvõti pole veel laaditud. Proovi hetke pärast uuesti.",
-      "noPubKey": "Sellest päringust puudub seadme võti."
+      "noPubKey": "Sellest päringust puudub seadme võti.",
+      "notLinked": "See seade pole veel sinu majapidamisega seotud. Ava „{{tab}}“ ja puuduta „{{button}}“."
     },
     "help": {
       "invitePeople": {

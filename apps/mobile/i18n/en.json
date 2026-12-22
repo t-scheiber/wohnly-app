@@ -772,7 +772,8 @@
     },
     "errors": {
       "noKey": "Your encryption key isn't loaded yet. Try again in a moment.",
-      "noPubKey": "This request is missing device key material."
+      "noPubKey": "This request is missing device key material.",
+      "notLinked": "This device isn't linked to your household yet. Open “{{tab}}” and tap “{{button}}”."
     },
     "help": {
       "invitePeople": {

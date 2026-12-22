@@ -772,7 +772,8 @@
     },
     "errors": {
       "noKey": "Dein Verschlüsselungsschlüssel ist noch nicht geladen. Versuche es gleich erneut.",
-      "noPubKey": "Dieser Anfrage fehlt das Schlüsselmaterial des Geräts."
+      "noPubKey": "Dieser Anfrage fehlt das Schlüsselmaterial des Geräts.",
+      "notLinked": "Dieses Gerät ist noch nicht mit deinem Haushalt verknüpft. Öffne „{{tab}}“ und tippe auf „{{button}}“."
     },
     "help": {
       "invitePeople": {

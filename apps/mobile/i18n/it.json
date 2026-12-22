@@ -771,7 +771,8 @@
     },
     "errors": {
       "noKey": "La tua chiave di crittografia non è ancora caricata. Riprova tra un momento.",
-      "noPubKey": "In questa richiesta manca la chiave del dispositivo."
+      "noPubKey": "In questa richiesta manca la chiave del dispositivo.",
+      "notLinked": "Questo dispositivo non è ancora collegato alla tua casa. Apri «{{tab}}» e tocca «{{button}}»."
     },
     "help": {
       "invitePeople": {

@@ -767,7 +767,8 @@
     },
     "errors": {
       "noKey": "Khóa mã hóa của bạn chưa được tải. Hãy thử lại sau giây lát.",
-      "noPubKey": "Yêu cầu này thiếu thông tin khóa của thiết bị."
+      "noPubKey": "Yêu cầu này thiếu thông tin khóa của thiết bị.",
+      "notLinked": "Thiết bị này chưa được liên kết với hộ gia đình của bạn. Mở “{{tab}}” rồi nhấn “{{button}}”."
     },
     "help": {
       "invitePeople": {

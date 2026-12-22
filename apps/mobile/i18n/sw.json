@@ -767,7 +767,8 @@
     },
     "errors": {
       "noKey": "Ufunguo wako wa usimbaji fiche bado haujapakiwa. Jaribu tena baada ya muda mfupi.",
-      "noPubKey": "Ombi hili halina taarifa za ufunguo wa kifaa."
+      "noPubKey": "Ombi hili halina taarifa za ufunguo wa kifaa.",
+      "notLinked": "Kifaa hiki bado hakijaunganishwa na kaya yako. Fungua “{{tab}}” kisha gusa “{{button}}”."
     },
     "help": {
       "invitePeople": {

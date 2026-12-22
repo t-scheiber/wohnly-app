@@ -767,7 +767,8 @@
     },
     "errors": {
       "noKey": "Dulkóðunarlykillinn þinn er ekki hlaðinn ennþá. Reyndu aftur að augnabliki liðnu.",
-      "noPubKey": "Beiðnina vantar lyklagögn tækisins."
+      "noPubKey": "Beiðnina vantar lyklagögn tækisins.",
+      "notLinked": "Þetta tæki er ekki tengt heimilinu þínu ennþá. Opnaðu „{{tab}}“ og pikkaðu á „{{button}}“."
     },
     "help": {
       "invitePeople": {

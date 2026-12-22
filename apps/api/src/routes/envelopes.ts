@@ -144,10 +144,18 @@ app.get("/:householdId/key-state", async (c) => {
     }
   }
 
+  // Lets a removed device drop the key it still has in storage, so it needs a
+  // new approval after signing in again.
+  const revoked = await prisma.revokedHouseholdDevice.findMany({
+    where: { householdId, device: { userId } },
+    select: { deviceId: true },
+  });
+
   return c.json({
     currentEpoch: household.keyEpoch,
     myEpochs: [...myEpochs].sort((a, b) => a - b),
     missingAtEpoch,
+    revokedDeviceIds: revoked.map((r) => r.deviceId),
   });
 });
 

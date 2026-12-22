@@ -14,6 +14,8 @@ import { rateLimit } from "../lib/rate-limit.js";
 import { sendAccessRequestPush } from "../lib/access-push.js";
 import { addMemberToFinanceSplits } from "../lib/finance-splits.js";
 import { inAnotherHousehold } from "../lib/household-membership.js";
+import { resetOrphanedPersonalKey } from "../lib/personal-key-reset.js";
+import type { Prisma } from "@prisma/client";
 import type { AppEnv } from "../types.js";
 
 const app = new Hono<AppEnv>();
@@ -40,6 +42,20 @@ type ApproveAccessRequest = z.infer<typeof approveAccessRequestSchema>;
 const DEVICE_EXPIRY_MS = 15 * 60 * 1000;
 const JOIN_EXPIRY_MS = 24 * 60 * 60 * 1000;
 const MAX_APPROVE_ATTEMPTS = 5;
+
+/** Your own devices are yours to approve; owners decide about everyone. */
+async function mayDecide(
+  tx: Prisma.TransactionClient,
+  req: { kind: string; requesterUserId: string; householdId: string },
+  userId: string,
+): Promise<boolean> {
+  if (req.kind === "DEVICE_ENROLLMENT" && req.requesterUserId === userId) return true;
+  const member = await tx.householdMember.findUnique({
+    where: { userId_householdId: { userId, householdId: req.householdId } },
+    select: { role: true },
+  });
+  return member?.role === "OWNER";
+}
 
 // POST /api/access/requests — create a pending access request
 app.post("/requests", zValidator(createAccessRequestSchema), async (c) => {
@@ -170,10 +186,9 @@ app.get("/requests", async (c) => {
           requesterUserId: userId,
           householdId: { in: allHouseholds },
         },
-        {
-          kind: "HOUSEHOLD_JOIN",
-          householdId: { in: ownerHouseholds },
-        },
+        // Owners see device requests too: someone whose only device was lost or
+        // removed has nobody else to ask.
+        { householdId: { in: ownerHouseholds } },
       ],
       ...(kind
         ? { kind: kind as "DEVICE_ENROLLMENT" | "HOUSEHOLD_JOIN" }
@@ -254,21 +269,8 @@ app.post(
         return { status: 410 as const, body: { error: "Request expired" } };
       }
 
-      // Authorization
-      if (req.kind === "DEVICE_ENROLLMENT") {
-        if (req.requesterUserId !== userId)
-          return {
-            status: 403 as const,
-            body: { error: "Only your other approved devices may approve" },
-          };
-      } else {
-        const member = await tx.householdMember.findUnique({
-          where: { userId_householdId: { userId, householdId: req.householdId } },
-          select: { role: true },
-        });
-        if (!member || member.role !== "OWNER")
-          return { status: 403 as const, body: { error: "Owner role required" } };
-      }
+      if (!(await mayDecide(tx, req, userId)))
+        return { status: 403 as const, body: { error: "Owner role required" } };
 
       // Verify code
       const ok = compareCode(body.verificationCode, req.verificationHash, req.id);
@@ -374,9 +376,9 @@ app.post(
       });
 
       // A user approving their own second device can deliver their personal
-      // key in the same approval. Household join approvals involve another
-      // user, so the joiner's first device initializes its own key afterward.
-      if (req.kind === "DEVICE_ENROLLMENT" && body.sealedPersonalKey) {
+      // key in the same approval. An owner approving someone else's device must
+      // not: the app would send the owner's own personal key.
+      if (req.kind === "DEVICE_ENROLLMENT" && req.requesterUserId === userId && body.sealedPersonalKey) {
         const personalState = await tx.user.findUniqueOrThrow({
           where: { id: req.requesterUserId },
           select: {
@@ -403,6 +405,8 @@ app.post(
           });
         }
       }
+
+      await resetOrphanedPersonalKey(tx, req.requesterUserId);
 
       if (req.kind === "HOUSEHOLD_JOIN") {
         const requester = await tx.user.findUniqueOrThrow({
@@ -476,17 +480,8 @@ app.post("/requests/:id/reject", async (c) => {
         body: { error: `Request is ${req.status}` },
       };
 
-    if (req.kind === "DEVICE_ENROLLMENT") {
-      if (req.requesterUserId !== userId)
-        return { status: 403 as const, body: { error: "Not your device" } };
-    } else {
-      const member = await tx.householdMember.findUnique({
-        where: { userId_householdId: { userId, householdId: req.householdId } },
-        select: { role: true },
-      });
-      if (!member || member.role !== "OWNER")
-        return { status: 403 as const, body: { error: "Owner required" } };
-    }
+    if (!(await mayDecide(tx, req, userId)))
+      return { status: 403 as const, body: { error: "Owner required" } };
 
     await tx.accessRequest.update({
       where: { id: requestId },

@@ -99,6 +99,10 @@ test("a removed device gets no key until it is approved again, and its owner is 
   const listed = await (await send(envelopes, `/${household.id}/devices`, undefined, "GET")).json();
   const state = await (await send(envelopes, `/${household.id}/key-state`, undefined, "GET")).json();
   assert.ok(!JSON.stringify([listed.devices, state]).includes(benDevice));
+  as("ben");
+  // Its owner is told, so the app on it drops the stored key.
+  assert.deepEqual((await (await send(envelopes, `/${household.id}/key-state`, undefined, "GET")).json()).revokedDeviceIds, [benDevice]);
+  as("ann", id("ann-1"));
   // What an older app does on its own: seal the key to every member device.
   const { keyEpoch } = await prisma.household.findUniqueOrThrow({ where: { id: household.id } });
   assert.equal((await send(envelopes, `/${household.id}/envelopes`, { deviceId: benDevice, keyEpoch, sealedHK: "again" })).status, 403);
@@ -111,13 +115,21 @@ test("a removed device gets no key until it is approved again, and its owner is 
 
   as("ben");
   const request = await (await send(access, "/requests", { kind: "DEVICE_ENROLLMENT", householdId: household.id, requesterDevicePublicKey: `pk-ben-${run}`, requesterDeviceFingerprint: benPrint })).json();
-  // Ben has no other device, so the owner decides who may approve; put one in place.
-  const second = await prisma.device.create({ data: { userId: id("ben"), publicKey: `pk-ben2-${run}`, fingerprint: randomUUID(), status: "approved" } });
-  await prisma.householdKeyEnvelope.create({ data: { householdId: household.id, deviceId: second.id, keyEpoch, sealedHK: "x" } });
-  const approved = await send(access, `/requests/${request.id}/approve`, { verificationCode: request.verificationCode, sealedHK: "sealed-again" });
+  // Ben has no other device, so the owner sees the request and approves it. Ann's own personal key is not passed on.
+  await prisma.user.update({ where: { id: id("ben") }, data: { personalKeyInitializedAt: new Date() } });
+  as("dan");
+  assert.equal((await send(access, `/requests/${request.id}/approve`, { verificationCode: request.verificationCode, sealedHK: "x" })).status, 403);
+  as("ann", id("ann-1"));
+  const incoming = await (await send(access, "/requests?scope=incoming", undefined, "GET")).json();
+  assert.ok(incoming.requests.some((r: any) => r.id === request.id));
+  const approved = await send(access, `/requests/${request.id}/approve`, { verificationCode: request.verificationCode, sealedHK: "sealed-again", sealedPersonalKey: "ann's" });
   assert.equal(approved.status, 200, await approved.clone().text());
   assert.equal(await prisma.revokedHouseholdDevice.count({ where: { deviceId: benDevice } }), 0);
   assert.equal(await prisma.householdKeyEnvelope.count({ where: { deviceId: benDevice } }), 1);
+  assert.equal(await prisma.personalKeyEnvelope.count({ where: { deviceId: benDevice } }), 0);
+  // No device of Ben's had his personal key, so he can start a new one.
+  const ben = await prisma.user.findUniqueOrThrow({ where: { id: id("ben") } });
+  assert.deepEqual([ben.personalKeyEpoch, ben.personalKeyInitializedAt], [2, null]);
 });
 
 test("a cancelled request can't be approved", options, async () => {

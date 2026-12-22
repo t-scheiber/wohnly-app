@@ -5,6 +5,7 @@ import { requireAuth } from "../middleware/auth.js";
 import { zValidator, getValidatedBody } from "../middleware/validation.js";
 import { prisma } from "../lib/prisma.js";
 import { publishEvent } from "../lib/events/publisher.js";
+import { resetOrphanedPersonalKey } from "../lib/personal-key-reset.js";
 import type { AppEnv } from "../types.js";
 
 const app = new Hono<AppEnv>();
@@ -258,6 +259,10 @@ app.delete("/:householdId/devices/:deviceId", async (c) => {
     });
     // The other devices register their push token again at their next start.
     await tx.pushToken.deleteMany({ where: { userId: device.userId } });
+    // Not when it was their only device: approving it again brings its key back.
+    if (await tx.device.findFirst({ where: { userId: device.userId, status: "approved", householdRevocations: { none: {} } }, select: { id: true } })) {
+      await resetOrphanedPersonalKey(tx, device.userId);
+    }
     await triggerRotation(tx, householdId, userId, "DEVICE_REMOVED");
     await publishEvent(tx, {
       type: "household.device.removed",

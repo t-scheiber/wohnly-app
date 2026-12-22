@@ -8,7 +8,11 @@ import {
   type AccessRequestSummary,
 } from "@/lib/api/queries";
 import { useHousehold } from "@/lib/hooks/useHousehold";
+import { useDeviceLink } from "@/lib/hooks/useDeviceLink";
+import { authClient } from "@/lib/auth/client";
+import { deviceLabel } from "@/lib/utils/device-label";
 import { ApprovalModal } from "@/components/access/ApprovalModal";
+import { DeviceLinkCard } from "@/components/access/DeviceLinkCard";
 import { Colors } from "@/constants/Colors";
 import { useTheme } from "@/lib/hooks/useTheme";
 
@@ -22,8 +26,16 @@ export function DeviceOnboardingBanners() {
   const incoming = usePendingRequests("incoming");
   const [openRequest, setOpenRequest] = useState<AccessRequestSummary | null>(null);
 
+  const link = useDeviceLink(householdId);
+  const { data: session } = authClient.useSession();
+
   const first = incoming.data?.requests[0];
-  if (!first) return null;
+  const linkCard = householdId ? (
+    <DeviceLinkCard householdId={householdId} link={link.data ?? "ready"} recheck={link.refetch} />
+  ) : null;
+  // Without the key this device can't approve anyone, and the only request it
+  // sees may be its own.
+  if (!first || link.data !== "ready") return linkCard;
 
   const copy =
     first.kind === "HOUSEHOLD_JOIN"
@@ -31,11 +43,12 @@ export function DeviceOnboardingBanners() {
           name: first.requesterUserName ?? t("access.approve.unknownUser"),
         })
       : t("access.banner.devicePending", {
-          device: first.requesterDeviceName ?? t("access.banner.unknownDevice"),
+          device: deviceLabel(first, first.requesterUserId === session?.user?.id, t("access.banner.unknownDevice")),
         });
 
   return (
     <>
+      {linkCard}
       <Pressable
         onPress={() => setOpenRequest(first)}
         accessibilityRole="button"

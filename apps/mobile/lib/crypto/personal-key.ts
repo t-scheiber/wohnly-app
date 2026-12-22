@@ -1,6 +1,7 @@
 import { api, apiPost } from "@/lib/api/client";
 import { getDeviceKeys } from "./device-storage";
 import { generatePersonalKey } from "./keys";
+import { deviceNotLinkedMessage } from "./not-linked-message";
 import {
   base64ToSealed,
   openSealedHK,
@@ -77,9 +78,7 @@ export async function resolvePersonalEncryptionKey(): Promise<{
     ? state.devices.find((item) => item.id === device.deviceId)
     : undefined;
   if (!device?.deviceId || !approvedDevice) {
-    throw new PersonalEncryptionKeyMissingError(
-      "This device must be approved before personal items can be encrypted.",
-    );
+    throw new PersonalEncryptionKeyMissingError();
   }
 
   if (!state.initialized) {
@@ -114,10 +113,8 @@ export async function resolvePersonalEncryptionKey(): Promise<{
 }
 
 export class PersonalEncryptionKeyMissingError extends Error {
-  constructor(
-    message = "Your personal encryption key is waiting for approval from another device.",
-  ) {
-    super(message);
+  constructor() {
+    super(deviceNotLinkedMessage());
     this.name = "PersonalEncryptionKeyMissingError";
   }
 }

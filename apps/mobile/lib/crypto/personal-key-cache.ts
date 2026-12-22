@@ -128,5 +128,15 @@ export function clearPersonalKeys(): void {
   for (const keySlot of slots) deletePersisted(keySlot).catch(() => {});
 }
 
+/** Drops one person's keys from memory and storage, for a removed device. */
+export async function forgetPersonalKeys(userId: string): Promise<void> {
+  for (let epoch = 1; epoch <= 50; epoch++) {
+    const keySlot = slot(userId, epoch);
+    cache.delete(keySlot);
+    touchedSlots.delete(keySlot);
+    await deletePersisted(keySlot);
+  }
+}
+
 /** Preserve historical keys in device storage so signing back in can decrypt old records. */
 export function clearPersonalKeyMemory(): void { cache.clear(); }

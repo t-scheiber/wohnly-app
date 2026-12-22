@@ -763,7 +763,8 @@
     },
     "errors": {
       "noKey": "你的加密密钥尚未加载，请稍后再试。",
-      "noPubKey": "此请求缺少设备密钥信息。"
+      "noPubKey": "此请求缺少设备密钥信息。",
+      "notLinked": "此设备尚未关联到你的家庭。请打开“{{tab}}”，然后点击“{{button}}”。"
     },
     "help": {
       "invitePeople": {

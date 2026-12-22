@@ -775,7 +775,8 @@
     },
     "errors": {
       "noKey": "Tvoj ključ za šifriranje še ni naložen. Poskusi čez trenutek.",
-      "noPubKey": "Tej zahtevi manjka ključ naprave."
+      "noPubKey": "Tej zahtevi manjka ključ naprave.",
+      "notLinked": "Ta naprava še ni povezana s tvojim gospodinjstvom. Odpri »{{tab}}« in tapni »{{button}}«."
     },
     "help": {
       "invitePeople": {

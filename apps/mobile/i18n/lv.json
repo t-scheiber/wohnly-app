@@ -771,7 +771,8 @@
     },
     "errors": {
       "noKey": "Tava šifrēšanas atslēga vēl nav ielādēta. Pēc brīža mēģini vēlreiz.",
-      "noPubKey": "Šim pieprasījumam trūkst ierīces atslēgas."
+      "noPubKey": "Šim pieprasījumam trūkst ierīces atslēgas.",
+      "notLinked": "Šī ierīce vēl nav piesaistīta tavai mājsaimniecībai. Atver “{{tab}}” un pieskaries “{{button}}”."
     },
     "help": {
       "invitePeople": {

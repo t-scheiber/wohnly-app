@@ -775,7 +775,8 @@
     },
     "errors": {
       "noKey": "Tavo šifravimo raktas dar neįkeltas. Pabandyk po akimirkos.",
-      "noPubKey": "Šiai užklausai trūksta įrenginio rakto."
+      "noPubKey": "Šiai užklausai trūksta įrenginio rakto.",
+      "notLinked": "Šis įrenginys dar nesusietas su tavo namų ūkiu. Atidaryk „{{tab}}“ ir bakstelėk „{{button}}“."
     },
     "help": {
       "invitePeople": {

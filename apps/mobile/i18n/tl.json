@@ -767,7 +767,8 @@
     },
     "errors": {
       "noKey": "Hindi pa na-load ang encryption key mo. Subukan ulit sa ilang sandali.",
-      "noPubKey": "Kulang sa impormasyon ng device key ang request na ito."
+      "noPubKey": "Kulang sa impormasyon ng device key ang request na ito.",
+      "notLinked": "Hindi pa naka-link ang device na ito sa sambahayan mo. Buksan ang “{{tab}}” at i-tap ang “{{button}}”."
     },
     "help": {
       "invitePeople": {

@@ -767,7 +767,8 @@
     },
     "errors": {
       "noKey": "Din krypteringsnyckel har inte laddats än. Försök igen om en stund.",
-      "noPubKey": "Begäran saknar enhetens nyckeldata."
+      "noPubKey": "Begäran saknar enhetens nyckeldata.",
+      "notLinked": "Den här enheten är inte länkad till ditt hushåll än. Öppna ”{{tab}}” och tryck på ”{{button}}”."
     },
     "help": {
       "invitePeople": {

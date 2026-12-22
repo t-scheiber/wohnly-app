@@ -1396,6 +1396,7 @@ export function useKeyState(householdId: string | undefined) {
         currentEpoch: number;
         myEpochs: number[];
         missingAtEpoch: { deviceId: string; epoch: number }[];
+        revokedDeviceIds?: string[];
       }>(`/api/households/${householdId}/key-state`),
     refetchOnReconnect: true,
     refetchInterval: 60_000,

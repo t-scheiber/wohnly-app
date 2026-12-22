@@ -11,6 +11,7 @@ import {
 } from "./household-key-cache";
 import { fetchAndCacheHouseholdKey } from "./e2ee-setup";
 import { api } from "@/lib/api/client";
+import { deviceNotLinkedMessage } from "./not-linked-message";
 
 let _householdId: string | null = null;
 let _currentEpoch: number = 1;
@@ -121,7 +122,7 @@ export async function resolveActiveEncryptionKey(): Promise<{
 
 export class EncryptionKeyMissingError extends Error {
   constructor() {
-    super("Encryption keys are still syncing. Please wait a moment and try again.");
+    super(deviceNotLinkedMessage());
     this.name = "EncryptionKeyMissingError";
   }
 }
