@@ -82,6 +82,21 @@ This is what the repository shows, in order.
 - **Google Play.** Closed testing submission arrived on 2026-06-21. Google counts 12 testers who stay opted in for 14 days in a row before it opens production. On 2026-12-22 Play Console showed 12 testers for 10 days, so the earliest date to apply is 2026-12-26. `data_safety_import.csv` holds the data safety form answers, 156 rows, in the format Play Console imports.
 - **Store listings.** `iOSlistings` has 7 iPhone screenshots, `iPadOSlistings` 6, `MacOSlistings` 8 and `Androidlistings` 6. `MSStorelistings` has one listing CSV for each of 42 languages, plus scripts that generate them.
 
+### Release status on 2026-12-22
+
+Read from the stores and the live servers after the 1.7.0 release. The stores are right when they disagree with this table.
+
+| Platform | Live before | 1.7.0 |
+| --- | --- | --- |
+| API and web | 1.6.0 | Live |
+| iPhone and iPad | 1.6.0 (39) | Build 40, waiting for review, goes live after approval |
+| Mac App Store | 1.6.0 (1.6.1) | Build 1.7.0 uploaded and in TestFlight, not submitted until sign-in is checked on a Mac |
+| Mac direct download | 1.5.1 | Live, automatic update tested from a 1.6.9 test build |
+| Android | 1.6.0 (38), closed test | versionCode 39 on the closed test "First Test", production not open yet |
+| Windows | 1.5.1 | Package 1.7.0.0 built, uploaded by hand (`docs/app-store/microsoft-store-update.md`) |
+
+The updater in the 1.5.1 direct download never worked, so people on that version have to download 1.7.0 once by hand. Later versions update themselves.
+
 ## Architecture
 
 ```text
