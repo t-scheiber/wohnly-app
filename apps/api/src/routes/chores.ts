@@ -28,15 +28,18 @@ import { Hono } from "hono";
 import type { Prisma } from "@prisma/client";
 import { requireAuth } from "../middleware/auth.js";
 import { prisma } from "../lib/prisma.js";
+import { resolveMemberDisplayName } from "../lib/member-name.js";
 import type { AppEnv } from "../types.js";
 
 const app = new Hono<AppEnv>();
 app.use("*", requireAuth);
 
-const memberSelect = { id: true, userId: true, displayName: true, email: true } as const;
+const memberSelect = { id: true, userId: true, displayName: true, email: true, user: { select: { name: true } } } as const;
 
-function memberName(member: { displayName: string | null; email: string | null } | null | undefined) {
-  return member?.displayName || member?.email || "Someone";
+/** Notification text falls back to the account name, never to an email address. */
+async function memberName(member: { userId: string; displayName: string | null }) {
+  const user = await prisma.user.findUnique({ where: { id: member.userId }, select: { name: true } });
+  return resolveMemberDisplayName({ displayName: member.displayName, user });
 }
 
 /** The member who answers a swap: whichever side didn't ask. */
@@ -50,8 +53,9 @@ const SWAP_CONFLICT = { error: "Someone changed this turn at the same time. Try 
  * Swap notifications never carry the chore title: titles are usually
  * encrypted, and push text passes through Apple and Google.
  */
-async function notifySwap(targetUserId: string, kind: "request" | "accepted" | "declined", fromName: string, swapId: string) {
+async function notifySwap(targetUserId: string, kind: "request" | "accepted" | "declined", from: { userId: string; displayName: string | null }, swapId: string) {
   try {
+    const fromName = await memberName(from);
     const target = await prisma.user.findUnique({ where: { id: targetUserId }, select: { lang: true } });
     const de = target?.lang === "de";
     const text = {
@@ -281,7 +285,7 @@ app.post("/swaps", async (c) => {
     if (!result.duplicate) {
       const responderId = swapResponderId(result.swap);
       const responder = await prisma.householdMember.findUnique({ where: { id: responderId }, select: { userId: true } });
-      if (responder) await notifySwap(responder.userId, "request", memberName(member), result.swap.id);
+      if (responder) await notifySwap(responder.userId, "request", member, result.swap.id);
     }
     return c.json({ success: true, swap: result.swap, duplicate: result.duplicate }, result.duplicate ? 200 : 201);
   } catch (err) {
@@ -339,7 +343,7 @@ app.post("/swaps/:swapId/respond", async (c) => {
     if ("error" in result) return c.json({ error: result.error, code: result.code }, result.status);
     if (!result.duplicate) {
       const requester = await prisma.householdMember.findUnique({ where: { id: result.swap.requestedById }, select: { userId: true } });
-      if (requester) await notifySwap(requester.userId, accept ? "accepted" : "declined", memberName(member), result.swap.id);
+      if (requester) await notifySwap(requester.userId, accept ? "accepted" : "declined", member, result.swap.id);
     }
     return c.json({ success: true, swap: result.swap, duplicate: result.duplicate });
   } catch (err) {
@@ -619,25 +623,36 @@ app.post("/:id/nudge", async (c) => {
   });
   if (!chore) return c.json({ error: "Chore not found" }, 404);
 
-  // Send push notifications to assigned members (skip self)
-  const targets = chore.assignments
-    .filter((a) => a.member.userId !== userId)
-    .map((a) => a.member.userId);
+  // Remind only the people whose turn it is. In a rotation the others have
+  // nothing to do yet.
+  const [swaps, breakWindow, members] = await Promise.all([
+    loadOpenSwaps(prisma, member.householdId),
+    loadBreakWindow(prisma, member.householdId),
+    prisma.householdMember.findMany({ where: { householdId: member.householdId }, include: { user: { select: { lang: true } } } }),
+  ]);
+  const assignments = sortAssignments(chore.assignments);
+  const turn = assignments.length > 0
+    ? currentTurn(toWorkloadChore({ ...chore, assignments }), swaps, members.map((m) => m.id), new Date(), breakWindow).memberIds
+    : [];
+  const targets = members.filter((m) => turn.includes(m.id) && m.userId !== userId);
 
   if (targets.length === 0) {
-    return c.json({ error: "No other members to nudge" }, 400);
+    return c.json({ error: "No other members to nudge", code: "nobody_to_nudge" }, 400);
   }
 
   // Import push helper dynamically to avoid circular deps
   try {
     const { sendPushNotification } = await import("../lib/push.js");
-    const senderName = member.displayName || member.email || "Someone";
-    const choreTitle = chore.encrypted ? "a chore" : chore.title;
+    const senderName = await memberName(member);
 
-    for (const targetUserId of targets) {
-      await sendPushNotification(targetUserId, {
-        title: "Chore Reminder",
-        body: `${senderName} reminded you about ${choreTitle}`,
+    for (const target of targets) {
+      const de = target.user.lang === "de";
+      const choreTitle = chore.encrypted ? null : chore.title;
+      await sendPushNotification(target.userId, {
+        title: de ? "Erinnerung an einen Haushaltsdienst" : "Chore reminder",
+        body: de
+          ? `${senderName} erinnert dich an ${choreTitle ? `"${choreTitle}"` : "einen Haushaltsdienst"}.`
+          : `${senderName} reminded you about ${choreTitle ?? "a chore"}`,
         data: { type: "chore_nudge", choreId },
       });
     }

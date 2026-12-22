@@ -29,3 +29,11 @@ test("inactive or undated subscriptions have no bill days", () => {
   assert.deepEqual(getSubscriptionBillingDates({ billingDate: "2026-12-01", frequency: "biweekly", active: false }, ...range), []);
   assert.deepEqual(getSubscriptionBillingDates({ billingDate: null, frequency: "biweekly", active: true }, ...range), []);
 });
+
+test("a bill on the 31st goes back to the 31st after a short month", () => {
+  const sub = { billingDate: "2026-12-31T00:00:00", frequency: "monthly", active: true };
+  assert.deepEqual(
+    days(getSubscriptionBillingDates(sub, new Date(2027, 0, 1), new Date(2027, 4, 31, 23, 59))),
+    ["2027-01-31", "2027-02-28", "2027-03-31", "2027-04-30", "2027-05-31"],
+  );
+});

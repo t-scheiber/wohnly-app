@@ -142,8 +142,16 @@ export function choreOccurrences(
       break;
     }
     case "biweekly": {
-      let d = setDay(anchor, chore.dayOfWeek ?? getDay(anchor), { weekStartsOn: 1 });
+      const targetDay = chore.dayOfWeek ?? getDay(anchor);
+      let d = setDay(anchor, targetDay, { weekStartsOn: 1 });
       if (isBefore(d, anchor)) d = addWeeks(d, 1);
+      if (chore.lastCompleted && getDay(anchor) !== targetDay) {
+        // Done a day or two early or late: the next turn is the chosen weekday
+        // closest to two weeks later, not the one a few days from now.
+        const twoWeeksOn = addDays(anchor, 14);
+        const daysAhead = (targetDay - getDay(twoWeeksOn) + 7) % 7;
+        d = addDays(twoWeeksOn, daysAhead > 3 ? daysAhead - 7 : daysAhead);
+      }
       while (isBefore(d, rangeStart)) d = addWeeks(d, 2);
       while (!isAfter(d, rangeEnd)) {
         if (!isBefore(d, rangeStart)) dates.push(d);

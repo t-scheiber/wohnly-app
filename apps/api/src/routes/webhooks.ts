@@ -4,6 +4,7 @@ import { getEntitlements } from "../lib/entitlements.js";
 import { requireAuth } from "../middleware/auth.js";
 import type { AppEnv } from "../types.js";
 import Stripe from "stripe";
+import type { Prisma } from "@prisma/client";
 
 const stripe = process.env.STRIPE_SECRET_KEY
   ? new Stripe(process.env.STRIPE_SECRET_KEY, {
@@ -14,6 +15,49 @@ const stripe = process.env.STRIPE_SECRET_KEY
 const STRIPE_PRICE_ID = process.env.STRIPE_PRICE_ID || "price_1TG6k2BZI8X1eLjmOGHKyybA";
 
 const app = new Hono<AppEnv>();
+
+/** Pro follows the payments: active while at least one of them was not refunded. */
+async function syncStripeSubscription(tx: Prisma.TransactionClient, userId: string) {
+  const paid = await tx.stripePurchase.findFirst({ where: { userId, active: true }, orderBy: { createdAt: "asc" } });
+  if (paid) {
+    const data = { status: "active", plan: "lifetime", provider: "stripe", providerSubId: paid.paymentId };
+    await tx.userSubscription.upsert({ where: { userId }, create: { userId, ...data }, update: data });
+  } else {
+    await tx.userSubscription.updateMany({ where: { userId, provider: "stripe" }, data: { status: "expired" } });
+  }
+}
+
+async function recordStripePayment(userId: string, paymentId: string) {
+  await prisma.$transaction(async (tx) => {
+    // Stripe can deliver this event again after a refund. The first delivery
+    // decides; a known payment is never switched back on.
+    const known = await tx.stripePurchase.findUnique({ where: { paymentId } });
+    if (!known) {
+      const refundedBefore = await tx.userSubscription.findFirst({
+        where: { userId, provider: "stripe", providerSubId: paymentId, status: "expired" },
+        select: { id: true },
+      });
+      await tx.stripePurchase.create({ data: { paymentId, userId, active: !refundedBefore } });
+    }
+    await syncStripeSubscription(tx, userId);
+  });
+}
+
+async function recordStripeRefund(paymentId: string) {
+  await prisma.$transaction(async (tx) => {
+    const known = await tx.stripePurchase.findUnique({ where: { paymentId } });
+    if (known) {
+      await tx.stripePurchase.update({ where: { paymentId }, data: { active: false } });
+      await syncStripeSubscription(tx, known.userId);
+      return;
+    }
+    // Bought before payments had their own table.
+    await tx.userSubscription.updateMany({
+      where: { provider: "stripe", providerSubId: paymentId },
+      data: { status: "expired" },
+    });
+  });
+}
 
 // POST /api/webhooks/revenuecat - Handle RevenueCat purchase events
 app.post("/revenuecat", async (c) => {
@@ -64,6 +108,21 @@ app.post("/revenuecat", async (c) => {
         OR ("RevenueCatPurchase"."eventAt" = EXCLUDED."eventAt" AND NOT EXCLUDED."active"))
       AND ("RevenueCatPurchase"."active" OR NOT EXCLUDED."active" OR ${event.type === "REFUND_REVERSED"})
   `;
+
+  // Purchases from before the per-purchase table are only in UserSubscription.
+  // Without this, refunding one of those left Pro switched on.
+  const [own, active] = refunded
+    ? await Promise.all([
+        prisma.revenueCatPurchase.findFirst({ where: { userId, store: event.store, transactionId, active: false }, select: { transactionId: true } }),
+        prisma.revenueCatPurchase.findFirst({ where: { userId, active: true }, select: { transactionId: true } }),
+      ])
+    : [null, null];
+  if (own && !active) {
+    await prisma.userSubscription.updateMany({
+      where: { userId, provider: "revenuecat", status: "active" },
+      data: { status: "expired" },
+    });
+  }
 
   return c.json({ ok: true });
 });
@@ -119,38 +178,17 @@ app.post("/stripe", async (c) => {
           ? session.payment_intent
           : session.payment_intent?.id ?? session.id;
 
-        await prisma.userSubscription.upsert({
-          where: { userId },
-          create: {
-            userId,
-            status: "active",
-            plan: "lifetime",
-            provider: "stripe",
-            providerSubId: paymentIntentId,
-          },
-          update: {
-            status: "active",
-            plan: "lifetime",
-            provider: "stripe",
-            providerSubId: paymentIntentId,
-          },
-        });
+        await recordStripePayment(userId, paymentIntentId);
       }
       break;
     }
 
     case "charge.refunded": {
       const charge = event.data.object as Stripe.Charge;
-      // Find the subscription by provider ID
-      const sub = await prisma.userSubscription.findFirst({
-        where: { provider: "stripe", providerSubId: charge.payment_intent as string },
-      });
-      if (sub) {
-        await prisma.userSubscription.update({
-          where: { id: sub.id },
-          data: { status: "expired" },
-        });
-      }
+      // Stripe sends this event for partial refunds too. Pro ends only when the
+      // whole payment went back.
+      const paymentId = typeof charge.payment_intent === "string" ? charge.payment_intent : charge.payment_intent?.id;
+      if (charge.refunded && paymentId) await recordStripeRefund(paymentId);
       break;
     }
   }

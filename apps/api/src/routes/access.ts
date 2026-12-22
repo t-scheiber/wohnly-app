@@ -13,6 +13,7 @@ import { publishEvent } from "../lib/events/publisher.js";
 import { rateLimit } from "../lib/rate-limit.js";
 import { sendAccessRequestPush } from "../lib/access-push.js";
 import { addMemberToFinanceSplits } from "../lib/finance-splits.js";
+import { inAnotherHousehold } from "../lib/household-membership.js";
 import type { AppEnv } from "../types.js";
 
 const app = new Hono<AppEnv>();
@@ -302,6 +303,16 @@ app.post(
         };
       }
 
+      // The app shows one household per person. Someone who created or joined
+      // another one while this request was open must leave it first.
+      if (req.kind === "HOUSEHOLD_JOIN" && await inAnotherHousehold(tx, req.requesterUserId, req.householdId)) {
+        await tx.accessRequest.update({ where: { id: requestId }, data: { status: "EXPIRED" } });
+        return {
+          status: 409 as const,
+          body: { error: "This person already belongs to another household", code: "in_another_household" },
+        };
+      }
+
       const hh = await tx.household.findUniqueOrThrow({
         where: { id: req.householdId },
         select: { keyEpoch: true },
@@ -341,6 +352,9 @@ app.post(
           },
         });
       }
+
+      // Approving a device again undoes an earlier removal.
+      await tx.revokedHouseholdDevice.deleteMany({ where: { deviceId: device.id } });
 
       await tx.householdKeyEnvelope.upsert({
         where: {
@@ -391,6 +405,10 @@ app.post(
       }
 
       if (req.kind === "HOUSEHOLD_JOIN") {
+        const requester = await tx.user.findUniqueOrThrow({
+          where: { id: req.requesterUserId },
+          select: { name: true, email: true },
+        });
         const joined = await tx.householdMember.upsert({
           where: {
             userId_householdId: {
@@ -401,6 +419,8 @@ app.post(
           create: {
             userId: req.requesterUserId,
             householdId: req.householdId,
+            displayName: requester.name || null,
+            email: requester.email,
             role: "MEMBER",
           },
           update: {},
@@ -482,6 +502,16 @@ app.post("/requests/:id/reject", async (c) => {
   });
 
   return c.json(result.body, result.status);
+});
+
+// POST /api/access/requests/:id/cancel — the requester gives up waiting, so
+// nobody can approve the request later.
+app.post("/requests/:id/cancel", async (c) => {
+  const cancelled = await prisma.accessRequest.updateMany({
+    where: { id: c.req.param("id"), requesterUserId: c.get("userId"), status: "PENDING" },
+    data: { status: "EXPIRED" },
+  });
+  return c.json({ ok: true, cancelled: cancelled.count === 1 });
 });
 
 // POST /api/access/requests/:id/resend — requester regenerates the code

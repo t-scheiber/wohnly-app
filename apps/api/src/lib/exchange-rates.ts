@@ -80,3 +80,13 @@ export function convertAmount(
   const inBase = amount / fromRate;
   return Math.round(inBase * toRate * 100) / 100;
 }
+
+/**
+ * A function that converts amounts into `currency`. Rates are only loaded when
+ * one of the rows uses another currency.
+ */
+export async function converterTo(currency: string, rows: { currency: string }[]): Promise<(amount: number, from: string) => number> {
+  if (rows.every((row) => row.currency === currency)) return (amount) => amount;
+  const { rates } = await getExchangeRates(currency);
+  return (amount, from) => convertAmount(amount, from, currency, rates, currency);
+}

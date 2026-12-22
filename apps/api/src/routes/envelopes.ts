@@ -16,6 +16,14 @@ const uploadEnvelopeSchema = z.object({
 });
 type UploadEnvelope = z.infer<typeof uploadEnvelopeSchema>;
 
+/** Removed from this household and not approved again since. */
+async function isRevoked(householdId: string, deviceId: string): Promise<boolean> {
+  return !!(await prisma.revokedHouseholdDevice.findUnique({
+    where: { householdId_deviceId: { householdId, deviceId } },
+    select: { deviceId: true },
+  }));
+}
+
 // POST /api/households/:householdId/envelopes — post-approval envelope distribution.
 // Caller must be a household member AND already hold the target epoch's key
 // (via one of their own devices).  Idempotent on (householdId, deviceId, keyEpoch).
@@ -63,6 +71,8 @@ app.post(
         { error: "Target device's owner is not in this household" },
         403,
       );
+    if (await isRevoked(householdId, body.deviceId))
+      return c.json({ error: "This device was removed from the household" }, 403);
 
     await prisma.$transaction(async (tx) => {
       await tx.householdKeyEnvelope.upsert({
@@ -112,7 +122,7 @@ app.get("/:householdId/key-state", async (c) => {
   if (!household) return c.json({ error: "Not found" }, 404);
 
   const myDevices = await prisma.device.findMany({
-    where: { userId },
+    where: { userId, householdRevocations: { none: { householdId } } },
     select: {
       id: true,
       envelopes: {
@@ -181,7 +191,10 @@ app.get("/:householdId/devices", async (c) => {
     select: { userId: true },
   });
   const devices = await prisma.device.findMany({
-    where: { userId: { in: memberships.map((m) => m.userId) } },
+    where: {
+      userId: { in: memberships.map((m) => m.userId) },
+      householdRevocations: { none: { householdId } },
+    },
     select: {
       id: true,
       name: true,
@@ -216,7 +229,8 @@ app.get("/:householdId/devices/:deviceId/public-key", async (c) => {
     where: { userId_householdId: { userId: device.userId, householdId } },
     select: { id: true },
   });
-  if (!target) return c.json({ error: "Target not in household" }, 403);
+  if (!target || (await isRevoked(householdId, deviceId)))
+    return c.json({ error: "Target not in household" }, 403);
 
   return c.json({ device: { id: device.id, publicKey: device.publicKey } });
 });
