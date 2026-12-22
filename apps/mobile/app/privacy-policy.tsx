@@ -94,7 +94,7 @@ export default function PrivacyPolicyScreen() {
           </Text>
           <Bullet colors={colors}>Device identifiers and push notification tokens</Bullet>
           <Bullet colors={colors}>IP address and user agent (stored with sessions for security)</Bullet>
-          <Bullet colors={colors}>Platform information (iOS, Android, or web)</Bullet>
+          <Bullet colors={colors}>Platform information (iOS, Android, macOS, Windows, or web)</Bullet>
         </Section>
 
         <Section title="2. How We Use Your Information" colors={colors}>
@@ -103,8 +103,8 @@ export default function PrivacyPolicyScreen() {
           <Bullet colors={colors}>Authenticate your identity and secure your account</Bullet>
           <Bullet colors={colors}>Send push notifications for chore reminders, expense alerts, and event updates</Bullet>
           <Bullet colors={colors}>Calculate and display expense balances between household members</Bullet>
-          <Bullet colors={colors}>Sync events with your device calendar (when you grant permission)</Bullet>
-          <Bullet colors={colors}>Process in-app purchases and manage your subscription status</Bullet>
+          <Bullet colors={colors}>Show events from your device calendar next to the household calendar (when you grant permission)</Bullet>
+          <Bullet colors={colors}>Process the one-time Wohnly Pro purchase and manage your Wohnly Pro status</Bullet>
         </Section>
 
         <Section title="3. Data Sharing" colors={colors}>
@@ -113,8 +113,8 @@ export default function PrivacyPolicyScreen() {
             core to how Wohnly works. Outside of your household, we do not sell, rent, or
             share your personal data with third parties, except:
           </Paragraph>
-          <Bullet colors={colors}>RevenueCat: processes in-app subscription purchases (receives your anonymous user ID only)</Bullet>
-          <Bullet colors={colors}>Apple / Google: process payments for subscriptions through their respective app stores</Bullet>
+          <Bullet colors={colors}>RevenueCat: processes the one-time Wohnly Pro purchase (receives your Wohnly user ID)</Bullet>
+          <Bullet colors={colors}>Apple / Google: process the payment for the one-time Wohnly Pro purchase through their respective app stores</Bullet>
           <Bullet colors={colors}>Expo (Push Notifications): delivers push notifications to your device using your device token</Bullet>
           <Bullet colors={colors}>Google AdMob: shows ads on the free plan. Depending on the choices you make in the consent form, it may use your device&apos;s advertising identifier, IP address and ad interactions. Wohnly Pro has no ads. Where the law requires consent, you can change your ad choices any time under Settings, Privacy.</Bullet>
           <Bullet colors={colors}>When required by law or to protect the safety of our users</Bullet>
