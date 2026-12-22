@@ -11,7 +11,8 @@
  * - expo-text-extractor
  */
 
-import { Platform, Alert, Linking } from "react-native";
+import { Platform, Linking } from "react-native";
+import { Alert } from "@/lib/utils/alert";
 import i18n from "@/i18n";
 import { parseReceipt, type ParsedReceipt } from "./receipt-parser";
 

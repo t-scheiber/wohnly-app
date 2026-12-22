@@ -57,6 +57,8 @@ test("server schedule matches the shared chore schedule", () => {
     { frequency: "weekly", dayOfWeek: 3, createdAt: new Date(2026, 10, 3) },
     { frequency: "weekly", createdAt: new Date(2026, 10, 6), lastCompleted: new Date(2026, 11, 10) },
     { frequency: "biweekly", dayOfWeek: 1, createdAt: new Date(2026, 9, 1), lastCompleted: new Date(2026, 11, 1) },
+    { frequency: "biweekly", dayOfWeek: 1, createdAt: new Date(2026, 9, 1), lastCompleted: new Date(2026, 11, 15) },
+    { frequency: "biweekly", dayOfWeek: 1, createdAt: new Date(2026, 9, 1), lastCompleted: new Date(2026, 11, 13) },
     { frequency: "monthly", dayOfMonth: 31, createdAt: new Date(2026, 0, 31) },
     { frequency: "monthly", createdAt: new Date(2026, 11, 20) },
   ];
@@ -67,6 +69,15 @@ test("server schedule matches the shared chore schedule", () => {
   }
   assert.equal(parseDayKey("2026-02-30"), null);
   assert.equal(parseDayKey("2026-12-14")?.getDay(), 1);
+});
+
+test("a biweekly chore done a day late or early comes back two weeks later", () => {
+  const next = (lastCompleted: Date) =>
+    dayKey(getChoreOccurrences({ frequency: "biweekly", dayOfWeek: 1, createdAt: new Date(2026, 9, 1), lastCompleted }, new Date(2026, 11, 12), new Date(2027, 1, 1)).find((d) => d > lastCompleted)!);
+  // Monday 14 December is the planned day.
+  assert.equal(next(new Date(2026, 11, 14)), "2026-12-28");
+  assert.equal(next(new Date(2026, 11, 15)), "2026-12-28");
+  assert.equal(next(new Date(2026, 11, 13)), "2026-12-28");
 });
 
 test("rotation hands out turns in order, skips today's finished turn and break days", () => {

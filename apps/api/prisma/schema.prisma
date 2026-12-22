@@ -29,6 +29,7 @@ model User {
   preferences          UserPreferences?
   subscription         UserSubscription?
   storePurchases       RevenueCatPurchase[]
+  stripePurchases      StripePurchase[]
   pushTokens           PushToken[]
   householdMembers     HouseholdMember[]
   accessRequests       AccessRequest[]       @relation("AccessRequester")
@@ -110,6 +111,7 @@ model Household {
   deletionRequest HouseholdDeletionRequest?
   accessRequests  AccessRequest[]
   epochRotations  EpochRotation[]
+  revokedDevices  RevokedHouseholdDevice[]
   expenseCredits  ExpenseCredit[]
   splitDefault    ExpenseSplitDefault?
 
@@ -735,6 +737,7 @@ model Device {
   envelopes            HouseholdKeyEnvelope[]
   personalKeyEnvelopes PersonalKeyEnvelope[]
   accessRequests       AccessRequest[]
+  householdRevocations RevokedHouseholdDevice[]
 
   @@unique([userId, publicKey])
   @@index([userId])
@@ -756,6 +759,20 @@ model HouseholdKeyEnvelope {
   @@unique([householdId, deviceId, keyEpoch])
   @@index([householdId, keyEpoch])
   @@index([householdId])
+  @@index([deviceId])
+}
+
+/// A device that was removed from a household. It gets no new key envelope
+/// until someone approves it again (approval deletes the row).
+model RevokedHouseholdDevice {
+  householdId String
+  deviceId    String
+  revokedAt   DateTime @default(now())
+
+  household Household @relation(fields: [householdId], references: [id], onDelete: Cascade)
+  device    Device    @relation(fields: [deviceId], references: [id], onDelete: Cascade)
+
+  @@id([householdId, deviceId])
   @@index([deviceId])
 }
 
@@ -914,6 +931,19 @@ model RevenueCatPurchase {
   user User @relation(fields: [userId], references: [id], onDelete: Cascade)
 
   @@id([store, transactionId])
+  @@index([userId, active])
+}
+
+/// One row per Stripe payment for Wohnly Pro, so refunding one payment does not
+/// remove Pro that another payment still covers.
+model StripePurchase {
+  paymentId String   @id
+  userId    String
+  active    Boolean  @default(true)
+  createdAt DateTime @default(now())
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
   @@index([userId, active])
 }
 

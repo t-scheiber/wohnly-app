@@ -1,11 +1,11 @@
-import { View, Text, ScrollView, Platform, useWindowDimensions, Linking, TouchableOpacity } from "react-native";
+import { SUPPORT_EMAIL, sendFeedback } from "@/lib/utils/feedback";
+import { View, Text, ScrollView, Platform, useWindowDimensions, TouchableOpacity } from "react-native";
 import { Stack, Link } from "expo-router";
 import { useTranslation } from "react-i18next";
 import { Colors } from "@/constants/Colors";
 import { useColorScheme } from "@/hooks/use-color-scheme";
 import { TITLE_MAX_FONT_SCALE } from "@/constants/typography";
 
-const SUPPORT_EMAIL = "support@wohnly.app";
 
 function Section({ title, children, colors }: { title: string; children: React.ReactNode; colors: typeof Colors.light }) {
   return (
@@ -121,7 +121,7 @@ export default function SupportScreen() {
             {t("support.contactIntro", "If you need further assistance, please reach out to us:")}
           </Paragraph>
           <TouchableOpacity
-            onPress={() => Linking.openURL(`mailto:${SUPPORT_EMAIL}`)}
+            onPress={() => void sendFeedback()}
             accessibilityRole="link"
             accessibilityLabel={t("support.emailA11y", { defaultValue: "Email {{email}}", email: SUPPORT_EMAIL })}
           >

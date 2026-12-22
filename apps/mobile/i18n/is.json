@@ -35,7 +35,9 @@
     "searchPlaceholder": "Leita...",
     "termsOfService": "Notkunarskilmálar",
     "title": "Titill",
-    "unknown": "Óþekkt"
+    "unknown": "Óþekkt",
+    "saveFailed": "Ekki tókst að vista. Athugaðu tenginguna og reyndu aftur.",
+    "ok": "Í lagi"
   },
   "auth": {
     "email": "Netfang",
@@ -89,7 +91,8 @@
     "joinCodeNotFound": "Við fundum ekki þennan boðskóða. Athugaðu hann og reyndu aftur.",
     "joinCodeExpired": "Þetta boð er útrunnið eða var afturkallað. Biddu um nýtt.",
     "joinAlreadyMember": "Þú ert nú þegar meðlimur í þessu heimili.",
-    "joinCodeInvalid": "Þetta lítur ekki út eins og boðskóði. Límdu kóðann eða allan boðstengilinn."
+    "joinCodeInvalid": "Þetta lítur ekki út eins og boðskóði. Límdu kóðann eða allan boðstengilinn.",
+    "inAnotherHousehold": "Þú ert nú þegar á heimili. Yfirgefðu það eða eyddu því fyrst í Stillingum og reyndu svo aftur."
   },
   "todos": {
     "title": "Verkefni",
@@ -192,7 +195,9 @@
     "periodMonth": "Mánuður",
     "periodMonthShort": "M",
     "periodWeek": "Vika",
-    "periodWeekShort": "V"
+    "periodWeekShort": "V",
+    "nudgeSent": "Áminning send.",
+    "nudgeFailed": "Ekki tókst að senda áminninguna. Reyndu aftur."
   },
   "events": {
     "title": "Dagatal",
@@ -237,7 +242,8 @@
     "reminderStartsOn": "Byrjar {{date}}",
     "reminderAllDayToday": "Allan daginn í dag",
     "reminderAllDayOn": "Allan daginn, {{date}}",
-    "reminderChannel": "Áminningar um viðburði"
+    "reminderChannel": "Áminningar um viðburði",
+    "endBeforeStart": "Lokin geta ekki verið á undan upphafinu."
   },
   "expenses": {
     "title": "Útgjöld",
@@ -363,7 +369,9 @@
     "percentTotal": "Samtals {{total}}%",
     "percentFor": "Hlutfall: {{name}}",
     "percentInvalid": "Sláðu inn tölu frá 0 til 100 fyrir hvern og einn.",
-    "percentMustTotal100": "Hlutföllin verða að vera samtals 100%. Núna eru þau samtals {{total}}%."
+    "percentMustTotal100": "Hlutföllin verða að vera samtals 100%. Núna eru þau samtals {{total}}%.",
+    "settleConfirm": "Þetta skráir greiðsluna fyrir alla á heimilinu. Wohnly millifærir enga peninga.",
+    "settleConfirmButton": "Skrá greiðslu"
   },
   "subscriptions": {
     "title": "Áskriftir",
@@ -448,8 +456,6 @@
     "pro": "Pro",
     "upgradeToPro": "Uppfæra í Pro",
     "checkoutCouldNotStart": "Ekki tókst að hefja kaupin. Reyndu aftur síðar.",
-    "premiumMissingRevenueCatKey": "Kaup í appinu eru ekki í boði í þessari útgáfu. Settu upp nýjustu uppfærslu appsins úr App Store eða hafðu samband við þjónustuver ef vandamálið heldur áfram.",
-    "premiumOfferingNotConfigured": "Kaup eru ekki í boði ennþá í þessari appverslun. Bættu vörum úr App Store eða Google Play við núverandi tilboð í RevenueCat-mælaborðinu og tengdu þær við réttinn \"Wohnly Pro\".",
     "premiumCouldNotLoadOfferings": "Ekki tókst að hlaða kaupmöguleikum. Athugaðu nettenginguna og reyndu aftur.",
     "premiumWebOnly": "Wohnly Pro er hægt að kaupa í Wohnly-appinu í símanum.",
     "paywallLifetimeBadge": "ÆVILANGT",
@@ -526,10 +532,10 @@
     "step2DescMobile": "Strjúktu til vinstri á hvaða atriði sem er til að fjarlægja það fljótt af listunum þínum.",
     "step2TitleWeb": "Velja og eyða",
     "step2DescWeb": "Veldu hluti með því að nota gátreitina og notaðu síðan fjöldaaðgerðir til að stjórna þeim á skilvirkan hátt.",
-    "step3TitleMobile": "Pikkaðu til að breyta",
-    "step3DescMobile": "Pikkaðu á hvaða atriði sem er til að opna það og breyta upplýsingum, skiladegi eða úthlutunum.",
-    "step3TitleWeb": "Smelltu til að breyta",
-    "step3DescWeb": "Smelltu á hvaða atriði sem er til að opna það og breyta upplýsingum, skiladegi eða úthlutunum.",
+    "step3TitleMobile": "Breyttu hverju sem er síðar",
+    "step3DescMobile": "Pikkaðu á húsverk, viðburð eða útgjöld til að breyta. Í verkefnum og innkaupum hakar pikk við atriðið og með því að halda inni breytirðu því.",
+    "step3TitleWeb": "Breyttu hverju sem er síðar",
+    "step3DescWeb": "Smelltu á húsverk, viðburð eða útgjöld til að breyta. Í verkefnum og innkaupum hakar smellur við atriðið og blýanturinn breytir því.",
     "step4Title": "Bjóddu heimilisfólkinu þínu",
     "step4Desc": "Deildu boðskóðanum þínum með fjölskyldu eða meðleigjendum svo allir geti unnið saman að listum og verkefnum.",
     "skip": "Sleppa",
@@ -552,8 +558,8 @@
     "managingLists": "Stjórna listum",
     "managingListsDesc": "Allir listar samstillast í rauntíma milli allra meðlima heimilisins.",
     "addItems": "Pikkaðu á +-hnappinn til að bæta nýjum hlutum við hvaða lista sem er",
-    "editItemsMobile": "Pikkaðu á hvaða hlut sem er til að breyta upplýsingum um hann",
-    "editItemsWeb": "Smelltu á hvaða hlut sem er til að breyta upplýsingum um hann",
+    "editItemsMobile": "Haltu inni verkefni eða hlut á innkaupalista til að breyta. Allt annað pikkarðu bara á.",
+    "editItemsWeb": "Smelltu á blýantinn við verkefni eða hlut á innkaupalista til að breyta. Allt annað smellirðu bara á.",
     "deleteItemsMobile": "Strjúktu til vinstri á atriði til að eyða því",
     "deleteItemsWeb": "Veldu hluti með því að nota gátreitina og eyddu síðan með fjöldaaðgerðum",
     "realTimeSync": "Breytingar samstillast samstundis við alla heimilismeðlimi",
@@ -717,7 +723,12 @@
       "finalizingHeading": "Samþykki móttekið",
       "finalizingBody": "Tækið þitt var samþykkt. Við erum að ljúka uppsetningu svo þú getir byrjað að nota Wohnly strax.",
       "approvedHeading": "Þetta tæki er tilbúið",
-      "approvedBody": "Samþykkið tókst og gögn heimilisins eru nú aðgengileg á þessu tæki."
+      "approvedBody": "Samþykkið tókst og gögn heimilisins eru nú aðgengileg á þessu tæki.",
+      "declinedHeading": "Beiðni hafnað",
+      "expiredHeading": "Beiðnin rann út",
+      "endedBody": "Ekki er lengur hægt að samþykkja þessa beiðni. Farðu til baka til að senda nýja.",
+      "stalledHeading": "Næstum komið",
+      "stalledBody": "Samþykkið er komið, en þetta tæki hefur ekki enn fengið lykilinn. Opnaðu Wohnly í tækinu sem samþykkti þig og reyndu aftur."
     },
     "approve": {
       "joinTitle": "{{name}} vill vera með",
@@ -727,7 +738,8 @@
       "instruction": "Sláðu inn sex tölustafa kóðann sem birtist á skjá viðkomandi.",
       "approve": "Samþykkja",
       "reject": "Hafna",
-      "wrongCode": "Kóðinn passar ekki. Tilraunir eftir: {{tries}}"
+      "wrongCode": "Kóðinn passar ekki. Tilraunir eftir: {{tries}}",
+      "ended": "Þessi beiðni gildir ekki lengur. Biddu um nýjan kóða."
     },
     "banner": {
       "joinPending": "{{name}} biður um að fá að vera með",
@@ -746,12 +758,16 @@
       "you": "(þú)",
       "cancel": "Hætta við",
       "remove": "Fjarlægja",
-      "removeDeviceConfirm": "Fjarlægja þetta tæki? Það getur þá ekki lengur afkóðað gögn heimilisins.",
-      "removeDeviceHint": "Haltu inni til að fjarlægja þetta tæki"
+      "removeDeviceConfirm": "Fjarlægja þetta tæki? Eigandi þess verður líka skráður út á hinum tækjunum sínum. Til að nota tækið aftur þarf einhver að samþykkja það með nýjum kóða. Það sem tækið hefur þegar sýnt er ekki hægt að taka til baka.",
+      "removeDeviceHint": "Haltu inni til að fjarlægja þetta tæki",
+      "thisDevice": "þetta tæki",
+      "removeFailed": "Tækið var ekki fjarlægt",
+      "lastDevice": "Þetta er eina tækið sem getur opnað heimilið þitt. Bættu fyrst við öðru tæki."
     },
     "errors": {
       "noKey": "Dulkóðunarlykillinn þinn er ekki hlaðinn ennþá. Reyndu aftur að augnabliki liðnu.",
-      "noPubKey": "Beiðnina vantar lyklagögn tækisins."
+      "noPubKey": "Beiðnina vantar lyklagögn tækisins.",
+      "notLinked": "Þetta tæki er ekki tengt heimilinu þínu ennþá. Opnaðu „{{tab}}“ og pikkaðu á „{{button}}“."
     },
     "help": {
       "invitePeople": {
@@ -771,7 +787,7 @@
         "title": "Persónuvernd og dulkóðun",
         "whatItMeans": "Það sem þú bætir við heimilið, eins og heiti atriða, titlar, athugasemdir, uppskriftir og myndir af kvittunum, er dulkóðað enda á milli. Jafnvel við getum ekki lesið það. Upphæðir, dagsetningar, flokkar og nöfn heimila og meðlima eru ekki dulkóðuð enda á milli, svo netþjónninn okkar geti reiknað út stöðu og raðað eftir dagsetningu.",
         "codeComparison": "Hvert nýtt tæki og hver ný manneskja fer í gegnum athugun með sex tölustafa kóða. Það verndar þig jafnvel þótt einhver komist yfir boðstengil.",
-        "rotation": "Þegar einhver yfirgefur heimilið er dulkóðunarlyklinum skipt út. Viðkomandi getur ekki lesið neitt sem bætist við eftir það.",
+        "rotation": "Þegar einhver yfirgefur heimilið eða tæki er fjarlægt er ekki lengur hægt að sækja neitt af heimilinu þaðan.",
         "disclosure": "Viðkomandi getur enn átt afrit af því sem þegar hefur birst á eigin tæki. Dulkóðun getur ekki tekið það til baka."
       }
     },
@@ -853,7 +869,8 @@
     "selectItems": "Velja atriði",
     "selectItemsHint": "Kveikir á fjölvali fyrir aðgerðir á mörgum atriðum",
     "selectedCount_one": "{{count}} valið",
-    "selectedCount_other": "{{count}} valin"
+    "selectedCount_other": "{{count}} valin",
+    "deleteTitle": "Eyða völdum atriðum?"
   },
   "support": {
     "appInfoTitle": "Upplýsingar um appið",
@@ -877,7 +894,7 @@
     "responseTime": "Við reynum að svara öllum fyrirspurnum innan 48 klukkustunda.",
     "subtitle": "Við erum hér til að hjálpa",
     "title": "Aðstoð",
-    "troubleExpenses": "Ef útgjaldaútreikningar virðast rangir skaltu ganga úr skugga um að allir meðlimir hafi réttan gjaldmiðil valinn í Stillingum.",
+    "troubleExpenses": "Ef staða virðist röng skaltu opna útgjöldin og athuga hver greiddi, hvernig þeim er skipt og í hvaða gjaldmiðli þau eru.",
     "troubleLoading": "Ef appið hleðst ekki skaltu athuga nettenginguna og endurræsa appið.",
     "troubleNotifications": "Ef tilkynningar virka ekki skaltu athuga að kveikt sé á þeim í stillingum tækisins.",
     "troubleSignIn": "Ef þú getur ekki skráð þig inn skaltu nota sama hnapp og í fyrsta skiptið: \"Halda áfram með Google\" eða \"Halda áfram með Apple\". Wohnly er ekki með eigið lykilorð, svo það er ekkert að endurstilla. Ef þú kemst ekki lengur inn á Google- eða Apple-aðganginn þinn skaltu fyrst endurheimta hann hjá Google eða Apple. Ef þú kemst samt ekki inn skaltu senda okkur tölvupóst á netfangið hér fyrir neðan.",
@@ -949,5 +966,22 @@
     "title": "Fannst ekki",
     "heading": "Þessi síða er ekki til",
     "goHome": "Fara á forsíðu"
+  },
+  "feedback": {
+    "button": "Senda ábendingu",
+    "subtitle": "Tilkynna vandamál eða koma með tillögu",
+    "subject": "Ábending um Wohnly",
+    "prompt": "Hvað gerðist, eða hverju myndir þú breyta?",
+    "details": "Þessar upplýsingar hjálpa okkur að finna vandann. Þú mátt eyða þeim:",
+    "noMailTitle": "Ekkert póstforrit fannst",
+    "noMailBody": "Skrifaðu okkur á {{email}}."
+  },
+  "update": {
+    "title": "Uppfærsla í boði",
+    "body": "Wohnly {{version}} er tilbúið til uppsetningar. Forritið endurræsist þegar því er lokið.",
+    "now": "Uppfæra núna",
+    "later": "Seinna",
+    "failed": "Ekki tókst að setja uppfærsluna upp. Þú getur sótt hana og sett hana upp handvirkt.",
+    "download": "Sækja"
   }
 }

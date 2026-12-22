@@ -205,5 +205,14 @@ export function clearHouseholdKeys(): void {
   touchedHouseholds.clear();
 }
 
+/** Drops one household's key from memory and storage, for a removed device. */
+export async function forgetHouseholdKey(householdId: string): Promise<void> {
+  touchedHouseholds.delete(householdId);
+  for (let epoch = 1; epoch <= 50; epoch++) {
+    cache.delete(memKey(householdId, epoch));
+    await deletePersistedKey(householdId, epoch).catch(() => {});
+  }
+}
+
 /** Clears decrypted in-memory key material; persisted device keys survive sign-out. */
 export function clearHouseholdKeyMemory(): void { cache.clear(); }

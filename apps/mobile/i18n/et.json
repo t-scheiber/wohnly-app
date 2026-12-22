@@ -35,7 +35,9 @@
     "searchPlaceholder": "Otsi...",
     "termsOfService": "Teenusetingimused",
     "title": "Pealkiri",
-    "unknown": "Teadmata"
+    "unknown": "Teadmata",
+    "saveFailed": "Salvestamine ebaõnnestus. Kontrolli ühendust ja proovi uuesti.",
+    "ok": "OK"
   },
   "auth": {
     "email": "E-post",
@@ -89,7 +91,8 @@
     "joinCodeNotFound": "Seda kutsekoodi ei leitud. Kontrolli seda ja proovi uuesti.",
     "joinCodeExpired": "See kutse on aegunud või tühistatud. Küsi uus.",
     "joinAlreadyMember": "Oled juba selles majapidamises.",
-    "joinCodeInvalid": "See ei näe välja nagu kutsekood. Kleebi kood või kogu kutse link."
+    "joinCodeInvalid": "See ei näe välja nagu kutsekood. Kleebi kood või kogu kutse link.",
+    "inAnotherHousehold": "Kuulud juba majapidamisse. Lahku sellest või kustuta see esmalt Seadetes ja proovi siis uuesti."
   },
   "todos": {
     "title": "Ülesanded",
@@ -192,7 +195,9 @@
     "periodWeek": "Nädal",
     "periodWeekShort": "N",
     "completionsDone_one": "{{count}} tehtud",
-    "completionsDone_other": "{{count}} tehtud"
+    "completionsDone_other": "{{count}} tehtud",
+    "nudgeSent": "Meeldetuletus saadetud.",
+    "nudgeFailed": "Meeldetuletust ei õnnestunud saata. Proovi uuesti."
   },
   "events": {
     "title": "Kalender",
@@ -237,7 +242,8 @@
     "reminderStartsOn": "Algab {{date}}",
     "reminderAllDayToday": "Täna terve päev",
     "reminderAllDayOn": "Terve päev, {{date}}",
-    "reminderChannel": "Sündmuste meeldetuletused"
+    "reminderChannel": "Sündmuste meeldetuletused",
+    "endBeforeStart": "Lõpp ei saa olla enne algust."
   },
   "expenses": {
     "title": "Kulud",
@@ -363,7 +369,9 @@
     "percentInvalid": "Sisesta igaühe jaoks arv vahemikus 0 kuni 100.",
     "percentMustTotal100": "Protsendid peavad kokku andma 100%. Praegu on kokku {{total}}%.",
     "settlePayments_one": "{{count}} makse, et tasuda {{amount}}",
-    "settlePayments_other": "{{count}} makset, et tasuda {{amount}}"
+    "settlePayments_other": "{{count}} makset, et tasuda {{amount}}",
+    "settleConfirm": "See kirjendab makse kõigi majapidamise liikmete jaoks. Wohnly raha ei liiguta.",
+    "settleConfirmButton": "Kirjenda makse"
   },
   "subscriptions": {
     "title": "Tellimused",
@@ -448,8 +456,6 @@
     "pro": "Pro",
     "upgradeToPro": "Uuenda Proile",
     "checkoutCouldNotStart": "Maksmist ei saanud alustada. Proovi hiljem uuesti.",
-    "premiumMissingRevenueCatKey": "Rakendusesiseseid oste selles versioonis pole. Paigalda App Store'ist uusim värskendus või võta probleemi püsimisel ühendust toega.",
-    "premiumOfferingNotConfigured": "Oste pole selles poes veel saadaval. Lisa RevenueCati töölaual App Store'i või Google Play tooted oma praegusele pakkumisele ja seo need õigusega „Wohnly Pro“.",
     "premiumCouldNotLoadOfferings": "Ostuvalikuid ei saanud laadida. Kontrolli ühendust ja proovi uuesti.",
     "premiumWebOnly": "Wohnly Pro saab osta Wohnly mobiilirakenduses.",
     "paywallLifetimeBadge": "ELUKESTEV",
@@ -526,10 +532,10 @@
     "step2DescMobile": "Pühi mis tahes kirjet vasakule, et see kiiresti nimekirjast eemaldada.",
     "step2TitleWeb": "Vali ja kustuta",
     "step2DescWeb": "Vali kirjed märkeruutudega ja kasuta siis hulgitoiminguid, et neid kiiresti hallata.",
-    "step3TitleMobile": "Puuduta muutmiseks",
-    "step3DescMobile": "Puuduta mis tahes kirjet, et see avada ja muuta selle üksikasju, tähtaegu või määratud inimesi.",
-    "step3TitleWeb": "Klõpsa muutmiseks",
-    "step3DescWeb": "Klõpsa mis tahes kirjel, et see avada ja muuta selle üksikasju, tähtaegu või määratud inimesi.",
+    "step3TitleMobile": "Muuda kõike hiljem",
+    "step3DescMobile": "Muutmiseks puuduta kodutööd, sündmust või kulu. Ülesannetes ja ostudes märgib puudutus kirje tehtuks ja pikk vajutus avab muutmise.",
+    "step3TitleWeb": "Muuda kõike hiljem",
+    "step3DescWeb": "Muutmiseks klõpsa kodutööl, sündmusel või kulul. Ülesannetes ja ostudes märgib klõps kirje tehtuks ja pliiats avab muutmise.",
     "step4Title": "Kutsu oma majapidamine",
     "step4Desc": "Jaga oma kutsekoodi pere või korterikaaslastega, et kõik saaksid nimekirjade ja ülesannete kallal koos töötada.",
     "skip": "Jäta vahele",
@@ -552,8 +558,8 @@
     "managingLists": "Nimekirjade haldamine",
     "managingListsDesc": "Kõik nimekirjad sünkroonitakse su majapidamise liikmete vahel reaalajas.",
     "addItems": "Puuduta nuppu +, et nimekirja uusi kirjeid lisada",
-    "editItemsMobile": "Puuduta mis tahes kirjet, et selle üksikasju muuta",
-    "editItemsWeb": "Klõpsa mis tahes kirjel, et selle üksikasju muuta",
+    "editItemsMobile": "Ülesande või toote muutmiseks vajuta seda pikalt. Kõike muud lihtsalt puuduta.",
+    "editItemsWeb": "Ülesande või toote muutmiseks klõpsa selle kõrval oleval pliiatsil. Kõigel muul lihtsalt klõpsa.",
     "deleteItemsMobile": "Kirje kustutamiseks pühi seda vasakule",
     "deleteItemsWeb": "Vali kirjed märkeruutudega ja kustuta need hulgitoiminguga",
     "realTimeSync": "Muudatused jõuavad kohe kõigi majapidamise liikmeteni",
@@ -717,7 +723,12 @@
       "finalizingHeading": "Kinnitus saadud",
       "finalizingBody": "Sinu seade kinnitati. Lõpetame seadistuse, et saaksid Wohnlyt kohe kasutada.",
       "approvedHeading": "See seade on valmis",
-      "approvedBody": "Kinnitus õnnestus ja sinu majapidamise andmed on nüüd selles seadmes saadaval."
+      "approvedBody": "Kinnitus õnnestus ja sinu majapidamise andmed on nüüd selles seadmes saadaval.",
+      "declinedHeading": "Taotlus lükati tagasi",
+      "expiredHeading": "Taotlus aegus",
+      "endedBody": "Seda taotlust ei saa enam kinnitada. Mine tagasi, et saata uus.",
+      "stalledHeading": "Peaaegu valmis",
+      "stalledBody": "Sind kinnitati, kuid see seade pole veel võtit saanud. Ava Wohnly seadmes, mis sind kinnitas, ja proovi uuesti."
     },
     "approve": {
       "joinTitle": "{{name}} soovib liituda",
@@ -727,7 +738,8 @@
       "instruction": "Sisesta 6-kohaline kood, mis on tema ekraanil.",
       "approve": "Kinnita",
       "reject": "Lükka tagasi",
-      "wrongCode": "See kood ei klapi. Katseid jäänud: {{tries}}"
+      "wrongCode": "See kood ei klapi. Katseid jäänud: {{tries}}",
+      "ended": "See taotlus enam ei kehti. Palu uut koodi."
     },
     "banner": {
       "joinPending": "{{name}} soovib liituda",
@@ -746,12 +758,16 @@
       "you": "(sina)",
       "cancel": "Tühista",
       "remove": "Eemalda",
-      "removeDeviceConfirm": "Kas eemaldada see seade? See ei saa enam majapidamise andmeid dekrüpteerida.",
-      "removeDeviceHint": "Selle seadme eemaldamiseks vajuta pikalt"
+      "removeDeviceConfirm": "Kas eemaldada see seade? Selle omanik logitakse välja ka oma teistes seadmetes. Selle seadme uuesti kasutamiseks peab keegi selle uue koodiga kinnitama. Juba kuvatud teavet tagasi võtta ei saa.",
+      "removeDeviceHint": "Selle seadme eemaldamiseks vajuta pikalt",
+      "thisDevice": "see seade",
+      "removeFailed": "Seadet ei eemaldatud",
+      "lastDevice": "See on ainus seade, mis saab sinu majapidamist avada. Lisa esmalt teine seade."
     },
     "errors": {
       "noKey": "Sinu krüpteerimisvõti pole veel laaditud. Proovi hetke pärast uuesti.",
-      "noPubKey": "Sellest päringust puudub seadme võti."
+      "noPubKey": "Sellest päringust puudub seadme võti.",
+      "notLinked": "See seade pole veel sinu majapidamisega seotud. Ava „{{tab}}“ ja puuduta „{{button}}“."
     },
     "help": {
       "invitePeople": {
@@ -771,7 +787,7 @@
         "title": "Privaatsus ja krüpteering",
         "whatItMeans": "See, mida oma majapidamisse lisad, näiteks kirjete nimed, pealkirjad, märkmed, retseptid ja tšekifotod, on otspunktkrüpteeritud. Isegi meie ei saa seda lugeda. Summad, kuupäevad, kategooriad ning majapidamiste ja liikmete nimed ei ole otspunktkrüpteeritud, et meie server saaks saldosid arvutada ja kuupäeva järgi sortida.",
         "codeComparison": "Iga uus seade ja iga uus inimene läbib 6-kohalise koodi kontrolli. See kaitseb sind ka siis, kui keegi saab kutselingi kätte.",
-        "rotation": "Kui keegi majapidamisest lahkub, vahetatakse krüpteerimisvõti välja. Pärast seda lisatud sisu ta enam lugeda ei saa.",
+        "rotation": "Kui keegi majapidamisest lahkub või seade eemaldatakse, ei saa sinna majapidamisest enam midagi laadida.",
         "disclosure": "Tal võivad olla alles koopiad sellest, mida ta oma seadmes juba nägi. Krüpteering ei saa neid tagasi võtta."
       }
     },
@@ -853,7 +869,8 @@
     "select": "Vali",
     "selectAll": "Vali kõik",
     "selectItems": "Vali kirjeid",
-    "selectItemsHint": "Lülitab sisse mitmikvaliku hulgitoiminguteks"
+    "selectItemsHint": "Lülitab sisse mitmikvaliku hulgitoiminguteks",
+    "deleteTitle": "Kas kustutada valitud kirjed?"
   },
   "support": {
     "appInfoTitle": "Rakenduse teave",
@@ -877,7 +894,7 @@
     "responseTime": "Püüame kõigile päringutele vastata 48 tunni jooksul.",
     "subtitle": "Oleme siin, et aidata",
     "title": "Tugi",
-    "troubleExpenses": "Kui kulude arvutused tunduvad valed, veendu, et kõigil liikmetel on Seadetes õige valuuta.",
+    "troubleExpenses": "Kui saldo tundub vale, ava kulu ja kontrolli, kes maksis, kuidas see on jagatud ja mis valuutas see on.",
     "troubleLoading": "Kui rakendus ei lae, kontrolli internetiühendust ja proovi rakendus taaskäivitada.",
     "troubleNotifications": "Kui teavitused ei tööta, kontrolli, et need on seadme seadetes sisse lülitatud.",
     "troubleSignIn": "Kui sisselogimine ei õnnestu, kasuta sama nuppu nagu esimesel korral: „Jätka Google'iga“ või „Jätka Apple'iga“. Wohnlyl pole oma parooli, seega pole midagi lähtestada. Kui sa ei pääse oma Google'i või Apple'i kontole, taasta see kõigepealt Google'i või Apple'i kaudu. Kui ikka sisse ei saa, kirjuta meile allolevale aadressile.",
@@ -949,5 +966,22 @@
     "title": "Ei leitud",
     "heading": "Seda lehte pole olemas",
     "goHome": "Mine avalehele"
+  },
+  "feedback": {
+    "button": "Saada tagasisidet",
+    "subtitle": "Teata probleemist või tee ettepanek",
+    "subject": "Tagasiside Wohnly kohta",
+    "prompt": "Mis juhtus või mida sa muudaksid?",
+    "details": "Need andmed aitavad meil viga leida. Võid need kustutada:",
+    "noMailTitle": "E-posti rakendust ei leitud",
+    "noMailBody": "Kirjuta meile aadressil {{email}}."
+  },
+  "update": {
+    "title": "Värskendus on saadaval",
+    "body": "Wohnly {{version}} on paigaldamiseks valmis. Seejärel rakendus taaskäivitub.",
+    "now": "Värskenda kohe",
+    "later": "Hiljem",
+    "failed": "Värskendust ei õnnestunud paigaldada. Võid selle alla laadida ja ise paigaldada.",
+    "download": "Laadi alla"
   }
 }

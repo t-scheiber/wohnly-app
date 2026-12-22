@@ -41,7 +41,7 @@ export function KeyboardAwareView({
   // Measure how far the parent sits from the top of the window and use that
   // as the offset, unless the caller passes one.
   const [windowOffset, setWindowOffset] = useState(0);
-  const autoOffset = Platform.OS === "ios" && keyboardVerticalOffset === undefined;
+  const autoOffset = Platform.OS !== "web" && keyboardVerticalOffset === undefined;
   const layoutY = useRef(0);
   const probe = useRef<View>(null);
   const measureNow = () => {
@@ -82,7 +82,8 @@ export function KeyboardAwareView({
   return (
     <KeyboardAvoidingView
       {...props}
-      behavior={Platform.OS === "ios" ? "padding" : undefined}
+      // Android draws edge to edge, so the window no longer shrinks for the keyboard.
+      behavior={Platform.OS === "web" ? undefined : "padding"}
       keyboardVerticalOffset={keyboardVerticalOffset ?? windowOffset}
       onLayout={handleLayout}
       style={[

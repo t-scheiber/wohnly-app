@@ -1,5 +1,6 @@
 import { useState } from "react";
-import { View, Text, TouchableOpacity, Image, Alert, Platform, TextInput } from "react-native";
+import { View, Text, TouchableOpacity, Image, Platform, TextInput } from "react-native";
+import { Alert } from "@/lib/utils/alert";
 import { useExpenseAttachments, useAddAttachment, useDeleteAttachment } from "@/lib/api/queries";
 import { Colors } from "@/constants/Colors";
 import { useColorScheme } from "@/hooks/use-color-scheme";
@@ -112,9 +113,12 @@ export function ExpenseAttachments({ expenseId }: ExpenseAttachmentsProps) {
       expenseId,
       type: "note",
       content: noteText.trim(),
+    }, {
+      onSuccess: () => {
+        setNoteText("");
+        setShowNoteInput(false);
+      },
     });
-    setNoteText("");
-    setShowNoteInput(false);
   };
 
   const handleDelete = (attachmentId: string) => {

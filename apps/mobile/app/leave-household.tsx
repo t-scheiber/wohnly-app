@@ -129,7 +129,7 @@ export default function LeaveHouseholdScreen() {
         <Text style={{ fontSize: 22, fontWeight: "bold", color: colors.text, textAlign: "center", marginBottom: 12 }}>{t("leaveHouseholdPage.title")}</Text>
         <Text style={{ fontSize: 16, color: colors.textSecondary, textAlign: "center", marginBottom: 32 }}>{message}</Text>
         <Pressable onPress={goHome} accessibilityRole="button" accessibilityLabel={t("leaveHouseholdPage.returnHome")} style={{ backgroundColor: colors.tint, borderRadius: 10, padding: 16, alignItems: "center" }}>
-          <Text style={{ color: "#fff", fontWeight: "600", fontSize: 16 }}>{t("leaveHouseholdPage.returnHome")}</Text>
+          <Text style={{ color: colors.primaryForeground, fontWeight: "600", fontSize: 16 }}>{t("leaveHouseholdPage.returnHome")}</Text>
         </Pressable>
       </View>,
     );
@@ -147,7 +147,7 @@ export default function LeaveHouseholdScreen() {
           {t(`leaveHouseholdPage.success.${section}.body`, { household: state.householdName })}
         </Text>
         <Pressable onPress={goHome} accessibilityRole="button" accessibilityLabel={t("leaveHouseholdPage.returnHome")} style={{ backgroundColor: colors.tint, borderRadius: 10, padding: 16, alignItems: "center" }}>
-          <Text style={{ color: "#fff", fontWeight: "600", fontSize: 16 }}>{t("leaveHouseholdPage.returnHome")}</Text>
+          <Text style={{ color: colors.primaryForeground, fontWeight: "600", fontSize: 16 }}>{t("leaveHouseholdPage.returnHome")}</Text>
         </Pressable>
       </View>,
     );
@@ -184,9 +184,9 @@ export default function LeaveHouseholdScreen() {
         })}
       >
         {submitting ? (
-          <ActivityIndicator color="#fff" />
+          <ActivityIndicator color={colors.destructiveForeground} />
         ) : (
-          <Text style={{ color: "#fff", fontWeight: "600", fontSize: 16 }}>{t(`leaveHouseholdPage.${section}.primary`)}</Text>
+          <Text style={{ color: colors.destructiveForeground, fontWeight: "600", fontSize: 16 }}>{t(`leaveHouseholdPage.${section}.primary`)}</Text>
         )}
       </Pressable>
       <Pressable

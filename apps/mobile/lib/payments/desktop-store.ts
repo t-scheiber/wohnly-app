@@ -1,4 +1,5 @@
 import { isTauri, tauriInvoke } from "@/lib/auth/tauri";
+import { isPurchaseCancelled, withStoreTimeout, type PurchaseOutcome } from "./store-request";
 
 export const DESKTOP_PRO_PRODUCT_ID =
   process.env.EXPO_PUBLIC_DESKTOP_PRO_PRODUCT_ID ?? "wohnly_pro_lifetime";
@@ -33,28 +34,36 @@ function requireDesktopStore() {
 
 export async function getDesktopStorePrice(): Promise<string | null> {
   requireDesktopStore();
-  const result = await tauriInvoke<ProductsResponse>("plugin:iap|get_products", {
-    payload: {
-      productIds: [DESKTOP_PRO_PRODUCT_ID],
-      productType: "inapp",
-    },
-  });
+  const result = await withStoreTimeout(
+    tauriInvoke<ProductsResponse>("plugin:iap|get_products", {
+      payload: {
+        productIds: [DESKTOP_PRO_PRODUCT_ID],
+        productType: "inapp",
+      },
+    }),
+  );
   return result.products.find((item) => item.productId === DESKTOP_PRO_PRODUCT_ID)
     ?.formattedPrice ?? null;
 }
 
-export async function purchaseDesktopPro(): Promise<boolean> {
+export async function purchaseDesktopPro(): Promise<PurchaseOutcome> {
   requireDesktopStore();
-  const purchase = await tauriInvoke<Purchase>("plugin:iap|purchase", {
-    payload: {
-      productId: DESKTOP_PRO_PRODUCT_ID,
-      productType: "inapp",
-    },
-  });
+  let purchase: Purchase;
+  try {
+    purchase = await tauriInvoke<Purchase>("plugin:iap|purchase", {
+      payload: {
+        productId: DESKTOP_PRO_PRODUCT_ID,
+        productType: "inapp",
+      },
+    });
+  } catch (err) {
+    if (isPurchaseCancelled(err)) return "cancelled";
+    throw err;
+  }
   const purchased =
     purchase.productId === DESKTOP_PRO_PRODUCT_ID && purchase.purchaseState === 0;
   if (purchased) window.dispatchEvent(new Event(DESKTOP_PRO_CHANGED_EVENT));
-  return purchased;
+  return purchased ? "purchased" : "not_active";
 }
 
 export async function restoreDesktopPro(): Promise<boolean> {

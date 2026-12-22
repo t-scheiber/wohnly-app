@@ -35,7 +35,9 @@
     "searchPlaceholder": "Suchen...",
     "termsOfService": "Nutzungsbedingungen",
     "title": "Titel",
-    "unknown": "Unbekannt"
+    "unknown": "Unbekannt",
+    "saveFailed": "Das konnte nicht gespeichert werden. Prüfe deine Verbindung und versuche es erneut.",
+    "ok": "OK"
   },
   "auth": {
     "email": "E-Mail",
@@ -89,7 +91,8 @@
     "joinCodeNotFound": "Wir haben diesen Einladungscode nicht gefunden. Prüfe ihn und versuche es erneut.",
     "joinCodeExpired": "Diese Einladung ist abgelaufen oder wurde zurückgezogen. Bitte um eine neue.",
     "joinAlreadyMember": "Du bist schon in diesem Haushalt.",
-    "joinCodeInvalid": "Das sieht nicht nach einem Einladungscode aus. Füge den Code oder den ganzen Einladungslink ein."
+    "joinCodeInvalid": "Das sieht nicht nach einem Einladungscode aus. Füge den Code oder den ganzen Einladungslink ein.",
+    "inAnotherHousehold": "Du gehörst schon zu einem Haushalt. Verlasse oder lösche ihn zuerst in den Einstellungen und versuche es dann erneut."
   },
   "todos": {
     "title": "Aufgaben",
@@ -192,7 +195,9 @@
     "periodMonth": "Monat",
     "periodMonthShort": "M",
     "periodWeek": "Woche",
-    "periodWeekShort": "W"
+    "periodWeekShort": "W",
+    "nudgeSent": "Erinnerung gesendet.",
+    "nudgeFailed": "Die Erinnerung konnte nicht gesendet werden. Versuche es erneut."
   },
   "events": {
     "title": "Kalender",
@@ -237,7 +242,8 @@
     "reminderStartsOn": "Beginnt am {{date}}",
     "reminderAllDayToday": "Heute ganztägig",
     "reminderAllDayOn": "Ganztägig, {{date}}",
-    "reminderChannel": "Terminerinnerungen"
+    "reminderChannel": "Terminerinnerungen",
+    "endBeforeStart": "Das Ende darf nicht vor dem Beginn liegen."
   },
   "expenses": {
     "title": "Ausgaben",
@@ -363,7 +369,9 @@
     "percentTotal": "Gesamt {{total}} %",
     "percentFor": "Prozent für {{name}}",
     "percentInvalid": "Gib für jede Person eine Zahl von 0 bis 100 ein.",
-    "percentMustTotal100": "Die Prozente müssen zusammen 100 % ergeben. Im Moment sind es {{total}} %."
+    "percentMustTotal100": "Die Prozente müssen zusammen 100 % ergeben. Im Moment sind es {{total}} %.",
+    "settleConfirm": "Damit wird die Zahlung für alle im Haushalt eingetragen. Wohnly überweist kein Geld.",
+    "settleConfirmButton": "Zahlung eintragen"
   },
   "subscriptions": {
     "title": "Abonnements",
@@ -430,8 +438,6 @@
     "purchaseSuccess": "Willkommen bei Wohnly Pro!",
     "restoreSuccess": "Käufe erfolgreich wiederhergestellt",
     "restoreNone": "Keine früheren Käufe gefunden",
-    "premiumMissingRevenueCatKey": "In-App-Käufe sind in dieser App-Version nicht verfügbar. Installiere das neueste Update aus dem App Store oder kontaktiere den Support, falls das Problem bleibt.",
-    "premiumOfferingNotConfigured": "Käufe sind in diesem App-Store noch nicht verfügbar. Füge im RevenueCat-Dashboard App-Store- oder Google-Play-Produkte zum aktuellen Angebot hinzu und verknüpfe sie mit dem Entitlement „Wohnly Pro“.",
     "premiumCouldNotLoadOfferings": "Kaufoptionen konnten nicht geladen werden. Prüfe deine Verbindung und versuche es erneut.",
     "premiumWebOnly": "Wohnly Pro kannst du in der Wohnly-App für iOS und Android kaufen.",
     "paywallLifetimeBadge": "EINMALKAUF",
@@ -513,10 +519,10 @@
     "step2DescMobile": "Wische bei einem Eintrag nach links, um ihn schnell aus deinen Listen zu entfernen.",
     "step2TitleWeb": "Auswählen & Löschen",
     "step2DescWeb": "Wähle Einträge über Checkboxen aus und verwalte sie effizient mit Massenaktionen.",
-    "step3TitleMobile": "Tippen zum Bearbeiten",
-    "step3DescMobile": "Tippe auf einen Eintrag, um ihn zu öffnen und Details, Fälligkeiten oder zugewiesene Personen zu ändern.",
-    "step3TitleWeb": "Klicken zum Bearbeiten",
-    "step3DescWeb": "Klicke auf einen Eintrag, um ihn zu öffnen und Details, Fälligkeiten oder zugewiesene Personen zu ändern.",
+    "step3TitleMobile": "Alles später ändern",
+    "step3DescMobile": "Tippe eine Hausarbeit, einen Termin oder eine Ausgabe an, um sie zu bearbeiten. In der Aufgaben- und Einkaufsliste hakt Tippen ab, gedrückt halten öffnet die Bearbeitung.",
+    "step3TitleWeb": "Alles später ändern",
+    "step3DescWeb": "Klicke eine Hausarbeit, einen Termin oder eine Ausgabe an, um sie zu bearbeiten. In der Aufgaben- und Einkaufsliste hakt ein Klick ab, der Stift öffnet die Bearbeitung.",
     "step4Title": "Lade deinen Haushalt ein",
     "step4Desc": "Teile deinen Einladungscode mit deiner Familie oder WG, damit ihr gemeinsam Listen und Aufgaben organisiert.",
     "step5Title": "Überall dabei",
@@ -541,8 +547,8 @@
     "managingLists": "Listen verwalten",
     "managingListsDesc": "Alle Listen werden in Echtzeit mit allen Mitgliedern deines Haushalts synchronisiert.",
     "addItems": "Tippe auf das +-Symbol, um einer Liste neue Einträge hinzuzufügen",
-    "editItemsMobile": "Tippe auf einen Eintrag, um seine Details zu bearbeiten",
-    "editItemsWeb": "Klicke auf einen Eintrag, um seine Details zu bearbeiten",
+    "editItemsMobile": "Halte eine Aufgabe oder einen Artikel gedrückt, um den Eintrag zu bearbeiten. Alles andere tippst du einfach an.",
+    "editItemsWeb": "Klicke auf den Stift neben einer Aufgabe oder einem Artikel, um den Eintrag zu bearbeiten. Alles andere klickst du einfach an.",
     "deleteItemsMobile": "Wische bei einem Eintrag nach links, um ihn zu löschen",
     "deleteItemsWeb": "Wähle Einträge über Checkboxen aus und lösche sie mit Massenaktionen",
     "realTimeSync": "Änderungen werden sofort für alle Haushaltsmitglieder synchronisiert",
@@ -722,7 +728,12 @@
       "finalizingHeading": "Freigabe erhalten",
       "finalizingBody": "Dein Gerät wurde freigegeben. Wir schließen gerade die Einrichtung ab, damit du Wohnly sofort nutzen kannst.",
       "approvedHeading": "Dieses Gerät ist bereit",
-      "approvedBody": "Freigabe erfolgreich. Die Daten deines Haushalts sind jetzt auf diesem Gerät verfügbar."
+      "approvedBody": "Freigabe erfolgreich. Die Daten deines Haushalts sind jetzt auf diesem Gerät verfügbar.",
+      "declinedHeading": "Anfrage abgelehnt",
+      "expiredHeading": "Anfrage abgelaufen",
+      "endedBody": "Diese Anfrage kann nicht mehr bestätigt werden. Geh zurück, um eine neue zu senden.",
+      "stalledHeading": "Fast geschafft",
+      "stalledBody": "Du bist bestätigt, aber dieses Gerät hat den Schlüssel noch nicht erhalten. Öffne Wohnly auf dem Gerät, das dich bestätigt hat, und versuche es erneut."
     },
     "approve": {
       "joinTitle": "{{name}} möchte beitreten",
@@ -732,7 +743,8 @@
       "instruction": "Gib den 6-stelligen Code ein, der auf dem anderen Bildschirm angezeigt wird.",
       "approve": "Freigeben",
       "reject": "Ablehnen",
-      "wrongCode": "Der Code stimmt nicht. Verbleibende Versuche: {{tries}}"
+      "wrongCode": "Der Code stimmt nicht. Verbleibende Versuche: {{tries}}",
+      "ended": "Diese Anfrage gilt nicht mehr. Bitte um einen neuen Code."
     },
     "banner": {
       "joinPending": "{{name}} möchte beitreten",
@@ -751,12 +763,16 @@
       "you": "(du)",
       "cancel": "Abbrechen",
       "remove": "Entfernen",
-      "removeDeviceConfirm": "Dieses Gerät entfernen? Es kann dann keine Haushaltsdaten mehr entschlüsseln.",
-      "removeDeviceHint": "Lange drücken, um dieses Gerät zu entfernen"
+      "removeDeviceConfirm": "Dieses Gerät entfernen? Die Person wird auch auf ihren anderen Geräten abgemeldet. Um dieses Gerät wieder zu nutzen, muss es jemand mit einem neuen Code bestätigen. Was es schon angezeigt hat, lässt sich nicht zurückholen.",
+      "removeDeviceHint": "Lange drücken, um dieses Gerät zu entfernen",
+      "thisDevice": "dieses Gerät",
+      "removeFailed": "Gerät nicht entfernt",
+      "lastDevice": "Das ist das einzige Gerät, das deinen Haushalt öffnen kann. Füge zuerst ein weiteres Gerät hinzu."
     },
     "errors": {
       "noKey": "Dein Verschlüsselungsschlüssel ist noch nicht geladen. Versuche es gleich erneut.",
-      "noPubKey": "Dieser Anfrage fehlt das Schlüsselmaterial des Geräts."
+      "noPubKey": "Dieser Anfrage fehlt das Schlüsselmaterial des Geräts.",
+      "notLinked": "Dieses Gerät ist noch nicht mit deinem Haushalt verknüpft. Öffne „{{tab}}“ und tippe auf „{{button}}“."
     },
     "help": {
       "invitePeople": {
@@ -776,7 +792,7 @@
         "title": "Datenschutz & Verschlüsselung",
         "whatItMeans": "Was du deinem Haushalt hinzufügst, etwa Namen von Einträgen, Titel, Notizen, Rezepte und Belegfotos, ist Ende-zu-Ende-verschlüsselt. Selbst wir können es nicht lesen. Beträge, Datumsangaben, Kategorien sowie die Namen von Haushalten und Mitgliedern sind nicht Ende-zu-Ende-verschlüsselt, damit unser Server Salden berechnen und nach Datum sortieren kann.",
         "codeComparison": "Jedes neue Gerät und jede neue Person durchläuft eine Prüfung mit einem 6-stelligen Code. Das schützt dich auch dann, wenn jemand an einen Einladungslink gelangt.",
-        "rotation": "Wenn jemand den Haushalt verlässt, wird der Schlüssel erneuert. Neue Inhalte kann diese Person dann nicht mehr lesen.",
+        "rotation": "Wenn jemand den Haushalt verlässt oder ein Gerät entfernt wird, kann von dort nichts mehr geladen werden.",
         "disclosure": "Was diese Person schon gesehen hat, kann noch auf ihrem Gerät gespeichert sein. Das kann die Verschlüsselung nicht zurückholen."
       }
     },
@@ -853,7 +869,8 @@
     "selectItems": "Einträge auswählen",
     "selectItemsHint": "Aktiviert den Mehrfachauswahl-Modus für Massenaktionen",
     "selectedCount_one": "{{count}} ausgewählt",
-    "selectedCount_other": "{{count}} ausgewählt"
+    "selectedCount_other": "{{count}} ausgewählt",
+    "deleteTitle": "Ausgewählte Einträge löschen?"
   },
   "support": {
     "appInfoTitle": "App-Informationen",
@@ -877,7 +894,7 @@
     "responseTime": "Wir versuchen, alle Anfragen innerhalb von 48 Stunden zu beantworten.",
     "subtitle": "Wir helfen dir gern",
     "title": "Support",
-    "troubleExpenses": "Wenn Ausgaben falsch berechnet scheinen, prüfe in den Einstellungen, ob bei allen Mitgliedern die richtige Währung eingestellt ist.",
+    "troubleExpenses": "Wenn ein Saldo falsch aussieht, öffne die Ausgabe und prüfe, wer bezahlt hat, wie sie aufgeteilt ist und welche Währung sie hat.",
     "troubleLoading": "Wenn die App nicht lädt, prüfe deine Internetverbindung und starte die App neu.",
     "troubleNotifications": "Wenn Benachrichtigungen nicht ankommen, prüfe, ob sie in den Geräteeinstellungen aktiviert sind.",
     "troubleSignIn": "Wenn du dich nicht anmelden kannst, nutze dieselbe Schaltfläche wie beim ersten Mal: „Weiter mit Google“ oder „Mit Apple fortfahren“. Wohnly hat kein eigenes Passwort, also gibt es nichts zurückzusetzen. Wenn du keinen Zugriff mehr auf dein Google- oder Apple-Konto hast, stelle es zuerst bei Google oder Apple wieder her. Klappt es dann immer noch nicht, schreib uns an die Adresse unten.",
@@ -949,5 +966,22 @@
     "title": "Nicht gefunden",
     "heading": "Diese Seite gibt es nicht",
     "goHome": "Zur Startseite"
+  },
+  "feedback": {
+    "button": "Feedback senden",
+    "subtitle": "Ein Problem melden oder etwas vorschlagen",
+    "subject": "Feedback zu Wohnly",
+    "prompt": "Was ist passiert, oder was würdest du ändern?",
+    "details": "Diese Angaben helfen uns bei der Suche. Du kannst sie löschen:",
+    "noMailTitle": "Keine Mail-App gefunden",
+    "noMailBody": "Schreib uns an {{email}}."
+  },
+  "update": {
+    "title": "Update verfügbar",
+    "body": "Wohnly {{version}} kann installiert werden. Danach startet die App neu.",
+    "now": "Jetzt aktualisieren",
+    "later": "Später",
+    "failed": "Das Update konnte nicht installiert werden. Du kannst es herunterladen und selbst installieren.",
+    "download": "Herunterladen"
   }
 }

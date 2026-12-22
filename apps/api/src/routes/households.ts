@@ -7,11 +7,16 @@ import { publishEvent } from "../lib/events/publisher.js";
 import { generateCode, hashCode } from "../lib/verification.js";
 import { sendAccessRequestPush } from "../lib/access-push.js";
 import { addMemberToFinanceSplits } from "../lib/finance-splits.js";
+import { inAnotherHousehold } from "../lib/household-membership.js";
 import type { AppEnv } from "../types.js";
 
 const app = new Hono<AppEnv>();
 app.use("*", requireAuth);
 
+const ALREADY_IN_HOUSEHOLD = {
+  error: "You already belong to a household. Leave it first, then try again.",
+  code: "in_another_household",
+};
 const JOIN_REQUEST_EXPIRY_MS = 24 * 60 * 60 * 1000;
 
 // POST /api/households - Create a household + register the creator's device + seal the
@@ -44,6 +49,14 @@ app.post("/", async (c) => {
   if (!sealedHK) return c.json({ error: "sealedHK is required" }, 400);
 
   const result = await prisma.$transaction(async (tx) => {
+    // The lock makes a double tap wait, so it can't create two households.
+    await tx.$queryRaw`SELECT "id" FROM "User" WHERE "id" = ${userId} FOR UPDATE`;
+    if (await inAnotherHousehold(tx, userId)) return null;
+    // An open request to join another household must not be approved later.
+    await tx.accessRequest.updateMany({
+      where: { requesterUserId: userId, kind: "HOUSEHOLD_JOIN", status: "PENDING" },
+      data: { status: "EXPIRED" },
+    });
     const h = await tx.household.create({
       data: {
         name,
@@ -76,11 +89,17 @@ app.post("/", async (c) => {
         },
       });
     } else if (device.publicKey !== publicKey) {
+      // Same phone, new key (for example after a reinstall): it can't open
+      // anything sealed to the old key, so let the other devices seal again.
+      await tx.householdKeyEnvelope.deleteMany({ where: { deviceId: device.id } });
+      await tx.personalKeyEnvelope.deleteMany({ where: { deviceId: device.id } });
       device = await tx.device.update({
         where: { id: device.id },
         data: { publicKey, name: deviceName ?? device.name, status: "approved" },
       });
     }
+
+    await tx.revokedHouseholdDevice.deleteMany({ where: { deviceId: device.id } });
 
     await tx.householdKeyEnvelope.create({
       data: {
@@ -93,6 +112,7 @@ app.post("/", async (c) => {
 
     return { household: h, deviceId: device.id };
   });
+  if (!result) return c.json(ALREADY_IN_HOUSEHOLD, 409);
 
   return c.json(result, 201);
 });
@@ -156,6 +176,7 @@ app.post("/join", async (c) => {
     where: { userId_householdId: { userId, householdId: inv.householdId } },
   });
   if (existingMember) return c.json({ error: "Already a member" }, 409);
+  if (await inAnotherHousehold(prisma, userId, inv.householdId)) return c.json(ALREADY_IN_HOUSEHOLD, 409);
 
   const emailMatches =
     inv.invitedEmail &&
@@ -183,6 +204,7 @@ app.post("/join", async (c) => {
         // sealed to the old key and refresh the row so future heal-forward seals
         // to the current publicKey.
         await tx.householdKeyEnvelope.deleteMany({ where: { deviceId: device.id } });
+        await tx.personalKeyEnvelope.deleteMany({ where: { deviceId: device.id } });
         device = await tx.device.update({
           where: { id: device.id },
           data: {
@@ -192,6 +214,7 @@ app.post("/join", async (c) => {
           },
         });
       }
+      await tx.revokedHouseholdDevice.deleteMany({ where: { deviceId: device.id } });
       const member = await tx.householdMember.create({
         data: {
           userId,

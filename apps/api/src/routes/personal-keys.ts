@@ -26,7 +26,7 @@ app.get("/state", async (c) => {
     },
   });
   const devices = await prisma.device.findMany({
-    where: { userId, status: "approved" },
+    where: { userId, status: "approved", householdRevocations: { none: {} } },
     select: {
       id: true,
       publicKey: true,
@@ -128,7 +128,7 @@ app.post("/envelopes", zValidator(envelopeSchema), async (c) => {
       select: { id: true },
     }),
     prisma.device.findFirst({
-      where: { id: body.deviceId, userId, status: "approved" },
+      where: { id: body.deviceId, userId, status: "approved", householdRevocations: { none: {} } },
       select: { id: true },
     }),
   ]);
@@ -174,7 +174,7 @@ app.get("/envelopes/:deviceId/:epoch", async (c) => {
       userId,
       deviceId,
       keyEpoch: epoch,
-      device: { userId, status: "approved" },
+      device: { userId, status: "approved", householdRevocations: { none: {} } },
     },
   });
   if (!envelope) return c.json({ error: "No personal key envelope" }, 404);

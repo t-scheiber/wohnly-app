@@ -14,7 +14,10 @@ import {
   loadHouseholdKeyFromStorage,
 } from "@/lib/crypto/household-key-cache";
 import { Colors } from "@/constants/Colors";
+import { ApiError } from "@/lib/api/client";
 import { useTheme } from "@/lib/hooks/useTheme";
+import { authClient } from "@/lib/auth/client";
+import { deviceLabel } from "@/lib/utils/device-label";
 import {
   getCachedPersonalKey,
   loadPersonalKeyFromStorage,
@@ -38,8 +41,10 @@ export function ApprovalModal({
   const [triesLeft, setTriesLeft] = useState<number | null>(null);
   const approve = useApproveAccessRequest();
   const reject = useRejectAccessRequest();
+  const { data: session } = authClient.useSession();
 
   if (!request) return null;
+  const isOwnDevice = request.kind === "DEVICE_ENROLLMENT" && request.requesterUserId === session?.user?.id;
 
   const handleApprove = async () => {
     setError(null);
@@ -53,7 +58,9 @@ export function ApprovalModal({
       if (!hk) throw new Error(t("access.errors.noKey"));
       const sealed = await sealHKToDevice(hk, pubKey);
       let sealedPersonalKey: string | undefined;
-      if (request.kind === "DEVICE_ENROLLMENT") {
+      // Only for your own devices: an owner approving someone else's must not
+      // hand over their own personal key.
+      if (isOwnDevice) {
         try {
           const personalState = await getPersonalKeyState();
           if (personalState.initialized) {
@@ -81,10 +88,13 @@ export function ApprovalModal({
       setCode("");
       onClose();
     } catch (err: unknown) {
-      const msg = err instanceof Error ? err.message : String(err);
-      const match = /triesLeft[":\s]*(\d+)/.exec(msg);
-      if (match) setTriesLeft(Number(match[1]));
-      setError(msg);
+      if (!(err instanceof ApiError)) {
+        setError(err instanceof Error ? err.message : t("common.saveFailed"));
+        return;
+      }
+      if (err.triesLeft !== undefined) setTriesLeft(err.triesLeft);
+      // Expired, withdrawn, already decided, or five wrong codes.
+      setError(t([404, 409, 410].includes(err.status) ? "access.approve.ended" : "common.saveFailed"));
     }
   };
 
@@ -104,7 +114,7 @@ export function ApprovalModal({
           email: request.requesterUserEmail ?? "",
         })
       : t("access.approve.deviceTitle", {
-          device: request.requesterDeviceName ?? t("access.approve.unknownDevice"),
+          device: deviceLabel(request, isOwnDevice, t("access.approve.unknownDevice")),
         });
 
   const canSubmit = code.length === 6 && !approve.isPending;

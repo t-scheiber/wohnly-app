@@ -1,5 +1,6 @@
 import { useState } from "react";
-import { View, Text, Alert, Pressable, TextInput } from "react-native";
+import { View, Text, Pressable, TextInput } from "react-native";
+import { Alert } from "@/lib/utils/alert";
 import { Button } from "../ui/Button";
 import { Input } from "../ui/Input";
 import { DatePicker } from "../ui/DatePicker";

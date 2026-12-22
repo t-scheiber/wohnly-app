@@ -35,7 +35,9 @@
     "searchPlaceholder": "Rechercher...",
     "termsOfService": "Conditions d'utilisation",
     "title": "Titre",
-    "unknown": "Inconnu"
+    "unknown": "Inconnu",
+    "saveFailed": "L'enregistrement a échoué. Vérifie ta connexion et réessaie.",
+    "ok": "OK"
   },
   "auth": {
     "email": "E-mail",
@@ -89,7 +91,8 @@
     "joinCodeNotFound": "Nous n'avons pas trouvé ce code d'invitation. Vérifie-le et réessaie.",
     "joinCodeExpired": "Cette invitation a expiré ou a été annulée. Demandes-en une nouvelle.",
     "joinAlreadyMember": "Tu es déjà dans ce foyer.",
-    "joinCodeInvalid": "Ceci ne ressemble pas à un code d'invitation. Colle le code ou le lien d'invitation complet."
+    "joinCodeInvalid": "Ceci ne ressemble pas à un code d'invitation. Colle le code ou le lien d'invitation complet.",
+    "inAnotherHousehold": "Tu fais déjà partie d'un foyer. Quitte-le ou supprime-le d'abord dans les Paramètres, puis réessaie."
   },
   "todos": {
     "title": "Tâches",
@@ -194,7 +197,9 @@
     "periodMonth": "Mois",
     "periodMonthShort": "M",
     "periodWeek": "Semaine",
-    "periodWeekShort": "S"
+    "periodWeekShort": "S",
+    "nudgeSent": "Rappel envoyé.",
+    "nudgeFailed": "Le rappel n'a pas pu être envoyé. Réessaie."
   },
   "events": {
     "title": "Calendrier",
@@ -239,7 +244,8 @@
     "reminderStartsOn": "Commence le {{date}}",
     "reminderAllDayToday": "Toute la journée aujourd'hui",
     "reminderAllDayOn": "Toute la journée, {{date}}",
-    "reminderChannel": "Rappels d'événements"
+    "reminderChannel": "Rappels d'événements",
+    "endBeforeStart": "La fin ne peut pas être avant le début."
   },
   "expenses": {
     "title": "Dépenses",
@@ -366,7 +372,9 @@
     "percentTotal": "Total : {{total}} %",
     "percentFor": "Pourcentage pour {{name}}",
     "percentInvalid": "Saisis un nombre de 0 à 100 pour chaque personne.",
-    "percentMustTotal100": "Les pourcentages doivent faire 100 % au total. Pour l'instant, le total est de {{total}} %."
+    "percentMustTotal100": "Les pourcentages doivent faire 100 % au total. Pour l'instant, le total est de {{total}} %.",
+    "settleConfirm": "Cela enregistre le paiement pour tout le foyer. Wohnly ne transfère pas d'argent.",
+    "settleConfirmButton": "Enregistrer le paiement"
   },
   "subscriptions": {
     "title": "Abonnements",
@@ -451,8 +459,6 @@
     "pro": "Pro",
     "upgradeToPro": "Passer à Pro",
     "checkoutCouldNotStart": "Impossible de lancer le paiement. Réessaie plus tard.",
-    "premiumMissingRevenueCatKey": "Les achats intégrés ne sont pas disponibles dans cette version. Installe la dernière mise à jour depuis l'App Store, ou contacte le support si le problème persiste.",
-    "premiumOfferingNotConfigured": "Les achats ne sont pas encore disponibles pour cette boutique. Dans le tableau de bord RevenueCat, ajoute des produits App Store ou Google Play à ton offre actuelle et rattache-les à l'accès « Wohnly Pro ».",
     "premiumCouldNotLoadOfferings": "Impossible de charger les offres. Vérifie ta connexion et réessaie.",
     "premiumWebOnly": "Wohnly Pro s'achète dans l'app mobile Wohnly.",
     "paywallLifetimeBadge": "À VIE",
@@ -529,10 +535,10 @@
     "step2DescMobile": "Fais glisser un élément vers la gauche pour le retirer rapidement de tes listes.",
     "step2TitleWeb": "Sélectionne et supprime",
     "step2DescWeb": "Sélectionne des éléments avec les cases à cocher, puis utilise les actions groupées pour les gérer efficacement.",
-    "step3TitleMobile": "Appuie pour modifier",
-    "step3DescMobile": "Appuie sur un élément pour l'ouvrir et modifier ses détails, ses échéances ou les personnes assignées.",
-    "step3TitleWeb": "Clique pour modifier",
-    "step3DescWeb": "Clique sur un élément pour l'ouvrir et modifier ses détails, ses échéances ou les personnes assignées.",
+    "step3TitleMobile": "Tout peut se modifier plus tard",
+    "step3DescMobile": "Touche une corvée, un événement ou une dépense pour la modifier. Dans les tâches et les courses, un appui coche l'élément et un appui long permet de le modifier.",
+    "step3TitleWeb": "Tout peut se modifier plus tard",
+    "step3DescWeb": "Clique sur une corvée, un événement ou une dépense pour la modifier. Dans les tâches et les courses, un clic coche l'élément et le crayon permet de le modifier.",
     "step4Title": "Invite ton foyer",
     "step4Desc": "Partage ton code d'invitation avec ta famille ou tes colocataires pour que tout le monde puisse collaborer sur les listes et les tâches.",
     "skip": "Passer",
@@ -555,8 +561,8 @@
     "managingLists": "Gestion des listes",
     "managingListsDesc": "Toutes les listes se synchronisent en temps réel entre les membres de ton foyer.",
     "addItems": "Appuie sur le bouton + pour ajouter des éléments à n'importe quelle liste",
-    "editItemsMobile": "Appuie sur un élément pour modifier ses détails",
-    "editItemsWeb": "Clique sur un élément pour modifier ses détails",
+    "editItemsMobile": "Maintiens le doigt sur une tâche ou un article de courses pour le modifier. Touche tout autre élément pour le modifier.",
+    "editItemsWeb": "Clique sur le crayon à côté d'une tâche ou d'un article de courses pour le modifier. Clique sur tout autre élément pour le modifier.",
     "deleteItemsMobile": "Fais glisser un élément vers la gauche pour le supprimer",
     "deleteItemsWeb": "Sélectionne des éléments avec les cases à cocher, puis supprime-les avec les actions groupées",
     "realTimeSync": "Les modifications sont synchronisées instantanément avec tous les membres du foyer",
@@ -721,7 +727,12 @@
       "finalizingHeading": "Approbation reçue",
       "finalizingBody": "Ton appareil a été approuvé. Nous terminons la configuration pour que tu puisses utiliser Wohnly tout de suite.",
       "approvedHeading": "Cet appareil est prêt",
-      "approvedBody": "L'approbation a réussi et les données de ton foyer sont maintenant disponibles sur cet appareil."
+      "approvedBody": "L'approbation a réussi et les données de ton foyer sont maintenant disponibles sur cet appareil.",
+      "declinedHeading": "Demande refusée",
+      "expiredHeading": "Demande expirée",
+      "endedBody": "Cette demande ne peut plus être approuvée. Reviens en arrière pour en envoyer une nouvelle.",
+      "stalledHeading": "Presque terminé",
+      "stalledBody": "Tu as reçu l'approbation, mais cet appareil n'a pas encore reçu la clé. Ouvre Wohnly sur l'appareil qui t'a approuvé, puis réessaie."
     },
     "approve": {
       "joinTitle": "{{name}} veut rejoindre le foyer",
@@ -731,7 +742,8 @@
       "instruction": "Saisis le code à 6 chiffres affiché sur son écran.",
       "approve": "Approuver",
       "reject": "Refuser",
-      "wrongCode": "Ce code ne correspond pas. Essais restants : {{tries}}"
+      "wrongCode": "Ce code ne correspond pas. Essais restants : {{tries}}",
+      "ended": "Cette demande n'est plus valable. Demande un nouveau code."
     },
     "banner": {
       "joinPending": "{{name}} demande à rejoindre le foyer",
@@ -750,12 +762,16 @@
       "you": "(toi)",
       "cancel": "Annuler",
       "remove": "Retirer",
-      "removeDeviceConfirm": "Retirer cet appareil ? Il ne pourra plus déchiffrer les données du foyer.",
-      "removeDeviceHint": "Appui long pour retirer cet appareil"
+      "removeDeviceConfirm": "Retirer cet appareil ? La personne qui l'utilise est aussi déconnectée sur ses autres appareils. Pour réutiliser cet appareil, quelqu'un doit l'approuver avec un nouveau code. Ce qu'il a déjà affiché ne peut pas être repris.",
+      "removeDeviceHint": "Appui long pour retirer cet appareil",
+      "thisDevice": "cet appareil",
+      "removeFailed": "Appareil non retiré",
+      "lastDevice": "C'est le seul appareil qui peut ouvrir ton foyer. Ajoute d'abord un autre appareil."
     },
     "errors": {
       "noKey": "Ta clé de chiffrement n'est pas encore chargée. Réessaie dans un instant.",
-      "noPubKey": "Il manque la clé de l'appareil dans cette demande."
+      "noPubKey": "Il manque la clé de l'appareil dans cette demande.",
+      "notLinked": "Cet appareil n'est pas encore associé à ton foyer. Ouvre « {{tab}} » et appuie sur « {{button}} »."
     },
     "help": {
       "invitePeople": {
@@ -775,7 +791,7 @@
         "title": "Confidentialité et chiffrement",
         "whatItMeans": "Ce que tu ajoutes à ton foyer, comme les noms d'articles, les titres, les notes, les recettes et les photos de tickets, est chiffré de bout en bout. Même nous ne pouvons pas le lire. Les montants, les dates, les catégories et les noms des foyers et des membres ne sont pas chiffrés de bout en bout, pour que notre serveur puisse calculer les soldes et trier par date.",
         "codeComparison": "Chaque nouvel appareil et chaque nouvelle personne passe par une vérification avec un code à 6 chiffres. Tu es protégé même si quelqu'un met la main sur un lien d'invitation.",
-        "rotation": "Quand quelqu'un quitte le foyer, la clé de chiffrement est remplacée. Cette personne ne peut rien lire de ce qui est ajouté après son départ.",
+        "rotation": "Quand quelqu'un quitte le foyer ou qu'un appareil est retiré, il ne peut plus rien charger depuis le foyer.",
         "disclosure": "Cette personne peut garder des copies de ce qu'elle a déjà vu sur son appareil. Le chiffrement ne peut pas les reprendre."
       }
     },
@@ -858,7 +874,8 @@
     "selectItemsHint": "Active le mode multi-sélection pour les actions groupées",
     "selectedCount_one": "{{count}} sélectionné",
     "selectedCount_many": "{{count}} sélectionnés",
-    "selectedCount_other": "{{count}} sélectionnés"
+    "selectedCount_other": "{{count}} sélectionnés",
+    "deleteTitle": "Supprimer les éléments sélectionnés ?"
   },
   "support": {
     "appInfoTitle": "Infos sur l'app",
@@ -882,7 +899,7 @@
     "responseTime": "Nous visons à répondre à toutes les demandes sous 48 heures.",
     "subtitle": "Nous sommes là pour t'aider",
     "title": "Assistance",
-    "troubleExpenses": "Si les calculs de dépenses semblent incorrects, vérifie que tous les membres ont la bonne devise dans les Paramètres.",
+    "troubleExpenses": "Si un solde semble faux, ouvre la dépense et vérifie qui a payé, comment elle est répartie et quelle devise elle utilise.",
     "troubleLoading": "Si l'app ne se charge pas, vérifie ta connexion internet et redémarre l'app.",
     "troubleNotifications": "Si les notifications ne fonctionnent pas, vérifie qu'elles sont activées dans les réglages de ton appareil.",
     "troubleSignIn": "Si tu n'arrives pas à te connecter, utilise le même bouton que la première fois : « Continuer avec Google » ou « Continuer avec Apple ». Wohnly n'a pas de mot de passe à lui, il n'y a donc rien à réinitialiser. Si tu n'as plus accès à ton compte Google ou Apple, récupère-le d'abord auprès de Google ou d'Apple. Si tu n'arrives toujours pas à te connecter, écris-nous à l'adresse ci-dessous.",
@@ -954,5 +971,22 @@
     "title": "Introuvable",
     "heading": "Cette page n'existe pas",
     "goHome": "Aller à l'accueil"
+  },
+  "feedback": {
+    "button": "Envoyer un avis",
+    "subtitle": "Signaler un problème ou proposer une idée",
+    "subject": "Avis sur Wohnly",
+    "prompt": "Que s'est-il passé, ou que changerais-tu ?",
+    "details": "Ces informations nous aident à trouver le problème. Tu peux les supprimer :",
+    "noMailTitle": "Aucune application de messagerie trouvée",
+    "noMailBody": "Écris-nous à {{email}}."
+  },
+  "update": {
+    "title": "Mise à jour disponible",
+    "body": "Wohnly {{version}} est prêt à être installé. L'application redémarre ensuite.",
+    "now": "Mettre à jour",
+    "later": "Plus tard",
+    "failed": "La mise à jour n'a pas pu être installée. Tu peux la télécharger et l'installer toi-même.",
+    "download": "Télécharger"
   }
 }

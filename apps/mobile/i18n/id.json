@@ -35,7 +35,9 @@
     "searchPlaceholder": "Cari...",
     "termsOfService": "Ketentuan Layanan",
     "title": "Judul",
-    "unknown": "Tidak diketahui"
+    "unknown": "Tidak diketahui",
+    "saveFailed": "Tidak bisa disimpan. Periksa koneksimu lalu coba lagi.",
+    "ok": "OK"
   },
   "auth": {
     "email": "Email",
@@ -89,7 +91,8 @@
     "joinCodeNotFound": "Kode undangan itu tidak ditemukan. Periksa lagi lalu coba lagi.",
     "joinCodeExpired": "Undangan ini sudah kedaluwarsa atau dibatalkan. Minta yang baru.",
     "joinAlreadyMember": "Kamu sudah ada di rumah tangga ini.",
-    "joinCodeInvalid": "Itu sepertinya bukan kode undangan. Tempel kodenya atau seluruh tautan undangan."
+    "joinCodeInvalid": "Itu sepertinya bukan kode undangan. Tempel kodenya atau seluruh tautan undangan.",
+    "inAnotherHousehold": "Kamu sudah tergabung di rumah tangga lain. Keluar atau hapus dulu di Pengaturan, lalu coba lagi."
   },
   "todos": {
     "title": "To-do",
@@ -190,7 +193,9 @@
     "periodMonth": "Bulan",
     "periodMonthShort": "Bln",
     "periodWeek": "Minggu",
-    "periodWeekShort": "Mgg"
+    "periodWeekShort": "Mgg",
+    "nudgeSent": "Pengingat terkirim.",
+    "nudgeFailed": "Pengingat tidak bisa dikirim. Coba lagi."
   },
   "events": {
     "title": "Kalender",
@@ -235,7 +240,8 @@
     "reminderStartsOn": "Dimulai {{date}}",
     "reminderAllDayToday": "Seharian hari ini",
     "reminderAllDayOn": "Seharian, {{date}}",
-    "reminderChannel": "Pengingat acara"
+    "reminderChannel": "Pengingat acara",
+    "endBeforeStart": "Waktu selesai tidak boleh sebelum waktu mulai."
   },
   "expenses": {
     "title": "Pengeluaran",
@@ -360,7 +366,9 @@
     "percentTotal": "Total {{total}}%",
     "percentFor": "Persentase untuk {{name}}",
     "percentInvalid": "Masukkan angka dari 0 sampai 100 untuk setiap orang.",
-    "percentMustTotal100": "Persentase harus berjumlah 100%. Saat ini jumlahnya {{total}}%."
+    "percentMustTotal100": "Persentase harus berjumlah 100%. Saat ini jumlahnya {{total}}%.",
+    "settleConfirm": "Ini mencatat pembayaran untuk semua orang di rumah tangga. Wohnly tidak memindahkan uang.",
+    "settleConfirmButton": "Catat pembayaran"
   },
   "subscriptions": {
     "title": "Langganan",
@@ -445,8 +453,6 @@
     "pro": "Pro",
     "upgradeToPro": "Upgrade ke Pro",
     "checkoutCouldNotStart": "Checkout tidak bisa dimulai. Coba lagi nanti.",
-    "premiumMissingRevenueCatKey": "Pembelian dalam aplikasi tidak tersedia di build ini. Instal pembaruan aplikasi terbaru dari App Store, atau hubungi dukungan jika masalah berlanjut.",
-    "premiumOfferingNotConfigured": "Pembelian dalam aplikasi belum tersedia untuk toko aplikasi ini. Di dasbor RevenueCat, tambahkan produk App Store atau Google Play ke offering saat ini dan kaitkan dengan entitlement \"Wohnly Pro\".",
     "premiumCouldNotLoadOfferings": "Opsi pembelian tidak bisa dimuat. Periksa koneksi jaringanmu lalu coba lagi.",
     "premiumWebOnly": "Wohnly Pro bisa dibeli di aplikasi seluler Wohnly.",
     "paywallLifetimeBadge": "SEUMUR HIDUP",
@@ -523,10 +529,10 @@
     "step2DescMobile": "Gesek ke kiri pada item mana pun untuk menghapusnya dengan cepat dari daftarmu.",
     "step2TitleWeb": "Pilih & Hapus",
     "step2DescWeb": "Pilih item menggunakan kotak centang, lalu gunakan tindakan massal untuk mengelolanya secara efisien.",
-    "step3TitleMobile": "Ketuk untuk Mengedit",
-    "step3DescMobile": "Ketuk item mana pun untuk membukanya dan mengedit detail, tenggat, atau siapa yang ditugaskan.",
-    "step3TitleWeb": "Klik untuk Mengedit",
-    "step3DescWeb": "Klik item mana pun untuk membukanya dan mengedit detail, tenggat, atau siapa yang ditugaskan.",
+    "step3TitleMobile": "Semua bisa diubah nanti",
+    "step3DescMobile": "Ketuk tugas rumah, acara, atau pengeluaran untuk mengeditnya. Pada to-do dan belanja, ketukan mencentang item, sedangkan tekan dan tahan untuk mengedit.",
+    "step3TitleWeb": "Semua bisa diubah nanti",
+    "step3DescWeb": "Klik tugas rumah, acara, atau pengeluaran untuk mengeditnya. Pada to-do dan belanja, klik mencentang item, sedangkan ikon pensil untuk mengedit.",
     "step4Title": "Undang Anggota Rumah Tangga",
     "step4Desc": "Bagikan kode undanganmu ke keluarga atau teman sekamar supaya semua orang bisa berkolaborasi di daftar dan tugas.",
     "skip": "Lewati",
@@ -549,8 +555,8 @@
     "managingLists": "Mengelola Daftar",
     "managingListsDesc": "Semua daftar tersinkron secara real time ke semua anggota rumah tanggamu.",
     "addItems": "Ketuk tombol + untuk menambahkan item baru ke daftar mana pun",
-    "editItemsMobile": "Ketuk item mana pun untuk mengedit detailnya",
-    "editItemsWeb": "Klik item mana pun untuk mengedit detailnya",
+    "editItemsMobile": "Tekan dan tahan to-do atau barang belanja untuk mengeditnya. Yang lain cukup diketuk.",
+    "editItemsWeb": "Klik ikon pensil di samping to-do atau barang belanja untuk mengeditnya. Yang lain cukup diklik.",
     "deleteItemsMobile": "Gesek ke kiri pada item untuk menghapusnya",
     "deleteItemsWeb": "Pilih item menggunakan kotak centang, lalu hapus dengan tindakan massal",
     "realTimeSync": "Perubahan disinkronkan secara instan ke semua anggota rumah tangga",
@@ -713,7 +719,12 @@
       "finalizingHeading": "Persetujuan diterima",
       "finalizingBody": "Perangkatmu sudah disetujui. Kami sedang menyelesaikan penyiapan supaya kamu bisa langsung memakai Wohnly.",
       "approvedHeading": "Perangkat ini siap",
-      "approvedBody": "Persetujuan berhasil dan data rumah tanggamu sekarang tersedia di perangkat ini."
+      "approvedBody": "Persetujuan berhasil dan data rumah tanggamu sekarang tersedia di perangkat ini.",
+      "declinedHeading": "Permintaan ditolak",
+      "expiredHeading": "Permintaan kedaluwarsa",
+      "endedBody": "Permintaan ini tidak bisa disetujui lagi. Kembali untuk mengirim yang baru.",
+      "stalledHeading": "Hampir selesai",
+      "stalledBody": "Kamu sudah disetujui, tapi perangkat ini belum menerima kuncinya. Buka Wohnly di perangkat yang menyetujuimu, lalu coba lagi."
     },
     "approve": {
       "joinTitle": "{{name}} ingin bergabung",
@@ -723,7 +734,8 @@
       "instruction": "Masukkan kode 6 digit yang tampil di layar mereka.",
       "approve": "Setujui",
       "reject": "Tolak",
-      "wrongCode": "Kode tidak cocok. Sisa percobaan: {{tries}}"
+      "wrongCode": "Kode tidak cocok. Sisa percobaan: {{tries}}",
+      "ended": "Permintaan ini sudah tidak berlaku. Minta kode baru."
     },
     "banner": {
       "joinPending": "{{name}} meminta bergabung",
@@ -742,12 +754,16 @@
       "you": "(kamu)",
       "cancel": "Batal",
       "remove": "Keluarkan",
-      "removeDeviceConfirm": "Keluarkan perangkat ini? Perangkat ini tidak akan bisa lagi mendekripsi data rumah tangga.",
-      "removeDeviceHint": "Tekan lama untuk mengeluarkan perangkat ini"
+      "removeDeviceConfirm": "Hapus perangkat ini? Pemiliknya juga akan keluar dari akun di perangkatnya yang lain. Untuk memakai perangkat ini lagi, seseorang harus menyetujuinya dengan kode baru. Hal yang sudah ditampilkannya tidak bisa ditarik kembali.",
+      "removeDeviceHint": "Tekan lama untuk mengeluarkan perangkat ini",
+      "thisDevice": "perangkat ini",
+      "removeFailed": "Perangkat tidak dihapus",
+      "lastDevice": "Ini satu-satunya perangkat yang bisa membuka rumah tanggamu. Tambahkan perangkat lain dulu."
     },
     "errors": {
       "noKey": "Kunci enkripsimu belum dimuat. Coba lagi sebentar lagi.",
-      "noPubKey": "Permintaan ini tidak menyertakan kunci perangkat."
+      "noPubKey": "Permintaan ini tidak menyertakan kunci perangkat.",
+      "notLinked": "Perangkat ini belum ditautkan ke rumah tanggamu. Buka “{{tab}}”, lalu ketuk “{{button}}”."
     },
     "help": {
       "invitePeople": {
@@ -767,7 +783,7 @@
         "title": "Privasi & enkripsi",
         "whatItMeans": "Yang kamu tambahkan ke rumah tanggamu, seperti nama item, judul, catatan, resep, dan foto struk, dienkripsi end-to-end. Kami pun tidak bisa membacanya. Jumlah, tanggal, kategori, serta nama rumah tangga dan anggota tidak dienkripsi end-to-end, supaya server kami bisa menghitung saldo dan mengurutkan menurut tanggal.",
         "codeComparison": "Setiap perangkat baru dan orang baru melewati pengecekan kode 6 digit. Ini melindungimu meski ada yang mendapatkan tautan undangan.",
-        "rotation": "Saat seseorang keluar dari rumah tangga, kunci enkripsi diganti. Orang itu tidak bisa membaca apa pun yang ditambahkan setelahnya.",
+        "rotation": "Saat seseorang keluar dari rumah tangga atau sebuah perangkat dihapus, mereka tidak bisa memuat apa pun lagi darinya.",
         "disclosure": "Mereka mungkin masih menyimpan salinan hal-hal yang sudah dilihat di perangkat mereka. Enkripsi tidak bisa menariknya kembali."
       }
     },
@@ -848,7 +864,8 @@
     "selectAll": "Pilih semua",
     "selectItems": "Pilih item",
     "selectItemsHint": "Mengaktifkan mode pilih banyak untuk tindakan massal",
-    "selectedCount_other": "{{count}} dipilih"
+    "selectedCount_other": "{{count}} dipilih",
+    "deleteTitle": "Hapus item yang dipilih?"
   },
   "support": {
     "appInfoTitle": "Informasi Aplikasi",
@@ -872,7 +889,7 @@
     "responseTime": "Kami berusaha membalas semua pertanyaan dalam 48 jam.",
     "subtitle": "Kami siap membantu",
     "title": "Dukungan",
-    "troubleExpenses": "Jika perhitungan pengeluaran terlihat salah, pastikan semua anggota sudah mengatur mata uang yang benar di Pengaturan.",
+    "troubleExpenses": "Kalau saldo terlihat salah, buka pengeluarannya lalu cek siapa yang membayar, cara pembagiannya, dan mata uangnya.",
     "troubleLoading": "Jika aplikasi tidak mau dimuat, periksa koneksi internetmu dan coba mulai ulang aplikasi.",
     "troubleNotifications": "Jika notifikasi tidak berfungsi, periksa apakah notifikasi sudah aktif di pengaturan perangkatmu.",
     "troubleSignIn": "Jika tidak bisa masuk, gunakan tombol yang sama seperti pertama kali: 'Lanjutkan dengan Google' atau 'Lanjutkan dengan Apple'. Wohnly tidak punya kata sandi sendiri, jadi tidak ada yang perlu direset. Jika kamu tidak bisa lagi mengakses akun Google atau Apple-mu, pulihkan dulu lewat Google atau Apple. Jika masih tidak bisa masuk, kirim email ke alamat di bawah.",
@@ -944,5 +961,22 @@
     "title": "Tidak ditemukan",
     "heading": "Halaman ini tidak ada",
     "goHome": "Ke beranda"
+  },
+  "feedback": {
+    "button": "Kirim masukan",
+    "subtitle": "Laporkan masalah atau beri saran",
+    "subject": "Masukan untuk Wohnly",
+    "prompt": "Apa yang terjadi, atau apa yang ingin kamu ubah?",
+    "details": "Detail ini membantu kami menemukan masalahnya. Kamu boleh menghapusnya:",
+    "noMailTitle": "Aplikasi email tidak ditemukan",
+    "noMailBody": "Kirim pesan ke kami di {{email}}."
+  },
+  "update": {
+    "title": "Pembaruan tersedia",
+    "body": "Wohnly {{version}} siap dipasang. Aplikasi akan dimulai ulang setelah selesai.",
+    "now": "Perbarui sekarang",
+    "later": "Nanti",
+    "failed": "Pembaruan tidak bisa dipasang. Kamu bisa mengunduh dan memasangnya sendiri.",
+    "download": "Unduh"
   }
 }

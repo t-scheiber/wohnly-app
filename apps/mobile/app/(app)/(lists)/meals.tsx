@@ -1,5 +1,7 @@
+import { isKeyMissing } from "@/lib/crypto/not-linked-message";
 import { useState, useCallback, useMemo } from "react";
-import { View, Text, SectionList, Pressable, RefreshControl, Alert, ScrollView } from "react-native";
+import { View, Text, SectionList, Pressable, RefreshControl, ScrollView } from "react-native";
+import { Alert } from "@/lib/utils/alert";
 import { Stack } from "expo-router";
 import { AppModal } from "@/components/ui/AppModal";
 import { Button } from "@/components/ui/Button";
@@ -37,7 +39,7 @@ export default function MealsScreen() {
   const from = weekStart.toISOString();
   const to = addDays(weekStart, 14).toISOString();
 
-  const { data, refetch, isLoading, isError } = useMealPlans(from, to);
+  const { data, refetch, isLoading, error } = useMealPlans(from, to);
   const deleteMeal = useDeleteMealPlan();
   const addToShopping = useAddMealToShopping();
 
@@ -226,10 +228,12 @@ export default function MealsScreen() {
   return (
     <View style={{ flex: 1, backgroundColor: colors.background }}>
       {header}
-      {isError && !data && (
+      {error && !data && (
         <View style={{ padding: screenPadding, gap: 12 }}>
           <Text style={{ color: colors.text, fontSize: 15 }}>
-            {t("meals.loadError", "Meals could not be loaded. Check your connection and try again.")}
+            {isKeyMissing(error)
+              ? error.message
+              : t("meals.loadError", "Meals could not be loaded. Check your connection and try again.")}
           </Text>
           <Button variant="outline" onPress={() => refetch()} style={{ alignSelf: "flex-start" }}>
             {t("common.retry")}

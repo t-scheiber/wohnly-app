@@ -82,6 +82,7 @@ export function useMemberBalances() {
 export function useSetNickname() {
   const qc = useQueryClient();
   return useMutation({
+    meta: { reportFailure: true },
     mutationFn: (data: { memberId: string; nickname: string }) =>
       apiPatch("/api/members/nickname", data),
     onSuccess: () => {
@@ -145,6 +146,7 @@ export function usePersonalTodos() {
 export function useToggleTodo() {
   const qc = useQueryClient();
   return useMutation({
+    meta: { reportFailure: true },
     mutationFn: (todo: Todo & { isPersonal?: boolean }) => {
       const base = todo.isPersonal ? "/api/personal-todos" : "/api/todos";
       return apiPatch(`${base}/${todo.id}`, { completed: !todo.completed });
@@ -205,6 +207,7 @@ export function useCreateTodo() {
 export function useDeleteTodo() {
   const qc = useQueryClient();
   return useMutation({
+    meta: { reportFailure: true },
     mutationFn: ({ id, isPersonal }: { id: string; isPersonal?: boolean }) =>
       apiDelete(isPersonal ? `/api/personal-todos/${id}` : `/api/todos/${id}`),
     onSuccess: () => {
@@ -217,6 +220,7 @@ export function useDeleteTodo() {
 export function useUpdateTodo() {
   const qc = useQueryClient();
   return useMutation({
+    meta: { reportFailure: true },
     mutationFn: async ({
       id,
       isPersonal,
@@ -265,6 +269,7 @@ export function useUpdateTodo() {
 export function useClearCompletedTodos() {
   const qc = useQueryClient();
   return useMutation({
+    meta: { reportFailure: true },
     mutationFn: async ({
       ids,
       isPersonal,
@@ -339,6 +344,7 @@ export function usePersonalShoppingList() {
 export function useToggleShoppingItem() {
   const qc = useQueryClient();
   return useMutation({
+    meta: { reportFailure: true },
     mutationFn: (item: ShoppingItem) =>
       apiPatch(`/api/shopping/${item.id}`, { checked: !item.checked }),
     onMutate: async (item) => {
@@ -394,6 +400,7 @@ export function useCreateShoppingItem() {
       return apiPost("/api/shopping", { ...data, ...enc });
     },
     onSuccess: () => {
+      qc.invalidateQueries({ queryKey: ["shopping-suggestions"] });
       qc.invalidateQueries({ queryKey: ["shopping"] });
       qc.invalidateQueries({ queryKey: ["personal-shopping"] });
     },
@@ -403,6 +410,7 @@ export function useCreateShoppingItem() {
 export function useDeleteShoppingItem() {
   const qc = useQueryClient();
   return useMutation({
+    meta: { reportFailure: true },
     mutationFn: (id: string) => apiDelete(`/api/shopping/${id}`),
     onSuccess: () => {
       qc.invalidateQueries({ queryKey: ["shopping"] });
@@ -414,6 +422,7 @@ export function useDeleteShoppingItem() {
 export function useUpdateShoppingItem() {
   const qc = useQueryClient();
   return useMutation({
+    meta: { reportFailure: true },
     mutationFn: async ({
       id,
       ...data
@@ -456,6 +465,7 @@ export function useUpdateShoppingItem() {
 export function useClearCheckedShopping() {
   const qc = useQueryClient();
   return useMutation({
+    meta: { reportFailure: true },
     mutationFn: async (ids: string[]) => {
       await Promise.all(ids.map((id) => apiDelete(`/api/shopping/${id}`)));
     },
@@ -555,6 +565,7 @@ export function useCompleteChore() {
 export function useDeleteChore() {
   const qc = useQueryClient();
   return useMutation({
+    meta: { reportFailure: true },
     mutationFn: (id: string) => apiDelete(`/api/chores/${id}`),
     onSuccess: () => qc.invalidateQueries({ queryKey: ["chores"] }),
   });
@@ -741,6 +752,7 @@ export function useUpdateMealPlan() {
 export function useDeleteMealPlan() {
   const qc = useQueryClient();
   return useMutation({
+    meta: { reportFailure: true },
     mutationFn: (id: string) => apiDelete(`/api/meals/${id}`),
     onSuccess: () => qc.invalidateQueries({ queryKey: ["meals"] }),
   });
@@ -861,6 +873,7 @@ export function useCreateEvent() {
 export function useDeleteEvent() {
   const qc = useQueryClient();
   return useMutation({
+    meta: { reportFailure: true },
     mutationFn: (id: string) => apiDelete(`/api/events/${id}`),
     onSuccess: () => qc.invalidateQueries({ queryKey: ["events"] }),
   });
@@ -990,6 +1003,7 @@ export function useExpenseAttachments(expenseId: string | null) {
 export function useAddAttachment() {
   const qc = useQueryClient();
   return useMutation({
+    meta: { reportFailure: true },
     mutationFn: async ({
       expenseId,
       type,
@@ -1024,6 +1038,7 @@ export function useAddAttachment() {
 export function useDeleteAttachment() {
   const qc = useQueryClient();
   return useMutation({
+    meta: { reportFailure: true },
     mutationFn: ({
       expenseId,
       attachmentId,
@@ -1101,6 +1116,7 @@ export function useSetBaseCurrency() {
 export function useDeleteExpense() {
   const qc = useQueryClient();
   return useMutation({
+    meta: { reportFailure: true },
     mutationFn: (id: string) => apiDelete(`/api/expenses/${id}`),
     onSuccess: () => {
       qc.invalidateQueries({ queryKey: ["expenses"] });
@@ -1187,6 +1203,7 @@ export function useCreateSubscription() {
 export function useDeleteSubscription() {
   const qc = useQueryClient();
   return useMutation({
+    meta: { reportFailure: true },
     mutationFn: (id: string) => apiDelete(`/api/subscriptions/${id}`),
     onSuccess: () => {
       qc.invalidateQueries({ queryKey: ["subscriptions"] });
@@ -1379,6 +1396,7 @@ export function useKeyState(householdId: string | undefined) {
         currentEpoch: number;
         myEpochs: number[];
         missingAtEpoch: { deviceId: string; epoch: number }[];
+        revokedDeviceIds?: string[];
       }>(`/api/households/${householdId}/key-state`),
     refetchOnReconnect: true,
     refetchInterval: 60_000,
@@ -1444,6 +1462,14 @@ export function useHouseholdDevicesNew(householdId: string | undefined) {
           createdAt: string;
         }[];
       }>(`/api/households/${householdId}/devices`),
+  });
+}
+
+export function useCancelAccessRequest() {
+  const qc = useQueryClient();
+  return useMutation({
+    mutationFn: (id: string) => apiPost(`/api/access/requests/${id}/cancel`, {}),
+    onSettled: () => qc.invalidateQueries({ queryKey: ["access-requests"] }),
   });
 }
 

@@ -4,7 +4,7 @@ import { Hono } from "hono";
 import { requireAuth } from "../middleware/auth.js";
 import { prisma } from "../lib/prisma.js";
 import { Decimal } from "@prisma/client-runtime-utils";
-import { getExchangeRates, convertAmount } from "../lib/exchange-rates.js";
+import { getExchangeRates, convertAmount, converterTo } from "../lib/exchange-rates.js";
 import type { AppEnv } from "../types.js";
 import { csvCell, resolveMemberDisplayName } from "../lib/member-name.js";
 import { applyCreditsToTally, assertRefundsStillFit } from "../lib/expense-credits.js";
@@ -116,8 +116,7 @@ app.get("/settle-up", async (c) => {
     include: { splits: true },
   });
   const currency = member.household.baseCurrency ?? "EUR";
-  const rates = [...expenses, ...credits].some(e => e.currency !== currency) ? await getExchangeRates(currency) : null;
-  const convert = (amount: number, from: string) => from === currency ? amount : convertAmount(amount, from, currency, rates!.rates, currency);
+  const convert = await converterTo(currency, [...expenses, ...credits]);
   // Refunds and deposits run the other way: the receiver holds money that
   // belongs to the people in the credit's split.
   const creditTally = new Map<string, { paid: number; owed: number }>();
@@ -325,7 +324,7 @@ app.get("/analytics", async (c) => {
       const m = memberMap.get(memberId);
       return {
         memberId,
-        displayName: m?.displayName || m?.email || "Member",
+        displayName: m ? resolveMemberDisplayName(m) : "Member",
         totalPaid: Math.round(data.paid * 100) / 100,
         totalOwed: Math.round(data.owed * 100) / 100,
       };
@@ -465,16 +464,20 @@ app.patch("/:id", async (c) => {
   const { title, description, amount, currency, category, paidById, paidFromAccount, splitType, splits, lineItems, date, encrypted, nonce, encryptionEpoch } = body;
 
   if (paidById && !await prisma.householdMember.findFirst({ where: { householdId: member.householdId, userId: paidById } })) badRequest("Payer must belong to this household");
-  const replacingSplits = splitType !== undefined || splits !== undefined || lineItems !== undefined;
+  // The app sends "equal" with every edit. That must not split an old purchase
+  // over people who moved in later: keep the people it was shared with.
+  const keepsEqualSplit = splitType === "equal" && existing.splitType === "equal" && splits === undefined && lineItems === undefined && existing.splits.length > 0;
+  const replacingSplits = !keepsEqualSplit && (splitType !== undefined || splits !== undefined || lineItems !== undefined);
   const nextType = splitType ?? existing.splitType;
   if (amount !== undefined && nextType === "itemized" && !lineItems && !new Decimal(amount).eq(existing.amount)) badRequest("Line items are required to update the total");
   const householdMembers = replacingSplits ? await prisma.householdMember.findMany({ where: { householdId: member.householdId } }) : [];
   const newSplits = replacingSplits ? expenseSplits(new Decimal(amount ?? existing.amount), householdMembers.map(m => m.id), nextType, splits, lineItems) : null;
+  const amountChanged = amount !== undefined && !new Decimal(amount).eq(existing.amount);
+  const rescaledSplits = !newSplits && amountChanged
+    ? allocateMoney(new Decimal(amount), existing.splits.map(s => ({ memberId: s.memberId, weight: existing.splitType === "equal" ? new Decimal(1) : s.amount })))
+    : null;
   const expense = await prisma.$transaction(async tx => {
     // Refunds already recorded against this purchase must still fit after the edit.
-    const rescaledSplits = !newSplits && amount !== undefined
-      ? allocateMoney(new Decimal(amount), existing.splits.map(s => ({ memberId: s.memberId, weight: s.amount })))
-      : null;
     await assertRefundsStillFit(tx, expenseId, {
       amount: amount !== undefined ? new Decimal(amount) : undefined,
       currency,
@@ -483,9 +486,8 @@ app.patch("/:id", async (c) => {
     if (newSplits) {
       await tx.expenseSplit.deleteMany({ where: { expenseId } });
       await tx.expenseSplit.createMany({ data: newSplits.map(split => ({ expenseId, ...split })) });
-    } else if (amount !== undefined) {
-      const updatedSplits = allocateMoney(new Decimal(amount), existing.splits.map(s => ({ memberId: s.memberId, weight: s.amount })));
-      for (const split of updatedSplits) await tx.expenseSplit.updateMany({ where: { expenseId, memberId: split.memberId }, data: { amount: split.amount } });
+    } else if (rescaledSplits) {
+      for (const split of rescaledSplits) await tx.expenseSplit.updateMany({ where: { expenseId, memberId: split.memberId }, data: { amount: split.amount } });
     }
     if (lineItems !== undefined || (splitType !== undefined && splitType !== "itemized")) {
       await tx.expenseLineItem.deleteMany({ where: { expenseId } });

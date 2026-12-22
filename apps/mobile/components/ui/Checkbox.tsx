@@ -49,7 +49,7 @@ export function Checkbox({ checked, onCheckedChange, label, disabled }: Checkbox
           justifyContent: "center",
         }}
       >
-        {checked && <Text style={{ color: "#fff", fontSize: 13, fontWeight: "bold" }}>✓</Text>}
+        {checked && <Text style={{ color: colors.primaryForeground, fontSize: 13, fontWeight: "bold" }}>✓</Text>}
       </View>
       {label && <Text style={{ fontSize: 16, color: colors.text }}>{label}</Text>}
     </TouchableOpacity>

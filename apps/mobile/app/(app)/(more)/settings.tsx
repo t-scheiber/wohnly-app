@@ -34,21 +34,16 @@ import {
   isPaywallPreviewEnabled,
   isRevenueCatStoreSetupError,
   restorePurchases,
-  validatePaywallReady,
 } from "@/lib/payments/setup";
 import { useQueryClient } from "@tanstack/react-query";
 import { File, Paths } from "expo-file-system";
 import { useRouter } from "expo-router";
 import * as Sharing from "expo-sharing";
-import {
-  getDesktopStorePrice,
-  restoreDesktopPro,
-} from "@/lib/payments/desktop-store";
+import { restoreDesktopPro } from "@/lib/payments/desktop-store";
 import { Check } from "lucide-react-native";
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
 import {
-    Alert,
     Platform,
     Pressable,
     ScrollView,
@@ -59,6 +54,7 @@ import {
     TouchableOpacity,
     View
 } from "react-native";
+import { Alert } from "@/lib/utils/alert";
 import { upperForLocale } from "@/lib/i18n/upper";
 
 // ── Picker Modal (works on web + native) ──
@@ -432,6 +428,16 @@ export default function SettingsScreen() {
     { value: "dark" as const, label: themeLabels.dark },
   ];
 
+  /** The new value already shows; put the saved one back if this fails. */
+  const savePreference = async (change: Record<string, unknown>) => {
+    try {
+      await apiPatch("/api/user/preferences", change);
+    } catch {
+      void queryClient.invalidateQueries({ queryKey: ["preferences"] });
+      Alert.alert(t("common.error"), t("common.saveFailed"));
+    }
+  };
+
   const handleLeaveHousehold = () => {
     const onSuccess = () => {
       Alert.alert(
@@ -446,16 +452,6 @@ export default function SettingsScreen() {
       );
     };
 
-    if (Platform.OS === "web") {
-      if (
-        confirm(
-          t("settings.leaveConfirm") + "\n\n" + t("settings.leaveDescription"),
-        )
-      ) {
-        leaveHousehold.mutate(undefined, { onSuccess, onError });
-      }
-      return;
-    }
     Alert.alert(
       t("household.leaveHousehold"),
       t("settings.leaveConfirm") + "\n\n" + t("settings.leaveDescription"),
@@ -474,17 +470,9 @@ export default function SettingsScreen() {
 
   const handleUpgrade = async () => {
     try {
-      if (Platform.OS === "web") {
-        if (isTauri()) {
-          const price = await getDesktopStorePrice();
-          if (!price) {
-            Alert.alert(t("settings.pro"), t("settings.premiumOfferingNotConfigured"));
-            return;
-          }
-          setPaywallModalOpen(true);
-          return;
-        }
-
+      // The paywall loads the price itself and offers a retry, so open it at once
+      // instead of leaving the tap without a response while the store answers.
+      if (Platform.OS === "web" && !isTauri()) {
         // Public web app: redirect to Stripe Checkout.
         const { url } = await apiPost<{ url: string }>(
           "/api/webhooks/stripe/checkout",
@@ -501,42 +489,6 @@ export default function SettingsScreen() {
           return;
         }
         window.location.href = url;
-        return;
-      }
-      // Mobile: open custom Paywall modal sheet to comply with App Store guidelines
-      const paywallCheck = await validatePaywallReady();
-      if (!paywallCheck.ok) {
-        let body: string;
-        switch (paywallCheck.reason) {
-          case "missing_api_key":
-            body = t("settings.premiumMissingRevenueCatKey");
-            break;
-          case "no_current_offering":
-          case "no_packages":
-          case "no_store_products":
-            body = t("settings.premiumOfferingNotConfigured");
-            break;
-          default: {
-            body = t("settings.premiumCouldNotLoadOfferings");
-            if (__DEV__ && paywallCheck.underlyingMessage) {
-              body += `\n\n(${paywallCheck.underlyingMessage})`;
-            }
-            break;
-          }
-        }
-
-        if (isPaywallPreviewEnabled()) {
-          Alert.alert(t("settings.pro"), body, [
-            { text: t("common.cancel"), style: "cancel" },
-            {
-              text: t("settings.previewPaywall"),
-              onPress: () => setPaywallModalOpen(true),
-            },
-          ]);
-          return;
-        }
-
-        Alert.alert(t("settings.pro"), body);
         return;
       }
       setPaywallModalOpen(true);
@@ -569,7 +521,7 @@ export default function SettingsScreen() {
       );
     } catch (err) {
       if (isRevenueCatStoreSetupError(err)) {
-        Alert.alert(t("settings.premium", "Wohnly Pro"), t("settings.premiumOfferingNotConfigured"));
+        Alert.alert(t("settings.premium", "Wohnly Pro"), t("settings.premiumCouldNotLoadOfferings"));
         return;
       }
       Alert.alert(
@@ -589,7 +541,7 @@ export default function SettingsScreen() {
           await navigator.share({ text: message });
         } else if (typeof navigator !== "undefined" && navigator.clipboard) {
           await navigator.clipboard.writeText(message);
-          alert(t("settings.inviteLinkCopied", "Invite link copied to clipboard!"));
+          Alert.alert(t("settings.inviteLinkCopied", "Invite link copied to clipboard!"));
         }
       } else {
         await Share.share({ message });
@@ -1009,7 +961,7 @@ export default function SettingsScreen() {
             ...old,
             defaultCurrency: code,
           }));
-          apiPatch("/api/user/preferences", { defaultCurrency: code });
+          void savePreference({ defaultCurrency: code });
         }}
         colors={colors}
       />
@@ -1057,7 +1009,7 @@ export default function SettingsScreen() {
             ...old,
             weekStartsOn: val,
           }));
-          apiPatch("/api/user/preferences", { weekStartsOn: val });
+          void savePreference({ weekStartsOn: val });
         }}
         colors={colors}
       />
@@ -1076,7 +1028,7 @@ export default function SettingsScreen() {
             ...old,
             timeFormat: val,
           }));
-          apiPatch("/api/user/preferences", { timeFormat: val });
+          void savePreference({ timeFormat: val });
         }}
         colors={colors}
       />

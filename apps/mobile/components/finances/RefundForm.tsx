@@ -1,5 +1,6 @@
 import { useMemo, useState } from "react";
-import { View, Text, TextInput, TouchableOpacity, Alert } from "react-native";
+import { View, Text, TextInput, TouchableOpacity } from "react-native";
+import { Alert } from "@/lib/utils/alert";
 import { useTranslation } from "react-i18next";
 import type { Expense, ExpenseCredit } from "@wohnly/shared";
 import { Button } from "../ui/Button";

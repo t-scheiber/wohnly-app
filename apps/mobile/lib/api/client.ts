@@ -2,17 +2,20 @@ import Constants from "expo-constants";
 import { Platform } from "react-native";
 import { authClient } from "../auth/client";
 import { isTauri, getTauriSessionToken } from "../auth/tauri";
+import i18n from "@/i18n";
 
 const API_BASE = Constants.expoConfig?.extra?.apiUrl ?? "https://api.wohnly.app";
 
 /** Regular web (not Tauri, not native) uses browser cookies */
 const isRegularWeb = () => Platform.OS === "web" && !isTauri();
 
-class ApiError extends Error {
+export class ApiError extends Error {
   constructor(
     public status: number,
     message: string,
-    public code?: string
+    public code?: string,
+    /** Wrong approval codes: how many tries are left. */
+    public triesLeft?: number
   ) {
     super(message);
     this.name = "ApiError";
@@ -54,6 +57,12 @@ async function authorizedFetch(
     ...options,
     headers,
     credentials,
+  }).catch((err: unknown) => {
+    // Forms show this message as it is, so a change made without a connection
+    // must not surface the runtime's own English text ("Failed to fetch").
+    const isWrite = !!options?.method && options.method !== "GET";
+    if (!isWrite || (err as Error)?.name === "AbortError") throw err;
+    throw new Error(i18n.t("common.saveFailed"), { cause: err });
   });
 
   if (res.status === 401) {
@@ -62,7 +71,7 @@ async function authorizedFetch(
 
   if (!res.ok) {
     const error = await res.json().catch(() => ({ error: "Request failed" }));
-    throw new ApiError(res.status, error.error || "Request failed", error.code);
+    throw new ApiError(res.status, error.error || "Request failed", error.code, error.triesLeft);
   }
 
   return res;

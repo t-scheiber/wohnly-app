@@ -1,149 +1,95 @@
+import en from "../../i18n/finance/en.json";
+import de from "../../i18n/finance/de.json";
+import fr from "../../i18n/finance/fr.json";
+import es from "../../i18n/finance/es.json";
+import pt from "../../i18n/finance/pt.json";
+import it from "../../i18n/finance/it.json";
+import nl from "../../i18n/finance/nl.json";
+import pl from "../../i18n/finance/pl.json";
+import ro from "../../i18n/finance/ro.json";
+import hu from "../../i18n/finance/hu.json";
+import bg from "../../i18n/finance/bg.json";
+import uk from "../../i18n/finance/uk.json";
+import ru from "../../i18n/finance/ru.json";
+import nb from "../../i18n/finance/nb.json";
+import sv from "../../i18n/finance/sv.json";
+import fi from "../../i18n/finance/fi.json";
+import da from "../../i18n/finance/da.json";
+import is from "../../i18n/finance/is.json";
+import lt from "../../i18n/finance/lt.json";
+import lv from "../../i18n/finance/lv.json";
+import et from "../../i18n/finance/et.json";
+import hr from "../../i18n/finance/hr.json";
+import sr from "../../i18n/finance/sr.json";
+import sl from "../../i18n/finance/sl.json";
+import cs from "../../i18n/finance/cs.json";
+import sk from "../../i18n/finance/sk.json";
+import el from "../../i18n/finance/el.json";
+import tr from "../../i18n/finance/tr.json";
+import zh from "../../i18n/finance/zh.json";
+import ja from "../../i18n/finance/ja.json";
+import ko from "../../i18n/finance/ko.json";
+import hi from "../../i18n/finance/hi.json";
+import th from "../../i18n/finance/th.json";
+import vi from "../../i18n/finance/vi.json";
+import id from "../../i18n/finance/id.json";
+import bn from "../../i18n/finance/bn.json";
+import ms from "../../i18n/finance/ms.json";
+import tl from "../../i18n/finance/tl.json";
+import sw from "../../i18n/finance/sw.json";
+import ta from "../../i18n/finance/ta.json";
+import te from "../../i18n/finance/te.json";
+import mr from "../../i18n/finance/mr.json";
+
 /**
  * Strings for recurring-bill splits, the default split, refunds and bottle
- * deposits. They live here instead of the 42 language files so the finance
- * work can ship without touching those files. `withFinanceStrings` adds
- * them under their own top-level keys; keys already present in a language
- * file win. Languages without an entry here fall back to English.
+ * deposits, one file per language in i18n/finance. `withFinanceStrings` adds
+ * them under their own top-level keys; keys a language file already has win.
  */
-const en = {
-  financeSplit: {
-    whoPays: "Who pays",
-    fixed: "Fixed",
-    errorNobody: "Choose at least one person.",
-    errorInvalid: "Check the numbers. Use at most two decimals.",
-    errorFixedLeft: "{{amount}} still needs a person.",
-    errorFixedOver: "The amounts are {{amount}} more than the total.",
-    includeNewMembers: "Add people who move in later",
-    includeNewMembersHint: "They join this bill and everyone's part is recalculated.",
-    pastUnchanged: "Changes apply from now on. Expenses you already recorded stay as they are.",
-  },
-  splitDefault: {
-    using: "Starting with your household's default split. Changes here apply to this expense only.",
-    save: "Save as default split",
-    saveHint: "New expenses will start with this split",
-    clear: "Remove default",
-    savedTitle: "Default saved",
-    savedMessage: "New expenses start with this split. You can still change it for any single expense.",
-    saveFailed: "Couldn't save the default split.",
-  },
-  refunds: {
-    sectionTitle: "Refunds",
-    addTitle: "Record a refund",
-    editTitle: "Edit refund",
-    defaultTitle: "Refund: {{title}}",
-    forPurchase: "For {{title}}, {{amount}}. The purchase itself stays as it is.",
-    amountLabel: "Amount refunded",
-    leftToRefund: "{{amount}} left to refund. Use all of it",
-    receivedBy: "Who got the money back?",
-    whoseShare: "Whose share goes down?",
-    modeEveryone: "Everyone's share",
-    modeOne: "One person's item",
-    whoseItem: "Whose item was it?",
-    shareGoesDown: "Share goes down by",
-    ofShare: "of {{amount}}",
-    save: "Save refund",
-    saveFailed: "Couldn't save the refund.",
-    tooMuch: "Only {{amount}} of this purchase is left to refund.",
-    pickPerson: "Choose whose item was returned.",
-    personTooMuch: "{{name}} has only {{amount}} of this purchase left.",
-    customMismatch: "The parts add up to {{parts}}, not {{total}}.",
-    deleteTitle: "Delete refund",
-    deleteMessage: "Balances go back to how they were before this refund.",
-    deleteExpenseWithRefunds: "Its refunds are deleted too, and balances change back.",
-    editHint: "This purchase has refunds, so its currency stays fixed and its total can't go below what was refunded.",
-    badge: "Refund",
-    receivedByName: "{{name}} has it",
-    refundedAmount: "{{amount}} refunded",
-    moneyBackAmount: "{{amount}} back",
-    analyticsNet: "After {{amount}} in refunds and deposits",
-  },
-  deposits: {
-    addTitle: "Bottle deposit",
-    editTitle: "Edit deposit",
-    defaultTitle: "Bottle deposit",
-    intro: "Returned bottles or crates? Record the money here. No receipt needed.",
-    amountLabel: "Amount ({{currency}})",
-    receivedBy: "Who has the money?",
-    sharedBy: "Whose money is it?",
-    save: "Save deposit",
-    saveFailed: "Couldn't save the deposit.",
-    deleteTitle: "Delete deposit",
-    deleteMessage: "Balances go back to how they were before this deposit.",
-    badge: "Deposit",
-  },
+export const FINANCE_STRINGS: Record<string, typeof en> = {
+  en,
+  de,
+  fr,
+  es,
+  pt,
+  it,
+  nl,
+  pl,
+  ro,
+  hu,
+  bg,
+  uk,
+  ru,
+  nb,
+  sv,
+  fi,
+  da,
+  is,
+  lt,
+  lv,
+  et,
+  hr,
+  sr,
+  sl,
+  cs,
+  sk,
+  el,
+  tr,
+  zh,
+  ja,
+  ko,
+  hi,
+  th,
+  vi,
+  id,
+  bn,
+  ms,
+  tl,
+  sw,
+  ta,
+  te,
+  mr,
 };
-
-type Strings = typeof en;
-
-const de: Strings = {
-  financeSplit: {
-    whoPays: "Wer zahlt",
-    fixed: "Fester Betrag",
-    errorNobody: "Wähle mindestens eine Person.",
-    errorInvalid: "Prüfe die Zahlen. Höchstens zwei Nachkommastellen.",
-    errorFixedLeft: "{{amount}} ist noch niemandem zugeteilt.",
-    errorFixedOver: "Die Beträge sind {{amount}} höher als die Summe.",
-    includeNewMembers: "Später Einziehende hinzufügen",
-    includeNewMembersHint: "Sie kommen zu dieser Rechnung dazu und alle Anteile werden neu berechnet.",
-    pastUnchanged: "Änderungen gelten ab jetzt. Bereits erfasste Ausgaben bleiben, wie sie sind.",
-  },
-  splitDefault: {
-    using: "Startet mit der Standard-Aufteilung eures Haushalts. Änderungen hier gelten nur für diese Ausgabe.",
-    save: "Als Standard-Aufteilung speichern",
-    saveHint: "Neue Ausgaben starten mit dieser Aufteilung",
-    clear: "Standard entfernen",
-    savedTitle: "Standard gespeichert",
-    savedMessage: "Neue Ausgaben starten mit dieser Aufteilung. Du kannst sie für jede einzelne Ausgabe ändern.",
-    saveFailed: "Die Standard-Aufteilung konnte nicht gespeichert werden.",
-  },
-  refunds: {
-    sectionTitle: "Rückerstattungen",
-    addTitle: "Rückerstattung erfassen",
-    editTitle: "Rückerstattung bearbeiten",
-    defaultTitle: "Rückerstattung: {{title}}",
-    forPurchase: "Für {{title}}, {{amount}}. Der Einkauf selbst bleibt unverändert.",
-    amountLabel: "Erstatteter Betrag",
-    leftToRefund: "Noch {{amount}} erstattbar. Alles übernehmen",
-    receivedBy: "Wer hat das Geld zurückbekommen?",
-    whoseShare: "Wessen Anteil sinkt?",
-    modeEveryone: "Anteile aller",
-    modeOne: "Artikel einer Person",
-    whoseItem: "Wem gehörte der Artikel?",
-    shareGoesDown: "Anteil sinkt um",
-    ofShare: "von {{amount}}",
-    save: "Rückerstattung speichern",
-    saveFailed: "Die Rückerstattung konnte nicht gespeichert werden.",
-    tooMuch: "Von diesem Einkauf sind nur noch {{amount}} erstattbar.",
-    pickPerson: "Wähle, wessen Artikel zurückgegeben wurde.",
-    personTooMuch: "{{name}} hat von diesem Einkauf nur noch {{amount}} offen.",
-    customMismatch: "Die Teile ergeben {{parts}}, nicht {{total}}.",
-    deleteTitle: "Rückerstattung löschen",
-    deleteMessage: "Die Salden sind danach wieder wie vor dieser Rückerstattung.",
-    deleteExpenseWithRefunds: "Ihre Rückerstattungen werden mitgelöscht und die Salden ändern sich zurück.",
-    editHint: "Dieser Einkauf hat Rückerstattungen. Die Währung bleibt daher fest und die Summe kann nicht unter den erstatteten Betrag fallen.",
-    badge: "Rückerstattung",
-    receivedByName: "bei {{name}}",
-    refundedAmount: "{{amount}} erstattet",
-    moneyBackAmount: "{{amount}} zurück",
-    analyticsNet: "Nach {{amount}} aus Rückerstattungen und Pfand",
-  },
-  deposits: {
-    addTitle: "Pfand",
-    editTitle: "Pfand bearbeiten",
-    defaultTitle: "Flaschenpfand",
-    intro: "Flaschen oder Kisten zurückgebracht? Erfasse das Geld hier. Ein Beleg ist nicht nötig.",
-    amountLabel: "Betrag ({{currency}})",
-    receivedBy: "Wer hat das Geld?",
-    sharedBy: "Wem gehört das Geld?",
-    save: "Pfand speichern",
-    saveFailed: "Das Pfand konnte nicht gespeichert werden.",
-    deleteTitle: "Pfand löschen",
-    deleteMessage: "Die Salden sind danach wieder wie vor diesem Pfand.",
-    badge: "Pfand",
-  },
-};
-
-export const FINANCE_STRINGS: Record<string, Strings> = { en, de };
 
 type Tree = { [key: string]: string | Tree };
 

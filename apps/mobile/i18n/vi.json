@@ -35,7 +35,9 @@
     "searchPlaceholder": "Tìm kiếm...",
     "termsOfService": "Điều khoản dịch vụ",
     "title": "Tiêu đề",
-    "unknown": "Không rõ"
+    "unknown": "Không rõ",
+    "saveFailed": "Không lưu được. Hãy kiểm tra kết nối rồi thử lại.",
+    "ok": "OK"
   },
   "auth": {
     "email": "Email",
@@ -89,7 +91,8 @@
     "joinCodeNotFound": "Chúng tôi không tìm thấy mã mời đó. Hãy kiểm tra và thử lại.",
     "joinCodeExpired": "Lời mời này đã hết hạn hoặc đã bị hủy. Hãy xin lời mời mới.",
     "joinAlreadyMember": "Bạn đã ở trong hộ này rồi.",
-    "joinCodeInvalid": "Đây không giống mã mời. Hãy dán mã hoặc cả liên kết mời."
+    "joinCodeInvalid": "Đây không giống mã mời. Hãy dán mã hoặc cả liên kết mời.",
+    "inAnotherHousehold": "Bạn đã thuộc một hộ khác. Hãy rời hoặc xóa hộ đó trong Cài đặt trước, rồi thử lại."
   },
   "todos": {
     "title": "Việc cần làm",
@@ -192,7 +195,9 @@
     "periodMonth": "Tháng",
     "periodMonthShort": "Tháng",
     "periodWeek": "Tuần",
-    "periodWeekShort": "Tuần"
+    "periodWeekShort": "Tuần",
+    "nudgeSent": "Đã gửi lời nhắc.",
+    "nudgeFailed": "Không gửi được lời nhắc. Hãy thử lại."
   },
   "events": {
     "title": "Lịch",
@@ -237,7 +242,8 @@
     "reminderStartsOn": "Bắt đầu {{date}}",
     "reminderAllDayToday": "Cả ngày hôm nay",
     "reminderAllDayOn": "Cả ngày, {{date}}",
-    "reminderChannel": "Nhắc nhở sự kiện"
+    "reminderChannel": "Nhắc nhở sự kiện",
+    "endBeforeStart": "Thời gian kết thúc không thể trước thời gian bắt đầu."
   },
   "expenses": {
     "title": "Chi tiêu",
@@ -363,7 +369,9 @@
     "percentTotal": "Tổng {{total}}%",
     "percentFor": "Phần trăm của {{name}}",
     "percentInvalid": "Nhập một số từ 0 đến 100 cho mỗi người.",
-    "percentMustTotal100": "Tổng các phần trăm phải bằng 100%. Hiện tại tổng là {{total}}%."
+    "percentMustTotal100": "Tổng các phần trăm phải bằng 100%. Hiện tại tổng là {{total}}%.",
+    "settleConfirm": "Thao tác này ghi nhận khoản thanh toán cho mọi người trong hộ. Wohnly không chuyển tiền.",
+    "settleConfirmButton": "Ghi nhận thanh toán"
   },
   "subscriptions": {
     "title": "Gói đăng ký",
@@ -448,8 +456,6 @@
     "pro": "Pro",
     "upgradeToPro": "Nâng cấp lên Pro",
     "checkoutCouldNotStart": "Không thể bắt đầu thanh toán. Vui lòng thử lại sau.",
-    "premiumMissingRevenueCatKey": "Bản dựng này không hỗ trợ mua trong ứng dụng. Hãy cài bản cập nhật mới nhất từ App Store, hoặc liên hệ hỗ trợ nếu sự cố vẫn tiếp diễn.",
-    "premiumOfferingNotConfigured": "Cửa hàng ứng dụng này chưa hỗ trợ mua trong ứng dụng. Trong bảng điều khiển RevenueCat, hãy thêm sản phẩm App Store hoặc Google Play vào offering hiện tại và gắn chúng với quyền \"Wohnly Pro\".",
     "premiumCouldNotLoadOfferings": "Không tải được các tùy chọn mua. Kiểm tra kết nối mạng rồi thử lại.",
     "premiumWebOnly": "Bạn có thể mua Wohnly Pro trong ứng dụng Wohnly trên điện thoại.",
     "paywallLifetimeBadge": "TRỌN ĐỜI",
@@ -526,10 +532,10 @@
     "step2DescMobile": "Vuốt sang trái trên bất kỳ mục nào để nhanh chóng xóa mục đó khỏi danh sách của bạn.",
     "step2TitleWeb": "Chọn & Xóa",
     "step2DescWeb": "Chọn các mục bằng hộp kiểm, sau đó sử dụng thao tác hàng loạt để quản lý chúng một cách hiệu quả.",
-    "step3TitleMobile": "Nhấn để chỉnh sửa",
-    "step3DescMobile": "Nhấn vào bất kỳ mục nào để mở và chỉnh sửa chi tiết, ngày đến hạn hoặc người được giao.",
-    "step3TitleWeb": "Bấm để chỉnh sửa",
-    "step3DescWeb": "Nhấp vào bất kỳ mục nào để mở và chỉnh sửa chi tiết, ngày đến hạn hoặc người được giao.",
+    "step3TitleMobile": "Thay đổi bất cứ lúc nào sau này",
+    "step3DescMobile": "Nhấn vào việc nhà, sự kiện hoặc khoản chi để sửa. Với việc cần làm và đồ mua sắm, nhấn là đánh dấu xong, còn nhấn giữ là sửa.",
+    "step3TitleWeb": "Thay đổi bất cứ lúc nào sau này",
+    "step3DescWeb": "Nhấp vào việc nhà, sự kiện hoặc khoản chi để sửa. Với việc cần làm và đồ mua sắm, nhấp là đánh dấu xong, còn cây bút là để sửa.",
     "step4Title": "Mời mọi người vào hộ",
     "step4Desc": "Chia sẻ mã mời của bạn với gia đình hoặc bạn cùng phòng để mọi người cùng cộng tác trên danh sách và công việc.",
     "skip": "Bỏ qua",
@@ -552,8 +558,8 @@
     "managingLists": "Quản lý danh sách",
     "managingListsDesc": "Tất cả danh sách được đồng bộ theo thời gian thực giữa các thành viên trong hộ của bạn.",
     "addItems": "Nhấn vào nút + để thêm mục mới vào bất kỳ danh sách nào",
-    "editItemsMobile": "Nhấn vào bất kỳ mục nào để chỉnh sửa chi tiết của mục đó",
-    "editItemsWeb": "Nhấp vào bất kỳ mục nào để chỉnh sửa chi tiết của nó",
+    "editItemsMobile": "Nhấn giữ một việc cần làm hoặc món cần mua để sửa. Những thứ khác chỉ cần nhấn vào.",
+    "editItemsWeb": "Nhấp vào cây bút bên cạnh việc cần làm hoặc món cần mua để sửa. Những thứ khác chỉ cần nhấp vào.",
     "deleteItemsMobile": "Vuốt sang trái trên một mục để xóa nó",
     "deleteItemsWeb": "Chọn các mục bằng hộp kiểm, sau đó xóa bằng thao tác hàng loạt",
     "realTimeSync": "Các thay đổi được đồng bộ ngay lập tức với tất cả thành viên trong hộ",
@@ -717,7 +723,12 @@
       "finalizingHeading": "Đã được duyệt",
       "finalizingBody": "Thiết bị của bạn đã được duyệt. Chúng tôi đang hoàn tất thiết lập để bạn có thể dùng Wohnly ngay.",
       "approvedHeading": "Thiết bị này đã sẵn sàng",
-      "approvedBody": "Duyệt thành công, và dữ liệu hộ của bạn giờ đã có trên thiết bị này."
+      "approvedBody": "Duyệt thành công, và dữ liệu hộ của bạn giờ đã có trên thiết bị này.",
+      "declinedHeading": "Yêu cầu bị từ chối",
+      "expiredHeading": "Yêu cầu đã hết hạn",
+      "endedBody": "Yêu cầu này không còn được duyệt nữa. Quay lại để gửi yêu cầu mới.",
+      "stalledHeading": "Sắp xong rồi",
+      "stalledBody": "Bạn đã được duyệt, nhưng thiết bị này chưa nhận được khóa. Hãy mở Wohnly trên thiết bị đã duyệt bạn, rồi thử lại."
     },
     "approve": {
       "joinTitle": "{{name}} muốn tham gia",
@@ -727,7 +738,8 @@
       "instruction": "Nhập mã 6 chữ số hiện trên màn hình của họ.",
       "approve": "Duyệt",
       "reject": "Từ chối",
-      "wrongCode": "Mã không khớp. Số lần thử còn lại: {{tries}}"
+      "wrongCode": "Mã không khớp. Số lần thử còn lại: {{tries}}",
+      "ended": "Yêu cầu này không còn hiệu lực. Hãy xin mã mới."
     },
     "banner": {
       "joinPending": "{{name}} đang xin tham gia",
@@ -746,12 +758,16 @@
       "you": "(bạn)",
       "cancel": "Hủy",
       "remove": "Xóa",
-      "removeDeviceConfirm": "Xóa thiết bị này? Thiết bị sẽ không thể giải mã dữ liệu của hộ nữa.",
-      "removeDeviceHint": "Nhấn giữ để xóa thiết bị này"
+      "removeDeviceConfirm": "Xóa thiết bị này? Chủ thiết bị cũng bị đăng xuất trên các thiết bị khác của họ. Để dùng lại thiết bị này, cần có người duyệt nó bằng mã mới. Những gì nó đã hiển thị thì không thể lấy lại.",
+      "removeDeviceHint": "Nhấn giữ để xóa thiết bị này",
+      "thisDevice": "thiết bị này",
+      "removeFailed": "Chưa xóa được thiết bị",
+      "lastDevice": "Đây là thiết bị duy nhất mở được hộ của bạn. Hãy thêm một thiết bị khác trước."
     },
     "errors": {
       "noKey": "Khóa mã hóa của bạn chưa được tải. Hãy thử lại sau giây lát.",
-      "noPubKey": "Yêu cầu này thiếu thông tin khóa của thiết bị."
+      "noPubKey": "Yêu cầu này thiếu thông tin khóa của thiết bị.",
+      "notLinked": "Thiết bị này chưa được liên kết với hộ gia đình của bạn. Mở “{{tab}}” rồi nhấn “{{button}}”."
     },
     "help": {
       "invitePeople": {
@@ -771,7 +787,7 @@
         "title": "Quyền riêng tư & mã hóa",
         "whatItMeans": "Những gì bạn thêm vào hộ, như tên mục, tiêu đề, ghi chú, công thức và ảnh hóa đơn, đều được mã hóa đầu cuối. Ngay cả chúng tôi cũng không đọc được. Số tiền, ngày, danh mục cùng tên hộ và tên thành viên thì không được mã hóa đầu cuối, để máy chủ của chúng tôi có thể tính số dư và sắp xếp theo ngày.",
         "codeComparison": "Mỗi thiết bị mới và mỗi người mới đều phải qua bước kiểm tra mã 6 chữ số. Nhờ vậy bạn vẫn an toàn kể cả khi ai đó có được liên kết mời.",
-        "rotation": "Khi có thành viên rời hộ, khóa mã hóa sẽ được đổi. Người đó sẽ không đọc được nội dung nào được thêm sau đó.",
+        "rotation": "Khi có người rời hộ hoặc một thiết bị bị xóa, họ không thể tải bất cứ thứ gì từ hộ này nữa.",
         "disclosure": "Họ vẫn có thể giữ bản sao những gì đã xem trên thiết bị của mình. Mã hóa không thể lấy lại những thứ đó."
       }
     },
@@ -853,7 +869,8 @@
     "selectItems": "Chọn mục",
     "selectItemsHint": "Bật chế độ chọn nhiều để thao tác hàng loạt",
     "selectedCount_one": "Đã chọn {{count}}",
-    "selectedCount_other": "Đã chọn {{count}}"
+    "selectedCount_other": "Đã chọn {{count}}",
+    "deleteTitle": "Xóa các mục đã chọn?"
   },
   "support": {
     "appInfoTitle": "Thông tin ứng dụng",
@@ -877,7 +894,7 @@
     "responseTime": "Chúng tôi cố gắng phản hồi mọi thắc mắc trong vòng 48 giờ.",
     "subtitle": "Luôn sẵn sàng hỗ trợ",
     "title": "Hỗ trợ",
-    "troubleExpenses": "Nếu số liệu chi tiêu có vẻ sai, hãy kiểm tra xem tất cả thành viên đã chọn đúng tiền tệ trong Cài đặt chưa.",
+    "troubleExpenses": "Nếu số dư có vẻ sai, hãy mở khoản chi và kiểm tra ai đã trả, chia thế nào và dùng loại tiền nào.",
     "troubleLoading": "Nếu ứng dụng không tải được, hãy kiểm tra kết nối internet và thử khởi động lại ứng dụng.",
     "troubleNotifications": "Nếu thông báo không hoạt động, hãy kiểm tra xem thông báo đã được bật trong cài đặt thiết bị chưa.",
     "troubleSignIn": "Nếu không đăng nhập được, hãy dùng đúng nút bạn đã dùng lần đầu: \"Tiếp tục với Google\" hoặc \"Tiếp tục với Apple\". Wohnly không có mật khẩu riêng nên không có gì để đặt lại. Nếu bạn không còn truy cập được tài khoản Google hoặc Apple, hãy khôi phục tài khoản đó qua Google hoặc Apple trước. Nếu vẫn không đăng nhập được, hãy gửi email cho chúng tôi theo địa chỉ bên dưới.",
@@ -949,5 +966,22 @@
     "title": "Không tìm thấy",
     "heading": "Trang này không tồn tại",
     "goHome": "Về trang chủ"
+  },
+  "feedback": {
+    "button": "Gửi góp ý",
+    "subtitle": "Báo lỗi hoặc đề xuất ý kiến",
+    "subject": "Góp ý về Wohnly",
+    "prompt": "Đã có chuyện gì, hoặc bạn muốn thay đổi điều gì?",
+    "details": "Những thông tin này giúp chúng tôi tìm ra lỗi. Bạn có thể xóa chúng:",
+    "noMailTitle": "Không tìm thấy ứng dụng email",
+    "noMailBody": "Hãy viết cho chúng tôi theo địa chỉ {{email}}."
+  },
+  "update": {
+    "title": "Có bản cập nhật",
+    "body": "Wohnly {{version}} đã sẵn sàng để cài đặt. Ứng dụng sẽ khởi động lại khi cài xong.",
+    "now": "Cập nhật ngay",
+    "later": "Để sau",
+    "failed": "Không cài được bản cập nhật. Bạn có thể tải về và tự cài đặt.",
+    "download": "Tải về"
   }
 }

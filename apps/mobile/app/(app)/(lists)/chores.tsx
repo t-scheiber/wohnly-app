@@ -19,7 +19,6 @@ import { ArrowLeftRight, Bell, PauseCircle, Plus, X } from "lucide-react-native"
 import SwipeableListItem from "@/components/list/SwipeableListItem";
 import SelectModeBar from "@/components/list/SelectModeBar";
 import { useSelectMode } from "@/hooks/useSelectMode";
-import { confirmAction } from "@/lib/utils/confirm";
 import { notifySuccess, notifyWarning } from "@/lib/utils/haptics";
 import { Colors } from "@/constants/Colors";
 import { useColorScheme } from "@/hooks/use-color-scheme";
@@ -39,10 +38,10 @@ const frequencyLabelKeys: Record<string, string> = {
 };
 
 const frequencyColors: Record<string, string> = {
-  daily: "#ef4444",
-  weekly: "#f59e0b",
-  biweekly: "#3b82f6",
-  monthly: "#8b5cf6",
+  daily: "#dc2626",
+  weekly: "#b45309",
+  biweekly: "#2563eb",
+  monthly: "#7c3aed",
 };
 
 const DAY_NAME_KEYS = ["chores.sun", "chores.mon", "chores.tue", "chores.wed", "chores.thu", "chores.fri", "chores.sat"];
@@ -81,7 +80,7 @@ export default function ChoresScreen() {
   const colors = Colors[colorScheme];
   const { t, i18n } = useTranslation();
 
-  const { data, refetch, isLoading, isError } = useChores();
+  const { data, refetch, isLoading, error } = useChores();
   useLiveRefresh(["chores", "chore-swaps"], 15_000);
   const completeChore = useCompleteChoreOnce();
   const { data: membersData } = useHouseholdMembers();
@@ -157,9 +156,23 @@ export default function ChoresScreen() {
     !!myId && !isBreakActive && members.length > 1 && !!chore.assignments?.some((a) => a.memberId === myId);
 
   const handleDelete = (id: string) => {
-    confirmAction(t("chores.deleteChore"), t("chores.deleteConfirm"), () => {
-      notifyWarning();
-      deleteChore.mutate(id);
+    notifyWarning();
+    deleteChore.mutate(id);
+  };
+
+  /** Only when it's someone else's turn: nobody needs to remind themselves. */
+  const canNudge = (chore: Chore) =>
+    chore.currentAssignee
+      ? chore.currentAssignee.id !== myId
+      : !!chore.assignments?.some((a) => a.memberId !== myId);
+
+  const handleNudge = (chore: Chore) => {
+    nudgeChore.mutate(chore.id, {
+      onSuccess: () => {
+        notifySuccess();
+        setNotice(t("chores.nudgeSent"));
+      },
+      onError: () => setNotice(t("chores.nudgeFailed")),
     });
   };
 
@@ -216,7 +229,7 @@ export default function ChoresScreen() {
                 borderRadius: 12,
               }}
             >
-              <Text style={{ color: "#fff", fontSize: 12, fontWeight: "600" }}>
+              <Text style={{ color: frequencyColors[item.frequency] ? "#fff" : colors.text, fontSize: 12, fontWeight: "600" }}>
                 {formatSchedule(item, t)}
               </Text>
             </View>
@@ -274,7 +287,7 @@ export default function ChoresScreen() {
                   alignItems: "center",
                 }}
               >
-                <Text style={{ color: "#fff", fontWeight: "600" }}>{t("chores.markDone")}</Text>
+                <Text style={{ color: colors.primaryForeground, fontWeight: "600" }}>{t("chores.markDone")}</Text>
               </TouchableOpacity>
               {canSwap(item) && (
                 <TouchableOpacity
@@ -294,9 +307,10 @@ export default function ChoresScreen() {
                   <ArrowLeftRight size={18} color={colors.textSecondary} />
                 </TouchableOpacity>
               )}
-              {item.assignments && item.assignments.length > 0 && (
+              {canNudge(item) && (
                 <TouchableOpacity
-                  onPress={() => nudgeChore.mutate(item.id)}
+                  onPress={() => handleNudge(item)}
+                  disabled={nudgeChore.isPending}
                   accessibilityRole="button"
                   accessibilityLabel={t("chores.nudge", "Send a reminder")}
                   style={{
@@ -467,7 +481,7 @@ export default function ChoresScreen() {
         ListEmptyComponent={
           <ListEmpty
             loading={isLoading}
-            error={isError && !data}
+            error={!data && error}
             onRetry={() => refetch()}
             title={t("chores.empty")}
             description={t("chores.emptyDescription", "Add recurring tasks like cleaning or taking out the trash. Wohnly rotates them fairly between members.")}

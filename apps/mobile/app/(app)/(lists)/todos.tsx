@@ -7,9 +7,9 @@ import {
   TextInput,
   RefreshControl,
   Pressable,
-  Alert,
   Platform,
 } from "react-native";
+import { Alert } from "@/lib/utils/alert";
 import { AppModal } from "@/components/ui/AppModal";
 import { useLiveRefresh } from "@/lib/hooks/useLiveRefresh";
 import { ListEmpty } from "@/components/ui/ListEmpty";
@@ -27,6 +27,7 @@ import ClearCompletedButton from "@/components/list/ClearCompletedButton";
 import { Input } from "@/components/ui/Input";
 import { Button } from "@/components/ui/Button";
 import { DatePicker } from "@/components/ui/DatePicker";
+import { EditRowButton } from "@/components/lists/EditRowButton";
 import { impactLight, notifySuccess } from "@/lib/utils/haptics";
 import { useTranslation } from "react-i18next";
 import type { Todo } from "@wohnly/shared";
@@ -102,7 +103,7 @@ export default function TodosScreen() {
   }, [data]);
 
   const handleAdd = async () => {
-    if (!newTitle.trim()) return;
+    if (!newTitle.trim() || createTodo.isPending) return;
     try {
       await createTodo.mutateAsync({
         title: newTitle.trim(),
@@ -147,8 +148,7 @@ export default function TodosScreen() {
       description: editTodo.description ?? undefined,
       dueDate: editDueDate ? editDueDate.toISOString() : null,
       assigneeIds: tab === "household" ? editAssigneeIds : undefined,
-    });
-    setEditTodo(null);
+    }, { onSuccess: () => setEditTodo(null) });
   };
 
   const handleClearCompleted = () => {
@@ -207,7 +207,7 @@ export default function TodosScreen() {
               justifyContent: "center",
             }}
           >
-            {isSelected && <Text style={{ color: "#fff", fontSize: 12 }}>✓</Text>}
+            {isSelected && <Text style={{ color: colors.primaryForeground, fontSize: 12 }}>✓</Text>}
           </TouchableOpacity>
         ) : (
           <TouchableOpacity
@@ -228,18 +228,18 @@ export default function TodosScreen() {
               justifyContent: "center",
             }}
           >
-            {item.completed && <Text style={{ color: "#fff", fontSize: 12 }}>✓</Text>}
+            {item.completed && <Text style={{ color: colors.primaryForeground, fontSize: 12 }}>✓</Text>}
           </TouchableOpacity>
         )}
 
         {/* Todo text - tap to toggle, long press to edit */}
         <Pressable
-          onPress={() => handleToggle(item)}
-          onLongPress={() => openEditModal(item)}
+          onPress={() => (selectMode.isSelectMode ? selectMode.toggleItem(item.id) : handleToggle(item))}
+          onLongPress={selectMode.isSelectMode ? undefined : () => openEditModal(item)}
           accessibilityRole="checkbox"
-          accessibilityState={{ checked: item.completed }}
+          accessibilityState={{ checked: selectMode.isSelectMode ? isSelected : item.completed }}
           accessibilityLabel={rowLabel}
-          accessibilityHint={t("todos.editHint", "Long press to edit")}
+          accessibilityHint={selectMode.isSelectMode ? undefined : t("todos.editHint", "Long press to edit")}
           style={{ flex: 1 }}
         >
           <Text
@@ -284,6 +284,10 @@ export default function TodosScreen() {
             </View>
           )}
         </Pressable>
+
+        {selectMode.isWeb && !selectMode.isSelectMode && (
+          <EditRowButton title={item.title} onPress={() => openEditModal(item)} />
+        )}
       </View>
     );
 
@@ -370,7 +374,7 @@ export default function TodosScreen() {
         ListEmptyComponent={
           <ListEmpty
             loading={data.isLoading}
-            error={data.isError && !data.data}
+            error={!data.data && data.error}
             onRetry={() => data.refetch()}
             title={t("todos.empty")}
             description={t("todos.emptyDescription", "Add a task in the field below. Household todos are shared, personal ones only you can see.")}
@@ -539,6 +543,7 @@ export default function TodosScreen() {
 
           <Button
             onPress={handleSaveEdit}
+            loading={updateTodo.isPending}
             disabled={!editTitle.trim()}
           >
             {t("common.save")}

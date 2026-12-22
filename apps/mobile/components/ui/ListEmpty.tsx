@@ -4,12 +4,13 @@ import { Button } from "./Button";
 import { Spinner } from "./Spinner";
 import { Colors } from "@/constants/Colors";
 import { useColorScheme } from "@/hooks/use-color-scheme";
+import { isKeyMissing } from "@/lib/crypto/not-linked-message";
 
 interface ListEmptyProps {
   /** First load is still running: never show "empty" yet. */
   loading?: boolean;
-  /** The load failed and there is nothing cached to show. */
-  error?: boolean;
+  /** Why the load failed, when there is nothing cached to show. */
+  error?: unknown;
   onRetry?: () => void;
   title: string;
   description?: string;
@@ -38,7 +39,9 @@ export function ListEmpty({ loading, error, onRetry, title, description, actionL
     return (
       <View style={{ alignItems: "center", paddingVertical: 48, paddingHorizontal: 24, gap: 16 }}>
         <Text style={{ fontSize: 16, color: colors.text, textAlign: "center", lineHeight: 22 }}>
-          {t("common.loadFailed", "This list could not be loaded. Check your connection and try again.")}
+          {isKeyMissing(error)
+            ? error.message
+            : t("common.loadFailed", "This list could not be loaded. Check your connection and try again.")}
         </Text>
         {onRetry && (
           <Button variant="outline" size="sm" onPress={onRetry}>

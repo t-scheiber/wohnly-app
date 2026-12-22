@@ -31,6 +31,7 @@ test("merging keeps keys that a language file already has", () => {
   assert.equal(en.refunds.badge, "Money back");
   assert.equal(en.refunds.addTitle, "Record a refund");
   assert.equal((merged as any).de.translation.deposits.addTitle, "Pfand");
-  // Languages without finance strings are left alone and fall back to English
-  assert.deepEqual(merged.fr.translation, { common: { save: "Enregistrer" } });
+  const fr = merged.fr.translation as any;
+  assert.equal(fr.common.save, "Enregistrer");
+  assert.notEqual(fr.refunds.addTitle, en.refunds.addTitle);
 });

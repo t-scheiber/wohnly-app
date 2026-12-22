@@ -35,7 +35,9 @@
     "searchPlaceholder": "Cari...",
     "termsOfService": "Terma Perkhidmatan",
     "title": "Tajuk",
-    "unknown": "Tidak diketahui"
+    "unknown": "Tidak diketahui",
+    "saveFailed": "Tidak dapat disimpan. Semak sambungan anda dan cuba lagi.",
+    "ok": "OK"
   },
   "auth": {
     "email": "E-mel",
@@ -89,7 +91,8 @@
     "joinCodeNotFound": "Kami tidak jumpa kod jemputan itu. Semak dan cuba lagi.",
     "joinCodeExpired": "Jemputan ini telah tamat tempoh atau dibatalkan. Minta jemputan baharu.",
     "joinAlreadyMember": "Anda sudah berada dalam rumah ini.",
-    "joinCodeInvalid": "Itu bukan kod jemputan. Tampal kod atau seluruh pautan jemputan."
+    "joinCodeInvalid": "Itu bukan kod jemputan. Tampal kod atau seluruh pautan jemputan.",
+    "inAnotherHousehold": "Anda sudah menjadi ahli sebuah rumah. Keluar atau padamkannya dalam Tetapan dahulu, kemudian cuba lagi."
   },
   "todos": {
     "title": "Tugasan",
@@ -190,7 +193,9 @@
     "periodMonth": "Bulan",
     "periodMonthShort": "Bln",
     "periodWeek": "Minggu",
-    "periodWeekShort": "Mgg"
+    "periodWeekShort": "Mgg",
+    "nudgeSent": "Peringatan dihantar.",
+    "nudgeFailed": "Peringatan tidak dapat dihantar. Cuba lagi."
   },
   "events": {
     "title": "Kalendar",
@@ -235,7 +240,8 @@
     "reminderStartsOn": "Bermula {{date}}",
     "reminderAllDayToday": "Sepanjang hari ini",
     "reminderAllDayOn": "Sepanjang hari, {{date}}",
-    "reminderChannel": "Peringatan acara"
+    "reminderChannel": "Peringatan acara",
+    "endBeforeStart": "Masa tamat tidak boleh sebelum masa mula."
   },
   "expenses": {
     "title": "Perbelanjaan",
@@ -360,7 +366,9 @@
     "percentTotal": "Jumlah {{total}}%",
     "percentFor": "Peratusan untuk {{name}}",
     "percentInvalid": "Masukkan nombor dari 0 hingga 100 untuk setiap orang.",
-    "percentMustTotal100": "Peratusan mesti berjumlah 100%. Sekarang jumlahnya {{total}}%."
+    "percentMustTotal100": "Peratusan mesti berjumlah 100%. Sekarang jumlahnya {{total}}%.",
+    "settleConfirm": "Ini merekodkan bayaran untuk semua orang di rumah. Wohnly tidak memindahkan sebarang wang.",
+    "settleConfirmButton": "Rekod bayaran"
   },
   "subscriptions": {
     "title": "Langganan",
@@ -445,8 +453,6 @@
     "pro": "Pro",
     "upgradeToPro": "Naik Taraf ke Pro",
     "checkoutCouldNotStart": "Pembayaran tidak dapat dimulakan. Sila cuba lagi nanti.",
-    "premiumMissingRevenueCatKey": "Pembelian dalam apl tidak tersedia dalam binaan ini. Pasang kemas kini apl terkini daripada App Store, atau hubungi sokongan jika masalah berterusan.",
-    "premiumOfferingNotConfigured": "Pembelian dalam apl belum tersedia untuk kedai apl ini. Dalam papan pemuka RevenueCat, tambah produk App Store atau Google Play pada offering semasa dan kaitkan dengan entitlement \"Wohnly Pro\".",
     "premiumCouldNotLoadOfferings": "Pilihan pembelian tidak dapat dimuatkan. Semak sambungan rangkaian anda dan cuba lagi.",
     "premiumWebOnly": "Wohnly Pro boleh dibeli dalam apl mudah alih Wohnly.",
     "paywallLifetimeBadge": "SEUMUR HIDUP",
@@ -523,10 +529,10 @@
     "step2DescMobile": "Leret ke kiri pada mana-mana item untuk mengalih keluarnya dengan cepat daripada senarai anda.",
     "step2TitleWeb": "Pilih & Padam",
     "step2DescWeb": "Pilih item menggunakan kotak pilihan, kemudian gunakan tindakan pukal untuk mengurusnya dengan cekap.",
-    "step3TitleMobile": "Ketik untuk Sunting",
-    "step3DescMobile": "Ketik mana-mana item untuk membukanya dan menyunting butiran, tarikh akhir atau orang yang ditugaskan.",
-    "step3TitleWeb": "Klik untuk Sunting",
-    "step3DescWeb": "Klik mana-mana item untuk membukanya dan menyunting butiran, tarikh akhir atau orang yang ditugaskan.",
+    "step3TitleMobile": "Ubah apa-apa sahaja kemudian",
+    "step3DescMobile": "Ketik kerja rumah, acara atau perbelanjaan untuk menyuntingnya. Untuk tugasan dan beli-belah, ketikan menanda item sebagai siap, dan tekan lama untuk menyunting.",
+    "step3TitleWeb": "Ubah apa-apa sahaja kemudian",
+    "step3DescWeb": "Klik kerja rumah, acara atau perbelanjaan untuk menyuntingnya. Untuk tugasan dan beli-belah, klik menanda item sebagai siap, dan ikon pensel untuk menyunting.",
     "step4Title": "Jemput Ahli Rumah Anda",
     "step4Desc": "Kongsi kod jemputan anda dengan keluarga atau rakan serumah supaya semua orang boleh bekerjasama dalam senarai dan tugasan.",
     "skip": "Langkau",
@@ -549,8 +555,8 @@
     "managingLists": "Menguruskan Senarai",
     "managingListsDesc": "Semua senarai disegerakkan dalam masa nyata kepada semua ahli rumah anda.",
     "addItems": "Ketik butang + untuk menambah item baharu pada mana-mana senarai",
-    "editItemsMobile": "Ketik mana-mana item untuk menyunting butirannya",
-    "editItemsWeb": "Klik mana-mana item untuk menyunting butirannya",
+    "editItemsMobile": "Tekan lama pada tugasan atau barang beli-belah untuk menyuntingnya. Yang lain, ketik sahaja.",
+    "editItemsWeb": "Klik ikon pensel di sebelah tugasan atau barang beli-belah untuk menyuntingnya. Yang lain, klik sahaja.",
     "deleteItemsMobile": "Leret ke kiri pada item untuk memadamkannya",
     "deleteItemsWeb": "Pilih item menggunakan kotak pilihan, kemudian padamkan dengan tindakan pukal",
     "realTimeSync": "Perubahan disegerakkan serta-merta kepada semua ahli rumah",
@@ -713,7 +719,12 @@
       "finalizingHeading": "Kelulusan diterima",
       "finalizingBody": "Peranti anda telah diluluskan. Kami sedang menyelesaikan persediaan supaya anda boleh terus menggunakan Wohnly.",
       "approvedHeading": "Peranti ini sudah sedia",
-      "approvedBody": "Kelulusan berjaya dan data rumah anda kini tersedia pada peranti ini."
+      "approvedBody": "Kelulusan berjaya dan data rumah anda kini tersedia pada peranti ini.",
+      "declinedHeading": "Permintaan ditolak",
+      "expiredHeading": "Permintaan tamat tempoh",
+      "endedBody": "Permintaan ini tidak boleh diluluskan lagi. Kembali untuk menghantar yang baharu.",
+      "stalledHeading": "Hampir selesai",
+      "stalledBody": "Anda sudah diluluskan, tetapi peranti ini belum menerima kunci. Buka Wohnly pada peranti yang meluluskan anda, kemudian cuba lagi."
     },
     "approve": {
       "joinTitle": "{{name}} hendak menyertai",
@@ -723,7 +734,8 @@
       "instruction": "Masukkan kod 6 digit yang dipaparkan pada skrin mereka.",
       "approve": "Luluskan",
       "reject": "Tolak",
-      "wrongCode": "Kod itu tidak sepadan. Percubaan yang tinggal: {{tries}}"
+      "wrongCode": "Kod itu tidak sepadan. Percubaan yang tinggal: {{tries}}",
+      "ended": "Permintaan ini tidak lagi sah. Minta kod baharu."
     },
     "banner": {
       "joinPending": "{{name}} meminta untuk menyertai",
@@ -742,12 +754,16 @@
       "you": "(anda)",
       "cancel": "Batal",
       "remove": "Alih keluar",
-      "removeDeviceConfirm": "Alih keluar peranti ini? Peranti ini tidak akan dapat menyahsulit data rumah lagi.",
-      "removeDeviceHint": "Tekan lama untuk mengalih keluar peranti ini"
+      "removeDeviceConfirm": "Buang peranti ini? Pemiliknya juga akan dilog keluar pada peranti mereka yang lain. Untuk menggunakan peranti ini semula, seseorang perlu meluluskannya dengan kod baharu. Perkara yang sudah dipaparkan tidak boleh ditarik balik.",
+      "removeDeviceHint": "Tekan lama untuk mengalih keluar peranti ini",
+      "thisDevice": "peranti ini",
+      "removeFailed": "Peranti tidak dibuang",
+      "lastDevice": "Ini satu-satunya peranti yang boleh membuka rumah anda. Tambah peranti lain dahulu."
     },
     "errors": {
       "noKey": "Kunci penyulitan anda belum dimuatkan. Cuba lagi sebentar lagi.",
-      "noPubKey": "Permintaan ini tiada maklumat kunci peranti."
+      "noPubKey": "Permintaan ini tiada maklumat kunci peranti.",
+      "notLinked": "Peranti ini belum dipautkan dengan isi rumah anda. Buka “{{tab}}” dan ketik “{{button}}”."
     },
     "help": {
       "invitePeople": {
@@ -767,7 +783,7 @@
         "title": "Privasi & penyulitan",
         "whatItMeans": "Apa yang anda tambah ke rumah anda, seperti nama item, tajuk, nota, resipi dan foto resit, disulitkan hujung ke hujung. Kami sendiri pun tidak boleh membacanya. Jumlah, tarikh, kategori serta nama rumah dan ahli tidak disulitkan hujung ke hujung, supaya pelayan kami boleh mengira baki dan menyusun mengikut tarikh.",
         "codeComparison": "Setiap peranti baharu dan orang baharu melalui semakan kod 6 digit. Ini melindungi anda walaupun ada orang mendapat pautan jemputan.",
-        "rotation": "Apabila seorang ahli keluar dari rumah, kunci penyulitan ditukar. Orang itu tidak dapat membaca apa-apa yang ditambah selepas itu.",
+        "rotation": "Apabila seseorang keluar dari rumah atau peranti dibuang, mereka tidak boleh memuatkan apa-apa daripadanya lagi.",
         "disclosure": "Mereka mungkin masih menyimpan salinan apa yang telah dilihat pada peranti mereka. Penyulitan tidak boleh menarik balik salinan itu."
       }
     },
@@ -848,7 +864,8 @@
     "selectAll": "Pilih semua",
     "selectItems": "Pilih item",
     "selectItemsHint": "Mengaktifkan mod pilih berbilang untuk tindakan pukal",
-    "selectedCount_other": "{{count}} dipilih"
+    "selectedCount_other": "{{count}} dipilih",
+    "deleteTitle": "Padam item yang dipilih?"
   },
   "support": {
     "appInfoTitle": "Maklumat Apl",
@@ -872,7 +889,7 @@
     "responseTime": "Kami cuba membalas semua pertanyaan dalam masa 48 jam.",
     "subtitle": "Kami di sini untuk membantu",
     "title": "Sokongan",
-    "troubleExpenses": "Jika pengiraan perbelanjaan kelihatan salah, pastikan semua ahli telah menetapkan mata wang yang betul dalam Tetapan.",
+    "troubleExpenses": "Jika baki nampak salah, buka perbelanjaan itu dan semak siapa yang membayar, cara ia dibahagi dan mata wang yang digunakan.",
     "troubleLoading": "Jika apl tidak dapat dimuatkan, semak sambungan internet anda dan cuba mulakan semula apl.",
     "troubleNotifications": "Jika pemberitahuan tidak berfungsi, semak sama ada pemberitahuan dihidupkan dalam tetapan peranti anda.",
     "troubleSignIn": "Jika anda tidak dapat log masuk, gunakan butang yang sama seperti kali pertama: 'Teruskan dengan Google' atau 'Teruskan dengan Apple'. Wohnly tiada kata laluan sendiri, jadi tiada apa yang perlu ditetapkan semula. Jika anda tidak dapat lagi mengakses akaun Google atau Apple anda, pulihkan akaun itu melalui Google atau Apple dahulu. Jika masih tidak dapat masuk, hantar e-mel kepada kami di alamat di bawah.",
@@ -944,5 +961,22 @@
     "title": "Tidak dijumpai",
     "heading": "Halaman ini tidak wujud",
     "goHome": "Ke laman utama"
+  },
+  "feedback": {
+    "button": "Hantar maklum balas",
+    "subtitle": "Laporkan masalah atau beri cadangan",
+    "subject": "Maklum balas Wohnly",
+    "prompt": "Apa yang berlaku, atau apa yang anda mahu ubah?",
+    "details": "Butiran ini membantu kami mencari masalahnya. Anda boleh memadamnya:",
+    "noMailTitle": "Tiada aplikasi e-mel ditemui",
+    "noMailBody": "Hubungi kami di {{email}}."
+  },
+  "update": {
+    "title": "Kemas kini tersedia",
+    "body": "Wohnly {{version}} sedia untuk dipasang. Aplikasi akan dimulakan semula selepas selesai.",
+    "now": "Kemas kini sekarang",
+    "later": "Kemudian",
+    "failed": "Kemas kini tidak dapat dipasang. Anda boleh memuat turun dan memasangnya sendiri.",
+    "download": "Muat turun"
   }
 }

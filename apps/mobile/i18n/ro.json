@@ -35,7 +35,9 @@
     "searchPlaceholder": "Caută...",
     "termsOfService": "Termenii serviciului",
     "title": "Titlu",
-    "unknown": "Necunoscut"
+    "unknown": "Necunoscut",
+    "saveFailed": "Nu s-a putut salva. Verifică conexiunea și încearcă din nou.",
+    "ok": "OK"
   },
   "auth": {
     "email": "E-mail",
@@ -89,7 +91,8 @@
     "joinCodeNotFound": "Nu am găsit acel cod de invitație. Verifică-l și încearcă din nou.",
     "joinCodeExpired": "Invitația a expirat sau a fost anulată. Cere una nouă.",
     "joinAlreadyMember": "Ești deja în această locuință.",
-    "joinCodeInvalid": "Nu pare un cod de invitație. Lipește codul sau tot linkul invitației."
+    "joinCodeInvalid": "Nu pare un cod de invitație. Lipește codul sau tot linkul invitației.",
+    "inAnotherHousehold": "Faci deja parte dintr-o locuință. Mai întâi părăsește-o sau șterge-o din Setări, apoi încearcă din nou."
   },
   "todos": {
     "title": "Sarcini",
@@ -194,7 +197,9 @@
     "periodMonth": "Lună",
     "periodMonthShort": "L",
     "periodWeek": "Săptămână",
-    "periodWeekShort": "S"
+    "periodWeekShort": "S",
+    "nudgeSent": "Memento trimis.",
+    "nudgeFailed": "Mementoul nu a putut fi trimis. Încearcă din nou."
   },
   "events": {
     "title": "Calendar",
@@ -239,7 +244,8 @@
     "reminderStartsOn": "Începe: {{date}}",
     "reminderAllDayToday": "Toată ziua de azi",
     "reminderAllDayOn": "Toată ziua, {{date}}",
-    "reminderChannel": "Memento-uri pentru evenimente"
+    "reminderChannel": "Memento-uri pentru evenimente",
+    "endBeforeStart": "Sfârșitul nu poate fi înaintea începutului."
   },
   "expenses": {
     "title": "Cheltuieli",
@@ -366,7 +372,9 @@
     "percentTotal": "Total {{total}}%",
     "percentFor": "Procent pentru {{name}}",
     "percentInvalid": "Introdu un număr de la 0 la 100 pentru fiecare persoană.",
-    "percentMustTotal100": "Procentele trebuie să dea împreună 100%. Acum dau {{total}}%."
+    "percentMustTotal100": "Procentele trebuie să dea împreună 100%. Acum dau {{total}}%.",
+    "settleConfirm": "Așa se înregistrează plata pentru toți din locuință. Wohnly nu transferă bani.",
+    "settleConfirmButton": "Înregistrează plata"
   },
   "subscriptions": {
     "title": "Abonamente",
@@ -451,8 +459,6 @@
     "pro": "Pro",
     "upgradeToPro": "Treci la Pro",
     "checkoutCouldNotStart": "Plata nu a putut fi pornită. Încearcă din nou mai târziu.",
-    "premiumMissingRevenueCatKey": "Achizițiile în aplicație nu sunt disponibile în această versiune. Instalează ultima actualizare din App Store sau contactează suportul dacă problema continuă.",
-    "premiumOfferingNotConfigured": "Achizițiile nu sunt încă disponibile pentru acest magazin. În panoul RevenueCat, adaugă produse App Store sau Google Play la oferta curentă și leagă-le de dreptul „Wohnly Pro”.",
     "premiumCouldNotLoadOfferings": "Nu am putut încărca opțiunile de achiziție. Verifică conexiunea și încearcă din nou.",
     "premiumWebOnly": "Wohnly Pro se poate cumpăra din aplicația mobilă Wohnly.",
     "paywallLifetimeBadge": "PE VIAȚĂ",
@@ -529,10 +535,10 @@
     "step2DescMobile": "Glisează spre stânga pe orice articol ca să-l elimini rapid din liste.",
     "step2TitleWeb": "Selectează și șterge",
     "step2DescWeb": "Selectează articole cu casetele de bifare, apoi folosește acțiunile în bloc ca să le gestionezi ușor.",
-    "step3TitleMobile": "Atinge ca să editezi",
-    "step3DescMobile": "Atinge orice articol ca să-l deschizi și să-i editezi detaliile, termenele sau atribuirile.",
-    "step3TitleWeb": "Fă clic ca să editezi",
-    "step3DescWeb": "Fă clic pe orice articol ca să-l deschizi și să-i editezi detaliile, termenele sau atribuirile.",
+    "step3TitleMobile": "Poți schimba orice mai târziu",
+    "step3DescMobile": "Atinge o treabă, un eveniment sau o cheltuială ca să o editezi. La sarcini și cumpărături, o atingere bifează articolul, iar apăsarea lungă îl editează.",
+    "step3TitleWeb": "Poți schimba orice mai târziu",
+    "step3DescWeb": "Fă clic pe o treabă, un eveniment sau o cheltuială ca să o editezi. La sarcini și cumpărături, un clic bifează articolul, iar creionul îl editează.",
     "step4Title": "Invită membrii locuinței",
     "step4Desc": "Partajează codul de invitație cu familia sau colegii de apartament, ca toată lumea să poată colabora la liste și sarcini.",
     "skip": "Sari peste",
@@ -555,8 +561,8 @@
     "managingLists": "Gestionarea listelor",
     "managingListsDesc": "Toate listele se sincronizează în timp real între membrii locuinței tale.",
     "addItems": "Atinge butonul + ca să adaugi articole noi în orice listă",
-    "editItemsMobile": "Atinge orice articol ca să-i editezi detaliile",
-    "editItemsWeb": "Fă clic pe orice articol ca să-i editezi detaliile",
+    "editItemsMobile": "Ține apăsat pe o sarcină sau un articol de cumpărături ca să-l editezi. Atinge orice altceva ca să-l editezi.",
+    "editItemsWeb": "Fă clic pe creionul de lângă o sarcină sau un articol de cumpărături ca să-l editezi. Fă clic pe orice altceva ca să-l editezi.",
     "deleteItemsMobile": "Glisează spre stânga pe un articol ca să-l ștergi",
     "deleteItemsWeb": "Selectează articole cu casetele de bifare, apoi șterge-le cu acțiunile în bloc",
     "realTimeSync": "Modificările se sincronizează instantaneu pentru toți membrii locuinței",
@@ -721,7 +727,12 @@
       "finalizingHeading": "Aprobare primită",
       "finalizingBody": "Dispozitivul tău a fost aprobat. Terminăm configurarea ca să poți folosi Wohnly imediat.",
       "approvedHeading": "Acest dispozitiv este gata",
-      "approvedBody": "Aprobarea a reușit, iar datele locuinței tale sunt acum disponibile pe acest dispozitiv."
+      "approvedBody": "Aprobarea a reușit, iar datele locuinței tale sunt acum disponibile pe acest dispozitiv.",
+      "declinedHeading": "Cerere refuzată",
+      "expiredHeading": "Cerere expirată",
+      "endedBody": "Această cerere nu mai poate fi aprobată. Mergi înapoi ca să trimiți una nouă.",
+      "stalledHeading": "Aproape gata",
+      "stalledBody": "Ai primit aprobarea, dar acest dispozitiv nu a primit încă cheia. Deschide Wohnly pe dispozitivul care te-a aprobat, apoi încearcă din nou."
     },
     "approve": {
       "joinTitle": "{{name}} vrea să se alăture",
@@ -731,7 +742,8 @@
       "instruction": "Introdu codul din 6 cifre afișat pe celălalt ecran.",
       "approve": "Aprobă",
       "reject": "Respinge",
-      "wrongCode": "Codul nu se potrivește. Încercări rămase: {{tries}}"
+      "wrongCode": "Codul nu se potrivește. Încercări rămase: {{tries}}",
+      "ended": "Această cerere nu mai este valabilă. Cere un cod nou."
     },
     "banner": {
       "joinPending": "{{name}} cere să se alăture",
@@ -750,12 +762,16 @@
       "you": "(tu)",
       "cancel": "Anulează",
       "remove": "Elimină",
-      "removeDeviceConfirm": "Elimini acest dispozitiv? Nu va mai putea decripta datele locuinței.",
-      "removeDeviceHint": "Apasă lung pentru a elimina acest dispozitiv"
+      "removeDeviceConfirm": "Elimini acest dispozitiv? Persoana care îl folosește este deconectată și de pe celelalte dispozitive ale sale. Ca să folosești din nou acest dispozitiv, cineva trebuie să-l aprobe cu un cod nou. Ce a afișat deja nu mai poate fi luat înapoi.",
+      "removeDeviceHint": "Apasă lung pentru a elimina acest dispozitiv",
+      "thisDevice": "acest dispozitiv",
+      "removeFailed": "Dispozitivul nu a fost eliminat",
+      "lastDevice": "Acesta este singurul dispozitiv care îți poate deschide locuința. Adaugă mai întâi alt dispozitiv."
     },
     "errors": {
       "noKey": "Cheia ta de criptare nu este încă încărcată. Încearcă din nou peste puțin timp.",
-      "noPubKey": "Cererii îi lipsește cheia dispozitivului."
+      "noPubKey": "Cererii îi lipsește cheia dispozitivului.",
+      "notLinked": "Acest dispozitiv nu este încă asociat cu gospodăria ta. Deschide „{{tab}}” și atinge „{{button}}”."
     },
     "help": {
       "invitePeople": {
@@ -775,7 +791,7 @@
         "title": "Confidențialitate și criptare",
         "whatItMeans": "Ce adaugi în locuința ta, de exemplu nume de articole, titluri, note, rețete și poze cu bonuri, este criptat end-to-end. Nici măcar noi nu putem citi aceste informații. Sumele, datele calendaristice, categoriile și numele locuințelor și ale membrilor nu sunt criptate end-to-end, ca serverul nostru să poată calcula soldurile și sorta după dată.",
         "codeComparison": "Fiecare dispozitiv nou și fiecare persoană nouă trece printr-o verificare cu cod din 6 cifre. Așa ești protejat chiar dacă cineva ajunge la un link de invitație.",
-        "rotation": "Când cineva părăsește locuința, cheia de criptare este înlocuită. Acea persoană nu poate citi nimic din ce se adaugă după aceea.",
+        "rotation": "Când cineva părăsește locuința sau un dispozitiv este eliminat, nu mai poate încărca nimic din ea.",
         "disclosure": "Persoana ar putea păstra copii ale lucrurilor pe care le-a văzut deja pe dispozitiv. Criptarea nu le poate retrage."
       }
     },
@@ -858,7 +874,8 @@
     "selectItemsHint": "Pornește selecția multiplă pentru acțiuni în masă",
     "selectedCount_one": "{{count}} selectat",
     "selectedCount_few": "{{count}} selectate",
-    "selectedCount_other": "{{count}} selectate"
+    "selectedCount_other": "{{count}} selectate",
+    "deleteTitle": "Ștergi elementele selectate?"
   },
   "support": {
     "appInfoTitle": "Informații despre aplicație",
@@ -882,7 +899,7 @@
     "responseTime": "Ne propunem să răspundem la toate solicitările în 48 de ore.",
     "subtitle": "Suntem aici să te ajutăm",
     "title": "Suport",
-    "troubleExpenses": "Dacă calculele cheltuielilor par greșite, verifică dacă toți membrii au moneda corectă în Setări.",
+    "troubleExpenses": "Dacă un sold pare greșit, deschide cheltuiala și verifică cine a plătit, cum este împărțită și în ce monedă este.",
     "troubleLoading": "Dacă aplicația nu se încarcă, verifică conexiunea la internet și repornește aplicația.",
     "troubleNotifications": "Dacă notificările nu funcționează, verifică dacă sunt activate în setările dispozitivului.",
     "troubleSignIn": "Dacă nu te poți autentifica, folosește același buton ca prima dată: „Continuă cu Google” sau „Continuă cu Apple”. Wohnly nu are o parolă proprie, așa că nu ai ce reseta. Dacă nu mai ai acces la contul tău Google sau Apple, recuperează-l mai întâi prin Google sau Apple. Dacă tot nu reușești să intri, scrie-ne la adresa de mai jos.",
@@ -954,5 +971,22 @@
     "title": "Pagină negăsită",
     "heading": "Această pagină nu există",
     "goHome": "Mergi acasă"
+  },
+  "feedback": {
+    "button": "Trimite o părere",
+    "subtitle": "Raportează o problemă sau propune ceva",
+    "subject": "Părere despre Wohnly",
+    "prompt": "Ce s-a întâmplat sau ce ai schimba?",
+    "details": "Aceste detalii ne ajută să găsim problema. Le poți șterge:",
+    "noMailTitle": "Nu s-a găsit nicio aplicație de e-mail",
+    "noMailBody": "Scrie-ne la {{email}}."
+  },
+  "update": {
+    "title": "Actualizare disponibilă",
+    "body": "Wohnly {{version}} este gata de instalare. Aplicația repornește după aceea.",
+    "now": "Actualizează acum",
+    "later": "Mai târziu",
+    "failed": "Actualizarea nu a putut fi instalată. O poți descărca și instala chiar tu.",
+    "download": "Descarcă"
   }
 }

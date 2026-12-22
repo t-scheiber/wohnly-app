@@ -1,3 +1,4 @@
+import { converterTo } from "../lib/exchange-rates.js";
 import { cleanMemberDeparture } from "../lib/member-departure.js";
 import { Hono } from "hono";
 import { sendLeaveConfirmationEmail } from "../lib/email.js";
@@ -185,8 +186,11 @@ app.get("/balances", async (c) => {
     where: { householdId },
     include: { splits: true },
   });
+  const baseCurrency = member.household.baseCurrency ?? "EUR";
+  // Same conversion as settle-up, so both screens show the same balances.
+  const convert = await converterTo(baseCurrency, [...expenses, ...subscriptions, ...credits]);
   const creditTally = new Map<string, { paid: number; owed: number }>();
-  applyCreditsToTally(credits, new Map(members.map((m) => [m.userId, m.id])), (amount) => amount, creditTally);
+  applyCreditsToTally(credits, new Map(members.map((m) => [m.userId, m.id])), convert, creditTally);
 
   const balances = members.map((m) => {
     let expensesPaid = creditTally.get(m.id)?.paid ?? 0;
@@ -195,11 +199,11 @@ app.get("/balances", async (c) => {
 
     for (const exp of expenses) {
       if (exp.paidById === m.userId) {
-        expensesPaid += Number(exp.amount);
+        expensesPaid += convert(Number(exp.amount), exp.currency);
       }
       for (const split of exp.splits) {
         if (split.memberId === m.id) {
-          expensesOwed += Number(split.amount);
+          expensesOwed += convert(Number(split.amount), exp.currency);
         }
       }
     }
@@ -207,7 +211,7 @@ app.get("/balances", async (c) => {
     for (const sub of subscriptions) {
       for (const split of sub.splits) {
         if (split.memberId === m.id) {
-          subscriptionsOwed += Number(split.amount);
+          subscriptionsOwed += convert(Number(split.amount), sub.currency);
         }
       }
     }
@@ -237,7 +241,7 @@ app.get("/balances", async (c) => {
   return c.json({
     householdId,
     householdName: member.household.name,
-    baseCurrency: member.household.baseCurrency ?? "EUR",
+    baseCurrency,
     members: balances,
   });
 });
@@ -331,7 +335,7 @@ app.post("/leave", async (c) => {
   const confirmUrl = `${appUrl}/leave-household?token=${confirmation.confirmToken}&mode=confirm`;
   const cancelUrl = `${appUrl}/leave-household?token=${confirmation.confirmToken}&mode=cancel`;
   const locale =
-    (user as { language?: string }).language === "de" ? "de" : "en";
+    (user as { lang?: string | null }).lang === "de" ? "de" : "en";
 
   await sendLeaveConfirmationEmail(
     email || user.email,

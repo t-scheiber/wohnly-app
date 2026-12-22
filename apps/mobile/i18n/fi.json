@@ -35,7 +35,9 @@
     "searchPlaceholder": "Hae...",
     "termsOfService": "Käyttöehdot",
     "title": "Otsikko",
-    "unknown": "Tuntematon"
+    "unknown": "Tuntematon",
+    "saveFailed": "Tallennus ei onnistunut. Tarkista yhteys ja yritä uudelleen.",
+    "ok": "OK"
   },
   "auth": {
     "email": "Sähköposti",
@@ -89,7 +91,8 @@
     "joinCodeNotFound": "Tuota kutsukoodia ei löytynyt. Tarkista se ja yritä uudelleen.",
     "joinCodeExpired": "Kutsu on vanhentunut tai peruttu. Pyydä uusi.",
     "joinAlreadyMember": "Olet jo tässä taloudessa.",
-    "joinCodeInvalid": "Tuo ei näytä kutsukoodilta. Liitä koodi tai koko kutsulinkki."
+    "joinCodeInvalid": "Tuo ei näytä kutsukoodilta. Liitä koodi tai koko kutsulinkki.",
+    "inAnotherHousehold": "Kuulut jo talouteen. Poistu siitä tai poista se ensin Asetuksissa ja yritä sitten uudelleen."
   },
   "todos": {
     "title": "Tehtävät",
@@ -192,7 +195,9 @@
     "periodMonth": "Kuukausi",
     "periodMonthShort": "Kk",
     "periodWeek": "Viikko",
-    "periodWeekShort": "Vk"
+    "periodWeekShort": "Vk",
+    "nudgeSent": "Muistutus lähetetty.",
+    "nudgeFailed": "Muistutusta ei voitu lähettää. Yritä uudelleen."
   },
   "events": {
     "title": "Kalenteri",
@@ -237,7 +242,8 @@
     "reminderStartsOn": "Alkaa {{date}}",
     "reminderAllDayToday": "Koko päivä tänään",
     "reminderAllDayOn": "Koko päivä, {{date}}",
-    "reminderChannel": "Tapahtumamuistutukset"
+    "reminderChannel": "Tapahtumamuistutukset",
+    "endBeforeStart": "Loppu ei voi olla ennen alkua."
   },
   "expenses": {
     "title": "Kulut",
@@ -363,7 +369,9 @@
     "percentTotal": "Yhteensä {{total}}%",
     "percentFor": "Prosenttiosuus: {{name}}",
     "percentInvalid": "Anna jokaiselle henkilölle luku 0:sta 100:aan.",
-    "percentMustTotal100": "Prosenttien summan pitää olla 100%. Nyt summa on {{total}}%."
+    "percentMustTotal100": "Prosenttien summan pitää olla 100%. Nyt summa on {{total}}%.",
+    "settleConfirm": "Tämä kirjaa maksun kaikille talouden jäsenille. Wohnly ei siirrä rahaa.",
+    "settleConfirmButton": "Kirjaa maksu"
   },
   "subscriptions": {
     "title": "Tilaukset",
@@ -448,8 +456,6 @@
     "pro": "Pro",
     "upgradeToPro": "Päivitä Prohon",
     "checkoutCouldNotStart": "Ostoa ei voitu aloittaa. Yritä myöhemmin uudelleen.",
-    "premiumMissingRevenueCatKey": "Sovelluksen sisäiset ostot eivät ole käytettävissä tässä versiossa. Asenna uusin sovelluspäivitys App Storesta tai ota yhteyttä tukeen, jos ongelma jatkuu.",
-    "premiumOfferingNotConfigured": "Ostot eivät ole vielä käytettävissä tässä sovelluskaupassa. Lisää RevenueCat-hallintapaneelissa App Storen tai Google Playn tuotteita nykyiseen tarjontaan ja liitä ne \"Wohnly Pro\" -oikeuteen.",
     "premiumCouldNotLoadOfferings": "Ostovaihtoehtoja ei voitu ladata. Tarkista verkkoyhteytesi ja yritä uudelleen.",
     "premiumWebOnly": "Wohnly Pro on ostettavissa Wohnlyn mobiilisovelluksessa.",
     "paywallLifetimeBadge": "ELINIKÄINEN",
@@ -526,10 +532,10 @@
     "step2DescMobile": "Pyyhkäise mitä tahansa kohdetta vasemmalle, niin poistat sen nopeasti listalta.",
     "step2TitleWeb": "Valitse ja poista",
     "step2DescWeb": "Valitse kohteet valintaruutujen avulla ja käytä sitten joukkotoimintoja niiden tehokkaaseen hallintaan.",
-    "step3TitleMobile": "Muokkaa napauttamalla",
-    "step3DescMobile": "Napauta mitä tahansa kohdetta avataksesi sen ja muokataksesi sen tietoja, eräpäiviä tai vastuuhenkilöitä.",
-    "step3TitleWeb": "Muokkaa napsauttamalla",
-    "step3DescWeb": "Napsauta mitä tahansa kohdetta avataksesi sen ja muokataksesi sen tietoja, eräpäiviä tai vastuuhenkilöitä.",
+    "step3TitleMobile": "Muuta mitä vain myöhemmin",
+    "step3DescMobile": "Muokkaa kotityötä, tapahtumaa tai kulua napauttamalla sitä. Tehtävissä ja ostoksissa napautus merkitsee kohteen tehdyksi ja pitkä painallus avaa muokkauksen.",
+    "step3TitleWeb": "Muuta mitä vain myöhemmin",
+    "step3DescWeb": "Muokkaa kotityötä, tapahtumaa tai kulua napsauttamalla sitä. Tehtävissä ja ostoksissa napsautus merkitsee kohteen tehdyksi ja kynä avaa muokkauksen.",
     "step4Title": "Kutsu talouden jäsenet",
     "step4Desc": "Jaa kutsukoodisi perheen tai kämppisten kanssa, niin kaikki voivat käyttää listoja ja tehtäviä yhdessä.",
     "skip": "Ohita",
@@ -552,8 +558,8 @@
     "managingLists": "Listojen hallinta",
     "managingListsDesc": "Kaikki listat synkronoidaan reaaliajassa taloutesi jäsenten kesken.",
     "addItems": "Lisää kohteita mihin tahansa listaan napauttamalla +-painiketta",
-    "editItemsMobile": "Napauta mitä tahansa kohdetta muokataksesi sen tietoja",
-    "editItemsWeb": "Napsauta mitä tahansa kohdetta muokataksesi sen tietoja",
+    "editItemsMobile": "Muokkaa tehtävää tai ostosta painamalla sitä pitkään. Muita kohteita muokkaat napauttamalla.",
+    "editItemsWeb": "Muokkaa tehtävää tai ostosta napsauttamalla sen vieressä olevaa kynää. Muita kohteita muokkaat napsauttamalla.",
     "deleteItemsMobile": "Poista kohde pyyhkäisemällä vasemmalle",
     "deleteItemsWeb": "Valitse kohteet valintaruutujen avulla ja poista sitten joukkotoiminnoilla",
     "realTimeSync": "Muutokset synkronoituvat heti kaikille talouden jäsenille",
@@ -717,7 +723,12 @@
       "finalizingHeading": "Hyväksyntä saatu",
       "finalizingBody": "Laitteesi on hyväksytty. Viimeistelemme asennuksen, jotta voit aloittaa Wohnlyn käytön heti.",
       "approvedHeading": "Tämä laite on valmis",
-      "approvedBody": "Hyväksyntä onnistui, ja taloutesi tiedot ovat nyt käytettävissä tällä laitteella."
+      "approvedBody": "Hyväksyntä onnistui, ja taloutesi tiedot ovat nyt käytettävissä tällä laitteella.",
+      "declinedHeading": "Pyyntö hylättiin",
+      "expiredHeading": "Pyyntö vanheni",
+      "endedBody": "Tätä pyyntöä ei voi enää hyväksyä. Palaa takaisin ja lähetä uusi.",
+      "stalledHeading": "Melkein valmista",
+      "stalledBody": "Sinut on hyväksytty, mutta tämä laite ei ole vielä saanut avainta. Avaa Wohnly laitteella, joka hyväksyi sinut, ja yritä uudelleen."
     },
     "approve": {
       "joinTitle": "{{name}} haluaa liittyä",
@@ -727,7 +738,8 @@
       "instruction": "Kirjoita hänen näytöllään näkyvä kuusinumeroinen koodi.",
       "approve": "Hyväksy",
       "reject": "Hylkää",
-      "wrongCode": "Koodi ei täsmää. Yrityksiä jäljellä: {{tries}}"
+      "wrongCode": "Koodi ei täsmää. Yrityksiä jäljellä: {{tries}}",
+      "ended": "Tämä pyyntö ei ole enää voimassa. Pyydä uusi koodi."
     },
     "banner": {
       "joinPending": "{{name}} pyytää liittymistä",
@@ -746,12 +758,16 @@
       "you": "(sinä)",
       "cancel": "Peruuta",
       "remove": "Poista",
-      "removeDeviceConfirm": "Poistetaanko tämä laite? Se ei voi enää purkaa talouden tietojen salausta.",
-      "removeDeviceHint": "Poista tämä laite painamalla pitkään"
+      "removeDeviceConfirm": "Poistetaanko tämä laite? Sen omistaja kirjataan ulos myös muilta laitteiltaan. Jotta tätä laitetta voi käyttää taas, jonkun on hyväksyttävä se uudella koodilla. Jo näytettyjä tietoja ei voi ottaa takaisin.",
+      "removeDeviceHint": "Poista tämä laite painamalla pitkään",
+      "thisDevice": "tämä laite",
+      "removeFailed": "Laitetta ei poistettu",
+      "lastDevice": "Tämä on ainoa laite, joka voi avata taloutesi. Lisää ensin toinen laite."
     },
     "errors": {
       "noKey": "Salausavaintasi ei ole vielä ladattu. Yritä hetken kuluttua uudelleen.",
-      "noPubKey": "Pyynnöstä puuttuu laitteen avaintieto."
+      "noPubKey": "Pyynnöstä puuttuu laitteen avaintieto.",
+      "notLinked": "Tätä laitetta ei ole vielä linkitetty kotitalouteesi. Avaa ”{{tab}}” ja napauta ”{{button}}”."
     },
     "help": {
       "invitePeople": {
@@ -771,7 +787,7 @@
         "title": "Tietosuoja ja salaus",
         "whatItMeans": "Se, mitä lisäät talouteesi, kuten kohteiden nimet, otsikot, muistiinpanot, reseptit ja kuittien kuvat, on salattu päästä päähän. Emme voi lukea sitä itsekään. Summia, päivämääriä, luokkia sekä talouksien ja jäsenten nimiä ei salata päästä päähän, jotta palvelimemme voi laskea saldot ja lajitella päivämäärän mukaan.",
         "codeComparison": "Jokainen uusi laite ja jokainen uusi henkilö käy läpi kuusinumeroisen koodin tarkistuksen. Se suojaa sinua, vaikka joku saisi kutsulinkin haltuunsa.",
-        "rotation": "Kun joku poistuu taloudesta, salausavain vaihdetaan. Hän ei voi lukea mitään sen jälkeen lisättyä.",
+        "rotation": "Kun joku poistuu taloudesta tai laite poistetaan, sille ei voi enää ladata siitä mitään.",
         "disclosure": "Hänellä voi silti olla kopioita asioista, jotka hän on jo nähnyt omalla laitteellaan. Salaus ei voi ottaa niitä takaisin."
       }
     },
@@ -853,7 +869,8 @@
     "selectItems": "Valitse kohteita",
     "selectItemsHint": "Ottaa käyttöön monivalinnan usean kohteen toimintoja varten",
     "selectedCount_one": "{{count}} valittu",
-    "selectedCount_other": "{{count}} valittu"
+    "selectedCount_other": "{{count}} valittu",
+    "deleteTitle": "Poistetaanko valitut kohteet?"
   },
   "support": {
     "appInfoTitle": "Sovelluksen tiedot",
@@ -877,7 +894,7 @@
     "responseTime": "Pyrimme vastaamaan kaikkiin viesteihin 48 tunnin sisällä.",
     "subtitle": "Autamme mielellämme",
     "title": "Tuki",
-    "troubleExpenses": "Jos kulujen laskelmat näyttävät vääriltä, varmista Asetuksista, että kaikilla jäsenillä on oikea valuutta.",
+    "troubleExpenses": "Jos saldo näyttää väärältä, avaa kulu ja tarkista, kuka maksoi, miten se on jaettu ja mitä valuuttaa siinä käytetään.",
     "troubleLoading": "Jos sovellus ei lataudu, tarkista internetyhteytesi ja käynnistä sovellus uudelleen.",
     "troubleNotifications": "Jos ilmoitukset eivät toimi, tarkista, että ne on otettu käyttöön laitteen asetuksissa.",
     "troubleSignIn": "Jos et pääse kirjautumaan, käytä samaa painiketta kuin ensimmäisellä kerralla: \"Jatka Googlella\" tai \"Jatka Applella\". Wohnlyssä ei ole omaa salasanaa, joten nollattavaa ei ole. Jos et pääse enää Google- tai Apple-tiliisi, palauta se ensin Googlen tai Applen kautta. Jos et vieläkään pääse sisään, lähetä meille sähköpostia alla olevaan osoitteeseen.",
@@ -949,5 +966,22 @@
     "title": "Ei löytynyt",
     "heading": "Tätä sivua ei ole",
     "goHome": "Siirry etusivulle"
+  },
+  "feedback": {
+    "button": "Lähetä palautetta",
+    "subtitle": "Ilmoita ongelmasta tai ehdota jotain",
+    "subject": "Palaute Wohnlysta",
+    "prompt": "Mitä tapahtui, tai mitä muuttaisit?",
+    "details": "Nämä tiedot auttavat meitä löytämään vian. Voit poistaa ne:",
+    "noMailTitle": "Sähköpostisovellusta ei löytynyt",
+    "noMailBody": "Kirjoita meille osoitteeseen {{email}}."
+  },
+  "update": {
+    "title": "Päivitys saatavilla",
+    "body": "Wohnly {{version}} on valmis asennettavaksi. Sovellus käynnistyy lopuksi uudelleen.",
+    "now": "Päivitä nyt",
+    "later": "Myöhemmin",
+    "failed": "Päivityksen asennus ei onnistunut. Voit ladata ja asentaa sen itse.",
+    "download": "Lataa"
   }
 }

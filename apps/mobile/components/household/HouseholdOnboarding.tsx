@@ -21,7 +21,8 @@ import {
 } from "lucide-react-native";
 import { useEffect, useState } from "react";
 import { useTranslation } from "react-i18next";
-import { Alert, Platform, Share, Text, View } from "react-native";
+import { Platform, Share, Text, View } from "react-native";
+import { Alert } from "@/lib/utils/alert";
 import { Button } from "../ui/Button";
 import { Card } from "../ui/Card";
 import { Input } from "../ui/Input";
@@ -115,13 +116,7 @@ export function HouseholdOnboarding({ userName, onCreated, onFinished, initialJo
     };
   }, [initialJoinCode]);
 
-  const showError = (title: string, message: string) => {
-    if (Platform.OS === "web") {
-      window.alert(`${title}: ${message}`);
-    } else {
-      Alert.alert(title, message);
-    }
-  };
+  const showError = (title: string, message: string) => Alert.alert(title, message);
 
   const handleCreate = async () => {
     if (!householdName.trim()) return;
@@ -137,7 +132,9 @@ export function HouseholdOnboarding({ userName, onCreated, onFinished, initialJo
     } catch (err: unknown) {
       showError(
         t("common.error"),
-        err instanceof Error ? err.message : t("household.createFailed", "Failed to create household"),
+        (err as { code?: string } | null)?.code === "in_another_household"
+          ? t("household.inAnotherHousehold")
+          : err instanceof Error ? err.message : t("household.createFailed", "Failed to create household"),
       );
     } finally {
       setLoading(false);
@@ -151,6 +148,9 @@ export function HouseholdOnboarding({ userName, onCreated, onFinished, initialJo
     }
     if (status === 410) {
       return t("household.joinCodeExpired", "This invite has expired or was cancelled. Ask for a new one.");
+    }
+    if ((err as { code?: string } | null)?.code === "in_another_household") {
+      return t("household.inAnotherHousehold");
     }
     if (status === 409) {
       return t("household.joinAlreadyMember", "You're already in this household.");

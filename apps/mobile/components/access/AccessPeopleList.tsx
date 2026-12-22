@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
-import { ActivityIndicator, Alert, Platform, Pressable, StyleSheet, Text, View } from "react-native";
+import { ActivityIndicator, Platform, Pressable, StyleSheet, Text, View } from "react-native";
+import { Alert } from "@/lib/utils/alert";
 import { useTranslation } from "react-i18next";
 import { ChevronRight, Crown, User } from "lucide-react-native";
 import { Colors } from "@/constants/Colors";
@@ -24,14 +25,6 @@ export type AccessMember = {
   nickname?: string | null;
 };
 
-function showError(title: string, message: string) {
-  if (Platform.OS === "web") {
-    window.alert(`${title}\n\n${message}`);
-  } else {
-    Alert.alert(title, message);
-  }
-}
-
 export function AccessPeopleList({ members }: { members: AccessMember[] }) {
   const { t } = useTranslation();
   const { colorScheme } = useTheme();
@@ -55,7 +48,7 @@ export function AccessPeopleList({ members }: { members: AccessMember[] }) {
     // The API only blocks this for an owner demoting themselves; the list
     // never offers that, but keep the rule here too.
     if (wouldRemoveLastOwner(members, member.id, role)) {
-      showError(
+      Alert.alert(
         t("common.errorTitle", "Error"),
         t("access.roles.lastOwner", "A household needs at least one owner."),
       );
@@ -73,7 +66,7 @@ export function AccessPeopleList({ members }: { members: AccessMember[] }) {
           );
         },
         onError: (err) => {
-          showError(
+          Alert.alert(
             t("access.roles.changeFailedTitle", "Role not changed"),
             err instanceof Error && err.message
               ? err.message

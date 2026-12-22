@@ -1,5 +1,4 @@
 import {
-  addDays,
   addWeeks,
   addMonths,
   startOfDay,
@@ -27,30 +26,22 @@ export function getSubscriptionBillingDates(
   const anchor = startOfDay(new Date(sub.billingDate));
   const dates: Date[] = [];
 
-  const advance = (d: Date): Date => {
+  // Count every date from the first one. Stepping from the previous date would
+  // turn the 31st into the 28th after February and keep it there.
+  const billingDate = (n: number): Date => {
     switch (sub.frequency) {
-      case "weekly": return addWeeks(d, 1);
-      case "biweekly": return addWeeks(d, 2);
-      case "monthly": return addMonths(d, 1);
-      case "quarterly": return addMonths(d, 3);
-      case "yearly": return addMonths(d, 12);
-      default: return addMonths(d, 1);
+      case "weekly": return addWeeks(anchor, n);
+      case "biweekly": return addWeeks(anchor, n * 2);
+      case "quarterly": return addMonths(anchor, n * 3);
+      case "yearly": return addMonths(anchor, n * 12);
+      default: return addMonths(anchor, n);
     }
   };
 
-  let d = anchor;
-  // Go backwards if anchor is after range to find the right start
-  // Go forwards if anchor is before range
-  while (isAfter(d, rangeEnd)) {
-    // Anchor is past the range — go backward (shouldn't happen often)
-    break;
-  }
-  while (isBefore(d, rangeStart)) {
-    d = advance(d);
-  }
-  while (!isAfter(d, rangeEnd)) {
-    dates.push(d);
-    d = advance(d);
+  for (let n = 0; ; n++) {
+    const date = billingDate(n);
+    if (isAfter(date, rangeEnd)) break;
+    if (!isBefore(date, rangeStart)) dates.push(date);
   }
 
   return dates;

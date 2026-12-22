@@ -5,6 +5,7 @@ import { requireAuth } from "../middleware/auth.js";
 import { zValidator, getValidatedBody } from "../middleware/validation.js";
 import { prisma } from "../lib/prisma.js";
 import { publishEvent } from "../lib/events/publisher.js";
+import { resetOrphanedPersonalKey } from "../lib/personal-key-reset.js";
 import type { AppEnv } from "../types.js";
 
 const app = new Hono<AppEnv>();
@@ -108,7 +109,7 @@ app.post(
         });
         const memberUserIds = memberships.map((m) => m.userId);
         const devices = await tx.device.findMany({
-          where: { userId: { in: memberUserIds } },
+          where: { userId: { in: memberUserIds }, householdRevocations: { none: { householdId } } },
           select: { id: true },
         });
         const expected = new Set(devices.map((d) => d.id));
@@ -196,7 +197,13 @@ app.post("/:householdId/epochs/rotate", async (c) => {
 //   itself stays; the device may still be enrolled in other households).
 // - Requires the device's owner to be a member of the targeted household.
 // - Owners can remove any device; non-owners can only remove their own.
-// - Triggers key rotation so future content at the new epoch is protected.
+// - Records the removal, so no other device seals the key to it again until
+//   someone approves it with a code.
+// - Signs the device's owner out everywhere except the session making this
+//   request. Sessions aren't linked to devices, so this is the only way to be
+//   sure a lost phone can't load anything more.
+// - Refuses to remove the last device that holds the key, because then nobody
+//   could open the household's encrypted content again.
 app.delete("/:householdId/devices/:deviceId", async (c) => {
   const householdId = c.req.param("householdId") as string;
   const deviceId = c.req.param("deviceId") as string;
@@ -228,10 +235,34 @@ app.delete("/:householdId/devices/:deviceId", async (c) => {
     return c.json({ error: "Cannot remove another member's device" }, 403);
   }
 
-  await prisma.$transaction(async (tx) => {
+  const removed = await prisma.$transaction(async (tx) => {
+    // Two removals at once must not each count the other device as remaining.
+    await tx.$queryRaw`SELECT "id" FROM "Household" WHERE "id" = ${householdId} FOR UPDATE`;
+    const { keyEpoch } = await tx.household.findUniqueOrThrow({ where: { id: householdId }, select: { keyEpoch: true } });
+    const otherHolder = await tx.householdKeyEnvelope.findFirst({
+      where: { householdId, keyEpoch, deviceId: { not: deviceId }, device: { householdRevocations: { none: { householdId } } } },
+      select: { id: true },
+    });
+    if (!otherHolder) return false;
+
     await tx.householdKeyEnvelope.deleteMany({
       where: { householdId, deviceId },
     });
+    await tx.revokedHouseholdDevice.upsert({
+      where: { householdId_deviceId: { householdId, deviceId } },
+      create: { householdId, deviceId },
+      update: {},
+    });
+    const currentToken = c.get("session")?.session?.token;
+    await tx.session.deleteMany({
+      where: { userId: device.userId, ...(isSelf && currentToken && { token: { not: currentToken } }) },
+    });
+    // The other devices register their push token again at their next start.
+    await tx.pushToken.deleteMany({ where: { userId: device.userId } });
+    // Not when it was their only device: approving it again brings its key back.
+    if (await tx.device.findFirst({ where: { userId: device.userId, status: "approved", householdRevocations: { none: {} } }, select: { id: true } })) {
+      await resetOrphanedPersonalKey(tx, device.userId);
+    }
     await triggerRotation(tx, householdId, userId, "DEVICE_REMOVED");
     await publishEvent(tx, {
       type: "household.device.removed",
@@ -239,7 +270,11 @@ app.delete("/:householdId/devices/:deviceId", async (c) => {
       deviceId,
       deviceUserId: device.userId,
     });
+    return true;
   });
+  if (!removed) {
+    return c.json({ error: "This is the only device that can open this household. Add another device first.", code: "last_device" }, 409);
+  }
   return c.json({ ok: true });
 });
 

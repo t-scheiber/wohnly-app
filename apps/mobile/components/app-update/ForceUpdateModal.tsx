@@ -1,4 +1,5 @@
-import { Linking, Platform, Pressable, StyleSheet, Text, View } from "react-native";
+import { openUrl } from "@/lib/utils/open-url";
+import { Platform, Pressable, StyleSheet, Text, View } from "react-native";
 import { AppModal } from "@/components/ui/AppModal";
 import { useTranslation } from "react-i18next";
 import { Colors } from "@/constants/Colors";
@@ -28,7 +29,7 @@ export function ForceUpdateModal({ visible }: { visible: boolean }) {
           accessibilityLabel={t("forceUpdate.updateNow")}
           onPress={() => {
             const url = STORE_URL[Platform.OS] ?? STORE_URL.web;
-            Linking.openURL(url).catch(() => {
+            openUrl(url).catch(() => {
               // Ignore — the user can navigate manually if deep-link fails.
             });
           }}

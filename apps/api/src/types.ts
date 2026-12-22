@@ -4,7 +4,7 @@
  */
 export type AppEnv = {
   Variables: {
-    session: { user: { id: string; name: string; email: string } };
+    session: { session?: { token: string }; user: { id: string; name: string; email: string } };
     userId: string;
     user: { id: string; name: string; email: string };
   };

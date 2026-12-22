@@ -36,38 +36,6 @@ import { startExpireAccessRequestsCron } from "./cron/expire-access-requests.js"
 
 const app = new Hono<AppEnv>();
 
-// ── Rate Limiting (Simple Memory Implementation) ──
-const rateLimits = new Map<string, { count: number; reset: number }>();
-const RATE_LIMIT_WINDOW = 60 * 1000; // 1 minute
-const MAX_REQUESTS = 100; // 100 requests per minute
-
-app.use("*", async (c, next) => {
-  // Skip rate limiting for webhooks (Stripe/RevenueCat)
-  if (c.req.path.startsWith("/api/webhooks")) return await next();
-
-  const ip = c.req.header("x-forwarded-for") || "anonymous";
-  const now = Date.now();
-  const limit = rateLimits.get(ip);
-
-  if (limit && now < limit.reset) {
-    if (limit.count >= MAX_REQUESTS) {
-      return c.json({ error: "Too many requests. Please try again in a minute." }, 429);
-    }
-    limit.count++;
-  } else {
-    rateLimits.set(ip, { count: 1, reset: now + RATE_LIMIT_WINDOW });
-  }
-
-  // Cleanup old entries occasionally (1% chance per request)
-  if (Math.random() < 0.01) {
-    for (const [key, val] of rateLimits.entries()) {
-      if (now > val.reset) rateLimits.delete(key);
-    }
-  }
-
-  await next();
-});
-
 // Middleware
 app.use("*", bodyLimit({ maxSize: 12 * 1024 * 1024 }));
 app.use("*", async (c, next) => {
@@ -101,6 +69,40 @@ app.use(
     credentials: true,
   })
 );
+
+// ── Rate Limiting (Simple Memory Implementation) ──
+// After CORS, so a browser can read the 429 instead of reporting a network error.
+const rateLimits = new Map<string, { count: number; reset: number }>();
+const RATE_LIMIT_WINDOW = 60 * 1000; // 1 minute
+// Everyone at home shares one address, and one app start takes about 25 requests.
+const MAX_REQUESTS = 300;
+
+app.use("*", async (c, next) => {
+  // Skip rate limiting for webhooks (Stripe/RevenueCat)
+  if (c.req.path.startsWith("/api/webhooks") || c.req.method === "OPTIONS") return await next();
+
+  const ip = c.req.header("x-forwarded-for") || "anonymous";
+  const now = Date.now();
+  const limit = rateLimits.get(ip);
+
+  if (limit && now < limit.reset) {
+    if (limit.count >= MAX_REQUESTS) {
+      return c.json({ error: "Too many requests. Please try again in a minute." }, 429);
+    }
+    limit.count++;
+  } else {
+    rateLimits.set(ip, { count: 1, reset: now + RATE_LIMIT_WINDOW });
+  }
+
+  // Cleanup old entries occasionally (1% chance per request)
+  if (Math.random() < 0.01) {
+    for (const [key, val] of rateLimits.entries()) {
+      if (now > val.reset) rateLimits.delete(key);
+    }
+  }
+
+  await next();
+});
 
 // Backward compatibility for desktop builds released before the official
 // Better Auth bearer bridge was enabled. New builds use Authorization: Bearer.

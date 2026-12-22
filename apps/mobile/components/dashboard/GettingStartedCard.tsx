@@ -1,3 +1,4 @@
+import { Alert } from "@/lib/utils/alert";
 import React, { useEffect, useState } from "react";
 import { View, Text, TouchableOpacity, Share, Platform, StyleSheet } from "react-native";
 import AsyncStorage from "@react-native-async-storage/async-storage";
@@ -51,7 +52,7 @@ export function GettingStartedCard({
           await navigator.share({ text: message });
         } else if (typeof navigator !== "undefined" && navigator.clipboard) {
           await navigator.clipboard.writeText(message);
-          alert(t("dashboard.inviteLinkCopied", "Invite link copied to clipboard!"));
+          Alert.alert(t("dashboard.inviteLinkCopied", "Invite link copied to clipboard!"));
         }
       } else {
         await Share.share({ message });

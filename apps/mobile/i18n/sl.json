@@ -35,7 +35,9 @@
     "searchPlaceholder": "Išči...",
     "termsOfService": "Pogoji uporabe",
     "title": "Naslov",
-    "unknown": "Neznano"
+    "unknown": "Neznano",
+    "saveFailed": "Shranjevanje ni uspelo. Preveri povezavo in poskusi znova.",
+    "ok": "V redu"
   },
   "auth": {
     "email": "E-pošta",
@@ -89,7 +91,8 @@
     "joinCodeNotFound": "Te kode povabila nismo našli. Preveri jo in poskusi znova.",
     "joinCodeExpired": "Povabilo je poteklo ali je bilo preklicano. Prosi za novo.",
     "joinAlreadyMember": "V tem gospodinjstvu že si.",
-    "joinCodeInvalid": "To ne izgleda kot koda povabila. Prilepi kodo ali celotno povezavo do povabila."
+    "joinCodeInvalid": "To ne izgleda kot koda povabila. Prilepi kodo ali celotno povezavo do povabila.",
+    "inAnotherHousehold": "Že pripadaš gospodinjstvu. Najprej ga v Nastavitvah zapusti ali izbriši, nato poskusi znova."
   },
   "todos": {
     "title": "Naloge",
@@ -196,7 +199,9 @@
     "periodMonth": "Mesec",
     "periodMonthShort": "M",
     "periodWeek": "Teden",
-    "periodWeekShort": "T"
+    "periodWeekShort": "T",
+    "nudgeSent": "Opomnik je poslan.",
+    "nudgeFailed": "Opomnika ni bilo mogoče poslati. Poskusi znova."
   },
   "events": {
     "title": "Koledar",
@@ -241,7 +246,8 @@
     "reminderStartsOn": "Začne se {{date}}",
     "reminderAllDayToday": "Danes ves dan",
     "reminderAllDayOn": "Ves dan, {{date}}",
-    "reminderChannel": "Opomniki za dogodke"
+    "reminderChannel": "Opomniki za dogodke",
+    "endBeforeStart": "Konec ne more biti pred začetkom."
   },
   "expenses": {
     "title": "Stroški",
@@ -369,7 +375,9 @@
     "percentTotal": "Skupaj {{total}}%",
     "percentFor": "Odstotek za: {{name}}",
     "percentInvalid": "Za vsako osebo vnesi število od 0 do 100.",
-    "percentMustTotal100": "Odstotki morajo skupaj znašati 100%. Zdaj znašajo {{total}}%."
+    "percentMustTotal100": "Odstotki morajo skupaj znašati 100%. Zdaj znašajo {{total}}%.",
+    "settleConfirm": "S tem se plačilo zabeleži za vse v gospodinjstvu. Wohnly ne prenaša nobenega denarja.",
+    "settleConfirmButton": "Zabeleži plačilo"
   },
   "subscriptions": {
     "title": "Naročnine",
@@ -454,8 +462,6 @@
     "pro": "Pro",
     "upgradeToPro": "Nadgradi na Pro",
     "checkoutCouldNotStart": "Plačila ni bilo mogoče začeti. Poskusi znova pozneje.",
-    "premiumMissingRevenueCatKey": "Nakupi v aplikaciji v tej različici niso na voljo. Namesti najnovejšo posodobitev iz trgovine App Store ali se obrni na podporo, če težava ostaja.",
-    "premiumOfferingNotConfigured": "Nakupi za to trgovino z aplikacijami še niso na voljo. V nadzorni plošči RevenueCat dodaj izdelke iz App Store ali Google Play v trenutno ponudbo in jih poveži s pravico »Wohnly Pro«.",
     "premiumCouldNotLoadOfferings": "Možnosti nakupa ni bilo mogoče naložiti. Preveri omrežno povezavo in poskusi znova.",
     "premiumWebOnly": "Wohnly Pro lahko kupiš v mobilni aplikaciji Wohnly.",
     "paywallLifetimeBadge": "ZA ZMERAJ",
@@ -532,10 +538,10 @@
     "step2DescMobile": "Povleci levo po elementu, da ga hitro odstraniš s seznama.",
     "step2TitleWeb": "Izberi in izbriši",
     "step2DescWeb": "Izberi elemente s potrditvenimi polji, nato jih upravljaj s skupnimi dejanji.",
-    "step3TitleMobile": "Tapni za urejanje",
-    "step3DescMobile": "Tapni kateri koli element, da ga odpreš in urediš podrobnosti, roke ali komu je dodeljen.",
-    "step3TitleWeb": "Klikni za urejanje",
-    "step3DescWeb": "Klikni kateri koli element, da ga odpreš in urediš podrobnosti, roke ali komu je dodeljen.",
+    "step3TitleMobile": "Vse lahko spremeniš pozneje",
+    "step3DescMobile": "Tapni opravilo, dogodek ali strošek, da ga urediš. Pri nalogah in nakupih dotik odkljuka element, pridržanje pa odpre urejanje.",
+    "step3TitleWeb": "Vse lahko spremeniš pozneje",
+    "step3DescWeb": "Klikni opravilo, dogodek ali strošek, da ga urediš. Pri nalogah in nakupih klik odkljuka element, svinčnik pa odpre urejanje.",
     "step4Title": "Povabi svoje gospodinjstvo",
     "step4Desc": "Deli kodo povabila z družino ali sostanovalci, da lahko vsi skupaj sodelujete pri seznamih in nalogah.",
     "skip": "Preskoči",
@@ -558,8 +564,8 @@
     "managingLists": "Upravljanje seznamov",
     "managingListsDesc": "Vsi seznami se v realnem času sinhronizirajo med člani tvojega gospodinjstva.",
     "addItems": "Tapni gumb +, da dodaš nove elemente na kateri koli seznam",
-    "editItemsMobile": "Tapni element, da urediš njegove podrobnosti",
-    "editItemsWeb": "Klikni element, da urediš njegove podrobnosti",
+    "editItemsMobile": "Pridrži nalogo ali artikel, da ga urediš. Vse drugo uredi z dotikom.",
+    "editItemsWeb": "Klikni svinčnik ob nalogi ali artiklu, da ga urediš. Vse drugo uredi s klikom.",
     "deleteItemsMobile": "Povleci levo po elementu, da ga izbrišeš",
     "deleteItemsWeb": "Izberi elemente s potrditvenimi polji in jih izbriši s skupnimi dejanji",
     "realTimeSync": "Spremembe se takoj sinhronizirajo z vsemi člani gospodinjstva",
@@ -725,7 +731,12 @@
       "finalizingHeading": "Odobritev prejeta",
       "finalizingBody": "Tvoja naprava je odobrena. Dokončujemo nastavitev, da lahko takoj začneš uporabljati Wohnly.",
       "approvedHeading": "Ta naprava je pripravljena",
-      "approvedBody": "Odobritev je uspela in podatki tvojega gospodinjstva so zdaj na voljo na tej napravi."
+      "approvedBody": "Odobritev je uspela in podatki tvojega gospodinjstva so zdaj na voljo na tej napravi.",
+      "declinedHeading": "Prošnja zavrnjena",
+      "expiredHeading": "Prošnja je potekla",
+      "endedBody": "Te prošnje ni več mogoče odobriti. Pojdi nazaj in pošlji novo.",
+      "stalledHeading": "Skoraj končano",
+      "stalledBody": "Odobritev je prišla, vendar ta naprava še ni prejela ključa. Odpri Wohnly na napravi, ki te je odobrila, nato poskusi znova."
     },
     "approve": {
       "joinTitle": "{{name}} se želi pridružiti",
@@ -735,7 +746,8 @@
       "instruction": "Vnesi 6-mestno kodo, prikazano na zaslonu.",
       "approve": "Odobri",
       "reject": "Zavrni",
-      "wrongCode": "Koda se ne ujema. Preostalo poskusov: {{tries}}"
+      "wrongCode": "Koda se ne ujema. Preostalo poskusov: {{tries}}",
+      "ended": "Ta zahteva ne velja več. Prosi za novo kodo."
     },
     "banner": {
       "joinPending": "{{name}} prosi za pridružitev",
@@ -754,12 +766,16 @@
       "you": "(ti)",
       "cancel": "Prekliči",
       "remove": "Odstrani",
-      "removeDeviceConfirm": "Odstranim to napravo? Ne bo mogla več dešifrirati podatkov gospodinjstva.",
-      "removeDeviceHint": "Za odstranitev naprave pridrži"
+      "removeDeviceConfirm": "Odstranim to napravo? Lastnik bo odjavljen tudi na svojih drugih napravah. Če želiš to napravo spet uporabljati, jo mora nekdo odobriti z novo kodo. Tega, kar je že prikazala, ni mogoče vzeti nazaj.",
+      "removeDeviceHint": "Za odstranitev naprave pridrži",
+      "thisDevice": "ta naprava",
+      "removeFailed": "Naprava ni bila odstranjena",
+      "lastDevice": "To je edina naprava, ki lahko odpre tvoje gospodinjstvo. Najprej dodaj še eno napravo."
     },
     "errors": {
       "noKey": "Tvoj ključ za šifriranje še ni naložen. Poskusi čez trenutek.",
-      "noPubKey": "Tej zahtevi manjka ključ naprave."
+      "noPubKey": "Tej zahtevi manjka ključ naprave.",
+      "notLinked": "Ta naprava še ni povezana s tvojim gospodinjstvom. Odpri »{{tab}}« in tapni »{{button}}«."
     },
     "help": {
       "invitePeople": {
@@ -779,7 +795,7 @@
         "title": "Zasebnost in šifriranje",
         "whatItMeans": "Vse, kar dodaš v gospodinjstvo, na primer imena, naslovi, opombe, recepti in fotografije računov, je šifrirano od konca do konca. Tudi mi tega ne moremo prebrati. Zneski, datumi in kategorije ter imena gospodinjstev in članov niso šifrirani od konca do konca, da lahko naš strežnik izračuna stanja in razvršča po datumu.",
         "codeComparison": "Vsaka nova naprava in vsaka nova oseba opravi preverjanje s 6-mestno kodo. To te varuje, tudi če kdo pride do povezave do povabila.",
-        "rotation": "Ko nekdo zapusti gospodinjstvo, se ključ za šifriranje zamenja. Ta oseba ne bo mogla brati ničesar, kar bo dodano pozneje.",
+        "rotation": "Ko nekdo zapusti gospodinjstvo ali se naprava odstrani, z nje ni več mogoče naložiti ničesar.",
         "disclosure": "Ta oseba ima morda še vedno kopije stvari, ki jih je že videla na svoji napravi. Šifriranje tega ne more preklicati."
       }
     },
@@ -863,7 +879,8 @@
     "selectedCount_one": "Izbrano: {{count}}",
     "selectedCount_two": "Izbrano: {{count}}",
     "selectedCount_few": "Izbrano: {{count}}",
-    "selectedCount_other": "Izbrano: {{count}}"
+    "selectedCount_other": "Izbrano: {{count}}",
+    "deleteTitle": "Izbrišem izbrane elemente?"
   },
   "support": {
     "appInfoTitle": "Podatki o aplikaciji",
@@ -887,7 +904,7 @@
     "responseTime": "Na vse poizvedbe se trudimo odgovoriti v 48 urah.",
     "subtitle": "Tu smo, da pomagamo",
     "title": "Podpora",
-    "troubleExpenses": "Če se izračuni stroškov zdijo napačni, preveri, da imajo vsi člani v Nastavitvah nastavljeno pravilno valuto.",
+    "troubleExpenses": "Če je stanje videti napačno, odpri strošek in preveri, kdo je plačal, kako je razdeljen in v kateri valuti je.",
     "troubleLoading": "Če se aplikacija ne naloži, preveri internetno povezavo in jo znova zaženi.",
     "troubleNotifications": "Če obvestila ne delujejo, preveri, ali so vklopljena v nastavitvah naprave.",
     "troubleSignIn": "Če se ne moreš prijaviti, uporabi isti gumb kot prvič: »Nadaljuj z Googlom« ali »Nadaljuj z Appleom«. Wohnly nima svojega gesla, zato ničesar ni treba ponastaviti. Če nimaš več dostopa do svojega računa Google ali Apple, ga najprej obnovi prek Googla ali Appla. Če se še vedno ne moreš prijaviti, nam piši na spodnji naslov.",
@@ -959,5 +976,22 @@
     "title": "Ni najdeno",
     "heading": "Te strani ni",
     "goHome": "Na začetni zaslon"
+  },
+  "feedback": {
+    "button": "Pošlji povratne informacije",
+    "subtitle": "Prijavi težavo ali kaj predlagaj",
+    "subject": "Povratne informacije o aplikaciji Wohnly",
+    "prompt": "Kaj se je zgodilo ali kaj želiš spremeniti?",
+    "details": "Ti podatki nam pomagajo najti težavo. Lahko jih izbrišeš:",
+    "noMailTitle": "Aplikacije za e-pošto ni mogoče najti",
+    "noMailBody": "Piši nam na {{email}}."
+  },
+  "update": {
+    "title": "Na voljo je posodobitev",
+    "body": "Wohnly {{version}} je pripravljen za namestitev. Aplikacija se nato znova zažene.",
+    "now": "Posodobi zdaj",
+    "later": "Pozneje",
+    "failed": "Posodobitve ni bilo mogoče namestiti. Lahko jo preneseš in namestiš ročno.",
+    "download": "Prenesi"
   }
 }

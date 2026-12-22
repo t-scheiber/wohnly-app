@@ -1,5 +1,6 @@
 import { useState } from "react";
-import { View, Text, TouchableOpacity, Alert, Platform } from "react-native";
+import { View, Text, TouchableOpacity, Platform } from "react-native";
+import { Alert } from "@/lib/utils/alert";
 import { Button } from "../ui/Button";
 import { DatePicker } from "../ui/DatePicker";
 import { Colors } from "@/constants/Colors";

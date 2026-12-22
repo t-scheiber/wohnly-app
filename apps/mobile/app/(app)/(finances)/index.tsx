@@ -1,3 +1,4 @@
+import { Alert } from "@/lib/utils/alert";
 import { useState, useCallback, useEffect } from "react";
 import { useLocalSearchParams } from "expo-router";
 import { View, Text, FlatList, TouchableOpacity, RefreshControl, ScrollView } from "react-native";
@@ -14,7 +15,6 @@ import { ListGuideTooltips } from "@/components/guide/ListGuideTooltips";
 import SwipeableListItem from "@/components/list/SwipeableListItem";
 import SelectModeBar from "@/components/list/SelectModeBar";
 import { useSelectMode } from "@/hooks/useSelectMode";
-import { confirmAction } from "@/lib/utils/confirm";
 import { notifyWarning } from "@/lib/utils/haptics";
 import { Colors } from "@/constants/Colors";
 import { useColorScheme } from "@/hooks/use-color-scheme";
@@ -73,8 +73,8 @@ export default function FinancesScreen() {
   const expenseSelectMode = useSelectMode();
   const subscriptionSelectMode = useSelectMode();
 
-  const { data: expData, refetch: refetchExp, isLoading: expLoading, isError: expError } = useExpenses();
-  const { data: subData, refetch: refetchSub, isLoading: subLoading, isError: subError } = useSubscriptions();
+  const { data: expData, refetch: refetchExp, isLoading: expLoading, error: expError } = useExpenses();
+  const { data: subData, refetch: refetchSub, isLoading: subLoading, error: subError } = useSubscriptions();
   const { data: balances } = useMemberBalances();
   const { data: membersData } = useHouseholdMembers();
   const deleteExpense = useDeleteExpense();
@@ -130,21 +130,15 @@ export default function FinancesScreen() {
       return acc;
     }, {});
 
+  // SwipeableListItem asks first, so these delete right away.
   const handleDeleteExpense = (id: string) => {
-    const message = refundsByExpense[id]
-      ? t("refunds.deleteExpenseWithRefunds", "Its refunds are deleted too, and balances change back.")
-      : t("expenses.deleteConfirm", "Are you sure?");
-    confirmAction(t("expenses.deleteExpense", "Delete Expense"), message, () => {
-      notifyWarning();
-      deleteExpense.mutate(id);
-    });
+    notifyWarning();
+    deleteExpense.mutate(id);
   };
 
   const handleDeleteSubscription = (id: string) => {
-    confirmAction(t("subscriptions.deleteSubscription", "Delete Subscription"), t("subscriptions.deleteConfirm", "Are you sure?"), () => {
-      notifyWarning();
-      deleteSubscription.mutate(id);
-    });
+    notifyWarning();
+    deleteSubscription.mutate(id);
   };
 
   const handleTapExpense = (expense: Expense) => {
@@ -186,7 +180,11 @@ export default function FinancesScreen() {
         onDelete={() => handleDeleteExpense(item.id)}
         onPress={() => handleTapExpense(item)}
         deleteConfirmTitle={t("expenses.deleteExpense", "Delete Expense")}
-        deleteConfirmMessage={t("expenses.deleteConfirmMessage", "Are you sure you want to delete this expense?")}
+        deleteConfirmMessage={
+          refundsByExpense[item.id]
+            ? t("refunds.deleteExpenseWithRefunds", "Its refunds are deleted too, and balances change back.")
+            : t("expenses.deleteConfirmMessage", "Are you sure you want to delete this expense?")
+        }
       >
         <View
           style={{
@@ -244,7 +242,7 @@ export default function FinancesScreen() {
     const receiverName = receiver?.nickname || receiver?.displayName || receiver?.email;
     return (
       <SwipeableListItem
-        onDelete={() => deleteCredit.mutate(item.id)}
+        onDelete={() => deleteCredit.mutate(item.id, { onError: () => Alert.alert(t("common.error"), t("common.saveFailed")) })}
         onPress={() => handleTapCredit(item)}
         deleteConfirmTitle={isRefund ? t("refunds.deleteTitle", "Delete refund") : t("deposits.deleteTitle", "Delete deposit")}
         deleteConfirmMessage={isRefund ? t("refunds.deleteMessage", "Balances go back to how they were before this refund.") : t("deposits.deleteMessage", "Balances go back to how they were before this deposit.")}
@@ -399,6 +397,7 @@ export default function FinancesScreen() {
               borderRadius: 10,
               paddingHorizontal: isSmallPhone ? 10 : 16,
               paddingVertical: 8,
+              justifyContent: "center",
             }}
           >
             <Text maxFontSizeMultiplier={CONTROL_MAX_FONT_SCALE} numberOfLines={1} style={{ color: colors.primaryForeground, fontWeight: "600", fontSize: isSmallPhone ? 14 : 15 }}>+ {t("common.add")}</Text>
@@ -566,7 +565,7 @@ export default function FinancesScreen() {
             ) : (
               <ListEmpty
                 loading={expLoading}
-                error={expError && !expData}
+                error={!expData && expError}
                 onRetry={() => refetchExp()}
                 title={t("expenses.empty")}
                 description={t("expenses.emptyDescription", "Add a shared cost and Wohnly works out who owes whom.")}
@@ -586,7 +585,7 @@ export default function FinancesScreen() {
           ListEmptyComponent={
             <ListEmpty
               loading={subLoading}
-              error={subError && !subData}
+              error={!subData && subError}
               onRetry={() => refetchSub()}
               title={t("subscriptions.empty")}
               description={t("subscriptions.emptyDescription", "Track streaming, internet or rent that repeats, and see what the household pays each month.")}
@@ -606,7 +605,7 @@ export default function FinancesScreen() {
 
       {/* Help Modal */}
       <AppModal visible={showHelp} animationType="slide" presentationStyle="pageSheet" onRequestClose={() => setShowHelp(false)}>
-        <View style={{ flex: 1, backgroundColor: colors.background, padding: 24 }}>
+        <ScrollView style={{ flex: 1, backgroundColor: colors.background }} contentContainerStyle={{ padding: 24 }}>
           <View style={{ flexDirection: "row", justifyContent: "space-between", alignItems: "center", marginBottom: 24 }}>
             <Text maxFontSizeMultiplier={TITLE_MAX_FONT_SCALE} style={{ fontSize: 24, fontWeight: "bold", color: colors.text }}>{t("help.finances")}</Text>
             <TouchableOpacity onPress={() => setShowHelp(false)} accessibilityRole="button">
@@ -620,8 +619,8 @@ export default function FinancesScreen() {
                 <Wallet size={22} color={colors.primary} />
               </View>
               <View style={{ flex: 1 }}>
-                <Text style={{ fontSize: 17, fontWeight: "600", color: colors.text, marginBottom: 4 }}>{t("help.expenses")}</Text>
-                <Text style={{ fontSize: 14, color: colors.textSecondary, lineHeight: 20 }}>{t("help.financesDesc")}</Text>
+                <Text style={{ fontSize: 17, fontWeight: "600", color: colors.text, marginBottom: 4 }}>{t("expenses.title")}</Text>
+                <Text style={{ fontSize: 14, color: colors.textSecondary, lineHeight: 20 }}>{t("help.expenses")}</Text>
               </View>
             </View>
 
@@ -630,7 +629,7 @@ export default function FinancesScreen() {
                 <TrendingUp size={22} color={colors.success} />
               </View>
               <View style={{ flex: 1 }}>
-                <Text style={{ fontSize: 17, fontWeight: "600", color: colors.text, marginBottom: 4 }}>{t("help.splits")}</Text>
+                <Text style={{ fontSize: 17, fontWeight: "600", color: colors.text, marginBottom: 4 }}>{t("balances.totalBalance")}</Text>
                 <Text style={{ fontSize: 14, color: colors.textSecondary, lineHeight: 20 }}>{t("guide.financesBalance")}</Text>
               </View>
             </View>
@@ -640,7 +639,7 @@ export default function FinancesScreen() {
                 <Info size={22} color="#6366f1" />
               </View>
               <View style={{ flex: 1 }}>
-                <Text style={{ fontSize: 17, fontWeight: "600", color: colors.text, marginBottom: 4 }}>{t("help.subscriptions")}</Text>
+                <Text style={{ fontSize: 17, fontWeight: "600", color: colors.text, marginBottom: 4 }}>{t("subscriptions.title")}</Text>
                 <Text style={{ fontSize: 14, color: colors.textSecondary, lineHeight: 20 }}>{t("help.subscriptions")}</Text>
               </View>
             </View>
@@ -660,7 +659,7 @@ export default function FinancesScreen() {
               ))}
             </View>
           )}
-        </View>
+        </ScrollView>
       </AppModal>
 
       {/* Expense Modal (create + edit) */}

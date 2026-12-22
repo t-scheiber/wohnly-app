@@ -8,6 +8,8 @@ import {
   type AccessRequestSummary,
 } from "@/lib/api/queries";
 import { useHousehold } from "@/lib/hooks/useHousehold";
+import { useDeviceLink } from "@/lib/hooks/useDeviceLink";
+import { DeviceLinkCard } from "@/components/access/DeviceLinkCard";
 import { ApprovalModal } from "@/components/access/ApprovalModal";
 import { AccessPendingList } from "@/components/access/AccessPendingList";
 import { AccessPeopleList, type AccessMember } from "@/components/access/AccessPeopleList";
@@ -24,6 +26,7 @@ export default function AccessScreen() {
   const { data: household } = useHousehold();
   const householdId = household?.householdId ?? undefined;
   const state = useKeyState(householdId);
+  const link = useDeviceLink(householdId);
   const incoming = usePendingRequests("incoming");
   const members = useHouseholdMembers();
   const [openRequest, setOpenRequest] = useState<AccessRequestSummary | null>(null);
@@ -50,10 +53,14 @@ export default function AccessScreen() {
         </Text>
       )}
 
+      {householdId && link.data && (
+        <DeviceLinkCard householdId={householdId} link={link.data} recheck={link.refetch} />
+      )}
+
       {householdId && <DeletionRequestBanner />}
 
       <AccessPendingList
-        requests={incoming.data?.requests ?? []}
+        requests={link.data === "ready" ? (incoming.data?.requests ?? []) : []}
         onTap={setOpenRequest}
       />
 

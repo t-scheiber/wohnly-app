@@ -62,8 +62,8 @@ export function ChoreAnalytics() {
         justifyContent: "space-between",
       }}>
         <View style={{ flexDirection: "row", alignItems: "center", gap: 8, flexShrink: 1 }}>
-          <BarChart3 size={20} color="#fff" />
-          <Text style={{ fontSize: 17, fontWeight: "700", color: "#fff" }}>
+          <BarChart3 size={20} color={colors.primaryForeground} />
+          <Text style={{ fontSize: 17, fontWeight: "700", color: colors.primaryForeground }}>
             {t("chores.fairShare", "Fair Share")}
           </Text>
         </View>
@@ -88,13 +88,13 @@ export function ChoreAnalytics() {
                 paddingVertical: 4,
               paddingHorizontal: isSmallPhone ? 8 : 10,
                 borderRadius: 12,
-                backgroundColor: period === p ? "rgba(255,255,255,0.25)" : "transparent",
+                backgroundColor: period === p ? colors.primaryForeground : "transparent",
               }}
             >
               <Text style={{
                 fontSize: 11,
                 fontWeight: "700",
-                color: period === p ? "#fff" : "rgba(255,255,255,0.6)",
+                color: period === p ? colors.calendarChore : colors.primaryForeground,
               }}>
                 {p === "week" ? t("chores.periodWeekShort", "W") : p === "month" ? t("chores.periodMonthShort", "M") : t("chores.periodAllShort", "All")}
               </Text>

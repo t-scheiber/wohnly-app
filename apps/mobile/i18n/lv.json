@@ -35,7 +35,9 @@
     "searchPlaceholder": "Meklēt...",
     "termsOfService": "Pakalpojuma noteikumi",
     "title": "Nosaukums",
-    "unknown": "Nezināms"
+    "unknown": "Nezināms",
+    "saveFailed": "Neizdevās saglabāt. Pārbaudi savienojumu un mēģini vēlreiz.",
+    "ok": "Labi"
   },
   "auth": {
     "email": "E-pasts",
@@ -89,7 +91,8 @@
     "joinCodeNotFound": "Šo uzaicinājuma kodu neatradām. Pārbaudi to un mēģini vēlreiz.",
     "joinCodeExpired": "Šis uzaicinājums ir beidzies vai atcelts. Palūdz jaunu.",
     "joinAlreadyMember": "Tu jau esi šajā mājsaimniecībā.",
-    "joinCodeInvalid": "Tas neizskatās pēc uzaicinājuma koda. Ielīmē kodu vai visu uzaicinājuma saiti."
+    "joinCodeInvalid": "Tas neizskatās pēc uzaicinājuma koda. Ielīmē kodu vai visu uzaicinājuma saiti.",
+    "inAnotherHousehold": "Tu jau esi mājsaimniecībā. Vispirms Iestatījumos pamet vai izdzēs to un tad mēģini vēlreiz."
   },
   "todos": {
     "title": "Uzdevumi",
@@ -194,7 +197,9 @@
     "periodWeekShort": "N",
     "completionsDone_zero": "Izdarīts: {{count}}",
     "completionsDone_one": "Izdarīts: {{count}}",
-    "completionsDone_other": "Izdarīts: {{count}}"
+    "completionsDone_other": "Izdarīts: {{count}}",
+    "nudgeSent": "Atgādinājums nosūtīts.",
+    "nudgeFailed": "Atgādinājumu neizdevās nosūtīt. Mēģini vēlreiz."
   },
   "events": {
     "title": "Kalendārs",
@@ -239,7 +244,8 @@
     "reminderStartsOn": "Sākas {{date}}",
     "reminderAllDayToday": "Visu dienu šodien",
     "reminderAllDayOn": "Visu dienu, {{date}}",
-    "reminderChannel": "Notikumu atgādinājumi"
+    "reminderChannel": "Notikumu atgādinājumi",
+    "endBeforeStart": "Beigas nevar būt pirms sākuma."
   },
   "expenses": {
     "title": "Izdevumi",
@@ -366,7 +372,9 @@
     "percentMustTotal100": "Procentiem kopā jābūt 100%. Pašlaik kopsumma ir {{total}}%.",
     "settlePayments_zero": "{{count}} maksājumi, lai nokārtotu {{amount}}",
     "settlePayments_one": "{{count}} maksājums, lai nokārtotu {{amount}}",
-    "settlePayments_other": "{{count}} maksājumi, lai nokārtotu {{amount}}"
+    "settlePayments_other": "{{count}} maksājumi, lai nokārtotu {{amount}}",
+    "settleConfirm": "Tādējādi maksājums tiek reģistrēts visiem mājsaimniecībā. Wohnly naudu nepārskaita.",
+    "settleConfirmButton": "Reģistrēt maksājumu"
   },
   "subscriptions": {
     "title": "Abonementi",
@@ -451,8 +459,6 @@
     "pro": "Pro",
     "upgradeToPro": "Uzlabot līdz Pro",
     "checkoutCouldNotStart": "Neizdevās sākt norēķinu. Mēģini vēlāk vēlreiz.",
-    "premiumMissingRevenueCatKey": "Pirkumi lietotnē šajā versijā nav pieejami. Instalē jaunāko atjauninājumu no App Store vai sazinies ar atbalstu, ja problēma saglabājas.",
-    "premiumOfferingNotConfigured": "Pirkumi šajā veikalā vēl nav pieejami. RevenueCat informācijas panelī pievieno App Store vai Google Play produktus savam pašreizējam piedāvājumam un sasaisti tos ar tiesību „Wohnly Pro“.",
     "premiumCouldNotLoadOfferings": "Neizdevās ielādēt pirkuma iespējas. Pārbaudi savienojumu un mēģini vēlreiz.",
     "premiumWebOnly": "Wohnly Pro var iegādāties Wohnly mobilajā lietotnē.",
     "paywallLifetimeBadge": "UZ MŪŽU",
@@ -529,10 +535,10 @@
     "step2DescMobile": "Velc jebkuru vienumu pa kreisi, lai ātri noņemtu to no saraksta.",
     "step2TitleWeb": "Atlasi un dzēs",
     "step2DescWeb": "Atlasi vienumus ar izvēles rūtiņām un pēc tam pārvaldi tos visus uzreiz.",
-    "step3TitleMobile": "Pieskaries, lai rediģētu",
-    "step3DescMobile": "Pieskaries jebkuram vienumam, lai to atvērtu un rediģētu tā informāciju, termiņus vai piešķirtos cilvēkus.",
-    "step3TitleWeb": "Noklikšķini, lai rediģētu",
-    "step3DescWeb": "Noklikšķini uz jebkura vienuma, lai to atvērtu un rediģētu tā informāciju, termiņus vai piešķirtos cilvēkus.",
+    "step3TitleMobile": "Visu var mainīt vēlāk",
+    "step3DescMobile": "Pieskaries mājas darbam, notikumam vai izdevumam, lai to rediģētu. Uzdevumos un iepirkumos pieskāriens atzīmē, bet turēšana atver rediģēšanu.",
+    "step3TitleWeb": "Visu var mainīt vēlāk",
+    "step3DescWeb": "Noklikšķini uz mājas darba, notikuma vai izdevuma, lai to rediģētu. Uzdevumos un iepirkumos klikšķis atzīmē, bet zīmulis atver rediģēšanu.",
     "step4Title": "Uzaicini savu mājsaimniecību",
     "step4Desc": "Kopīgo savu uzaicinājuma kodu ar ģimeni vai istabas biedriem, lai visi varētu kopā strādāt ar sarakstiem un uzdevumiem.",
     "skip": "Izlaist",
@@ -555,8 +561,8 @@
     "managingLists": "Sarakstu pārvaldība",
     "managingListsDesc": "Visi saraksti reāllaikā sinhronizējas starp tavas mājsaimniecības dalībniekiem.",
     "addItems": "Pieskaries pogai +, lai pievienotu sarakstam jaunus vienumus",
-    "editItemsMobile": "Pieskaries jebkuram vienumam, lai rediģētu tā informāciju",
-    "editItemsWeb": "Noklikšķini uz jebkura vienuma, lai rediģētu tā informāciju",
+    "editItemsMobile": "Turi nospiestu uzdevumu vai preci, lai to rediģētu. Visam pārējam vienkārši pieskaries.",
+    "editItemsWeb": "Noklikšķini uz zīmuļa pie uzdevuma vai preces, lai to rediģētu. Uz visa pārējā vienkārši noklikšķini.",
     "deleteItemsMobile": "Lai dzēstu vienumu, velc to pa kreisi",
     "deleteItemsWeb": "Atlasi vienumus ar izvēles rūtiņām un dzēs tos visus uzreiz",
     "realTimeSync": "Izmaiņas uzreiz redz visi mājsaimniecības dalībnieki",
@@ -721,7 +727,12 @@
       "finalizingHeading": "Apstiprinājums saņemts",
       "finalizingBody": "Tava ierīce ir apstiprināta. Pabeidzam iestatīšanu, lai tu uzreiz varētu lietot Wohnly.",
       "approvedHeading": "Šī ierīce ir gatava",
-      "approvedBody": "Apstiprināšana izdevās, un tavas mājsaimniecības dati tagad ir pieejami šajā ierīcē."
+      "approvedBody": "Apstiprināšana izdevās, un tavas mājsaimniecības dati tagad ir pieejami šajā ierīcē.",
+      "declinedHeading": "Pieprasījums noraidīts",
+      "expiredHeading": "Pieprasījuma termiņš beidzies",
+      "endedBody": "Šo pieprasījumu vairs nevar apstiprināt. Atgriezies, lai nosūtītu jaunu.",
+      "stalledHeading": "Gandrīz gatavs",
+      "stalledBody": "Tevi apstiprināja, bet šī ierīce vēl nav saņēmusi atslēgu. Atver Wohnly ierīcē, kas tevi apstiprināja, un mēģini vēlreiz."
     },
     "approve": {
       "joinTitle": "{{name}} vēlas pievienoties",
@@ -731,7 +742,8 @@
       "instruction": "Ievadi 6 ciparu kodu, kas redzams otras ierīces ekrānā.",
       "approve": "Apstiprināt",
       "reject": "Noraidīt",
-      "wrongCode": "Šis kods nesakrīt. Atlikušie mēģinājumi: {{tries}}"
+      "wrongCode": "Šis kods nesakrīt. Atlikušie mēģinājumi: {{tries}}",
+      "ended": "Šis pieprasījums vairs nav derīgs. Palūdz jaunu kodu."
     },
     "banner": {
       "joinPending": "{{name}} lūdz pievienoties",
@@ -750,12 +762,16 @@
       "you": "(tu)",
       "cancel": "Atcelt",
       "remove": "Noņemt",
-      "removeDeviceConfirm": "Noņemt šo ierīci? Tā vairs nevarēs atšifrēt mājsaimniecības datus.",
-      "removeDeviceHint": "Turi nospiestu, lai noņemtu šo ierīci"
+      "removeDeviceConfirm": "Noņemt šo ierīci? Tās īpašnieks tiks izrakstīts arī citās savās ierīcēs. Lai šo ierīci atkal lietotu, kādam tā jāapstiprina ar jaunu kodu. To, kas tajā jau parādīts, atsaukt nevar.",
+      "removeDeviceHint": "Turi nospiestu, lai noņemtu šo ierīci",
+      "thisDevice": "šī ierīce",
+      "removeFailed": "Ierīce netika noņemta",
+      "lastDevice": "Šī ir vienīgā ierīce, kas var atvērt tavu mājsaimniecību. Vispirms pievieno citu ierīci."
     },
     "errors": {
       "noKey": "Tava šifrēšanas atslēga vēl nav ielādēta. Pēc brīža mēģini vēlreiz.",
-      "noPubKey": "Šim pieprasījumam trūkst ierīces atslēgas."
+      "noPubKey": "Šim pieprasījumam trūkst ierīces atslēgas.",
+      "notLinked": "Šī ierīce vēl nav piesaistīta tavai mājsaimniecībai. Atver “{{tab}}” un pieskaries “{{button}}”."
     },
     "help": {
       "invitePeople": {
@@ -775,7 +791,7 @@
         "title": "Privātums un šifrēšana",
         "whatItMeans": "Tas, ko tu pievieno savai mājsaimniecībai, piemēram, vienumu nosaukumi, virsraksti, piezīmes, receptes un čeku fotoattēli, ir šifrēts no gala līdz galam. Pat mēs to nevaram izlasīt. Summas, datumi, kategorijas, kā arī mājsaimniecību nosaukumi un dalībnieku vārdi nav šifrēti no gala līdz galam, lai mūsu serveris varētu aprēķināt bilances un kārtot pēc datuma.",
         "codeComparison": "Katra jaunā ierīce un katrs jaunais cilvēks iziet 6 ciparu koda pārbaudi. Tas pasargā tevi, pat ja kāds iegūst uzaicinājuma saiti.",
-        "rotation": "Kad kāds pamet mājsaimniecību, šifrēšanas atslēga tiek nomainīta. Pēc tam pievienoto saturu šī persona vairs nevar lasīt.",
+        "rotation": "Kad kāds pamet mājsaimniecību vai ierīce tiek noņemta, tajā no mājsaimniecības vairs neko nevar ielādēt.",
         "disclosure": "Viņam joprojām var būt kopijas tam, ko viņš savā ierīcē jau redzējis. Šifrēšana tās nevar atsaukt."
       }
     },
@@ -858,7 +874,8 @@
     "select": "Atlasīt",
     "selectAll": "Atlasīt visu",
     "selectItems": "Atlasīt vienumus",
-    "selectItemsHint": "Ieslēdz vairākatlasi lielapjoma darbībām"
+    "selectItemsHint": "Ieslēdz vairākatlasi lielapjoma darbībām",
+    "deleteTitle": "Dzēst atlasītos vienumus?"
   },
   "support": {
     "appInfoTitle": "Informācija par lietotni",
@@ -882,7 +899,7 @@
     "responseTime": "Mēs cenšamies atbildēt uz visiem jautājumiem 48 stundu laikā.",
     "subtitle": "Esam šeit, lai palīdzētu",
     "title": "Atbalsts",
-    "troubleExpenses": "Ja izdevumu aprēķini šķiet nepareizi, pārliecinies, ka visiem dalībniekiem Iestatījumos ir norādīta pareizā valūta.",
+    "troubleExpenses": "Ja atlikums izskatās nepareizs, atver izdevumu un pārbaudi, kurš maksāja, kā tas sadalīts un kādā valūtā.",
     "troubleLoading": "Ja lietotne neielādējas, pārbaudi interneta savienojumu un mēģini lietotni restartēt.",
     "troubleNotifications": "Ja paziņojumi nedarbojas, pārbaudi, vai tie ir ieslēgti ierīces iestatījumos.",
     "troubleSignIn": "Ja nevari pieteikties, izmanto to pašu pogu kā pirmajā reizē: „Turpināt ar Google“ vai „Turpināt ar Apple“. Wohnly nav savas paroles, tāpēc nav ko atiestatīt. Ja vairs nevari piekļūt savam Google vai Apple kontam, vispirms atjauno to ar Google vai Apple palīdzību. Ja joprojām nevari pieteikties, raksti mums uz zemāk norādīto adresi.",
@@ -954,5 +971,22 @@
     "title": "Nav atrasts",
     "heading": "Šīs lapas nav",
     "goHome": "Uz sākumu"
+  },
+  "feedback": {
+    "button": "Nosūtīt atsauksmi",
+    "subtitle": "Ziņo par problēmu vai iesaki ko jaunu",
+    "subject": "Atsauksme par Wohnly",
+    "prompt": "Kas notika, vai ko tu mainītu?",
+    "details": "Šī informācija palīdz mums atrast problēmu. Vari to izdzēst:",
+    "noMailTitle": "E-pasta lietotne nav atrasta",
+    "noMailBody": "Raksti mums uz {{email}}."
+  },
+  "update": {
+    "title": "Pieejams atjauninājums",
+    "body": "Wohnly {{version}} ir gatava instalēšanai. Pēc tam lietotne restartēsies.",
+    "now": "Atjaunināt tagad",
+    "later": "Vēlāk",
+    "failed": "Atjauninājumu neizdevās instalēt. Vari to lejupielādēt un instalēt manuāli.",
+    "download": "Lejupielādēt"
   }
 }

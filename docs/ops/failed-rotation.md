@@ -1,5 +1,9 @@
 # Runbook: rotation stuck at PENDING
 
+Since 1.7.0 this is expected: no client commits a new key yet, so rows stay PENDING
+after a member or device is removed. Nothing is blocked by it, because the household
+keeps its current key epoch. The steps below apply once a client performs rotations.
+
 ## Symptoms
 - `EpochRotation.status = 'PENDING'` for more than 10 minutes.
 - Household members can't encrypt new content at the new epoch (the `Household.keyEpoch` has not been bumped yet).

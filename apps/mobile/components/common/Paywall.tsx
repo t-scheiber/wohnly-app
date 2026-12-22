@@ -1,9 +1,12 @@
+import { openUrl } from "@/lib/utils/open-url";
 import { useCallback, useEffect, useState } from "react";
-import { View, Text, Alert, Platform, ScrollView, Linking, TouchableOpacity } from "react-native";
+import { View, Text, Platform, ScrollView, TouchableOpacity } from "react-native";
+import { Alert } from "@/lib/utils/alert";
 import { useTranslation } from "react-i18next";
 import { Button } from "../ui/Button";
 import { Card } from "../ui/Card";
 import { Badge } from "../ui/Badge";
+import { Spinner } from "../ui/Spinner";
 import {
   getPaywallPriceString,
   isRevenueCatStoreSetupError,
@@ -20,6 +23,7 @@ import {
 } from "@/lib/payments/desktop-store";
 import { TITLE_MAX_FONT_SCALE } from "@/constants/typography";
 import { paywallCtaLabel, toPaywallPrice, type PaywallPrice } from "@/lib/payments/paywallPrice";
+import { StoreUnavailableError } from "@/lib/payments/store-request";
 
 interface PaywallProps {
   onPurchased?: () => void;
@@ -85,17 +89,17 @@ export function Paywall({ onPurchased, onDismiss }: PaywallProps) {
   const handlePurchase = async () => {
     setPurchasing(true);
     try {
-      const success = isTauri()
+      const outcome = isTauri()
         ? await purchaseDesktopPro()
         : await purchaseLifetime();
-      if (success) {
+      if (outcome === "purchased") {
         onPurchased?.();
-      } else {
+      } else if (outcome === "not_active") {
         Alert.alert(t("settings.pro"), t("settings.premiumCouldNotLoadOfferings"));
       }
     } catch (err: unknown) {
-      if (isRevenueCatStoreSetupError(err)) {
-        Alert.alert(t("settings.pro"), t("settings.premiumOfferingNotConfigured"));
+      if (err instanceof StoreUnavailableError || isRevenueCatStoreSetupError(err)) {
+        Alert.alert(t("settings.pro"), t("settings.premiumCouldNotLoadOfferings"));
         return;
       }
       Alert.alert(
@@ -121,7 +125,7 @@ export function Paywall({ onPurchased, onDismiss }: PaywallProps) {
       }
     } catch (err: unknown) {
       if (isRevenueCatStoreSetupError(err)) {
-        Alert.alert(t("settings.pro"), t("settings.premiumOfferingNotConfigured"));
+        Alert.alert(t("settings.pro"), t("settings.premiumCouldNotLoadOfferings"));
         return;
       }
       Alert.alert(
@@ -139,7 +143,10 @@ export function Paywall({ onPurchased, onDismiss }: PaywallProps) {
       contentContainerStyle={{ padding: 24, gap: 20, paddingBottom: 40 }}
     >
       <View style={{ alignItems: "center" }}>
-        <Badge variant="success">{t("settings.paywallLifetimeBadge")}</Badge>
+        {/* Badge aligns itself to the start; the wrapper is what gets centered. */}
+        <View>
+          <Badge variant="success">{t("settings.paywallLifetimeBadge")}</Badge>
+        </View>
         <Text maxFontSizeMultiplier={TITLE_MAX_FONT_SCALE} style={{ fontSize: 28, fontWeight: "bold", color: colors.text, marginTop: 12 }}>
           {t("settings.paywallTitle")}
         </Text>
@@ -163,7 +170,9 @@ export function Paywall({ onPurchased, onDismiss }: PaywallProps) {
             </Button>
           </View>
         ) : (
-          <View style={{ height: 58 }} accessible={false} />
+          <View style={{ height: 58, justifyContent: "center" }}>
+            <Spinner size="small" />
+          </View>
         )}
         <Text style={{ fontSize: 14, color: colors.textSecondary }}>
           {t("settings.paywallPriceNote")}
@@ -212,7 +221,7 @@ export function Paywall({ onPurchased, onDismiss }: PaywallProps) {
         </Text>
         <View style={{ flexDirection: "row", gap: 16 }}>
           <TouchableOpacity
-            onPress={() => Linking.openURL("https://www.apple.com/legal/internet-services/itunes/dev/stgula/")}
+            onPress={() => void openUrl("https://www.apple.com/legal/internet-services/itunes/dev/stgula/").catch(() => {})}
             accessibilityRole="link"
             accessibilityLabel={t("settings.paywallTermsOfUse", "Terms of Use (EULA)")}
           >
@@ -221,7 +230,7 @@ export function Paywall({ onPurchased, onDismiss }: PaywallProps) {
             </Text>
           </TouchableOpacity>
           <TouchableOpacity
-            onPress={() => Linking.openURL("https://wohnly.app/privacy")}
+            onPress={() => void openUrl("https://wohnly.app/privacy").catch(() => {})}
             accessibilityRole="link"
             accessibilityLabel={t("common.privacyPolicy", "Privacy Policy")}
           >

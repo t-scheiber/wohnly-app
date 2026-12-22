@@ -3,6 +3,8 @@ import { useSettleUp, useCreateExpense, useHouseholdMembers } from "@/lib/api/qu
 import { Colors } from "@/constants/Colors";
 import { useColorScheme } from "@/hooks/use-color-scheme";
 import { useTranslation } from "react-i18next";
+import { Alert } from "@/lib/utils/alert";
+import { confirmAction } from "@/lib/utils/confirm";
 import { formatCurrency } from "@/lib/format/currency";
 import { ArrowRight, Check, Handshake } from "lucide-react-native";
 import {
@@ -41,7 +43,7 @@ export function SettleUpCard() {
     const fromMember = membersData?.members?.find((m) => m.id === settlement.from);
     if (!fromMember) return;
 
-    createExpense.mutate({
+    const save = () => createExpense.mutate({
       title: settlementTitle(settlement, t),
       amount: settlement.amount,
       currency,
@@ -50,7 +52,14 @@ export function SettleUpCard() {
       splitType: "fixed",
       splits: [{ memberId: settlement.to, amount: settlement.amount }],
       date: new Date().toISOString(),
-    });
+    }, { onError: () => Alert.alert(t("common.error"), t("common.saveFailed")) });
+    // This only writes it down. No money moves, and everyone sees the entry.
+    confirmAction(
+      settlementText("line", settlement, formatCurrency(settlement.amount, currency), t),
+      t("expenses.settleConfirm"),
+      save,
+      { confirmLabel: t("expenses.settleConfirmButton"), destructive: false },
+    );
   };
 
   const totalToSettle = settlements.reduce((sum, s) => sum + s.amount, 0);
@@ -81,13 +90,13 @@ export function SettleUpCard() {
           alignItems: "center",
           justifyContent: "center",
         }}>
-          <Handshake size={22} color="#fff" />
+          <Handshake size={22} color={colors.accentForeground} />
         </View>
         <View style={{ flex: 1 }}>
-          <Text style={{ fontSize: 17, fontWeight: "700", color: "#fff" }}>
+          <Text style={{ fontSize: 17, fontWeight: "700", color: colors.accentForeground }}>
             {t("expenses.settleUp", "Settle Up")}
           </Text>
-          <Text style={{ fontSize: 12, color: "rgba(255,255,255,0.75)", marginTop: 1 }}>
+          <Text style={{ fontSize: 12, color: colors.accentForeground, marginTop: 1 }}>
             {t("expenses.settlePayments", {
               defaultValue_one: "{{count}} payment to settle {{amount}}",
               defaultValue_other: "{{count}} payments to settle {{amount}}",
@@ -175,15 +184,15 @@ export function SettleUpCard() {
                 style={{
                   backgroundColor: colors.success,
                   borderRadius: 10,
-                  paddingHorizontal: 10,
-                  paddingVertical: 6,
+                  paddingHorizontal: 12,
+                  minHeight: 44,
                   flexDirection: "row",
                   alignItems: "center",
                   gap: 4,
                 }}
               >
-                <Check size={14} color="#fff" strokeWidth={3} />
-                <Text style={{ fontSize: 12, fontWeight: "700", color: "#fff" }}>
+                <Check size={14} color={colors.primaryForeground} strokeWidth={3} />
+                <Text style={{ fontSize: 12, fontWeight: "700", color: colors.primaryForeground }}>
                   {t("expenses.markAsPaid", "Paid")}
                 </Text>
               </TouchableOpacity>

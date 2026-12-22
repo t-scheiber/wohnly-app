@@ -1,4 +1,5 @@
-import { View, Text, ScrollView, Platform, useWindowDimensions, Linking, TouchableOpacity } from "react-native";
+import { openUrl } from "@/lib/utils/open-url";
+import { View, Text, ScrollView, Platform, useWindowDimensions, TouchableOpacity } from "react-native";
 import { Stack, Link } from "expo-router";
 import { Colors } from "@/constants/Colors";
 import { useColorScheme } from "@/hooks/use-color-scheme";
@@ -146,7 +147,7 @@ export default function TermsOfServiceScreen() {
             If you have questions about these terms, contact us at:
           </Paragraph>
           <TouchableOpacity
-            onPress={() => Linking.openURL(`mailto:${SUPPORT_EMAIL}`)}
+            onPress={() => void openUrl(`mailto:${SUPPORT_EMAIL}`).catch(() => {})}
             accessibilityRole="link"
             accessibilityLabel={`Email ${SUPPORT_EMAIL}`}
           >

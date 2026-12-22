@@ -1,5 +1,6 @@
 import { useState } from "react";
-import { View, Text, Alert, TouchableOpacity, Linking } from "react-native";
+import { View, Text, TouchableOpacity, Linking } from "react-native";
+import { Alert } from "@/lib/utils/alert";
 import { Button } from "../ui/Button";
 import { Input } from "../ui/Input";
 import { Checkbox } from "../ui/Checkbox";
@@ -74,6 +75,10 @@ export function AddEventForm({ onSuccess, onCancel, editItem }: AddEventFormProp
       if (!startDate) {
         Alert.alert(t("common.error", "Error"), t("events.enterStartDate", "Please select a start date"));
       }
+      return;
+    }
+    if (endDate && endDate < startDate) {
+      Alert.alert(t("common.errorTitle", "Error"), t("events.endBeforeStart", "The end can't be before the start."));
       return;
     }
 

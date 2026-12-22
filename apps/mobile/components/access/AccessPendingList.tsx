@@ -3,6 +3,8 @@ import { useTranslation } from "react-i18next";
 import { UserPlus, Smartphone } from "lucide-react-native";
 import { Colors } from "@/constants/Colors";
 import { useTheme } from "@/lib/hooks/useTheme";
+import { authClient } from "@/lib/auth/client";
+import { deviceLabel } from "@/lib/utils/device-label";
 import type { AccessRequestSummary } from "@/lib/api/queries";
 import { upperForLocale } from "@/lib/i18n/upper";
 
@@ -16,6 +18,7 @@ export function AccessPendingList({
   const { t, i18n } = useTranslation();
   const { colorScheme } = useTheme();
   const colors = Colors[colorScheme];
+  const { data: session } = authClient.useSession();
   if (requests.length === 0) return null;
 
   return (
@@ -32,7 +35,9 @@ export function AccessPendingList({
               ? t("access.screen.joinRow", {
                   name: r.requesterUserName ?? r.requesterUserEmail ?? "—",
                 })
-              : t("access.screen.deviceRow", { device: r.requesterDeviceName ?? "—" });
+              : t("access.screen.deviceRow", {
+                  device: deviceLabel(r, r.requesterUserId === session?.user?.id, "—"),
+                });
           return (
             <Pressable
               key={r.id}

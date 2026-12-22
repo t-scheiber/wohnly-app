@@ -7,10 +7,10 @@ import {
   TextInput,
   RefreshControl,
   Pressable,
-  Alert,
   Platform,
   ScrollView,
 } from "react-native";
+import { Alert } from "@/lib/utils/alert";
 import { AppModal } from "@/components/ui/AppModal";
 import { useLiveRefresh } from "@/lib/hooks/useLiveRefresh";
 import { ListEmpty } from "@/components/ui/ListEmpty";
@@ -81,7 +81,7 @@ export default function ShoppingScreen() {
   }, [data]);
 
   const handleAdd = async () => {
-    if (!newItem.trim()) return;
+    if (!newItem.trim() || createItem.isPending) return;
     try {
       await createItem.mutateAsync({
         name: newItem.trim(),
@@ -116,8 +116,7 @@ export default function ShoppingScreen() {
       name: editName.trim(),
       quantity: editQuantity.trim() || undefined,
       isPersonal: editItem.isPersonal,
-    });
-    setEditItem(null);
+    }, { onSuccess: () => setEditItem(null) });
   };
 
   const handleClearChecked = () => {
@@ -167,7 +166,7 @@ export default function ShoppingScreen() {
               justifyContent: "center",
             }}
           >
-            {isSelected && <Text style={{ color: "#fff", fontSize: 12 }}>✓</Text>}
+            {isSelected && <Text style={{ color: colors.primaryForeground, fontSize: 12 }}>✓</Text>}
           </TouchableOpacity>
         ) : (
           <TouchableOpacity
@@ -188,7 +187,7 @@ export default function ShoppingScreen() {
               justifyContent: "center",
             }}
           >
-            {item.checked && <Text style={{ color: "#fff", fontSize: 12 }}>✓</Text>}
+            {item.checked && <Text style={{ color: colors.primaryForeground, fontSize: 12 }}>✓</Text>}
           </TouchableOpacity>
         )}
 
@@ -307,9 +306,14 @@ export default function ShoppingScreen() {
           {suggestions.map((s) => (
             <TouchableOpacity
               key={s.name}
+              disabled={createItem.isPending}
               onPress={async () => {
-                await createItem.mutateAsync({ name: s.name, isPersonal: false });
-                notifySuccess();
+                try {
+                  await createItem.mutateAsync({ name: s.name, isPersonal: false });
+                  notifySuccess();
+                } catch {
+                  Alert.alert(t("common.error"), t("common.saveFailed"));
+                }
               }}
               accessibilityRole="button"
               accessibilityLabel={`${t("common.add")} ${s.name}`}
@@ -354,7 +358,7 @@ export default function ShoppingScreen() {
         ListEmptyComponent={
           <ListEmpty
             loading={data.isLoading}
-            error={data.isError && !data.data}
+            error={!data.data && data.error}
             onRetry={() => data.refetch()}
             title={t("shopping.empty")}
             description={t("shopping.emptyDescription", "Add what you need in the field below. Everyone in the household sees the list update.")}
@@ -463,6 +467,7 @@ export default function ShoppingScreen() {
 
           <Button
             onPress={handleSaveEdit}
+            loading={updateItem.isPending}
             disabled={!editName.trim()}
           >
             {t("common.save")}

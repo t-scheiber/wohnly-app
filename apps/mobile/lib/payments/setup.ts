@@ -8,6 +8,7 @@ import Purchases, {
   type PurchasesStoreProduct,
 } from "react-native-purchases";
 import { Platform } from "react-native";
+import { isPurchaseCancelled, StoreUnavailableError, withStoreTimeout, type PurchaseOutcome } from "./store-request";
 
 /** Must match RevenueCat entitlement identifier in the dashboard. */
 export const REVENUECAT_ENTITLEMENT_ID = "Wohnly Pro";
@@ -152,7 +153,7 @@ export type PaywallPurchaseTarget =
  * Resolves a package (preferred) or store product for the current platform.
  */
 export async function resolvePaywallPurchaseTarget(): Promise<PaywallPurchaseTarget | null> {
-  const offerings = await Purchases.getOfferings();
+  const offerings = await withStoreTimeout(Purchases.getOfferings());
   const offering = findOfferingWithPurchasablePackage(offerings);
   const pkg = pickPurchasablePackage(offering);
 
@@ -164,7 +165,9 @@ export async function resolvePaywallPurchaseTarget(): Promise<PaywallPurchaseTar
   if (!productId) return null;
 
   try {
-    const products = await Purchases.getProducts([productId], PRODUCT_CATEGORY.NON_SUBSCRIPTION);
+    const products = await withStoreTimeout(
+      Purchases.getProducts([productId], PRODUCT_CATEGORY.NON_SUBSCRIPTION),
+    );
     const product = products[0];
     if (product && (product.price > 0 || product.priceString)) {
       return { kind: "product", product };
@@ -174,77 +177,6 @@ export async function resolvePaywallPurchaseTarget(): Promise<PaywallPurchaseTar
   }
 
   return null;
-}
-
-export type PaywallValidationResult =
-  | { ok: true; target: PaywallPurchaseTarget }
-  | {
-      ok: false;
-      reason:
-        | "missing_api_key"
-        | "no_current_offering"
-        | "no_packages"
-        | "no_store_products"
-        | "offerings_error";
-      underlyingMessage?: string;
-    };
-
-/**
- * Verifies RevenueCat has a purchasable product for this store before showing the paywall.
- */
-export async function validatePaywallReady(): Promise<PaywallValidationResult> {
-  if (Platform.OS === "web") {
-    return { ok: true, target: { kind: "product", product: { priceString: "" } as PurchasesStoreProduct } };
-  }
-
-  const apiKey = getRevenueCatPublicApiKey();
-  if (!apiKey) return { ok: false, reason: "missing_api_key" };
-
-  try {
-    const offerings = await Purchases.getOfferings();
-    const hasAnyOffering =
-      Boolean(offerings.current) || Object.keys(offerings.all ?? {}).length > 0;
-
-    if (!hasAnyOffering) {
-      return { ok: false, reason: "no_current_offering" };
-    }
-
-    const anyPackageMetadata = (() => {
-      const ordered = [
-        offerings.current,
-        ...Object.values(offerings.all ?? {}),
-      ].filter(Boolean) as PurchasesOffering[];
-      for (const offering of ordered) {
-        const pkg =
-          offering.lifetime ??
-          offering.annual ??
-          offering.monthly ??
-          offering.availablePackages?.[0];
-        if (pkg) return true;
-      }
-      return false;
-    })();
-
-    if (!anyPackageMetadata && !getConfiguredStoreProductId()) {
-      return { ok: false, reason: "no_packages" };
-    }
-
-    const target = await resolvePaywallPurchaseTarget();
-    if (!target) {
-      return { ok: false, reason: "no_store_products" };
-    }
-
-    return { ok: true, target };
-  } catch (err) {
-    if (isRevenueCatStoreSetupError(err)) {
-      return { ok: false, reason: "no_store_products", underlyingMessage: String(err) };
-    }
-    return {
-      ok: false,
-      reason: "offerings_error",
-      underlyingMessage: err instanceof Error ? err.message : String(err),
-    };
-  }
 }
 
 export async function getPaywallPriceString(): Promise<string | null> {
@@ -314,23 +246,20 @@ async function executePurchase(target: PaywallPurchaseTarget) {
   return Purchases.purchaseStoreProduct(target.product);
 }
 
-/**
- * Purchase the lifetime "Wohnly Pro" package.
- * Returns true if the purchase was successful.
- */
-export async function purchaseLifetime(): Promise<boolean> {
+/** Purchase the lifetime "Wohnly Pro" package. */
+export async function purchaseLifetime(): Promise<PurchaseOutcome> {
   try {
     const target = await resolvePaywallPurchaseTarget();
     if (!target) {
-      throw new Error("No lifetime package or product found in offerings. Please check your RevenueCat dashboard configuration.");
+      throw new StoreUnavailableError("No lifetime package or product found in offerings. Please check your RevenueCat dashboard configuration.");
     }
 
     const { customerInfo } = await executePurchase(target);
-    return customerInfo.entitlements.active[REVENUECAT_ENTITLEMENT_ID] !== undefined;
+    return customerInfo.entitlements.active[REVENUECAT_ENTITLEMENT_ID] !== undefined
+      ? "purchased"
+      : "not_active";
   } catch (err: unknown) {
-    if ((err as { userCancelled?: boolean })?.userCancelled) {
-      return false;
-    }
+    if (isPurchaseCancelled(err)) return "cancelled";
     console.error("Purchase failed:", err);
     throw err;
   }
