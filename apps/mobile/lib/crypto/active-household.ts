@@ -84,6 +84,20 @@ export function requireEncryptionKey(epoch: number = _currentEpoch): Uint8Array 
   return hk;
 }
 
+let _membership: Promise<string | null> | null = null;
+
+/** The active household, looked up once if the app shell hasn't set it yet. */
+async function ensureActiveHousehold(): Promise<string> {
+  if (_householdId) return _householdId;
+  _membership ??= api<{ members: { householdId: string }[] }>("/api/members/list")
+    .then((membership) => membership.members[0]?.householdId ?? null)
+    .finally(() => { _membership = null; });
+  const householdId = await _membership;
+  if (!householdId) throw new EncryptionKeyMissingError();
+  if (!_householdId) setActiveHouseholdId(householdId);
+  return householdId;
+}
+
 /**
  * Resolve the key for an encrypted write, including after a cold app start.
  *
@@ -95,15 +109,15 @@ export function requireEncryptionKey(epoch: number = _currentEpoch): Uint8Array 
 export async function resolveEncryptionKey(
   epoch: number = _currentEpoch,
 ): Promise<Uint8Array> {
-  if (!_householdId) throw new EncryptionKeyMissingError();
+  // Lists can load before the app shell has set the household.
+  const householdId = await ensureActiveHousehold();
 
-  const cached = getCachedHouseholdKey(_householdId, epoch);
+  const cached = getCachedHouseholdKey(householdId, epoch);
   if (cached) return cached;
 
-  const persisted = await loadHouseholdKeyFromStorage(_householdId, epoch);
+  const persisted = await loadHouseholdKeyFromStorage(householdId, epoch);
   if (persisted) return persisted;
 
-  const householdId = _householdId;
   await lookUpKey(householdId, epoch);
   const fetched = getCachedHouseholdKey(householdId, epoch);
   if (fetched) return fetched;
@@ -120,17 +134,11 @@ export async function resolveActiveEncryptionKey(): Promise<{
   key: Uint8Array;
   epoch: number;
 }> {
-  if (!_householdId) {
-    const membership = await api<{ members: { householdId: string }[] }>(
-      "/api/members/list",
-    );
-    setActiveHouseholdId(membership.members[0]?.householdId ?? null);
-  }
-  if (!_householdId) throw new EncryptionKeyMissingError();
+  const householdId = await ensureActiveHousehold();
 
   if (!_currentEpochReady) {
     const state = await api<{ currentEpoch: number }>(
-      `/api/households/${_householdId}/key-state`,
+      `/api/households/${householdId}/key-state`,
     );
     setActiveKeyEpoch(state.currentEpoch);
   }

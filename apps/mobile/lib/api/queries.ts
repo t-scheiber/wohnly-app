@@ -1399,24 +1399,6 @@ export function useKeyState(householdId: string | undefined) {
   });
 }
 
-export function useUploadEnvelope() {
-  const qc = useQueryClient();
-  return useMutation({
-    mutationFn: (args: {
-      householdId: string;
-      deviceId: string;
-      sealedHK: string;
-      keyEpoch: number;
-    }) =>
-      apiPost(`/api/households/${args.householdId}/envelopes`, {
-        deviceId: args.deviceId,
-        sealedHK: args.sealedHK,
-        keyEpoch: args.keyEpoch,
-      }),
-    onSuccess: () => qc.invalidateQueries({ queryKey: ["key-state"] }),
-  });
-}
-
 export function useCommitEpoch() {
   const qc = useQueryClient();
   return useMutation({

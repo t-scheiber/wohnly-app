@@ -15,19 +15,16 @@
  * Retry: single-pass per snapshot of missing keys. Rely on React Query
  * invalidations from SSE to retrigger when state changes.
  */
-import { useEffect, useRef } from "react";
+import { useEffect } from "react";
 import { useQueryClient } from "@tanstack/react-query";
-import {
-  useKeyState as useKeyStateServer,
-  useUploadEnvelope,
-} from "@/lib/api/queries";
+import { useKeyState as useKeyStateServer } from "@/lib/api/queries";
 import { setActiveHouseholdId, setActiveKeyEpoch } from "@/lib/crypto/active-household";
 import {
   getCachedHouseholdKey,
   loadHouseholdKeyFromStorage,
 } from "@/lib/crypto/household-key-cache";
 import { fetchAndCacheHouseholdKey, fetchOlderKeyVersions, sealHKToDevice } from "@/lib/crypto/e2ee-setup";
-import { api } from "@/lib/api/client";
+import { api, apiPost } from "@/lib/api/client";
 import { useHousehold } from "@/lib/hooks/useHousehold";
 
 const INITIAL_JITTER_MS = 800;
@@ -36,9 +33,7 @@ export function useKeyDistribution(): void {
   const { data: household } = useHousehold();
   const householdId = household?.householdId ?? null;
   const keyState = useKeyStateServer(householdId ?? undefined);
-  const upload = useUploadEnvelope();
   const qc = useQueryClient();
-  const runSignatureRef = useRef<string>("");
   const currentEpoch = keyState.data?.currentEpoch;
   const missingSignature = JSON.stringify([
     ...(keyState.data?.missingAtEpoch ?? []),
@@ -52,18 +47,14 @@ export function useKeyDistribution(): void {
     if (currentEpoch) {
       setActiveKeyEpoch(currentEpoch);
     }
-    if (!householdId) runSignatureRef.current = "";
   }, [householdId, currentEpoch]);
 
+  // Runs once per snapshot of held and missing keys. Every dependency has to
+  // stay the same between renders, or the cleanup cancels a run halfway.
   useEffect(() => {
     if (!householdId || !currentEpoch) return;
     const missingKeys: { deviceId: string; epoch: number }[] =
       JSON.parse(missingSignature);
-
-    // Build a stable signature so we only act once per distinct snapshot.
-    const sig = `${householdId}:${currentEpoch}:${heldSignature}:${missingKeys.map((m) => `${m.deviceId}@${m.epoch}`).sort().join(",")}`;
-    if (sig === runSignatureRef.current) return;
-    runSignatureRef.current = sig;
 
     let cancelled = false;
     const run = async () => {
@@ -108,6 +99,7 @@ export function useKeyDistribution(): void {
         });
       }
 
+      let sent = false;
       for (const missing of missingKeys) {
         if (cancelled) return;
         const key = await loadHouseholdKeyFromStorage(householdId, missing.epoch);
@@ -117,22 +109,23 @@ export function useKeyDistribution(): void {
             `/api/households/${householdId}/devices/${missing.deviceId}/public-key`,
           );
           const sealedHK = await sealHKToDevice(key, target.device.publicKey);
-          await upload.mutateAsync({
-            householdId,
+          await apiPost(`/api/households/${householdId}/envelopes`, {
             deviceId: missing.deviceId,
             sealedHK,
             keyEpoch: missing.epoch,
           });
+          sent = true;
         } catch (err) {
           // Log but don't retry — the next /key-state snapshot will trigger us again.
           console.warn("[useKeyDistribution] heal failed for", missing.deviceId, err);
         }
       }
+      if (sent) await qc.invalidateQueries({ queryKey: ["key-state"] });
     };
 
     run().catch((err) => console.warn("[useKeyDistribution]", err));
     return () => {
       cancelled = true;
     };
-  }, [householdId, currentEpoch, missingSignature, heldSignature, upload, qc]);
+  }, [householdId, currentEpoch, missingSignature, heldSignature, qc]);
 }

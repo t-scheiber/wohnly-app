@@ -9,6 +9,7 @@ import {
   TouchableOpacity,
   Platform,
   StyleSheet,
+  View,
   type AccessibilityActionEvent,
   type AccessibilityActionInfo,
 } from "react-native";
@@ -106,6 +107,12 @@ export default function SwipeableListItem({
           },
         }
       : {};
+
+  // A touchable without onPress is announced as disabled in browsers, together
+  // with every button inside it.
+  if (Platform.OS === "web" && !onPress) {
+    return <View>{typeof children === "function" ? <RowContent render={children} row={rowAccessibility} /> : children}</View>;
+  }
 
   const content =
     typeof children === "function" ? (
