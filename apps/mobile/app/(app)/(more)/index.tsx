@@ -2,11 +2,12 @@ import { View, Text, Pressable, ScrollView } from "react-native";
 import { useRouter } from "expo-router";
 import { ScreenView } from "@/components/ui/ScreenView";
 import { useTranslation } from "react-i18next";
-import { Settings, HelpCircle, ChevronRight, ShieldCheck, FileText, Lock, LifeBuoy } from "lucide-react-native";
+import { Settings, HelpCircle, ChevronRight, ShieldCheck, FileText, Lock, LifeBuoy, MessageSquare } from "lucide-react-native";
 import { Colors } from "@/constants/Colors";
 import { useTheme } from "@/lib/hooks/useTheme";
 import { useResponsiveLayout } from "@/lib/hooks/useResponsiveLayout";
 import { TITLE_MAX_FONT_SCALE } from "@/constants/typography";
+import { sendFeedback } from "@/lib/utils/feedback";
 import { upperForLocale } from "@/lib/i18n/upper";
 
 interface MenuItemProps {
@@ -96,6 +97,13 @@ export default function MoreScreen() {
             {upperForLocale(t("more.legalAndSupport", "Support and legal"))}
           </Text>
           <View style={{ borderRadius: 12, marginHorizontal: 16, overflow: "hidden" }}>
+            <MenuItem
+              icon={<MessageSquare size={20} color={colors.primary} />}
+              label={t("feedback.button")}
+              sublabel={t("feedback.subtitle")}
+              onPress={() => void sendFeedback()}
+              colors={colors}
+            />
             <MenuItem
               icon={<LifeBuoy size={20} color={colors.textSecondary} />}
               label={t("more.contactSupport", "Contact support")}

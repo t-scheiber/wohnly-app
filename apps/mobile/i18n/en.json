@@ -35,7 +35,9 @@
     "searchPlaceholder": "Search...",
     "termsOfService": "Terms of Service",
     "title": "Title",
-    "unknown": "Unknown"
+    "unknown": "Unknown",
+    "saveFailed": "That couldn't be saved. Check your connection and try again.",
+    "ok": "OK"
   },
   "auth": {
     "email": "Email",
@@ -89,7 +91,8 @@
     "joinCodeNotFound": "We couldn't find that invite code. Check it and try again.",
     "joinCodeExpired": "This invite has expired or was cancelled. Ask for a new one.",
     "joinAlreadyMember": "You're already in this household.",
-    "joinCodeInvalid": "That doesn't look like an invite code. Paste the code or the whole invite link."
+    "joinCodeInvalid": "That doesn't look like an invite code. Paste the code or the whole invite link.",
+    "inAnotherHousehold": "You already belong to a household. Leave or delete it in Settings first, then try again."
   },
   "todos": {
     "title": "Todos",
@@ -192,7 +195,9 @@
     "periodWeek": "Week",
     "periodWeekShort": "W",
     "completionsDone_one": "{{count}} done",
-    "completionsDone_other": "{{count}} done"
+    "completionsDone_other": "{{count}} done",
+    "nudgeSent": "Reminder sent.",
+    "nudgeFailed": "The reminder couldn't be sent. Try again."
   },
   "events": {
     "title": "Calendar",
@@ -363,7 +368,9 @@
     "percentInvalid": "Enter a number from 0 to 100 for each person.",
     "percentMustTotal100": "Percentages must add up to 100%. Right now they add up to {{total}}%.",
     "settlePayments_one": "{{count}} payment to settle {{amount}}",
-    "settlePayments_other": "{{count}} payments to settle {{amount}}"
+    "settlePayments_other": "{{count}} payments to settle {{amount}}",
+    "settleConfirm": "This records the payment for everyone in the household. Wohnly doesn't move any money.",
+    "settleConfirmButton": "Record payment"
   },
   "subscriptions": {
     "title": "Subscriptions",
@@ -513,10 +520,10 @@
     "step2DescMobile": "Swipe left on any item to quickly remove it from your lists.",
     "step2TitleWeb": "Select & Delete",
     "step2DescWeb": "Select items using checkboxes, then use bulk actions to manage them efficiently.",
-    "step3TitleMobile": "Tap to Edit",
-    "step3DescMobile": "Tap any item to open it and edit its details, due dates, or assignments.",
-    "step3TitleWeb": "Click to Edit",
-    "step3DescWeb": "Click any item to open it and edit its details, due dates, or assignments.",
+    "step3TitleMobile": "Change anything later",
+    "step3DescMobile": "Tap a chore, event or expense to edit it. For todos and shopping, a tap ticks the item off, and pressing and holding edits it.",
+    "step3TitleWeb": "Change anything later",
+    "step3DescWeb": "Click a chore, event or expense to edit it. For todos and shopping, a click ticks the item off, and the pencil edits it.",
     "step4Title": "Invite Your Household",
     "step4Desc": "Share your invite code with family or roommates so everyone can collaborate on lists and tasks.",
     "step5Title": "Everywhere You Are",
@@ -541,8 +548,8 @@
     "managingLists": "Managing Lists",
     "managingListsDesc": "All lists sync in real time across your household members.",
     "addItems": "Tap the + button to add new items to any list",
-    "editItemsMobile": "Tap any item to edit its details",
-    "editItemsWeb": "Click any item to edit its details",
+    "editItemsMobile": "Press and hold a todo or shopping item to edit it. Tap anything else to edit it.",
+    "editItemsWeb": "Click the pencil next to a todo or shopping item to edit it. Click anything else to edit it.",
     "deleteItemsMobile": "Swipe left on an item to delete it",
     "deleteItemsWeb": "Select items using checkboxes, then delete with bulk actions",
     "realTimeSync": "Changes sync instantly to all household members",
@@ -722,7 +729,12 @@
       "approvedBody": "Approval was successful and your household data is now available on this device.",
       "codeA11y": "Your verification code is {{code}}",
       "showDifferent": "Show a different code",
-      "cancel": "Cancel"
+      "cancel": "Cancel",
+      "declinedHeading": "Request declined",
+      "expiredHeading": "Request expired",
+      "endedBody": "This request can't be approved any more. Go back to send a new one.",
+      "stalledHeading": "Almost there",
+      "stalledBody": "You're approved, but this device hasn't received the key yet. Open Wohnly on the device that approved you, then try again."
     },
     "approve": {
       "joinTitle": "{{name}} wants to join",
@@ -751,8 +763,11 @@
       "you": "(you)",
       "cancel": "Cancel",
       "remove": "Remove",
-      "removeDeviceConfirm": "Remove this device? It will no longer be able to decrypt household data.",
-      "removeDeviceHint": "Long press to remove this device"
+      "removeDeviceConfirm": "Remove this device? Its owner is signed out on their other devices too. To use this device again, someone has to approve it with a new code. Things it already showed can't be taken back.",
+      "removeDeviceHint": "Long press to remove this device",
+      "thisDevice": "this device",
+      "removeFailed": "Device not removed",
+      "lastDevice": "This is the only device that can open your household. Add another device first."
     },
     "errors": {
       "noKey": "Your encryption key isn't loaded yet. Try again in a moment.",
@@ -776,7 +791,7 @@
         "title": "Privacy & encryption",
         "whatItMeans": "What you add to your household, like item names, titles, notes, recipes and receipt photos, is end-to-end encrypted. Even we can't read it. Amounts, dates, categories and the names of households and members aren't end-to-end encrypted, so our server can work out balances and sort by date.",
         "codeComparison": "Every new device and every new person goes through a 6-digit code check. This protects you even if someone gets hold of an invite link.",
-        "rotation": "When someone leaves the household, the encryption key is replaced. They can't read anything added after that.",
+        "rotation": "When someone leaves the household or a device is removed, they can't load anything from it any more.",
         "disclosure": "They may still have copies of things they've already seen on their device. Encryption can't take those back."
       }
     },
@@ -853,7 +868,8 @@
     "select": "Select",
     "selectAll": "Select all",
     "selectItems": "Select items",
-    "selectItemsHint": "Enables multi-select mode for bulk actions"
+    "selectItemsHint": "Enables multi-select mode for bulk actions",
+    "deleteTitle": "Delete selected items?"
   },
   "support": {
     "appInfoTitle": "App Information",
@@ -877,7 +893,7 @@
     "responseTime": "We aim to respond to all inquiries within 48 hours.",
     "subtitle": "We're here to help",
     "title": "Support",
-    "troubleExpenses": "If expense calculations seem incorrect, make sure all members have the correct currency set in Settings.",
+    "troubleExpenses": "If a balance looks wrong, open the expense and check who paid, how it is split and which currency it uses.",
     "troubleLoading": "If the app is not loading, check your internet connection and try restarting the app.",
     "troubleNotifications": "If notifications are not working, check that notifications are enabled in your device settings.",
     "troubleSignIn": "If you can't sign in, use the same button as the first time: 'Continue with Google' or 'Continue with Apple'. Wohnly has no password of its own, so there's nothing to reset. If you've lost access to that Google or Apple account, recover it with Google or Apple first. If you still can't get in, email us at the address below.",
@@ -949,5 +965,22 @@
     "title": "Not found",
     "heading": "This page doesn't exist",
     "goHome": "Go to home"
+  },
+  "feedback": {
+    "button": "Send feedback",
+    "subtitle": "Report a problem or suggest something",
+    "subject": "Wohnly feedback",
+    "prompt": "What happened, or what would you change?",
+    "details": "These details help us find the problem. You can delete them:",
+    "noMailTitle": "No mail app found",
+    "noMailBody": "Write to us at {{email}}."
+  },
+  "update": {
+    "title": "Update available",
+    "body": "Wohnly {{version}} is ready to install. The app restarts when it's done.",
+    "now": "Update now",
+    "later": "Later",
+    "failed": "The update couldn't be installed. You can download it and install it yourself.",
+    "download": "Download"
   }
 }

@@ -1,5 +1,6 @@
 import { useState, useMemo } from "react";
-import { View, Text, ScrollView, Alert, TouchableOpacity, Pressable, TextInput, FlatList } from "react-native";
+import { View, Text, ScrollView, TouchableOpacity, Pressable, TextInput, FlatList } from "react-native";
+import { Alert } from "@/lib/utils/alert";
 import { AppModal } from "@/components/ui/AppModal";
 import { Button } from "../ui/Button";
 import { Input } from "../ui/Input";

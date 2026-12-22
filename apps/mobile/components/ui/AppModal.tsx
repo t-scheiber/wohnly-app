@@ -1,4 +1,4 @@
-import { Modal, View, type ModalProps } from "react-native";
+import { Modal, Platform, View, type ModalProps } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { Colors } from "@/constants/Colors";
 import { useColorScheme } from "@/hooks/use-color-scheme";
@@ -45,12 +45,15 @@ export function AppModal({
   // iPhone Duo's outer panel keeps the clock at the right edge) the form ran
   // under it. Transparent overlays draw their own full-screen backdrop and
   // keep their content centred, so they are left alone.
-  const sideInsets = !props.transparent && (insets.left > 0 || insets.right > 0);
+  // Android ignores presentationStyle="pageSheet": the sheet covers the whole
+  // edge-to-edge window, so its heading sat under the status bar clock.
+  const topInset = Platform.OS === "android" ? insets.top : 0;
+  const needsInsets = !props.transparent && (topInset > 0 || insets.left > 0 || insets.right > 0);
 
   return (
     <Modal animationType={reducedMotion ? "none" : animationType} {...props}>
-      {sideInsets ? (
-        <View style={{ flex: 1, paddingLeft: insets.left, paddingRight: insets.right, backgroundColor: colors.background }}>
+      {needsInsets ? (
+        <View style={{ flex: 1, paddingTop: topInset, paddingLeft: insets.left, paddingRight: insets.right, backgroundColor: colors.background }}>
           {content}
         </View>
       ) : (

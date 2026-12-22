@@ -35,7 +35,9 @@
     "searchPlaceholder": "Zoeken...",
     "termsOfService": "Gebruiksvoorwaarden",
     "title": "Titel",
-    "unknown": "Onbekend"
+    "unknown": "Onbekend",
+    "saveFailed": "Opslaan is niet gelukt. Controleer je verbinding en probeer het opnieuw.",
+    "ok": "OK"
   },
   "auth": {
     "email": "E-mail",
@@ -89,7 +91,8 @@
     "joinCodeNotFound": "We konden die uitnodigingscode niet vinden. Controleer de code en probeer het opnieuw.",
     "joinCodeExpired": "Deze uitnodiging is verlopen of ingetrokken. Vraag om een nieuwe.",
     "joinAlreadyMember": "Je zit al in dit huishouden.",
-    "joinCodeInvalid": "Dat lijkt niet op een uitnodigingscode. Plak de code of de hele uitnodigingslink."
+    "joinCodeInvalid": "Dat lijkt niet op een uitnodigingscode. Plak de code of de hele uitnodigingslink.",
+    "inAnotherHousehold": "Je hoort al bij een huishouden. Verlaat of verwijder dat eerst in Instellingen en probeer het dan opnieuw."
   },
   "todos": {
     "title": "Taken",
@@ -192,7 +195,9 @@
     "periodMonth": "Maand",
     "periodMonthShort": "M",
     "periodWeek": "Week",
-    "periodWeekShort": "W"
+    "periodWeekShort": "W",
+    "nudgeSent": "Herinnering verstuurd.",
+    "nudgeFailed": "De herinnering kon niet worden verstuurd. Probeer het opnieuw."
   },
   "events": {
     "title": "Kalender",
@@ -363,7 +368,9 @@
     "percentTotal": "Totaal {{total}}%",
     "percentFor": "Percentage voor {{name}}",
     "percentInvalid": "Vul voor iedereen een getal van 0 tot 100 in.",
-    "percentMustTotal100": "De percentages moeten samen 100% zijn. Nu zijn ze samen {{total}}%."
+    "percentMustTotal100": "De percentages moeten samen 100% zijn. Nu zijn ze samen {{total}}%.",
+    "settleConfirm": "Hiermee leg je de betaling vast voor iedereen in het huishouden. Wohnly maakt geen geld over.",
+    "settleConfirmButton": "Betaling vastleggen"
   },
   "subscriptions": {
     "title": "Abonnementen",
@@ -526,10 +533,10 @@
     "step2DescMobile": "Veeg naar links over een item om het snel uit je lijsten te verwijderen.",
     "step2TitleWeb": "Selecteer en verwijder",
     "step2DescWeb": "Selecteer items met behulp van selectievakjes en gebruik vervolgens bulkacties om ze efficiënt te beheren.",
-    "step3TitleMobile": "Tik om te bewerken",
-    "step3DescMobile": "Tik op een item om het te openen en de details, vervaldatums of toewijzingen te bewerken.",
-    "step3TitleWeb": "Klik om te bewerken",
-    "step3DescWeb": "Klik op een item om het te openen en de details, vervaldatums of toewijzingen te bewerken.",
+    "step3TitleMobile": "Later alles aanpassen",
+    "step3DescMobile": "Tik op een klusje, afspraak of uitgave om die te bewerken. Bij taken en boodschappen vink je met een tik iets af en met ingedrukt houden bewerk je het.",
+    "step3TitleWeb": "Later alles aanpassen",
+    "step3DescWeb": "Klik op een klusje, afspraak of uitgave om die te bewerken. Bij taken en boodschappen vink je met een klik iets af en met het potlood bewerk je het.",
     "step4Title": "Nodig je huishouden uit",
     "step4Desc": "Deel je uitnodigingscode met familie of huisgenoten, zodat iedereen samen aan lijsten en taken kan werken.",
     "skip": "Overslaan",
@@ -552,8 +559,8 @@
     "managingLists": "Lijsten beheren",
     "managingListsDesc": "Alle lijsten worden in realtime gesynchroniseerd met alle leden van je huishouden.",
     "addItems": "Tik op de knop + om nieuwe items aan een lijst toe te voegen",
-    "editItemsMobile": "Tik op een item om de details ervan te bewerken",
-    "editItemsWeb": "Klik op een item om de details ervan te bewerken",
+    "editItemsMobile": "Houd een taak of boodschap ingedrukt om die te bewerken. Tik op iets anders om het te bewerken.",
+    "editItemsWeb": "Klik op het potlood naast een taak of boodschap om die te bewerken. Klik op iets anders om het te bewerken.",
     "deleteItemsMobile": "Veeg naar links over een item om het te verwijderen",
     "deleteItemsWeb": "Selecteer items met behulp van selectievakjes en verwijder ze vervolgens met bulkacties",
     "realTimeSync": "Wijzigingen worden onmiddellijk gesynchroniseerd met alle leden van het huishouden",
@@ -717,7 +724,12 @@
       "finalizingHeading": "Goedkeuring ontvangen",
       "finalizingBody": "Je apparaat is goedgekeurd. We ronden de installatie nu af, zodat je Wohnly meteen kunt gebruiken.",
       "approvedHeading": "Dit apparaat is klaar",
-      "approvedBody": "De goedkeuring is gelukt en de gegevens van je huishouden zijn nu beschikbaar op dit apparaat."
+      "approvedBody": "De goedkeuring is gelukt en de gegevens van je huishouden zijn nu beschikbaar op dit apparaat.",
+      "declinedHeading": "Verzoek geweigerd",
+      "expiredHeading": "Verzoek verlopen",
+      "endedBody": "Dit verzoek kan niet meer worden goedgekeurd. Ga terug om een nieuw verzoek te sturen.",
+      "stalledHeading": "Bijna klaar",
+      "stalledBody": "Je bent goedgekeurd, maar dit apparaat heeft de sleutel nog niet ontvangen. Open Wohnly op het apparaat dat je heeft goedgekeurd en probeer het opnieuw."
     },
     "approve": {
       "joinTitle": "{{name}} wil lid worden",
@@ -746,8 +758,11 @@
       "you": "(jij)",
       "cancel": "Annuleren",
       "remove": "Verwijderen",
-      "removeDeviceConfirm": "Dit apparaat verwijderen? Het kan de gegevens van het huishouden dan niet meer ontsleutelen.",
-      "removeDeviceHint": "Houd lang ingedrukt om dit apparaat te verwijderen"
+      "removeDeviceConfirm": "Dit apparaat verwijderen? De eigenaar ervan wordt ook op andere apparaten uitgelogd. Om dit apparaat weer te gebruiken, moet iemand het goedkeuren met een nieuwe code. Wat het al heeft laten zien, kan niet worden teruggehaald.",
+      "removeDeviceHint": "Houd lang ingedrukt om dit apparaat te verwijderen",
+      "thisDevice": "dit apparaat",
+      "removeFailed": "Apparaat niet verwijderd",
+      "lastDevice": "Dit is het enige apparaat dat je huishouden kan openen. Voeg eerst een ander apparaat toe."
     },
     "errors": {
       "noKey": "Je versleutelingssleutel is nog niet geladen. Probeer het over een moment opnieuw.",
@@ -771,7 +786,7 @@
         "title": "Privacy en versleuteling",
         "whatItMeans": "Wat je aan je huishouden toevoegt, zoals namen van items, titels, notities, recepten en foto's van bonnen, is end-to-end versleuteld. Zelfs wij kunnen het niet lezen. Bedragen, datums, categorieën en de namen van huishoudens en leden zijn niet end-to-end versleuteld, zodat onze server saldi kan berekenen en op datum kan sorteren.",
         "codeComparison": "Elk nieuw apparaat en elke nieuwe persoon doorloopt een controle met een code van 6 cijfers. Dat beschermt je ook als iemand een uitnodigingslink in handen krijgt.",
-        "rotation": "Als iemand het huishouden verlaat, wordt de versleutelingssleutel vervangen. Wat daarna wordt toegevoegd, kan die persoon niet meer lezen.",
+        "rotation": "Als iemand het huishouden verlaat of een apparaat wordt verwijderd, kan daarmee niets meer uit het huishouden worden geladen.",
         "disclosure": "Die persoon kan nog wel kopieën hebben van wat al op het eigen apparaat te zien was. Versleuteling kan die niet terugnemen."
       }
     },
@@ -853,7 +868,8 @@
     "selectItems": "Items selecteren",
     "selectItemsHint": "Schakelt meervoudige selectie in voor bulkacties",
     "selectedCount_one": "{{count}} geselecteerd",
-    "selectedCount_other": "{{count}} geselecteerd"
+    "selectedCount_other": "{{count}} geselecteerd",
+    "deleteTitle": "Geselecteerde items verwijderen?"
   },
   "support": {
     "appInfoTitle": "App-informatie",
@@ -877,7 +893,7 @@
     "responseTime": "We streven ernaar om binnen 48 uur te antwoorden.",
     "subtitle": "We helpen je graag",
     "title": "Ondersteuning",
-    "troubleExpenses": "Als berekeningen van uitgaven niet kloppen, controleer dan of alle leden in Instellingen de juiste valuta hebben ingesteld.",
+    "troubleExpenses": "Lijkt een saldo niet te kloppen? Open de uitgave en controleer wie heeft betaald, hoe het is verdeeld en welke valuta is gebruikt.",
     "troubleLoading": "Als de app niet laadt, controleer dan je internetverbinding en start de app opnieuw.",
     "troubleNotifications": "Als berichtgeving niet werkt, controleer dan of berichtgeving is ingeschakeld in de instellingen van je apparaat.",
     "troubleSignIn": "Kun je niet inloggen? Gebruik dan dezelfde knop als de eerste keer: \"Doorgaan met Google\" of \"Doorgaan met Apple\". Wohnly heeft geen eigen wachtwoord, dus er valt niets te resetten. Kun je niet meer bij je Google- of Apple-account? Herstel het dan eerst via Google of Apple. Lukt het daarna nog steeds niet, mail ons dan op het adres hieronder.",
@@ -949,5 +965,22 @@
     "title": "Niet gevonden",
     "heading": "Deze pagina bestaat niet",
     "goHome": "Naar start"
+  },
+  "feedback": {
+    "button": "Feedback sturen",
+    "subtitle": "Een probleem melden of iets voorstellen",
+    "subject": "Feedback over Wohnly",
+    "prompt": "Wat gebeurde er, of wat zou je veranderen?",
+    "details": "Deze gegevens helpen ons het probleem te vinden. Je kunt ze verwijderen:",
+    "noMailTitle": "Geen mailapp gevonden",
+    "noMailBody": "Mail ons op {{email}}."
+  },
+  "update": {
+    "title": "Update beschikbaar",
+    "body": "Wohnly {{version}} staat klaar om te installeren. Daarna start de app opnieuw.",
+    "now": "Nu bijwerken",
+    "later": "Later",
+    "failed": "De update kon niet worden geïnstalleerd. Je kunt hem zelf downloaden en installeren.",
+    "download": "Downloaden"
   }
 }

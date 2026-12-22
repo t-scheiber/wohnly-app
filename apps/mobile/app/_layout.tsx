@@ -2,9 +2,11 @@ import { clearHouseholdKeyMemory } from "@/lib/crypto/household-key-cache";
 import { clearPersonalKeyMemory } from "@/lib/crypto/personal-key-cache";
 import { setActiveHouseholdId } from "@/lib/crypto/active-household";
 import { ForceUpdateModal } from "@/components/app-update/ForceUpdateModal";
+import { AlertHost } from "@/components/ui/AlertHost";
 import { AppModal } from "@/components/ui/AppModal";
 import { Colors } from "@/constants/Colors";
 import i18n from "@/i18n";
+import { createMutationCache } from "@/lib/api/report-failure";
 import { apiPatch } from "@/lib/api/client";
 import { authClient } from "@/lib/auth/client";
 import { isTauri } from "@/lib/auth/tauri";
@@ -25,14 +27,15 @@ import { QueryClient, QueryClientProvider, useQueryClient } from "@tanstack/reac
 import { Slot, Stack, useRouter, useSegments } from "expo-router";
 import { StatusBar } from "expo-status-bar";
 import { useEffect, useState } from "react";
+import { useTranslation } from "react-i18next";
 import {
-    Alert,
     Platform,
     Pressable,
     Text,
     TextInput,
     View,
 } from "react-native";
+import { Alert } from "@/lib/utils/alert";
 import { GestureHandlerRootView as _GestureHandlerRootView } from "react-native-gesture-handler";
 import { SafeAreaProvider } from "react-native-safe-area-context";
 
@@ -46,6 +49,7 @@ function SessionQueryProvider({ children }: { children: React.ReactNode }) {
 
 function IdentityQueryProvider({ children }: { children: React.ReactNode }) {
   const [queryClient] = useState(() => new QueryClient({
+  mutationCache: createMutationCache(),
   defaultOptions: {
     queries: {
       staleTime: 1000 * 60,
@@ -312,6 +316,15 @@ function AuthGate({ children }: { children: React.ReactNode }) {
     })();
   }, [session?.user?.id]);
 
+  // Emails and notifications are written in the language stored with the
+  // account, so keep it the same as the app's.
+  const storedLanguage = (session?.user as { lang?: string } | undefined)?.lang;
+  const { i18n: appLanguage } = useTranslation();
+  useEffect(() => {
+    if (!session?.user?.id || !storedLanguage || storedLanguage === appLanguage.language) return;
+    void authClient.updateUser({ lang: appLanguage.language } as Parameters<typeof authClient.updateUser>[0]).catch(() => {});
+  }, [session?.user?.id, storedLanguage, appLanguage.language]);
+
   // Handle notification taps — navigate to settings for device approvals
   useEffect(() => {
     if (Platform.OS === "web" || !session?.user?.id) return;
@@ -436,6 +449,7 @@ export default function RootLayout() {
               </AuthGate>
             </SessionQueryProvider>
           )}
+          {Platform.OS === "web" && <AlertHost />}
         </SafeAreaProvider>
       </GestureHandlerRootView>
     </ThemeContext.Provider>

@@ -1,12 +1,13 @@
-import { useState } from "react";
+import { createElement, useState } from "react";
 import { View, Text, TouchableOpacity, Platform, Modal, Pressable } from "react-native";
 import DateTimePicker, { type DateTimePickerEvent } from "@react-native-community/datetimepicker";
-import { format } from "date-fns";
-import { de, enUS } from "date-fns/locale";
 import { Colors } from "@/constants/Colors";
+import { formatLongDate, formatLongDateTime, fromInputValue, toInputValue } from "@/lib/format/date";
 import { useColorScheme } from "@/hooks/use-color-scheme";
 import { useReducedMotion } from "@/lib/hooks/useA11yPreferences";
 import { useTranslation } from "react-i18next";
+
+const startOfDay = (date: Date) => new Date(date.getFullYear(), date.getMonth(), date.getDate());
 
 interface DatePickerProps {
   value?: Date;
@@ -34,29 +35,66 @@ export function DatePicker({
   const colorScheme = useColorScheme() ?? "light";
   const colors = Colors[colorScheme];
   const { t, i18n } = useTranslation();
-  const locale = i18n.language === "de" ? de : enUS;
   const reducedMotion = useReducedMotion();
 
   const [show, setShow] = useState(false);
+  // Android has no combined picker, so the date comes first, then the time.
+  const [androidDate, setAndroidDate] = useState<Date | null>(null);
+  // What is typed on web right now, while it isn't a complete date yet.
+  const [draft, setDraft] = useState<string | null>(null);
 
-  const handleChange = (_event: DateTimePickerEvent, selectedDate?: Date) => {
-    if (Platform.OS === "android") {
+  const handleAndroidChange = (event: DateTimePickerEvent, selected?: Date) => {
+    const pickingTime = androidDate !== null;
+    if (event.type !== "set" || !selected) {
       setShow(false);
+      setAndroidDate(null);
+      return;
     }
-    if (selectedDate) {
-      onChange(selectedDate);
+    if (mode === "datetime" && !pickingTime) {
+      setAndroidDate(selected);
+      return;
     }
+    setShow(false);
+    setAndroidDate(null);
+    onChange(selected);
   };
 
   const formatValue = () => {
     if (!value) return placeholder ?? t("common.selectDate", "Select date");
-    if (mode === "datetime") {
-      return format(value, "PPP p", { locale });
-    }
-    return format(value, "PPP", { locale });
+    return mode === "datetime"
+      ? formatLongDateTime(value, i18n.language)
+      : formatLongDate(value, i18n.language);
   };
 
-  const pickerMode = mode === "datetime" ? "datetime" : "date";
+  const webInput = () =>
+    createElement("input", {
+      type: mode === "datetime" ? "datetime-local" : "date",
+      value: draft ?? toInputValue(value, mode === "datetime"),
+      min: minimumDate && toInputValue(minimumDate, mode === "datetime"),
+      max: maximumDate && toInputValue(maximumDate, mode === "datetime"),
+      "aria-label": label ?? t("common.selectDate", "Select date"),
+      onChange: (event: { target: { value: string } }) => {
+        const text = event.target.value;
+        const date = fromInputValue(text, value ?? new Date());
+        const inRange = date && !(minimumDate && date < startOfDay(minimumDate)) && !(maximumDate && startOfDay(date) > maximumDate);
+        setDraft(inRange ? null : text);
+        if (inRange) onChange(date);
+      },
+      onBlur: () => setDraft(null),
+      style: {
+        flex: 1,
+        minWidth: 0,
+        minHeight: 44,
+        padding: 12,
+        border: "none",
+        background: "transparent",
+        color: value ? colors.text : colors.textSecondary,
+        colorScheme,
+        font: "inherit",
+        fontFamily: "system-ui, sans-serif",
+        fontSize: 16,
+      },
+    });
 
   return (
     <View style={{ marginBottom: 12 }}>
@@ -79,7 +117,7 @@ export function DatePicker({
           alignItems: "center",
         }}
       >
-        <TouchableOpacity
+        {Platform.OS === "web" ? webInput() : <TouchableOpacity
           onPress={() => setShow(true)}
           accessibilityRole="button"
           accessibilityLabel={label ?? t("common.selectDate", "Select date")}
@@ -95,7 +133,7 @@ export function DatePicker({
           <Text style={{ fontSize: 16, color: value ? colors.text : colors.textSecondary }}>
             {formatValue()}
           </Text>
-        </TouchableOpacity>
+        </TouchableOpacity>}
         {optional && value && onClear && (
           <TouchableOpacity
             onPress={onClear}
@@ -113,12 +151,13 @@ export function DatePicker({
 
       {show && Platform.OS === "android" && (
         <DateTimePicker
-          value={value ?? new Date()}
-          mode={pickerMode}
+          key={androidDate ? "time" : "date"}
+          value={androidDate ?? value ?? new Date()}
+          mode={androidDate ? "time" : "date"}
           display="default"
-          onChange={handleChange}
-          minimumDate={minimumDate}
-          maximumDate={maximumDate}
+          onChange={handleAndroidChange}
+          minimumDate={androidDate ? undefined : minimumDate}
+          maximumDate={androidDate ? undefined : maximumDate}
           themeVariant={colorScheme}
         />
       )}
@@ -160,9 +199,11 @@ export function DatePicker({
               </View>
               <DateTimePicker
                 value={value ?? new Date()}
-                mode={pickerMode}
+                mode={mode}
                 display="spinner"
-                onChange={handleChange}
+                onChange={(_event, selected) => {
+                  if (selected) onChange(selected);
+                }}
                 minimumDate={minimumDate}
                 maximumDate={maximumDate}
                 themeVariant={colorScheme}
@@ -171,17 +212,6 @@ export function DatePicker({
             </Pressable>
           </Pressable>
         </Modal>
-      )}
-
-      {show && Platform.OS === "web" && (
-        <DateTimePicker
-          value={value ?? new Date()}
-          mode={pickerMode}
-          display="default"
-          onChange={handleChange}
-          minimumDate={minimumDate}
-          maximumDate={maximumDate}
-        />
       )}
     </View>
   );

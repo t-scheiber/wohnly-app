@@ -35,7 +35,9 @@
     "searchPlaceholder": "Szukaj...",
     "termsOfService": "Regulamin",
     "title": "Tytuł",
-    "unknown": "Nieznane"
+    "unknown": "Nieznane",
+    "saveFailed": "Nie udało się zapisać. Sprawdź połączenie i spróbuj ponownie.",
+    "ok": "OK"
   },
   "auth": {
     "email": "E-mail",
@@ -89,7 +91,8 @@
     "joinCodeNotFound": "Nie znaleźliśmy tego kodu zaproszenia. Sprawdź go i spróbuj ponownie.",
     "joinCodeExpired": "To zaproszenie wygasło lub zostało anulowane. Poproś o nowe.",
     "joinAlreadyMember": "Już jesteś w tym gospodarstwie.",
-    "joinCodeInvalid": "To nie wygląda na kod zaproszenia. Wklej kod albo cały link z zaproszeniem."
+    "joinCodeInvalid": "To nie wygląda na kod zaproszenia. Wklej kod albo cały link z zaproszeniem.",
+    "inAnotherHousehold": "Należysz już do gospodarstwa. Najpierw opuść je lub usuń w Ustawieniach, a potem spróbuj ponownie."
   },
   "todos": {
     "title": "Zadania",
@@ -196,7 +199,9 @@
     "periodMonth": "Miesiąc",
     "periodMonthShort": "M",
     "periodWeek": "Tydzień",
-    "periodWeekShort": "T"
+    "periodWeekShort": "T",
+    "nudgeSent": "Przypomnienie wysłane.",
+    "nudgeFailed": "Nie udało się wysłać przypomnienia. Spróbuj ponownie."
   },
   "events": {
     "title": "Kalendarz",
@@ -369,7 +374,9 @@
     "percentTotal": "Razem {{total}}%",
     "percentFor": "Procent dla: {{name}}",
     "percentInvalid": "Wpisz liczbę od 0 do 100 dla każdej osoby.",
-    "percentMustTotal100": "Procenty muszą dawać razem 100%. Teraz dają {{total}}%."
+    "percentMustTotal100": "Procenty muszą dawać razem 100%. Teraz dają {{total}}%.",
+    "settleConfirm": "To zapisze płatność dla wszystkich w gospodarstwie. Wohnly nie przelewa pieniędzy.",
+    "settleConfirmButton": "Zapisz płatność"
   },
   "subscriptions": {
     "title": "Subskrypcje",
@@ -532,10 +539,10 @@
     "step2DescMobile": "Przesuń w lewo dowolny element, aby szybko usunąć go z list.",
     "step2TitleWeb": "Wybierz i usuń",
     "step2DescWeb": "Wybierz elementy za pomocą pól wyboru, a następnie użyj akcji zbiorczych, aby efektywnie nimi zarządzać.",
-    "step3TitleMobile": "Stuknij, aby edytować",
-    "step3DescMobile": "Stuknij dowolny element, aby go otworzyć i edytować jego szczegóły, terminy lub przypisania.",
-    "step3TitleWeb": "Kliknij, aby edytować",
-    "step3DescWeb": "Kliknij dowolny element, aby go otworzyć i edytować jego szczegóły, terminy lub przypisania.",
+    "step3TitleMobile": "Wszystko można zmienić później",
+    "step3DescMobile": "Stuknij obowiązek, wydarzenie lub wydatek, aby go edytować. W zadaniach i zakupach stuknięcie odhacza pozycję, a przytrzymanie pozwala ją edytować.",
+    "step3TitleWeb": "Wszystko można zmienić później",
+    "step3DescWeb": "Kliknij obowiązek, wydarzenie lub wydatek, aby go edytować. W zadaniach i zakupach kliknięcie odhacza pozycję, a ołówek pozwala ją edytować.",
     "step4Title": "Zaproś swoje gospodarstwo",
     "step4Desc": "Udostępnij kod zaproszenia rodzinie lub współlokatorom, aby wszyscy mogli razem pracować nad listami i zadaniami.",
     "skip": "Pomiń",
@@ -558,8 +565,8 @@
     "managingLists": "Zarządzanie listami",
     "managingListsDesc": "Wszystkie listy synchronizują się w czasie rzeczywistym między członkami twojego gospodarstwa.",
     "addItems": "Stuknij przycisk +, aby dodać nowe pozycje do dowolnej listy",
-    "editItemsMobile": "Stuknij dowolny element, aby edytować jego szczegóły",
-    "editItemsWeb": "Kliknij dowolny element, aby edytować jego szczegóły",
+    "editItemsMobile": "Przytrzymaj zadanie lub produkt na liście zakupów, aby je edytować. Stuknij cokolwiek innego, aby to edytować.",
+    "editItemsWeb": "Kliknij ołówek obok zadania lub produktu na liście zakupów, aby je edytować. Kliknij cokolwiek innego, aby to edytować.",
     "deleteItemsMobile": "Przesuń element w lewo, aby go usunąć",
     "deleteItemsWeb": "Wybierz elementy za pomocą pól wyboru, a następnie usuń za pomocą akcji zbiorczych",
     "realTimeSync": "Zmiany od razu synchronizują się ze wszystkimi członkami gospodarstwa",
@@ -725,7 +732,12 @@
       "finalizingHeading": "Zatwierdzenie otrzymane",
       "finalizingBody": "Twoje urządzenie zostało zatwierdzone. Kończymy konfigurację, żeby można było od razu zacząć korzystać z Wohnly.",
       "approvedHeading": "To urządzenie jest gotowe",
-      "approvedBody": "Zatwierdzenie się powiodło, a dane twojego gospodarstwa są teraz dostępne na tym urządzeniu."
+      "approvedBody": "Zatwierdzenie się powiodło, a dane twojego gospodarstwa są teraz dostępne na tym urządzeniu.",
+      "declinedHeading": "Prośba odrzucona",
+      "expiredHeading": "Prośba wygasła",
+      "endedBody": "Tej prośby nie można już zatwierdzić. Wróć, aby wysłać nową.",
+      "stalledHeading": "Już prawie",
+      "stalledBody": "Masz zatwierdzenie, ale to urządzenie nie otrzymało jeszcze klucza. Otwórz Wohnly na urządzeniu, które dało zatwierdzenie, i spróbuj ponownie."
     },
     "approve": {
       "joinTitle": "{{name}} chce dołączyć",
@@ -754,8 +766,11 @@
       "you": "(ty)",
       "cancel": "Anuluj",
       "remove": "Usuń",
-      "removeDeviceConfirm": "Usunąć to urządzenie? Nie będzie już mogło odszyfrowywać danych gospodarstwa.",
-      "removeDeviceHint": "Przytrzymaj, aby usunąć to urządzenie"
+      "removeDeviceConfirm": "Usunąć to urządzenie? Jego właściciel zostanie wylogowany także na swoich pozostałych urządzeniach. Aby znów korzystać z tego urządzenia, ktoś musi je zatwierdzić nowym kodem. Tego, co już zostało na nim wyświetlone, nie da się cofnąć.",
+      "removeDeviceHint": "Przytrzymaj, aby usunąć to urządzenie",
+      "thisDevice": "to urządzenie",
+      "removeFailed": "Nie usunięto urządzenia",
+      "lastDevice": "To jedyne urządzenie, które może otworzyć twoje gospodarstwo. Najpierw dodaj inne urządzenie."
     },
     "errors": {
       "noKey": "Twój klucz szyfrowania nie jest jeszcze wczytany. Spróbuj za chwilę.",
@@ -779,7 +794,7 @@
         "title": "Prywatność i szyfrowanie",
         "whatItMeans": "Wszystko, co dodajesz do gospodarstwa, na przykład nazwy, tytuły, notatki, przepisy i zdjęcia paragonów, jest szyfrowane end-to-end. Nawet my tego nie odczytamy. Kwoty, daty, kategorie oraz nazwy gospodarstw i imiona członków nie są szyfrowane end-to-end, aby nasz serwer mógł obliczać salda i sortować według daty.",
         "codeComparison": "Każde nowe urządzenie i każda nowa osoba przechodzi weryfikację 6-cyfrowym kodem. To cię chroni nawet wtedy, gdy ktoś zdobędzie link z zaproszeniem.",
-        "rotation": "Gdy ktoś opuści gospodarstwo, klucz szyfrowania zostaje wymieniony. Ta osoba nie odczyta niczego, co zostanie dodane później.",
+        "rotation": "Gdy ktoś opuszcza gospodarstwo lub urządzenie zostaje usunięte, nie może już niczego z niego pobrać.",
         "disclosure": "Ta osoba może nadal mieć kopie rzeczy, które już widziała na swoim urządzeniu. Szyfrowanie tego nie cofnie."
       }
     },
@@ -863,7 +878,8 @@
     "selectedCount_one": "Zaznaczono: {{count}}",
     "selectedCount_few": "Zaznaczono: {{count}}",
     "selectedCount_many": "Zaznaczono: {{count}}",
-    "selectedCount_other": "Zaznaczono: {{count}}"
+    "selectedCount_other": "Zaznaczono: {{count}}",
+    "deleteTitle": "Usunąć zaznaczone pozycje?"
   },
   "support": {
     "appInfoTitle": "Informacje o aplikacji",
@@ -887,7 +903,7 @@
     "responseTime": "Staramy się odpowiadać na wszystkie zapytania w ciągu 48 godzin.",
     "subtitle": "Jesteśmy, by pomóc",
     "title": "Pomoc",
-    "troubleExpenses": "Jeśli rozliczenia wydatków wydają się błędne, upewnij się, że wszyscy członkowie mają w Ustawieniach ustawioną poprawną walutę.",
+    "troubleExpenses": "Jeśli saldo wygląda na błędne, otwórz wydatek i sprawdź, kto zapłacił, jak jest podzielony i w jakiej jest walucie.",
     "troubleLoading": "Jeśli aplikacja się nie wczytuje, sprawdź połączenie z internetem i uruchom ją ponownie.",
     "troubleNotifications": "Jeśli powiadomienia nie działają, sprawdź, czy są włączone w ustawieniach urządzenia.",
     "troubleSignIn": "Jeśli nie możesz się zalogować, użyj tego samego przycisku co za pierwszym razem: „Kontynuuj z Google” lub „Kontynuuj z Apple”. Wohnly nie ma własnego hasła, więc nie ma czego resetować. Jeśli nie masz już dostępu do swojego konta Google lub Apple, najpierw odzyskaj je w Google lub Apple. Jeśli nadal nie możesz się zalogować, napisz do nas na adres poniżej.",
@@ -959,5 +975,22 @@
     "title": "Nie znaleziono",
     "heading": "Ta strona nie istnieje",
     "goHome": "Strona główna"
+  },
+  "feedback": {
+    "button": "Wyślij opinię",
+    "subtitle": "Zgłoś problem lub zaproponuj coś",
+    "subject": "Opinia o Wohnly",
+    "prompt": "Co się stało albo co warto zmienić?",
+    "details": "Te informacje pomagają nam znaleźć problem. Możesz je usunąć:",
+    "noMailTitle": "Nie znaleziono aplikacji pocztowej",
+    "noMailBody": "Napisz do nas na {{email}}."
+  },
+  "update": {
+    "title": "Dostępna aktualizacja",
+    "body": "Wohnly {{version}} można już zainstalować. Po instalacji aplikacja uruchomi się ponownie.",
+    "now": "Zaktualizuj teraz",
+    "later": "Później",
+    "failed": "Nie udało się zainstalować aktualizacji. Możesz ją pobrać i zainstalować samodzielnie.",
+    "download": "Pobierz"
   }
 }

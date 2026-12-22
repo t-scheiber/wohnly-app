@@ -32,7 +32,7 @@
       }
     },
     "shell": {
-      "open": "^https?://.+"
+      "open": "^(https?://|mailto:support@wohnly\\.app).+"
     },
     "updater": {
       "endpoints": [

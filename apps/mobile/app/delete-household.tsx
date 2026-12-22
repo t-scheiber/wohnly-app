@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
-import { Alert, Platform, ScrollView, StyleSheet, Text, View } from "react-native";
+import { Platform, ScrollView, StyleSheet, Text, View } from "react-native";
+import { Alert } from "@/lib/utils/alert";
 import { Stack, useRouter } from "expo-router";
 import { useTranslation } from "react-i18next";
 import { useQueryClient } from "@tanstack/react-query";
@@ -62,8 +63,7 @@ export default function DeleteHouseholdScreen() {
 
   const showError = (err: unknown, fallback: string) => {
     const message = err instanceof Error && err.message ? err.message : fallback;
-    if (Platform.OS === "web") window.alert(message);
-    else Alert.alert(t("common.errorTitle", "Error"), message);
+    Alert.alert(t("common.errorTitle", "Error"), message);
   };
 
   const onDeleted = () => {

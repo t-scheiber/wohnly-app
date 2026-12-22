@@ -39,10 +39,10 @@ const frequencyLabelKeys: Record<string, string> = {
 };
 
 const frequencyColors: Record<string, string> = {
-  daily: "#ef4444",
-  weekly: "#f59e0b",
-  biweekly: "#3b82f6",
-  monthly: "#8b5cf6",
+  daily: "#dc2626",
+  weekly: "#b45309",
+  biweekly: "#2563eb",
+  monthly: "#7c3aed",
 };
 
 const DAY_NAME_KEYS = ["chores.sun", "chores.mon", "chores.tue", "chores.wed", "chores.thu", "chores.fri", "chores.sat"];
@@ -157,9 +157,23 @@ export default function ChoresScreen() {
     !!myId && !isBreakActive && members.length > 1 && !!chore.assignments?.some((a) => a.memberId === myId);
 
   const handleDelete = (id: string) => {
-    confirmAction(t("chores.deleteChore"), t("chores.deleteConfirm"), () => {
-      notifyWarning();
-      deleteChore.mutate(id);
+    notifyWarning();
+    deleteChore.mutate(id);
+  };
+
+  /** Only when it's someone else's turn: nobody needs to remind themselves. */
+  const canNudge = (chore: Chore) =>
+    chore.currentAssignee
+      ? chore.currentAssignee.id !== myId
+      : !!chore.assignments?.some((a) => a.memberId !== myId);
+
+  const handleNudge = (chore: Chore) => {
+    nudgeChore.mutate(chore.id, {
+      onSuccess: () => {
+        notifySuccess();
+        setNotice(t("chores.nudgeSent"));
+      },
+      onError: () => setNotice(t("chores.nudgeFailed")),
     });
   };
 
@@ -294,9 +308,10 @@ export default function ChoresScreen() {
                   <ArrowLeftRight size={18} color={colors.textSecondary} />
                 </TouchableOpacity>
               )}
-              {item.assignments && item.assignments.length > 0 && (
+              {canNudge(item) && (
                 <TouchableOpacity
-                  onPress={() => nudgeChore.mutate(item.id)}
+                  onPress={() => handleNudge(item)}
+                  disabled={nudgeChore.isPending}
                   accessibilityRole="button"
                   accessibilityLabel={t("chores.nudge", "Send a reminder")}
                   style={{

@@ -1,5 +1,6 @@
 import { useState } from "react";
-import { View, Text, TextInput, Pressable, Alert, Platform, ActivityIndicator } from "react-native";
+import { View, Text, TextInput, Pressable, Platform, ActivityIndicator } from "react-native";
+import { Alert } from "@/lib/utils/alert";
 import { Stack, useRouter } from "expo-router";
 import { useTranslation } from "react-i18next";
 import { Colors } from "@/constants/Colors";
@@ -67,20 +68,14 @@ export default function DeleteAccountScreen() {
       }
     };
 
-    if (Platform.OS === "web") {
-      if (confirm(t("deleteAccount.confirmWeb", "This action is permanent and cannot be undone. All your data will be permanently deleted. Are you sure?"))) {
-        doDelete();
-      }
-    } else {
-      Alert.alert(
-        t("deleteAccount.confirmTitle", "Delete Account Permanently"),
-        t("deleteAccount.confirmMessage", "This action is permanent and cannot be undone. All your data will be permanently deleted."),
-        [
-          { text: t("common.cancel"), style: "cancel" },
-          { text: t("deleteAccount.deleteForever", "Delete Forever"), style: "destructive", onPress: doDelete },
-        ]
-      );
-    }
+    Alert.alert(
+      t("deleteAccount.confirmTitle", "Delete Account Permanently"),
+      t("deleteAccount.confirmMessage", "This action is permanent and cannot be undone. All your data will be permanently deleted."),
+      [
+        { text: t("common.cancel"), style: "cancel" },
+        { text: t("deleteAccount.deleteForever", "Delete Forever"), style: "destructive", onPress: doDelete },
+      ]
+    );
   };
 
   if (deleted) {

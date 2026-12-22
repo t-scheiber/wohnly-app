@@ -35,7 +35,9 @@
     "searchPlaceholder": "Ara...",
     "termsOfService": "Kullanım Koşulları",
     "title": "Başlık",
-    "unknown": "Bilinmiyor"
+    "unknown": "Bilinmiyor",
+    "saveFailed": "Kaydedilemedi. Bağlantını kontrol edip tekrar dene.",
+    "ok": "Tamam"
   },
   "auth": {
     "email": "E-posta",
@@ -89,7 +91,8 @@
     "joinCodeNotFound": "Bu davet kodunu bulamadık. Kontrol edip tekrar dene.",
     "joinCodeExpired": "Bu davetin süresi dolmuş ya da iptal edilmiş. Yenisini iste.",
     "joinAlreadyMember": "Zaten bu evdesin.",
-    "joinCodeInvalid": "Bu bir davet koduna benzemiyor. Kodu ya da davet bağlantısının tamamını yapıştır."
+    "joinCodeInvalid": "Bu bir davet koduna benzemiyor. Kodu ya da davet bağlantısının tamamını yapıştır.",
+    "inAnotherHousehold": "Zaten bir eve üyesin. Önce Ayarlar'dan o evden ayrıl veya evi sil, sonra tekrar dene."
   },
   "todos": {
     "title": "Yapılacaklar",
@@ -192,7 +195,9 @@
     "periodMonth": "Ay",
     "periodMonthShort": "A",
     "periodWeek": "Hafta",
-    "periodWeekShort": "H"
+    "periodWeekShort": "H",
+    "nudgeSent": "Hatırlatma gönderildi.",
+    "nudgeFailed": "Hatırlatma gönderilemedi. Tekrar dene."
   },
   "events": {
     "title": "Takvim",
@@ -363,7 +368,9 @@
     "percentTotal": "Toplam %{{total}}",
     "percentFor": "{{name}} için yüzde",
     "percentInvalid": "Her kişi için 0 ile 100 arasında bir sayı gir.",
-    "percentMustTotal100": "Yüzdelerin toplamı %100 olmalı. Şu an toplam %{{total}}."
+    "percentMustTotal100": "Yüzdelerin toplamı %100 olmalı. Şu an toplam %{{total}}.",
+    "settleConfirm": "Bu, ödemeyi evdeki herkes için kaydeder. Wohnly para transferi yapmaz.",
+    "settleConfirmButton": "Ödemeyi kaydet"
   },
   "subscriptions": {
     "title": "Abonelikler",
@@ -526,10 +533,10 @@
     "step2DescMobile": "Bir öğeyi listelerinden hızlıca kaldırmak için sola kaydır.",
     "step2TitleWeb": "Seç ve sil",
     "step2DescWeb": "Öğeleri onay kutularıyla seç, ardından toplu işlemlerle hepsini birden yönet.",
-    "step3TitleMobile": "Düzenlemek için dokun",
-    "step3DescMobile": "Bir öğeyi açmak ve ayrıntılarını, son tarihlerini veya kime atandığını düzenlemek için ona dokun.",
-    "step3TitleWeb": "Düzenlemek için tıkla",
-    "step3DescWeb": "Bir öğeyi açmak ve ayrıntılarını, son tarihlerini veya kime atandığını düzenlemek için ona tıkla.",
+    "step3TitleMobile": "Her şeyi sonradan değiştirebilirsin",
+    "step3DescMobile": "Bir ev işini, etkinliği veya harcamayı düzenlemek için dokun. Yapılacaklar ve alışverişte dokunmak öğeyi tamamlandı olarak işaretler, basılı tutmak düzenlemeyi açar.",
+    "step3TitleWeb": "Her şeyi sonradan değiştirebilirsin",
+    "step3DescWeb": "Bir ev işini, etkinliği veya harcamayı düzenlemek için tıkla. Yapılacaklar ve alışverişte tıklamak öğeyi tamamlandı olarak işaretler, kalem düzenlemeyi açar.",
     "step4Title": "Ev üyelerini davet et",
     "step4Desc": "Herkesin listeler ve görevler üzerinde birlikte çalışabilmesi için davet kodunu ailenle veya ev arkadaşlarınla paylaş.",
     "skip": "Atla",
@@ -552,8 +559,8 @@
     "managingLists": "Listeleri yönetme",
     "managingListsDesc": "Tüm listeler ev üyelerin arasında gerçek zamanlı olarak senkronize edilir.",
     "addItems": "Bir listeye yeni öğe eklemek için + düğmesine dokun",
-    "editItemsMobile": "Ayrıntılarını düzenlemek için bir öğeye dokun",
-    "editItemsWeb": "Ayrıntılarını düzenlemek için bir öğeye tıkla",
+    "editItemsMobile": "Bir yapılacak işi veya ürünü düzenlemek için basılı tut. Diğer her şeyi düzenlemek için dokun.",
+    "editItemsWeb": "Bir yapılacak işi veya ürünü düzenlemek için yanındaki kaleme tıkla. Diğer her şeyi düzenlemek için üzerine tıkla.",
     "deleteItemsMobile": "Bir öğeyi silmek için sola kaydır",
     "deleteItemsWeb": "Öğeleri onay kutularıyla seç, ardından toplu işlemlerle sil",
     "realTimeSync": "Değişiklikler anında tüm ev üyelerine senkronize edilir",
@@ -717,7 +724,12 @@
       "finalizingHeading": "Onay alındı",
       "finalizingBody": "Cihazın onaylandı. Wohnly'yi hemen kullanmaya başlayabilmen için kurulumu tamamlıyoruz.",
       "approvedHeading": "Cihaz hazır",
-      "approvedBody": "Onay başarılı oldu ve ev verilerin artık bu cihazda kullanılabilir."
+      "approvedBody": "Onay başarılı oldu ve ev verilerin artık bu cihazda kullanılabilir.",
+      "declinedHeading": "İstek reddedildi",
+      "expiredHeading": "İsteğin süresi doldu",
+      "endedBody": "Bu istek artık onaylanamaz. Yeni bir istek göndermek için geri dön.",
+      "stalledHeading": "Az kaldı",
+      "stalledBody": "Onaylandın ama bu cihaz henüz anahtarı almadı. Seni onaylayan cihazda Wohnly'yi aç, sonra tekrar dene."
     },
     "approve": {
       "joinTitle": "{{name}} katılmak istiyor",
@@ -746,8 +758,11 @@
       "you": "(sen)",
       "cancel": "İptal",
       "remove": "Kaldır",
-      "removeDeviceConfirm": "Bu cihaz kaldırılsın mı? Artık ev verilerinin şifresini çözemeyecek.",
-      "removeDeviceHint": "Bu cihazı kaldırmak için uzun bas"
+      "removeDeviceConfirm": "Bu cihaz kaldırılsın mı? Cihazın sahibinin diğer cihazlarındaki oturumu da kapanır. Bu cihazın tekrar kullanılabilmesi için birinin onu yeni bir kodla onaylaması gerekir. Daha önce gösterdiği şeyler geri alınamaz.",
+      "removeDeviceHint": "Bu cihazı kaldırmak için uzun bas",
+      "thisDevice": "bu cihaz",
+      "removeFailed": "Cihaz kaldırılmadı",
+      "lastDevice": "Evini açabilen tek cihaz bu. Önce başka bir cihaz ekle."
     },
     "errors": {
       "noKey": "Şifreleme anahtarın henüz yüklenmedi. Birazdan tekrar dene.",
@@ -771,7 +786,7 @@
         "title": "Gizlilik ve şifreleme",
         "whatItMeans": "Evine eklediğin şeyler, örneğin ürün adları, başlıklar, notlar, tarifler ve fiş fotoğrafları, uçtan uca şifrelidir. Biz bile okuyamayız. Tutarlar, tarihler, kategoriler ve ev ile üye adları uçtan uca şifreli değildir, bu sayede sunucumuz bakiyeleri hesaplayabilir ve tarihe göre sıralayabilir.",
         "codeComparison": "Her yeni cihaz ve her yeni kişi 6 haneli kod kontrolünden geçer. Biri bir davet bağlantısını ele geçirse bile bu seni korur.",
-        "rotation": "Biri evden ayrıldığında şifreleme anahtarı yenilenir. Ayrılan kişi, sonradan eklenen hiçbir şeyi okuyamaz.",
+        "rotation": "Biri evden ayrıldığında veya bir cihaz kaldırıldığında, oradan artık hiçbir şey yüklenemez.",
         "disclosure": "Ayrılan kişinin cihazında, daha önce gördüğü şeylerin kopyaları kalabilir. Şifreleme bunları geri alamaz."
       }
     },
@@ -853,7 +868,8 @@
     "selectItems": "Öğe seç",
     "selectItemsHint": "Toplu işlemler için çoklu seçim modunu açar",
     "selectedCount_one": "{{count}} seçildi",
-    "selectedCount_other": "{{count}} seçildi"
+    "selectedCount_other": "{{count}} seçildi",
+    "deleteTitle": "Seçilen öğeler silinsin mi?"
   },
   "support": {
     "appInfoTitle": "Uygulama bilgileri",
@@ -877,7 +893,7 @@
     "responseTime": "Tüm sorulara 48 saat içinde yanıt vermeye çalışıyoruz.",
     "subtitle": "Yardıma hazırız",
     "title": "Destek",
-    "troubleExpenses": "Harcama hesapları yanlış görünüyorsa, tüm üyelerin Ayarlar'da doğru para birimini seçtiğinden emin ol.",
+    "troubleExpenses": "Bir bakiye yanlış görünüyorsa harcamayı aç ve kimin ödediğini, nasıl bölüşüldüğünü ve hangi para biriminde olduğunu kontrol et.",
     "troubleLoading": "Uygulama yüklenmiyorsa internet bağlantını kontrol et ve uygulamayı yeniden başlat.",
     "troubleNotifications": "Bildirimler çalışmıyorsa, cihaz ayarlarında açık olduğunu kontrol et.",
     "troubleSignIn": "Giriş yapamıyorsan ilk seferde kullandığın düğmeyi kullan: 'Google ile devam et' veya 'Apple ile devam et'. Wohnly'nin kendi şifresi yok, bu yüzden sıfırlanacak bir şey de yok. Google veya Apple hesabına artık erişemiyorsan önce hesabını Google veya Apple üzerinden kurtar. Hâlâ giriş yapamıyorsan aşağıdaki adrese e-posta gönder.",
@@ -949,5 +965,22 @@
     "title": "Bulunamadı",
     "heading": "Bu sayfa yok",
     "goHome": "Ana sayfaya git"
+  },
+  "feedback": {
+    "button": "Geri bildirim gönder",
+    "subtitle": "Bir sorun bildir veya bir öneride bulun",
+    "subject": "Wohnly geri bildirimi",
+    "prompt": "Ne oldu ya da neyi değiştirirdin?",
+    "details": "Bu bilgiler sorunu bulmamıza yardımcı olur. İstersen silebilirsin:",
+    "noMailTitle": "E-posta uygulaması bulunamadı",
+    "noMailBody": "Bize {{email}} adresinden yaz."
+  },
+  "update": {
+    "title": "Güncelleme var",
+    "body": "Wohnly {{version}} yüklenmeye hazır. İşlem bitince uygulama yeniden başlar.",
+    "now": "Şimdi güncelle",
+    "later": "Sonra",
+    "failed": "Güncelleme yüklenemedi. İndirip kendin yükleyebilirsin.",
+    "download": "İndir"
   }
 }

@@ -35,7 +35,9 @@
     "searchPlaceholder": "Søg...",
     "termsOfService": "Brugsvilkår",
     "title": "Titel",
-    "unknown": "Ukendt"
+    "unknown": "Ukendt",
+    "saveFailed": "Det kunne ikke gemmes. Tjek din forbindelse, og prøv igen.",
+    "ok": "OK"
   },
   "auth": {
     "email": "E-mail",
@@ -89,7 +91,8 @@
     "joinCodeNotFound": "Vi kunne ikke finde den invitationskode. Tjek den, og prøv igen.",
     "joinCodeExpired": "Invitationen er udløbet eller blevet annulleret. Bed om en ny.",
     "joinAlreadyMember": "Du er allerede med i denne husstand.",
-    "joinCodeInvalid": "Det ligner ikke en invitationskode. Indsæt koden eller hele invitationslinket."
+    "joinCodeInvalid": "Det ligner ikke en invitationskode. Indsæt koden eller hele invitationslinket.",
+    "inAnotherHousehold": "Du hører allerede til en husstand. Forlad eller slet den først i Indstillinger, og prøv så igen."
   },
   "todos": {
     "title": "Opgaver",
@@ -192,7 +195,9 @@
     "periodMonth": "Måned",
     "periodMonthShort": "M",
     "periodWeek": "Uge",
-    "periodWeekShort": "U"
+    "periodWeekShort": "U",
+    "nudgeSent": "Påmindelsen er sendt.",
+    "nudgeFailed": "Påmindelsen kunne ikke sendes. Prøv igen."
   },
   "events": {
     "title": "Kalender",
@@ -363,7 +368,9 @@
     "percentTotal": "I alt {{total}} %",
     "percentFor": "Procent for {{name}}",
     "percentInvalid": "Skriv et tal fra 0 til 100 for hver person.",
-    "percentMustTotal100": "Procenterne skal give 100 % tilsammen. Lige nu giver de {{total}} %."
+    "percentMustTotal100": "Procenterne skal give 100 % tilsammen. Lige nu giver de {{total}} %.",
+    "settleConfirm": "Det registrerer betalingen for alle i husstanden. Wohnly flytter ingen penge.",
+    "settleConfirmButton": "Registrer betaling"
   },
   "subscriptions": {
     "title": "Abonnementer",
@@ -526,10 +533,10 @@
     "step2DescMobile": "Stryg til venstre på et element for hurtigt at fjerne det fra dine lister.",
     "step2TitleWeb": "Vælg og slet",
     "step2DescWeb": "Vælg elementer ved hjælp af afkrydsningsfelter, og brug derefter massehandlinger til at administrere dem effektivt.",
-    "step3TitleMobile": "Tryk for at redigere",
-    "step3DescMobile": "Tryk på et element for at åbne det og redigere detaljer, forfaldsdatoer eller tildelinger.",
-    "step3TitleWeb": "Klik for at redigere",
-    "step3DescWeb": "Klik på et element for at åbne det og redigere detaljer, forfaldsdatoer eller tildelinger.",
+    "step3TitleMobile": "Ret alt senere",
+    "step3DescMobile": "Tryk på en pligt, begivenhed eller udgift for at redigere den. For opgaver og indkøb krydser et tryk af, og tryk og hold redigerer.",
+    "step3TitleWeb": "Ret alt senere",
+    "step3DescWeb": "Klik på en pligt, begivenhed eller udgift for at redigere den. For opgaver og indkøb krydser et klik af, og blyanten redigerer.",
     "step4Title": "Inviter din husstand",
     "step4Desc": "Del din invitationskode med familie eller bofæller, så alle kan samarbejde om lister og opgaver.",
     "skip": "Spring over",
@@ -552,8 +559,8 @@
     "managingLists": "Håndtering af lister",
     "managingListsDesc": "Alle lister synkroniseres i realtid mellem alle medlemmer af husstanden.",
     "addItems": "Tryk på knappen + for at tilføje nye elementer til en liste",
-    "editItemsMobile": "Tryk på et element for at redigere det",
-    "editItemsWeb": "Klik på et element for at redigere det",
+    "editItemsMobile": "Tryk og hold på en opgave eller vare for at redigere den. Alt andet trykker du bare på.",
+    "editItemsWeb": "Klik på blyanten ved en opgave eller vare for at redigere den. Alt andet klikker du bare på.",
     "deleteItemsMobile": "Stryg til venstre på et element for at slette det",
     "deleteItemsWeb": "Vælg elementer ved hjælp af afkrydsningsfelter, og slet derefter med massehandlinger",
     "realTimeSync": "Ændringer synkroniseres øjeblikkeligt til alle husstandsmedlemmer",
@@ -717,7 +724,12 @@
       "finalizingHeading": "Godkendelse modtaget",
       "finalizingBody": "Din enhed er godkendt. Vi gør opsætningen færdig nu, så du kan begynde at bruge Wohnly med det samme.",
       "approvedHeading": "Denne enhed er klar",
-      "approvedBody": "Godkendelsen lykkedes, og din husstands data er nu tilgængelige på denne enhed."
+      "approvedBody": "Godkendelsen lykkedes, og din husstands data er nu tilgængelige på denne enhed.",
+      "declinedHeading": "Anmodningen blev afvist",
+      "expiredHeading": "Anmodningen er udløbet",
+      "endedBody": "Denne anmodning kan ikke længere godkendes. Gå tilbage for at sende en ny.",
+      "stalledHeading": "Næsten færdig",
+      "stalledBody": "Du er godkendt, men denne enhed har ikke modtaget nøglen endnu. Åbn Wohnly på den enhed, der godkendte dig, og prøv igen."
     },
     "approve": {
       "joinTitle": "{{name}} vil deltage",
@@ -746,8 +758,11 @@
       "you": "(dig)",
       "cancel": "Annuller",
       "remove": "Fjern",
-      "removeDeviceConfirm": "Fjern denne enhed? Den kan så ikke længere dekryptere husstandens data.",
-      "removeDeviceHint": "Tryk og hold for at fjerne denne enhed"
+      "removeDeviceConfirm": "Fjern denne enhed? Ejeren bliver også logget ud på sine andre enheder. For at bruge denne enhed igen skal nogen godkende den med en ny kode. Det, den allerede har vist, kan ikke tages tilbage.",
+      "removeDeviceHint": "Tryk og hold for at fjerne denne enhed",
+      "thisDevice": "denne enhed",
+      "removeFailed": "Enheden blev ikke fjernet",
+      "lastDevice": "Dette er den eneste enhed, der kan åbne din husstand. Tilføj en anden enhed først."
     },
     "errors": {
       "noKey": "Din krypteringsnøgle er ikke indlæst endnu. Prøv igen om et øjeblik.",
@@ -771,7 +786,7 @@
         "title": "Privatliv og kryptering",
         "whatItMeans": "Det, du tilføjer til din husstand, fx navne på elementer, titler, noter, opskrifter og fotos af kvitteringer, er end-to-end-krypteret. Selv vi kan ikke læse det. Beløb, datoer, kategorier og navnene på husstande og medlemmer er ikke end-to-end-krypteret, så vores server kan udregne saldi og sortere efter dato.",
         "codeComparison": "Hver ny enhed og hver ny person gennemgår et tjek med en 6-cifret kode. Det beskytter dig, selv hvis nogen får fat i et invitationslink.",
-        "rotation": "Når nogen forlader husstanden, skiftes krypteringsnøglen ud. Vedkommende kan ikke læse noget, der tilføjes derefter.",
+        "rotation": "Når nogen forlader husstanden, eller en enhed fjernes, kan der ikke længere hentes noget fra den derpå.",
         "disclosure": "Vedkommende kan stadig have kopier af det, vedkommende allerede har set på sin egen enhed. Kryptering kan ikke tage dem tilbage."
       }
     },
@@ -853,7 +868,8 @@
     "selectItems": "Markér poster",
     "selectItemsHint": "Aktiverer flervalgstilstand til handlinger på flere poster",
     "selectedCount_one": "{{count}} markeret",
-    "selectedCount_other": "{{count}} markeret"
+    "selectedCount_other": "{{count}} markeret",
+    "deleteTitle": "Slet de valgte elementer?"
   },
   "support": {
     "appInfoTitle": "Appinformation",
@@ -877,7 +893,7 @@
     "responseTime": "Vi bestræber os på at svare inden for 48 timer.",
     "subtitle": "Vi hjælper dig gerne",
     "title": "Support",
-    "troubleExpenses": "Hvis udgiftsberegningerne ser forkerte ud, så tjek, at alle medlemmer har den rigtige valuta i Indstillinger.",
+    "troubleExpenses": "Hvis en saldo ser forkert ud, så åbn udgiften og tjek, hvem der betalte, hvordan den er delt, og hvilken valuta den har.",
     "troubleLoading": "Hvis appen ikke indlæses, så tjek din internetforbindelse, og genstart appen.",
     "troubleNotifications": "Hvis notifikationer ikke virker, så tjek, at de er slået til i din enheds indstillinger.",
     "troubleSignIn": "Hvis du ikke kan logge ind, så brug den samme knap som første gang: \"Fortsæt med Google\" eller \"Fortsæt med Apple\". Wohnly har ingen adgangskode, så der er intet at nulstille. Hvis du har mistet adgangen til din Google- eller Apple-konto, så gendan den først hos Google eller Apple. Hvis du stadig ikke kan komme ind, så skriv til os på adressen nedenfor.",
@@ -949,5 +965,22 @@
     "title": "Ikke fundet",
     "heading": "Siden findes ikke",
     "goHome": "Gå til forsiden"
+  },
+  "feedback": {
+    "button": "Send feedback",
+    "subtitle": "Meld et problem, eller foreslå noget",
+    "subject": "Feedback om Wohnly",
+    "prompt": "Hvad skete der, eller hvad ville du ændre?",
+    "details": "Disse oplysninger hjælper os med at finde fejlen. Du kan slette dem:",
+    "noMailTitle": "Ingen mailapp fundet",
+    "noMailBody": "Skriv til os på {{email}}."
+  },
+  "update": {
+    "title": "Opdatering tilgængelig",
+    "body": "Wohnly {{version}} er klar til at blive installeret. Appen genstarter, når det er gjort.",
+    "now": "Opdater nu",
+    "later": "Senere",
+    "failed": "Opdateringen kunne ikke installeres. Du kan hente den og installere den selv.",
+    "download": "Hent"
   }
 }

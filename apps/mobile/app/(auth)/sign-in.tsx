@@ -6,10 +6,10 @@ import {
   ScrollView,
   Platform,
   ActivityIndicator,
-  Alert,
   Image,
   StyleSheet,
 } from "react-native";
+import { Alert } from "@/lib/utils/alert";
 import { Link } from "expo-router";
 import * as Linking from "expo-linking";
 import Svg, { Path } from "react-native-svg";
@@ -144,12 +144,7 @@ export default function SignInScreen() {
       const message = getAuthErrorMessage(err);
       setAuthError(message);
 
-      // Tauri runs on the web platform, so use the browser alert there.
-      if (Platform.OS === "web" && typeof window !== "undefined") {
-        window.alert(message);
-      } else {
-        Alert.alert(t("auth.signInFailed", "Sign-in failed"), message);
-      }
+      Alert.alert(t("auth.signInFailed", "Sign-in failed"), message);
     } finally {
       setLoading(false);
     }

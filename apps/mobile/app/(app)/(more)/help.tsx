@@ -1,5 +1,6 @@
+import { sendFeedback } from "@/lib/utils/feedback";
 import { useState } from "react";
-import { View, Text, TouchableOpacity, ScrollView, Linking, Platform, StyleSheet } from "react-native";
+import { View, Text, TouchableOpacity, ScrollView, Platform, StyleSheet } from "react-native";
 import { useTranslation } from "react-i18next";
 import {
   ChevronDown,
@@ -215,15 +216,15 @@ export default function HelpScreen() {
 
       {/* Contact Support */}
       <TouchableOpacity
-        onPress={() => Linking.openURL("mailto:support@wohnly.app")}
+        onPress={() => void sendFeedback()}
         activeOpacity={0.6}
         accessibilityRole="link"
-        accessibilityLabel={t("help.contactSupport")}
+        accessibilityLabel={t("feedback.button")}
         style={[styles.supportButton, { backgroundColor: colors.primary }]}
       >
         <Mail size={18} color={colors.primaryForeground} />
         <Text style={[styles.supportText, { color: colors.primaryForeground }]}>
-          {t("help.contactSupport")}
+          {t("feedback.button")}
         </Text>
       </TouchableOpacity>
 

@@ -35,7 +35,9 @@
     "searchPlaceholder": "Ieškoti...",
     "termsOfService": "Paslaugų teikimo sąlygos",
     "title": "Pavadinimas",
-    "unknown": "Nežinoma"
+    "unknown": "Nežinoma",
+    "saveFailed": "Nepavyko išsaugoti. Patikrink ryšį ir bandyk dar kartą.",
+    "ok": "Gerai"
   },
   "auth": {
     "email": "El. paštas",
@@ -89,7 +91,8 @@
     "joinCodeNotFound": "Šio kvietimo kodo nepavyko rasti. Patikrink jį ir bandyk dar kartą.",
     "joinCodeExpired": "Šis kvietimas nebegalioja arba buvo atšauktas. Paprašyk naujo.",
     "joinAlreadyMember": "Jau esi šiame namų ūkyje.",
-    "joinCodeInvalid": "Tai nepanašu į kvietimo kodą. Įklijuok kodą arba visą kvietimo nuorodą."
+    "joinCodeInvalid": "Tai nepanašu į kvietimo kodą. Įklijuok kodą arba visą kvietimo nuorodą.",
+    "inAnotherHousehold": "Jau priklausai namų ūkiui. Pirmiausia Nustatymuose jį palik arba ištrink, tada bandyk dar kartą."
   },
   "todos": {
     "title": "Užduotys",
@@ -196,7 +199,9 @@
     "periodMonth": "Mėnuo",
     "periodMonthShort": "M",
     "periodWeek": "Savaitė",
-    "periodWeekShort": "S"
+    "periodWeekShort": "S",
+    "nudgeSent": "Priminimas išsiųstas.",
+    "nudgeFailed": "Nepavyko išsiųsti priminimo. Bandyk dar kartą."
   },
   "events": {
     "title": "Kalendorius",
@@ -369,7 +374,9 @@
     "percentTotal": "Iš viso {{total}}%",
     "percentFor": "Procentai: {{name}}",
     "percentInvalid": "Kiekvienam žmogui įvesk skaičių nuo 0 iki 100.",
-    "percentMustTotal100": "Procentų suma turi būti 100%. Dabar jų suma yra {{total}}%."
+    "percentMustTotal100": "Procentų suma turi būti 100%. Dabar jų suma yra {{total}}%.",
+    "settleConfirm": "Taip mokėjimas užregistruojamas visiems namų ūkyje. Wohnly pinigų neperveda.",
+    "settleConfirmButton": "Įrašyti mokėjimą"
   },
   "subscriptions": {
     "title": "Prenumeratos",
@@ -532,10 +539,10 @@
     "step2DescMobile": "Perbrauk elementą kairėn, kad greitai pašalintum jį iš sąrašo.",
     "step2TitleWeb": "Pažymėk ir ištrink",
     "step2DescWeb": "Pažymėk elementus žymimaisiais langeliais, tada tvarkyk juos masiniais veiksmais.",
-    "step3TitleMobile": "Bakstelėk, kad redaguotum",
-    "step3DescMobile": "Bakstelėk bet kurį elementą, kad jį atidarytum ir redaguotum informaciją, terminus ar priskirtus žmones.",
-    "step3TitleWeb": "Spustelėk, kad redaguotum",
-    "step3DescWeb": "Spustelėk bet kurį elementą, kad jį atidarytum ir redaguotum informaciją, terminus ar priskirtus žmones.",
+    "step3TitleMobile": "Viską galima pakeisti vėliau",
+    "step3DescMobile": "Bakstelėk darbą, įvykį ar išlaidą, kad redaguotum. Užduotyse ir pirkiniuose bakstelėjimas pažymi, o palaikius paspaudus atsidaro redagavimas.",
+    "step3TitleWeb": "Viską galima pakeisti vėliau",
+    "step3DescWeb": "Spustelėk darbą, įvykį ar išlaidą, kad redaguotum. Užduotyse ir pirkiniuose spustelėjimas pažymi, o pieštukas atveria redagavimą.",
     "step4Title": "Pakviesk namų ūkio narius",
     "step4Desc": "Pasidalink kvietimo kodu su šeima ar kambario draugais, kad visi galėtų kartu tvarkyti sąrašus ir užduotis.",
     "skip": "Praleisti",
@@ -558,8 +565,8 @@
     "managingLists": "Sąrašų valdymas",
     "managingListsDesc": "Visi sąrašai realiuoju laiku sinchronizuojami tarp tavo namų ūkio narių.",
     "addItems": "Bakstelėk mygtuką +, kad pridėtum naujų elementų į bet kurį sąrašą",
-    "editItemsMobile": "Bakstelėk bet kurį elementą, kad redaguotum jo informaciją",
-    "editItemsWeb": "Spustelėk bet kurį elementą, kad redaguotum jo informaciją",
+    "editItemsMobile": "Palaikyk paspaudęs užduotį ar prekę, kad ją redaguotum. Visa kita tiesiog bakstelėk.",
+    "editItemsWeb": "Spustelėk pieštuką šalia užduoties ar prekės, kad ją redaguotum. Visa kita tiesiog spustelėk.",
     "deleteItemsMobile": "Perbrauk elementą kairėn, kad jį ištrintum",
     "deleteItemsWeb": "Pažymėk elementus žymimaisiais langeliais, tada ištrink juos masiniu veiksmu",
     "realTimeSync": "Pakeitimai akimirksniu sinchronizuojami su visais namų ūkio nariais",
@@ -725,7 +732,12 @@
       "finalizingHeading": "Patvirtinimas gautas",
       "finalizingBody": "Tavo įrenginys patvirtintas. Baigiame nustatymą, kad galėtum iškart pradėti naudotis Wohnly.",
       "approvedHeading": "Šis įrenginys paruoštas",
-      "approvedBody": "Patvirtinimas pavyko, o tavo namų ūkio duomenys dabar pasiekiami šiame įrenginyje."
+      "approvedBody": "Patvirtinimas pavyko, o tavo namų ūkio duomenys dabar pasiekiami šiame įrenginyje.",
+      "declinedHeading": "Prašymas atmestas",
+      "expiredHeading": "Prašymas nebegalioja",
+      "endedBody": "Šio prašymo patvirtinti nebegalima. Grįžk atgal ir išsiųsk naują.",
+      "stalledHeading": "Beveik baigta",
+      "stalledBody": "Tave patvirtino, bet šis įrenginys dar negavo rakto. Atidaryk Wohnly įrenginyje, kuris tave patvirtino, ir bandyk dar kartą."
     },
     "approve": {
       "joinTitle": "{{name}} nori prisijungti",
@@ -754,8 +766,11 @@
       "you": "(tu)",
       "cancel": "Atšaukti",
       "remove": "Pašalinti",
-      "removeDeviceConfirm": "Pašalinti šį įrenginį? Jis nebegalės iššifruoti namų ūkio duomenų.",
-      "removeDeviceHint": "Palaikyk paspaudęs, kad pašalintum šį įrenginį"
+      "removeDeviceConfirm": "Pašalinti šį įrenginį? Jo savininkas bus atjungtas ir kituose savo įrenginiuose. Kad šiuo įrenginiu vėl būtų galima naudotis, kas nors turi jį patvirtinti nauju kodu. To, kas jame jau buvo parodyta, atsiimti nebegalima.",
+      "removeDeviceHint": "Palaikyk paspaudęs, kad pašalintum šį įrenginį",
+      "thisDevice": "šis įrenginys",
+      "removeFailed": "Įrenginys nepašalintas",
+      "lastDevice": "Tai vienintelis įrenginys, galintis atidaryti tavo namų ūkį. Pirmiausia pridėk kitą įrenginį."
     },
     "errors": {
       "noKey": "Tavo šifravimo raktas dar neįkeltas. Pabandyk po akimirkos.",
@@ -779,7 +794,7 @@
         "title": "Privatumas ir šifravimas",
         "whatItMeans": "Tai, ką pridedi į savo namų ūkį, pvz., elementų pavadinimai, antraštės, pastabos, receptai ir čekių nuotraukos, šifruojama nuo galo iki galo. Net mes to perskaityti negalime. Sumos, datos, kategorijos, namų ūkių pavadinimai ir narių vardai nešifruojami nuo galo iki galo, kad mūsų serveris galėtų apskaičiuoti likučius ir rikiuoti pagal datą.",
         "codeComparison": "Kiekvienas naujas įrenginys ir kiekvienas naujas žmogus tikrinamas 6 skaitmenų kodu. Tai apsaugo tave net jei kažkas gautų kvietimo nuorodą.",
-        "rotation": "Kai kas nors palieka namų ūkį, šifravimo raktas pakeičiamas. Po to pridėto turinio tas žmogus nebegali perskaityti.",
+        "rotation": "Kai kas nors palieka namų ūkį arba pašalinamas įrenginys, iš namų ūkio į jį nieko nebegalima įkelti.",
         "disclosure": "Tas žmogus vis tiek gali turėti kopijas to, ką jau matė savo įrenginyje. Šifravimas to atšaukti negali."
       }
     },
@@ -863,7 +878,8 @@
     "selectedCount_one": "Pasirinkta: {{count}}",
     "selectedCount_few": "Pasirinkta: {{count}}",
     "selectedCount_many": "Pasirinkta: {{count}}",
-    "selectedCount_other": "Pasirinkta: {{count}}"
+    "selectedCount_other": "Pasirinkta: {{count}}",
+    "deleteTitle": "Ištrinti pasirinktus elementus?"
   },
   "support": {
     "appInfoTitle": "Informacija apie programą",
@@ -887,7 +903,7 @@
     "responseTime": "Stengiamės atsakyti į visus klausimus per 48 valandas.",
     "subtitle": "Esame čia, kad padėtume",
     "title": "Pagalba",
-    "troubleExpenses": "Jei išlaidų skaičiavimai atrodo neteisingi, įsitikink, kad visi nariai Nustatymuose turi nustatytą teisingą valiutą.",
+    "troubleExpenses": "Jei balansas atrodo neteisingas, atidaryk išlaidą ir patikrink, kas mokėjo, kaip ji padalyta ir kokia valiuta.",
     "troubleLoading": "Jei programa neįsikelia, patikrink interneto ryšį ir paleisk programą iš naujo.",
     "troubleNotifications": "Jei pranešimai neveikia, patikrink, ar jie įjungti įrenginio nustatymuose.",
     "troubleSignIn": "Jei negali prisijungti, naudok tą patį mygtuką kaip pirmą kartą: „Tęsti su Google“ arba „Tęsti su Apple“. Wohnly neturi savo slaptažodžio, todėl nėra ką atkurti. Jei nebegali pasiekti savo Google ar Apple paskyros, pirmiausia ją atkurk per Google ar Apple. Jei vis tiek nepavyksta prisijungti, parašyk mums žemiau nurodytu adresu.",
@@ -959,5 +975,22 @@
     "title": "Nerasta",
     "heading": "Šio puslapio nėra",
     "goHome": "Eiti į pradžią"
+  },
+  "feedback": {
+    "button": "Siųsti atsiliepimą",
+    "subtitle": "Pranešk apie problemą arba ką nors pasiūlyk",
+    "subject": "Atsiliepimas apie Wohnly",
+    "prompt": "Kas nutiko arba ką pakeistum?",
+    "details": "Ši informacija padės mums rasti problemą. Gali ją ištrinti:",
+    "noMailTitle": "Pašto programėlė nerasta",
+    "noMailBody": "Parašyk mums adresu {{email}}."
+  },
+  "update": {
+    "title": "Yra naujinys",
+    "body": "Wohnly {{version}} paruošta įdiegti. Baigus programėlė bus paleista iš naujo.",
+    "now": "Atnaujinti dabar",
+    "later": "Vėliau",
+    "failed": "Nepavyko įdiegti naujinio. Gali jį atsisiųsti ir įsidiegti rankiniu būdu.",
+    "download": "Atsisiųsti"
   }
 }

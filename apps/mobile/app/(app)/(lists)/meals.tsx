@@ -1,5 +1,6 @@
 import { useState, useCallback, useMemo } from "react";
-import { View, Text, SectionList, Pressable, RefreshControl, Alert, ScrollView } from "react-native";
+import { View, Text, SectionList, Pressable, RefreshControl, ScrollView } from "react-native";
+import { Alert } from "@/lib/utils/alert";
 import { Stack } from "expo-router";
 import { AppModal } from "@/components/ui/AppModal";
 import { Button } from "@/components/ui/Button";

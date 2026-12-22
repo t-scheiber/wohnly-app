@@ -1,11 +1,12 @@
 import { Colors } from "@/constants/Colors";
-import { usePendingRequests, useResendAccessRequest } from "@/lib/api/queries";
+import { useCancelAccessRequest, usePendingRequests, useResendAccessRequest } from "@/lib/api/queries";
 import { fetchAndCacheHouseholdKey } from "@/lib/crypto/e2ee-setup";
 import {
   getDeviceKeys,
   saveDeviceKeys,
 } from "@/lib/crypto/device-storage";
 import { api } from "@/lib/api/client";
+import { Alert } from "@/lib/utils/alert";
 import { useHousehold } from "@/lib/hooks/useHousehold";
 import { useTheme } from "@/lib/hooks/useTheme";
 import { useResponsiveLayout } from "@/lib/hooks/useResponsiveLayout";
@@ -44,6 +45,7 @@ export function WaitingScreen({
   const { isSmallPhone, screenPadding } = useResponsiveLayout();
   const queryClient = useQueryClient();
   const resend = useResendAccessRequest();
+  const cancelRequest = useCancelAccessRequest();
   const outgoing = usePendingRequests("outgoing", {
     refetchIntervalMs: APPROVAL_POLL_MS,
   });
@@ -51,6 +53,8 @@ export function WaitingScreen({
   const [code, setCode] = useState(verificationCode);
   const [finalizeSucceeded, setFinalizeSucceeded] = useState(false);
   const [retryNonce, setRetryNonce] = useState(0);
+  // Why there is nothing left to wait for, once the server said so.
+  const [ended, setEnded] = useState<"declined" | "expired" | "stalled" | null>(null);
   const [resolvedHouseholdId, setResolvedHouseholdId] = useState<string | null>(
     householdIdHint ?? null,
   );
@@ -70,8 +74,10 @@ export function WaitingScreen({
   // Status is derived instead of synced via effects: once the outgoing
   // request disappears (approved), we move to "finalizing" until the
   // household key has been fetched successfully.
-  const status: "waiting" | "finalizing" | "success" = finalizeSucceeded
+  const status: "waiting" | "finalizing" | "success" | "ended" = finalizeSucceeded
     ? "success"
+    : ended
+      ? "ended"
     : outgoing.isPending || request
       ? "waiting"
       : "finalizing";
@@ -87,6 +93,11 @@ export function WaitingScreen({
           householdId: string;
           resultingDeviceId: string | null;
         }>(`/api/access/requests/${requestId}/status`);
+        if (cancelled) return;
+        if (approval.status === "REJECTED" || approval.status === "EXPIRED") {
+          setEnded(approval.status === "REJECTED" ? "declined" : "expired");
+          return;
+        }
         if (approval.status === "APPROVED" && approval.resultingDeviceId) {
           const localDevice = await getDeviceKeys();
           if (
@@ -147,15 +158,21 @@ export function WaitingScreen({
         await new Promise((resolve) => setTimeout(resolve, FINALIZE_RETRY_MS));
         if (cancelled) return;
       }
+      // Approved, but the key hasn't arrived. Another device has to be online
+      // to send it, so let the person try again instead of spinning forever.
+      setEnded("stalled");
     };
 
+    let retryTimer: ReturnType<typeof setTimeout> | undefined;
     finalizeApproval().catch(() => {
-      // Retry the finalize loop on unexpected failure
-      if (!cancelled) setRetryNonce((n) => n + 1);
+      if (cancelled) return;
+      if (retryNonce >= FINALIZE_ATTEMPTS) setEnded("stalled");
+      else retryTimer = setTimeout(() => setRetryNonce((n) => n + 1), FINALIZE_RETRY_MS);
     });
 
     return () => {
       cancelled = true;
+      clearTimeout(retryTimer);
     };
   }, [
     household.data?.householdId,
@@ -202,6 +219,46 @@ export function WaitingScreen({
     );
   }
 
+  if (status === "ended") {
+    const stalled = ended === "stalled";
+    return (
+      <ScrollView
+        style={{ flex: 1, backgroundColor: colors.background }}
+        contentContainerStyle={[styles.container, { padding: screenPadding }]}
+      >
+        <Text accessibilityRole="header" style={[styles.heading, { color: colors.text }]}>
+          {t(`access.waiting.${ended}Heading`)}
+        </Text>
+        <Text style={[styles.instruction, { color: colors.textSecondary }]}>
+          {t(stalled ? "access.waiting.stalledBody" : "access.waiting.endedBody")}
+        </Text>
+        {stalled && (
+          <Pressable
+            onPress={() => {
+              setEnded(null);
+              setRetryNonce(0);
+            }}
+            accessibilityRole="button"
+            style={[styles.primary, { backgroundColor: colors.primary }]}
+          >
+            <Text style={[styles.primaryText, { color: colors.primaryForeground }]}>{t("common.retry")}</Text>
+          </Pressable>
+        )}
+        {onCancel && (
+          <Pressable
+            onPress={onCancel}
+            accessibilityRole="button"
+            style={stalled ? styles.secondary : [styles.primary, { backgroundColor: colors.primary }]}
+          >
+            <Text style={stalled ? [styles.secondaryText, { color: colors.textSecondary }] : [styles.primaryText, { color: colors.primaryForeground }]}>
+              {t("common.back")}
+            </Text>
+          </Pressable>
+        )}
+      </ScrollView>
+    );
+  }
+
   return (
     <ScrollView keyboardShouldPersistTaps="handled"
       style={{ flex: 1, backgroundColor: colors.background }}
@@ -237,7 +294,7 @@ export function WaitingScreen({
                 const res = await resend.mutateAsync(requestId);
                 setCode(res.verificationCode);
               } catch {
-                // No user-facing retry UI — resend failure is rare; surfaced via query error.
+                Alert.alert(t("common.error"), t("common.saveFailed"));
               }
             }}
             accessibilityRole="button"
@@ -251,7 +308,11 @@ export function WaitingScreen({
           </Pressable>
           {onCancel && (
             <Pressable
-              onPress={onCancel}
+              onPress={() => {
+                // Take the request back, so nobody can approve it later.
+                cancelRequest.mutate(requestId);
+                onCancel();
+              }}
               accessibilityRole="button"
               accessibilityLabel={t("access.waiting.cancel")}
               style={styles.secondary}

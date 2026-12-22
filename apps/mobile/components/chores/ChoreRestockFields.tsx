@@ -1,4 +1,5 @@
-import { View, Text, Switch, Pressable, Image, Alert, Platform } from "react-native";
+import { View, Text, Switch, Pressable, Image, Platform } from "react-native";
+import { Alert } from "@/lib/utils/alert";
 import { useTranslation } from "react-i18next";
 import * as ImagePicker from "expo-image-picker";
 import * as ImageManipulator from "expo-image-manipulator";

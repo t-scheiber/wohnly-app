@@ -35,7 +35,9 @@
     "searchPlaceholder": "Hľadať...",
     "termsOfService": "Podmienky služby",
     "title": "Názov",
-    "unknown": "Neznáme"
+    "unknown": "Neznáme",
+    "saveFailed": "Uloženie sa nepodarilo. Skontroluj pripojenie a skús to znova.",
+    "ok": "OK"
   },
   "auth": {
     "email": "E-mail",
@@ -89,7 +91,8 @@
     "joinCodeNotFound": "Tento kód pozvánky sme nenašli. Skontroluj ho a skús to znova.",
     "joinCodeExpired": "Platnosť pozvánky vypršala alebo bola zrušená. Požiadaj o novú.",
     "joinAlreadyMember": "V tejto domácnosti už si.",
-    "joinCodeInvalid": "Toto nevyzerá ako kód pozvánky. Vlož kód alebo celý odkaz na pozvánku."
+    "joinCodeInvalid": "Toto nevyzerá ako kód pozvánky. Vlož kód alebo celý odkaz na pozvánku.",
+    "inAnotherHousehold": "Už patríš do inej domácnosti. Najprv ju v Nastaveniach opusti alebo zmaž a potom to skús znova."
   },
   "todos": {
     "title": "Úlohy",
@@ -196,7 +199,9 @@
     "periodMonth": "Mesiac",
     "periodMonthShort": "M",
     "periodWeek": "Týždeň",
-    "periodWeekShort": "T"
+    "periodWeekShort": "T",
+    "nudgeSent": "Pripomienka odoslaná.",
+    "nudgeFailed": "Pripomienku sa nepodarilo odoslať. Skús to znova."
   },
   "events": {
     "title": "Kalendár",
@@ -369,7 +374,9 @@
     "percentTotal": "Spolu {{total}} %",
     "percentFor": "Percento pre: {{name}}",
     "percentInvalid": "Pre každého zadaj číslo od 0 do 100.",
-    "percentMustTotal100": "Percentá musia dať spolu 100 %. Teraz dávajú {{total}} %."
+    "percentMustTotal100": "Percentá musia dať spolu 100 %. Teraz dávajú {{total}} %.",
+    "settleConfirm": "Tým sa platba zapíše pre všetkých v domácnosti. Wohnly žiadne peniaze neposiela.",
+    "settleConfirmButton": "Zapísať platbu"
   },
   "subscriptions": {
     "title": "Predplatné",
@@ -532,10 +539,10 @@
     "step2DescMobile": "Potiahnutím prstom doľava po položke ju rýchlo odstrániš zo zoznamu.",
     "step2TitleWeb": "Vybrať a odstrániť",
     "step2DescWeb": "Vyber položky začiarkavacími políčkami a potom ich spravuj hromadnými akciami.",
-    "step3TitleMobile": "Klepnutím upravíš",
-    "step3DescMobile": "Klepnutím na ľubovoľnú položku ju otvoríš a upravíš jej podrobnosti, termíny alebo priradené osoby.",
-    "step3TitleWeb": "Kliknutím upravíš",
-    "step3DescWeb": "Kliknutím na ľubovoľnú položku ju otvoríš a upravíš jej podrobnosti, termíny alebo priradené osoby.",
+    "step3TitleMobile": "Všetko môžeš neskôr zmeniť",
+    "step3DescMobile": "Klepnutím na prácu, udalosť alebo výdavok ich upravíš. Pri úlohách a nákupoch klepnutie položku odškrtne a dlhé stlačenie ju otvorí na úpravu.",
+    "step3TitleWeb": "Všetko môžeš neskôr zmeniť",
+    "step3DescWeb": "Kliknutím na prácu, udalosť alebo výdavok ich upravíš. Pri úlohách a nákupoch kliknutie položku odškrtne a ceruzka ju otvorí na úpravu.",
     "step4Title": "Pozvi svoju domácnosť",
     "step4Desc": "Zdieľaj kód pozvánky s rodinou alebo spolubývajúcimi, aby ste mohli všetci spolu pracovať na zoznamoch a úlohách.",
     "skip": "Preskočiť",
@@ -558,8 +565,8 @@
     "managingLists": "Správa zoznamov",
     "managingListsDesc": "Všetky zoznamy sa v reálnom čase synchronizujú medzi členmi tvojej domácnosti.",
     "addItems": "Klepnutím na tlačidlo + pridáš nové položky do ľubovoľného zoznamu",
-    "editItemsMobile": "Klepnutím na položku upravíš jej podrobnosti",
-    "editItemsWeb": "Kliknutím na položku upravíš jej podrobnosti",
+    "editItemsMobile": "Úlohu alebo položku nákupu upravíš dlhým stlačením. Všetko ostatné upravíš klepnutím.",
+    "editItemsWeb": "Úlohu alebo položku nákupu upravíš kliknutím na ceruzku vedľa. Všetko ostatné upravíš kliknutím.",
     "deleteItemsMobile": "Položku zmažeš potiahnutím prstom doľava",
     "deleteItemsWeb": "Vyber položky začiarkavacími políčkami a zmaž ich hromadnými akciami",
     "realTimeSync": "Zmeny sa okamžite synchronizujú so všetkými členmi domácnosti",
@@ -725,7 +732,12 @@
       "finalizingHeading": "Schválenie prijaté",
       "finalizingBody": "Tvoje zariadenie bolo schválené. Dokončujeme nastavenie, nech môžeš Wohnly hneď začať používať.",
       "approvedHeading": "Toto zariadenie je pripravené",
-      "approvedBody": "Schválenie prebehlo úspešne a údaje tvojej domácnosti sú teraz na tomto zariadení dostupné."
+      "approvedBody": "Schválenie prebehlo úspešne a údaje tvojej domácnosti sú teraz na tomto zariadení dostupné.",
+      "declinedHeading": "Žiadosť zamietnutá",
+      "expiredHeading": "Platnosť žiadosti vypršala",
+      "endedBody": "Túto žiadosť už nemožno schváliť. Vráť sa späť a pošli novú.",
+      "stalledHeading": "Už to skoro je",
+      "stalledBody": "Schválenie prebehlo, ale toto zariadenie ešte nedostalo kľúč. Otvor Wohnly na zariadení, ktoré ťa schválilo, a skús to znova."
     },
     "approve": {
       "joinTitle": "{{name}} sa chce pripojiť",
@@ -754,8 +766,11 @@
       "you": "(ty)",
       "cancel": "Zrušiť",
       "remove": "Odstrániť",
-      "removeDeviceConfirm": "Odstrániť toto zariadenie? Už nebude môcť dešifrovať údaje domácnosti.",
-      "removeDeviceHint": "Zariadenie odstrániš dlhým stlačením"
+      "removeDeviceConfirm": "Odstrániť toto zariadenie? Jeho majiteľ bude odhlásený aj na svojich ostatných zariadeniach. Aby sa dalo znova používať, niekto ho musí schváliť novým kódom. Čo už zobrazilo, sa nedá vziať späť.",
+      "removeDeviceHint": "Zariadenie odstrániš dlhým stlačením",
+      "thisDevice": "toto zariadenie",
+      "removeFailed": "Zariadenie nebolo odstránené",
+      "lastDevice": "Toto je jediné zariadenie, ktoré môže otvoriť tvoju domácnosť. Najprv pridaj ďalšie zariadenie."
     },
     "errors": {
       "noKey": "Tvoj šifrovací kľúč sa ešte nenačítal. Skús to o chvíľu.",
@@ -779,7 +794,7 @@
         "title": "Súkromie a šifrovanie",
         "whatItMeans": "Všetko, čo pridáš do domácnosti, napríklad názvy, poznámky, recepty a fotky dokladov, je chránené end-to-end šifrovaním. Ani my to neprečítame. Sumy, dátumy, kategórie ani názvy domácností a mená členov end-to-end šifrované nie sú, aby náš server mohol počítať zostatky a radiť podľa dátumu.",
         "codeComparison": "Každé nové zariadenie a každý nový človek prejde overením 6-miestnym kódom. Chráni ťa to, aj keby sa niekto dostal k odkazu na pozvánku.",
-        "rotation": "Keď niekto opustí domácnosť, šifrovací kľúč sa vymení. Nič, čo pribudne potom, si už táto osoba neprečíta.",
+        "rotation": "Keď niekto opustí domácnosť alebo sa zariadenie odstráni, už z neho nemožno nič načítať.",
         "disclosure": "Táto osoba môže mať stále kópie toho, čo už na svojom zariadení videla. Šifrovanie to vziať späť nedokáže."
       }
     },
@@ -863,7 +878,8 @@
     "selectedCount_one": "Vybrané: {{count}}",
     "selectedCount_few": "Vybrané: {{count}}",
     "selectedCount_many": "Vybrané: {{count}}",
-    "selectedCount_other": "Vybrané: {{count}}"
+    "selectedCount_other": "Vybrané: {{count}}",
+    "deleteTitle": "Zmazať vybrané položky?"
   },
   "support": {
     "appInfoTitle": "Informácie o aplikácii",
@@ -887,7 +903,7 @@
     "responseTime": "Snažíme sa odpovedať na všetky otázky do 48 hodín.",
     "subtitle": "Sme tu, aby sme pomohli",
     "title": "Podpora",
-    "troubleExpenses": "Ak sa výpočty výdavkov zdajú nesprávne, over, že majú všetci členovia v Nastaveniach správnu menu.",
+    "troubleExpenses": "Ak zostatok vyzerá nesprávne, otvor výdavok a skontroluj, kto platil, ako je rozdelený a v akej je mene.",
     "troubleLoading": "Ak sa aplikácia nenačítava, skontroluj pripojenie na internet a skús aplikáciu reštartovať.",
     "troubleNotifications": "Ak oznámenia nefungujú, skontroluj, či sú povolené v nastaveniach zariadenia.",
     "troubleSignIn": "Ak sa nemôžeš prihlásiť, použi to isté tlačidlo ako prvýkrát: „Pokračovať cez Google“ alebo „Pokračovať cez Apple“. Wohnly nemá vlastné heslo, takže nie je čo obnovovať. Ak sa už nedostaneš do svojho účtu Google alebo Apple, najprv ho obnov cez Google alebo Apple. Ak sa stále nemôžeš prihlásiť, napíš nám na adresu nižšie.",
@@ -959,5 +975,22 @@
     "title": "Nenájdené",
     "heading": "Táto stránka neexistuje",
     "goHome": "Na úvod"
+  },
+  "feedback": {
+    "button": "Poslať spätnú väzbu",
+    "subtitle": "Nahlás problém alebo niečo navrhni",
+    "subject": "Spätná väzba k Wohnly",
+    "prompt": "Čo sa stalo, alebo čo by si chcel/a zmeniť?",
+    "details": "Tieto údaje nám pomôžu problém nájsť. Môžeš ich zmazať:",
+    "noMailTitle": "Nenašla sa žiadna e-mailová aplikácia",
+    "noMailBody": "Napíš nám na {{email}}."
+  },
+  "update": {
+    "title": "Je dostupná aktualizácia",
+    "body": "Wohnly {{version}} je pripravené na inštaláciu. Aplikácia sa potom reštartuje.",
+    "now": "Aktualizovať",
+    "later": "Neskôr",
+    "failed": "Aktualizáciu sa nepodarilo nainštalovať. Môžeš si ju stiahnuť a nainštalovať ručne.",
+    "download": "Stiahnuť"
   }
 }

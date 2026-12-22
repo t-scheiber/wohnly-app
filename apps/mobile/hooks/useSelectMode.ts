@@ -4,6 +4,7 @@
  */
 import { useState, useCallback } from "react";
 import { Platform } from "react-native";
+import i18n from "@/i18n";
 import { confirmAction } from "@/lib/utils/confirm";
 
 export function useSelectMode() {
@@ -42,8 +43,8 @@ export function useSelectMode() {
     (deleteFn: (id: string) => void) => {
       if (selectedIds.size === 0) return;
       confirmAction(
-        "Delete Selected",
-        `Delete ${selectedIds.size} item${selectedIds.size > 1 ? "s" : ""}?`,
+        i18n.t("selectMode.deleteTitle"),
+        i18n.t("selectMode.deleteSelected", { count: selectedIds.size }) + "\n" + i18n.t("common.cannotUndo"),
         () => {
           selectedIds.forEach((id) => deleteFn(id));
           clearSelection();

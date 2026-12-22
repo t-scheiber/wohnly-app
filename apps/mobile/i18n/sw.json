@@ -35,7 +35,9 @@
     "searchPlaceholder": "Tafuta...",
     "termsOfService": "Masharti ya Huduma",
     "title": "Kichwa",
-    "unknown": "Haijulikani"
+    "unknown": "Haijulikani",
+    "saveFailed": "Haikuweza kuhifadhiwa. Angalia muunganisho wako kisha ujaribu tena.",
+    "ok": "Sawa"
   },
   "auth": {
     "email": "Barua pepe",
@@ -89,7 +91,8 @@
     "joinCodeNotFound": "Hatukupata msimbo huo wa mwaliko. Uangalie na ujaribu tena.",
     "joinCodeExpired": "Mwaliko huu umeisha muda au umeghairiwa. Omba mwingine mpya.",
     "joinAlreadyMember": "Tayari uko kwenye nyumba hii.",
-    "joinCodeInvalid": "Huu hauonekani kama msimbo wa mwaliko. Bandika msimbo au kiungo chote cha mwaliko."
+    "joinCodeInvalid": "Huu hauonekani kama msimbo wa mwaliko. Bandika msimbo au kiungo chote cha mwaliko.",
+    "inAnotherHousehold": "Tayari uko kwenye nyumba nyingine. Ondoka au uifute kwenye Mipangilio kwanza, kisha ujaribu tena."
   },
   "todos": {
     "title": "Mambo ya kufanya",
@@ -192,7 +195,9 @@
     "periodMonth": "Mwezi",
     "periodMonthShort": "M",
     "periodWeek": "Wiki",
-    "periodWeekShort": "W"
+    "periodWeekShort": "W",
+    "nudgeSent": "Kikumbusho kimetumwa.",
+    "nudgeFailed": "Kikumbusho hakikuweza kutumwa. Jaribu tena."
   },
   "events": {
     "title": "Kalenda",
@@ -363,7 +368,9 @@
     "percentTotal": "Jumla {{total}}%",
     "percentFor": "Asilimia ya {{name}}",
     "percentInvalid": "Weka nambari kutoka 0 hadi 100 kwa kila mtu.",
-    "percentMustTotal100": "Asilimia lazima ziwe 100% kwa jumla. Kwa sasa zinafikia {{total}}%."
+    "percentMustTotal100": "Asilimia lazima ziwe 100% kwa jumla. Kwa sasa zinafikia {{total}}%.",
+    "settleConfirm": "Hii inarekodi malipo kwa kila mtu ndani ya nyumba. Wohnly haihamishi pesa yoyote.",
+    "settleConfirmButton": "Rekodi malipo"
   },
   "subscriptions": {
     "title": "Usajili",
@@ -526,10 +533,10 @@
     "step2DescMobile": "Telezesha kidole kushoto kwenye kipengee chochote ili kukiondoa haraka kwenye orodha zako.",
     "step2TitleWeb": "Chagua na ufute",
     "step2DescWeb": "Chagua vipengee kwa visanduku vya kuteua, kisha uvishughulikie vyote kwa pamoja.",
-    "step3TitleMobile": "Gusa ili kuhariri",
-    "step3DescMobile": "Gusa kipengee chochote ili kukifungua na kuhariri maelezo yake, tarehe za mwisho au nani amekabidhiwa.",
-    "step3TitleWeb": "Bofya ili kuhariri",
-    "step3DescWeb": "Bofya kipengee chochote ili kukifungua na kuhariri maelezo yake, tarehe za mwisho au nani amekabidhiwa.",
+    "step3TitleMobile": "Badilisha chochote baadaye",
+    "step3DescMobile": "Gusa kazi ya nyumbani, tukio au matumizi ili kuhariri. Kwa mambo ya kufanya na ununuzi, kugusa kunaweka alama ya kumaliza, na kubonyeza kwa kushikilia kunahariri.",
+    "step3TitleWeb": "Badilisha chochote baadaye",
+    "step3DescWeb": "Bofya kazi ya nyumbani, tukio au matumizi ili kuhariri. Kwa mambo ya kufanya na ununuzi, kubofya kunaweka alama ya kumaliza, na penseli inahariri.",
     "step4Title": "Alika wanachama wa nyumba",
     "step4Desc": "Shiriki msimbo wako wa mwaliko na familia au wenzako wa nyumba ili kila mtu ashirikiane kwenye orodha na majukumu.",
     "skip": "Ruka",
@@ -552,8 +559,8 @@
     "managingLists": "Kusimamia orodha",
     "managingListsDesc": "Orodha zote husawazishwa papo hapo kwa wanachama wote wa nyumba yako.",
     "addItems": "Gusa kitufe cha + ili kuongeza vipengee vipya kwenye orodha yoyote",
-    "editItemsMobile": "Gusa kipengee chochote ili kuhariri maelezo yake",
-    "editItemsWeb": "Bofya kipengee chochote ili kuhariri maelezo yake",
+    "editItemsMobile": "Bonyeza na ushikilie jambo la kufanya au bidhaa ya ununuzi ili kuihariri. Gusa kitu kingine chochote ili kukihariri.",
+    "editItemsWeb": "Bofya penseli iliyo kando ya jambo la kufanya au bidhaa ya ununuzi ili kuihariri. Bofya kitu kingine chochote ili kukihariri.",
     "deleteItemsMobile": "Telezesha kidole kushoto kwenye kipengee ili kukifuta",
     "deleteItemsWeb": "Chagua vipengee kwa kutumia visanduku vya kuteua, kisha ufute kwa vitendo vingi",
     "realTimeSync": "Mabadiliko husawazishwa papo hapo kwa wanachama wote wa nyumba",
@@ -717,7 +724,12 @@
       "finalizingHeading": "Idhini imepokelewa",
       "finalizingBody": "Kifaa chako kimeidhinishwa. Tunamalizia usanidi ili uanze kutumia Wohnly mara moja.",
       "approvedHeading": "Kifaa hiki kiko tayari",
-      "approvedBody": "Idhini imefanikiwa na data ya nyumba yako sasa inapatikana kwenye kifaa hiki."
+      "approvedBody": "Idhini imefanikiwa na data ya nyumba yako sasa inapatikana kwenye kifaa hiki.",
+      "declinedHeading": "Ombi limekataliwa",
+      "expiredHeading": "Muda wa ombi umeisha",
+      "endedBody": "Ombi hili haliwezi kuidhinishwa tena. Rudi nyuma ili utume jipya.",
+      "stalledHeading": "Karibu umemaliza",
+      "stalledBody": "Umeidhinishwa, lakini kifaa hiki bado hakijapokea ufunguo. Fungua Wohnly kwenye kifaa kilichokuidhinisha, kisha ujaribu tena."
     },
     "approve": {
       "joinTitle": "{{name}} anataka kujiunga",
@@ -746,8 +758,11 @@
       "you": "(wewe)",
       "cancel": "Ghairi",
       "remove": "Ondoa",
-      "removeDeviceConfirm": "Ondoa kifaa hiki? Hakitaweza tena kufungua data ya nyumba.",
-      "removeDeviceHint": "Bonyeza kwa muda mrefu ili kuondoa kifaa hiki"
+      "removeDeviceConfirm": "Uondoe kifaa hiki? Mmiliki wake ataondolewa pia kwenye akaunti katika vifaa vyake vingine. Ili kutumia kifaa hiki tena, lazima mtu akiidhinishe kwa msimbo mpya. Vitu ambavyo tayari kimeonyesha haviwezi kurudishwa.",
+      "removeDeviceHint": "Bonyeza kwa muda mrefu ili kuondoa kifaa hiki",
+      "thisDevice": "kifaa hiki",
+      "removeFailed": "Kifaa hakijaondolewa",
+      "lastDevice": "Hiki ndicho kifaa pekee kinachoweza kufungua nyumba yako. Ongeza kifaa kingine kwanza."
     },
     "errors": {
       "noKey": "Ufunguo wako wa usimbaji fiche bado haujapakiwa. Jaribu tena baada ya muda mfupi.",
@@ -771,7 +786,7 @@
         "title": "Faragha na usimbaji fiche",
         "whatItMeans": "Kile unachoongeza kwenye nyumba yako, kama majina ya bidhaa, vichwa, maelezo, mapishi na picha za risiti, kinalindwa kwa usimbaji fiche wa mwanzo hadi mwisho. Hata sisi hatuwezi kukisoma. Kiasi, tarehe, aina na majina ya nyumba na ya wanachama havilindwi kwa usimbaji fiche wa mwanzo hadi mwisho, ili seva yetu iweze kukokotoa salio na kupanga kwa tarehe.",
         "codeComparison": "Kila kifaa kipya na kila mtu mpya hupitia ukaguzi wa msimbo wa tarakimu 6. Hii inakulinda hata kama mtu atapata kiungo cha mwaliko.",
-        "rotation": "Mtu anapoondoka kwenye nyumba hii, ufunguo wa usimbaji fiche hubadilishwa. Mtu huyo hawezi kusoma chochote kitakachoongezwa baada ya hapo.",
+        "rotation": "Mtu anapoondoka kwenye nyumba au kifaa kinapoondolewa, hawawezi tena kupakia chochote kutoka humo.",
         "disclosure": "Bado anaweza kuwa na nakala za vitu alivyokwisha kuviona kwenye kifaa chake. Usimbaji fiche hauwezi kuvirudisha."
       }
     },
@@ -853,7 +868,8 @@
     "selectItems": "Chagua vitu",
     "selectItemsHint": "Huwasha uchaguzi wa vitu vingi kwa hatua za pamoja",
     "selectedCount_one": "Kimechaguliwa: {{count}}",
-    "selectedCount_other": "Vimechaguliwa: {{count}}"
+    "selectedCount_other": "Vimechaguliwa: {{count}}",
+    "deleteTitle": "Ufute vipengee vilivyochaguliwa?"
   },
   "support": {
     "appInfoTitle": "Taarifa za programu",
@@ -877,7 +893,7 @@
     "responseTime": "Tunalenga kujibu maswali yote ndani ya saa 48.",
     "subtitle": "Tupo hapa kukusaidia",
     "title": "Msaada",
-    "troubleExpenses": "Ikiwa hesabu za matumizi zinaonekana si sahihi, hakikisha wanachama wote wameweka sarafu sahihi kwenye Mipangilio.",
+    "troubleExpenses": "Ikiwa salio linaonekana si sahihi, fungua matumizi hayo uangalie nani alilipa, yamegawanywaje na yanatumia sarafu gani.",
     "troubleLoading": "Ikiwa programu haipakii, angalia muunganisho wako wa intaneti kisha uzime na uifungue upya.",
     "troubleNotifications": "Ikiwa arifa hazifanyi kazi, hakikisha arifa zimewashwa kwenye mipangilio ya kifaa chako.",
     "troubleSignIn": "Ukishindwa kuingia, tumia kitufe kilekile ulichotumia mara ya kwanza: 'Endelea na Google' au 'Endelea na Apple'. Wohnly haina neno la siri lake, kwa hiyo hakuna cha kuweka upya. Ukipoteza ufikiaji wa akaunti yako ya Google au Apple, irejeshe kwanza kupitia Google au Apple. Ukiendelea kushindwa kuingia, tutumie barua pepe kwenye anwani iliyo hapa chini.",
@@ -949,5 +965,22 @@
     "title": "Haikupatikana",
     "heading": "Ukurasa huu haupo",
     "goHome": "Nenda mwanzo"
+  },
+  "feedback": {
+    "button": "Tuma maoni",
+    "subtitle": "Ripoti tatizo au pendekeza jambo",
+    "subject": "Maoni kuhusu Wohnly",
+    "prompt": "Nini kilitokea, au ungebadilisha nini?",
+    "details": "Maelezo haya yanatusaidia kupata tatizo. Unaweza kuyafuta:",
+    "noMailTitle": "Hakuna programu ya barua pepe iliyopatikana",
+    "noMailBody": "Tuandikie kupitia {{email}}."
+  },
+  "update": {
+    "title": "Sasisho linapatikana",
+    "body": "Wohnly {{version}} iko tayari kusakinishwa. Programu itaanza upya ikimaliza.",
+    "now": "Sasisha sasa",
+    "later": "Baadaye",
+    "failed": "Sasisho halikuweza kusakinishwa. Unaweza kulipakua na kulisakinisha mwenyewe.",
+    "download": "Pakua"
   }
 }

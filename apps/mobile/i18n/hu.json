@@ -35,7 +35,9 @@
     "searchPlaceholder": "Keresés...",
     "termsOfService": "Felhasználási feltételek",
     "title": "Cím",
-    "unknown": "Ismeretlen"
+    "unknown": "Ismeretlen",
+    "saveFailed": "Nem sikerült menteni. Ellenőrizd a kapcsolatot, és próbáld újra.",
+    "ok": "OK"
   },
   "auth": {
     "email": "E-mail",
@@ -89,7 +91,8 @@
     "joinCodeNotFound": "Nem találtuk ezt a meghívókódot. Ellenőrizd, és próbáld újra.",
     "joinCodeExpired": "Ez a meghívó lejárt vagy vissza lett vonva. Kérj újat.",
     "joinAlreadyMember": "Már tagja vagy ennek a háztartásnak.",
-    "joinCodeInvalid": "Ez nem tűnik meghívókódnak. Illeszd be a kódot vagy a teljes meghívólinket."
+    "joinCodeInvalid": "Ez nem tűnik meghívókódnak. Illeszd be a kódot vagy a teljes meghívólinket.",
+    "inAnotherHousehold": "Már tagja vagy egy háztartásnak. Előbb lépj ki belőle vagy töröld a Beállításokban, majd próbáld újra."
   },
   "todos": {
     "title": "Teendők",
@@ -192,7 +195,9 @@
     "periodWeek": "Hét",
     "periodWeekShort": "Hét",
     "completionsDone_one": "{{count}} elvégezve",
-    "completionsDone_other": "{{count}} elvégezve"
+    "completionsDone_other": "{{count}} elvégezve",
+    "nudgeSent": "Emlékeztető elküldve.",
+    "nudgeFailed": "Az emlékeztetőt nem sikerült elküldeni. Próbáld újra."
   },
   "events": {
     "title": "Naptár",
@@ -363,7 +368,9 @@
     "percentInvalid": "Mindenkinél 0 és 100 közötti számot adj meg.",
     "percentMustTotal100": "A százalékoknak 100%-ot kell kiadniuk. Most {{total}}% jön ki.",
     "settlePayments_one": "{{count}} fizetéssel rendezhető: {{amount}}",
-    "settlePayments_other": "{{count}} fizetéssel rendezhető: {{amount}}"
+    "settlePayments_other": "{{count}} fizetéssel rendezhető: {{amount}}",
+    "settleConfirm": "Ez a háztartás minden tagja számára rögzíti a fizetést. A Wohnly nem utal pénzt.",
+    "settleConfirmButton": "Fizetés rögzítése"
   },
   "subscriptions": {
     "title": "Előfizetések",
@@ -513,10 +520,10 @@
     "step2DescMobile": "Csúsztasd balra bármelyik elemet, hogy gyorsan eltávolítsd a listáról.",
     "step2TitleWeb": "Kijelölés és törlés",
     "step2DescWeb": "Jelöld ki az elemeket a jelölőnégyzetekkel, majd kezeld őket egyszerre tömeges műveletekkel.",
-    "step3TitleMobile": "Koppints a szerkesztéshez",
-    "step3DescMobile": "Koppints bármelyik elemre a megnyitásához, és módosítsd a részleteit, a határidejét vagy azt, hogy kihez van rendelve.",
-    "step3TitleWeb": "Kattints a szerkesztéshez",
-    "step3DescWeb": "Kattints bármelyik elemre a megnyitásához, és módosítsd a részleteit, a határidejét vagy azt, hogy kihez van rendelve.",
+    "step3TitleMobile": "Később bármit módosíthatsz",
+    "step3DescMobile": "Koppints egy házimunkára, eseményre vagy kiadásra a szerkesztéshez. A teendőknél és a bevásárlásnál a koppintás kipipálja a tételt, a hosszan nyomás pedig szerkeszti.",
+    "step3TitleWeb": "Később bármit módosíthatsz",
+    "step3DescWeb": "Kattints egy házimunkára, eseményre vagy kiadásra a szerkesztéshez. A teendőknél és a bevásárlásnál a kattintás kipipálja a tételt, a ceruza pedig szerkeszti.",
     "step4Title": "Hívd meg a háztartásodat",
     "step4Desc": "Oszd meg a meghívókódodat a családoddal vagy a lakótársaiddal, hogy mindenki együtt dolgozhasson a listákon és a teendőkön.",
     "step5Title": "Mindenhol veled",
@@ -541,8 +548,8 @@
     "managingLists": "Listák kezelése",
     "managingListsDesc": "Az összes lista valós időben szinkronizálódik a háztartásod tagjai között.",
     "addItems": "Koppints a + gombra, hogy új elemet adj bármelyik listához",
-    "editItemsMobile": "Koppints bármelyik elemre a részletei szerkesztéséhez",
-    "editItemsWeb": "Kattints bármelyik elemre a részletei szerkesztéséhez",
+    "editItemsMobile": "Egy teendő vagy bevásárlótétel szerkesztéséhez tartsd nyomva. Minden máshoz elég rákoppintani.",
+    "editItemsWeb": "Egy teendő vagy bevásárlótétel szerkesztéséhez kattints a mellette lévő ceruzára. Minden máshoz elég rákattintani.",
     "deleteItemsMobile": "Csúsztasd balra az elemet a törléshez",
     "deleteItemsWeb": "Jelöld ki az elemeket a jelölőnégyzetekkel, majd töröld őket tömeges művelettel",
     "realTimeSync": "A változások azonnal szinkronizálódnak a háztartás összes tagjával",
@@ -722,7 +729,12 @@
       "approvedBody": "A jóváhagyás sikerült, a háztartásod adatai most már elérhetők ezen az eszközön.",
       "codeA11y": "Az ellenőrző kódod: {{code}}",
       "showDifferent": "Másik kód mutatása",
-      "cancel": "Mégse"
+      "cancel": "Mégse",
+      "declinedHeading": "Kérés elutasítva",
+      "expiredHeading": "A kérés lejárt",
+      "endedBody": "Ezt a kérést már nem lehet jóváhagyni. Menj vissza, és küldj újat.",
+      "stalledHeading": "Mindjárt kész",
+      "stalledBody": "Jóváhagytak, de ez az eszköz még nem kapta meg a kulcsot. Nyisd meg a Wohnlyt azon az eszközön, amelyik jóváhagyott, majd próbáld újra."
     },
     "approve": {
       "joinTitle": "{{name}} csatlakozni szeretne",
@@ -751,8 +763,11 @@
       "you": "(te)",
       "cancel": "Mégse",
       "remove": "Eltávolítás",
-      "removeDeviceConfirm": "Eltávolítod ezt az eszközt? Többé nem tudja visszafejteni a háztartás adatait.",
-      "removeDeviceHint": "Tartsd nyomva az eszköz eltávolításához"
+      "removeDeviceConfirm": "Eltávolítod ezt az eszközt? A tulajdonosát a többi eszközén is kijelentkeztetjük. Ha újra használni szeretnétek ezt az eszközt, valakinek új kóddal jóvá kell hagynia. Amit már megjelenített, azt nem lehet visszavenni.",
+      "removeDeviceHint": "Tartsd nyomva az eszköz eltávolításához",
+      "thisDevice": "ez az eszköz",
+      "removeFailed": "Az eszköz nem lett eltávolítva",
+      "lastDevice": "Ez az egyetlen eszköz, amely meg tudja nyitni a háztartásodat. Előbb adj hozzá egy másik eszközt."
     },
     "errors": {
       "noKey": "A titkosítási kulcsod még nincs betöltve. Próbáld újra egy pillanat múlva.",
@@ -776,7 +791,7 @@
         "title": "Adatvédelem és titkosítás",
         "whatItMeans": "Amit a háztartásodhoz hozzáadsz, például a tételek nevét, a címeket, a jegyzeteket, a recepteket és a nyugták fotóit, azt végpontok közötti titkosítás védi. Még mi sem tudjuk elolvasni. Az összegeket, a dátumokat, a kategóriákat, valamint a háztartások és a tagok nevét nem védi végpontok közötti titkosítás, így a szerverünk ki tudja számolni az egyenlegeket, és dátum szerint tud rendezni.",
         "codeComparison": "Minden új eszköz és minden új személy 6 jegyű kódos ellenőrzésen megy át. Ez akkor is véd, ha valaki hozzájut egy meghívólinkhez.",
-        "rotation": "Ha valaki elhagyja a háztartást, a titkosítási kulcs lecserélődik. Az ezután hozzáadott tartalmakat már nem tudja elolvasni.",
+        "rotation": "Ha valaki elhagyja a háztartást, vagy egy eszközt eltávolítanak, többé nem tud betölteni belőle semmit.",
         "disclosure": "Előfordulhat, hogy megmaradnak másolatai arról, amit már látott az eszközén. A titkosítás ezeket nem tudja visszavonni."
       }
     },
@@ -853,7 +868,8 @@
     "select": "Kijelölés",
     "selectAll": "Összes kijelölése",
     "selectItems": "Elemek kijelölése",
-    "selectItemsHint": "Bekapcsolja a többes kijelölést a tömeges műveletekhez"
+    "selectItemsHint": "Bekapcsolja a többes kijelölést a tömeges műveletekhez",
+    "deleteTitle": "Törlöd a kijelölt tételeket?"
   },
   "support": {
     "appInfoTitle": "Az alkalmazásról",
@@ -877,7 +893,7 @@
     "responseTime": "Igyekszünk minden megkeresésre 48 órán belül válaszolni.",
     "subtitle": "Segítünk, ha elakadsz",
     "title": "Ügyfélszolgálat",
-    "troubleExpenses": "Ha a kiadások számítása hibásnak tűnik, ellenőrizd, hogy minden tagnál a megfelelő pénznem van beállítva a Beállításokban.",
+    "troubleExpenses": "Ha egy egyenleg hibásnak tűnik, nyisd meg a kiadást, és nézd meg, ki fizette, hogyan van felosztva, és milyen pénznemben van.",
     "troubleLoading": "Ha az alkalmazás nem tölt be, ellenőrizd az internetkapcsolatot, és indítsd újra az alkalmazást.",
     "troubleNotifications": "Ha az értesítések nem működnek, ellenőrizd, hogy be vannak-e kapcsolva az eszköz beállításaiban.",
     "troubleSignIn": "Ha nem tudsz bejelentkezni, használd ugyanazt a gombot, mint először: „Folytatás Google-lel” vagy „Folytatás Apple-lel”. A Wohnlynak nincs saját jelszava, így nincs mit visszaállítani. Ha már nem férsz hozzá a Google- vagy Apple-fiókodhoz, előbb állítsd helyre a Google-nél vagy az Apple-nél. Ha még így sem tudsz belépni, írj nekünk az alábbi címre.",
@@ -949,5 +965,22 @@
     "title": "Nem található",
     "heading": "Ez az oldal nem létezik",
     "goHome": "Kezdőlap"
+  },
+  "feedback": {
+    "button": "Visszajelzés küldése",
+    "subtitle": "Jelezz egy hibát, vagy javasolj valamit",
+    "subject": "Visszajelzés a Wohnlyról",
+    "prompt": "Mi történt, vagy mit változtatnál?",
+    "details": "Ezek az adatok segítenek megtalálni a hibát. Törölheted őket:",
+    "noMailTitle": "Nem található levelezőalkalmazás",
+    "noMailBody": "Írj nekünk ide: {{email}}."
+  },
+  "update": {
+    "title": "Frissítés érhető el",
+    "body": "A Wohnly {{version}} telepíthető. A végén az alkalmazás újraindul.",
+    "now": "Frissítés most",
+    "later": "Később",
+    "failed": "A frissítést nem sikerült telepíteni. Letöltheted, és telepítheted magad.",
+    "download": "Letöltés"
   }
 }

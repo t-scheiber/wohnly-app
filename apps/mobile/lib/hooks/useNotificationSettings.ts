@@ -1,5 +1,6 @@
 import { useState, useEffect, useCallback } from "react";
-import { Alert, AppState, Linking, Platform } from "react-native";
+import { AppState, Linking, Platform } from "react-native";
+import { Alert } from "@/lib/utils/alert";
 import i18n from "@/i18n";
 import { registerForPushNotifications } from "@/lib/notifications/setup";
 import * as Notifications from "expo-notifications";

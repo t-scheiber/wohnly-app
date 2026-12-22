@@ -48,7 +48,6 @@ import { Check } from "lucide-react-native";
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
 import {
-    Alert,
     Platform,
     Pressable,
     ScrollView,
@@ -59,6 +58,7 @@ import {
     TouchableOpacity,
     View
 } from "react-native";
+import { Alert } from "@/lib/utils/alert";
 import { upperForLocale } from "@/lib/i18n/upper";
 
 // ── Picker Modal (works on web + native) ──
@@ -432,6 +432,16 @@ export default function SettingsScreen() {
     { value: "dark" as const, label: themeLabels.dark },
   ];
 
+  /** The new value already shows; put the saved one back if this fails. */
+  const savePreference = async (change: Record<string, unknown>) => {
+    try {
+      await apiPatch("/api/user/preferences", change);
+    } catch {
+      void queryClient.invalidateQueries({ queryKey: ["preferences"] });
+      Alert.alert(t("common.error"), t("common.saveFailed"));
+    }
+  };
+
   const handleLeaveHousehold = () => {
     const onSuccess = () => {
       Alert.alert(
@@ -446,16 +456,6 @@ export default function SettingsScreen() {
       );
     };
 
-    if (Platform.OS === "web") {
-      if (
-        confirm(
-          t("settings.leaveConfirm") + "\n\n" + t("settings.leaveDescription"),
-        )
-      ) {
-        leaveHousehold.mutate(undefined, { onSuccess, onError });
-      }
-      return;
-    }
     Alert.alert(
       t("household.leaveHousehold"),
       t("settings.leaveConfirm") + "\n\n" + t("settings.leaveDescription"),
@@ -589,7 +589,7 @@ export default function SettingsScreen() {
           await navigator.share({ text: message });
         } else if (typeof navigator !== "undefined" && navigator.clipboard) {
           await navigator.clipboard.writeText(message);
-          alert(t("settings.inviteLinkCopied", "Invite link copied to clipboard!"));
+          Alert.alert(t("settings.inviteLinkCopied", "Invite link copied to clipboard!"));
         }
       } else {
         await Share.share({ message });
@@ -1009,7 +1009,7 @@ export default function SettingsScreen() {
             ...old,
             defaultCurrency: code,
           }));
-          apiPatch("/api/user/preferences", { defaultCurrency: code });
+          void savePreference({ defaultCurrency: code });
         }}
         colors={colors}
       />
@@ -1057,7 +1057,7 @@ export default function SettingsScreen() {
             ...old,
             weekStartsOn: val,
           }));
-          apiPatch("/api/user/preferences", { weekStartsOn: val });
+          void savePreference({ weekStartsOn: val });
         }}
         colors={colors}
       />
@@ -1076,7 +1076,7 @@ export default function SettingsScreen() {
             ...old,
             timeFormat: val,
           }));
-          apiPatch("/api/user/preferences", { timeFormat: val });
+          void savePreference({ timeFormat: val });
         }}
         colors={colors}
       />

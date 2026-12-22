@@ -1,10 +1,7 @@
-/**
- * Cross-platform confirmation dialog.
- * Uses Alert.alert on native, window.confirm on web.
- */
-import { Alert, Platform } from "react-native";
 import i18n from "@/i18n";
+import { Alert } from "@/lib/utils/alert";
 
+/** Asks before an action that can't be undone. Works on every platform. */
 export function confirmAction(
   title: string,
   message: string,
@@ -21,18 +18,12 @@ export function confirmAction(
     destructive = true,
   } = options ?? {};
 
-  if (Platform.OS === "web") {
-    if (window.confirm(`${title}\n\n${message}`)) {
-      onConfirm();
-    }
-  } else {
-    Alert.alert(title, message, [
-      { text: cancelLabel, style: "cancel" },
-      {
-        text: confirmLabel,
-        style: destructive ? "destructive" : "default",
-        onPress: onConfirm,
-      },
-    ]);
-  }
+  Alert.alert(title, message, [
+    { text: cancelLabel, style: "cancel" },
+    {
+      text: confirmLabel,
+      style: destructive ? "destructive" : "default",
+      onPress: onConfirm,
+    },
+  ]);
 }

@@ -35,7 +35,9 @@
     "searchPlaceholder": "Maghanap...",
     "termsOfService": "Mga Tuntunin ng Serbisyo",
     "title": "Pamagat",
-    "unknown": "Hindi alam"
+    "unknown": "Hindi alam",
+    "saveFailed": "Hindi na-save. Tingnan ang koneksyon mo at subukan ulit.",
+    "ok": "OK"
   },
   "auth": {
     "email": "Email",
@@ -89,7 +91,8 @@
     "joinCodeNotFound": "Hindi namin mahanap ang invite code na iyon. Tingnan ito at subukan ulit.",
     "joinCodeExpired": "Nag-expire o nakansela na ang invite na ito. Humingi ng bago.",
     "joinAlreadyMember": "Kasali ka na sa bahay na ito.",
-    "joinCodeInvalid": "Hindi ito mukhang invite code. I-paste ang code o ang buong invite link."
+    "joinCodeInvalid": "Hindi ito mukhang invite code. I-paste ang code o ang buong invite link.",
+    "inAnotherHousehold": "Kasali ka na sa isang bahay. Umalis muna o burahin ito sa Settings, tapos subukan ulit."
   },
   "todos": {
     "title": "Mga Gagawin",
@@ -192,7 +195,9 @@
     "periodMonth": "Buwan",
     "periodMonthShort": "B",
     "periodWeek": "Linggo",
-    "periodWeekShort": "L"
+    "periodWeekShort": "L",
+    "nudgeSent": "Naipadala ang paalala.",
+    "nudgeFailed": "Hindi naipadala ang paalala. Subukan ulit."
   },
   "events": {
     "title": "Kalendaryo",
@@ -363,7 +368,9 @@
     "percentTotal": "Kabuuan {{total}}%",
     "percentFor": "Porsyento para kay {{name}}",
     "percentInvalid": "Maglagay ng numero mula 0 hanggang 100 para sa bawat tao.",
-    "percentMustTotal100": "Dapat umabot sa 100% ang kabuuan ng mga porsyento. Sa ngayon, {{total}}% pa lang."
+    "percentMustTotal100": "Dapat umabot sa 100% ang kabuuan ng mga porsyento. Sa ngayon, {{total}}% pa lang.",
+    "settleConfirm": "Itatala nito ang bayad para sa lahat ng nasa bahay. Walang inililipat na pera ang Wohnly.",
+    "settleConfirmButton": "Itala ang bayad"
   },
   "subscriptions": {
     "title": "Mga Subscription",
@@ -526,10 +533,10 @@
     "step2DescMobile": "Mag-swipe pakaliwa sa anumang item para mabilis itong alisin sa mga listahan mo.",
     "step2TitleWeb": "Piliin at Tanggalin",
     "step2DescWeb": "Pumili ng mga item gamit ang mga checkbox, tapos gamitin ang sabay-sabay na aksyon para mabilis silang ayusin.",
-    "step3TitleMobile": "I-tap para I-edit",
-    "step3DescMobile": "I-tap ang anumang item para buksan ito at i-edit ang mga detalye, takdang petsa, o kung kanino ito nakatalaga.",
-    "step3TitleWeb": "I-click para I-edit",
-    "step3DescWeb": "I-click ang anumang item para buksan ito at i-edit ang mga detalye, takdang petsa, o kung kanino ito nakatalaga.",
+    "step3TitleMobile": "Puwedeng baguhin ang lahat mamaya",
+    "step3DescMobile": "I-tap ang gawaing bahay, event, o gastos para i-edit ito. Sa mga gagawin at shopping, ang tap ay nagche-check sa item, at ang matagal na pagpindot ang nag-e-edit.",
+    "step3TitleWeb": "Puwedeng baguhin ang lahat mamaya",
+    "step3DescWeb": "I-click ang gawaing bahay, event, o gastos para i-edit ito. Sa mga gagawin at shopping, ang click ay nagche-check sa item, at ang lapis ang nag-e-edit.",
     "step4Title": "I-invite ang Bahay Mo",
     "step4Desc": "I-share ang invite code mo sa pamilya o mga kasama sa bahay para makapag-collaborate ang lahat sa mga listahan at gawain.",
     "skip": "Laktawan",
@@ -552,8 +559,8 @@
     "managingLists": "Pamamahala ng mga Listahan",
     "managingListsDesc": "Nagsi-sync nang real time ang lahat ng listahan sa mga miyembro ng bahay mo.",
     "addItems": "I-tap ang + button para magdagdag ng mga bagong item sa anumang listahan",
-    "editItemsMobile": "I-tap ang anumang item para i-edit ang mga detalye nito",
-    "editItemsWeb": "I-click ang anumang item para i-edit ang mga detalye nito",
+    "editItemsMobile": "Pindutin nang matagal ang isang gagawin o item sa shopping para i-edit ito. I-tap lang ang iba pa para i-edit.",
+    "editItemsWeb": "I-click ang lapis sa tabi ng gagawin o item sa shopping para i-edit ito. I-click lang ang iba pa para i-edit.",
     "deleteItemsMobile": "Mag-swipe pakaliwa sa isang item para tanggalin ito",
     "deleteItemsWeb": "Pumili ng mga item gamit ang mga checkbox, tapos burahin gamit ang sabay-sabay na aksyon",
     "realTimeSync": "Agad na nagsi-sync ang mga pagbabago sa lahat ng miyembro ng bahay",
@@ -717,7 +724,12 @@
       "finalizingHeading": "Natanggap na ang approval",
       "finalizingBody": "Na-approve na ang device mo. Tinatapos na namin ang setup para makagamit ka ng Wohnly agad.",
       "approvedHeading": "Handa na ang device na ito",
-      "approvedBody": "Matagumpay ang approval at available na ang data ng bahay mo sa device na ito."
+      "approvedBody": "Matagumpay ang approval at available na ang data ng bahay mo sa device na ito.",
+      "declinedHeading": "Tinanggihan ang request",
+      "expiredHeading": "Nag-expire ang request",
+      "endedBody": "Hindi na maa-approve ang request na ito. Bumalik para magpadala ng bago.",
+      "stalledHeading": "Malapit na",
+      "stalledBody": "Na-approve ka na, pero hindi pa natatanggap ng device na ito ang key. Buksan ang Wohnly sa device na nag-approve sa iyo, tapos subukan ulit."
     },
     "approve": {
       "joinTitle": "Gustong sumali: {{name}}",
@@ -746,8 +758,11 @@
       "you": "(ikaw)",
       "cancel": "Kanselahin",
       "remove": "Alisin",
-      "removeDeviceConfirm": "Alisin ang device na ito? Hindi na nito mabubuksan ang data ng bahay.",
-      "removeDeviceHint": "Pindutin nang matagal para alisin ang device na ito"
+      "removeDeviceConfirm": "Alisin ang device na ito? Masa-sign out din ang may-ari nito sa iba pa niyang device. Para magamit ulit ang device na ito, kailangang may mag-approve dito gamit ang bagong code. Hindi na mababawi ang mga naipakita na nito.",
+      "removeDeviceHint": "Pindutin nang matagal para alisin ang device na ito",
+      "thisDevice": "ang device na ito",
+      "removeFailed": "Hindi naalis ang device",
+      "lastDevice": "Ito lang ang device na makakapagbukas ng bahay mo. Magdagdag muna ng isa pang device."
     },
     "errors": {
       "noKey": "Hindi pa na-load ang encryption key mo. Subukan ulit sa ilang sandali.",
@@ -771,7 +786,7 @@
         "title": "Privacy at encryption",
         "whatItMeans": "Ang mga idinadagdag mo sa bahay, tulad ng pangalan ng item, pamagat, tala, recipe, at litrato ng resibo, ay end-to-end encrypted. Kahit kami, hindi ito mababasa. Hindi end-to-end encrypted ang mga halaga, petsa, kategorya, at ang mga pangalan ng bahay at miyembro, para makalkula ng server namin ang mga balanse at maiayos ayon sa petsa.",
         "codeComparison": "Dumadaan sa 6-digit code check ang bawat bagong device at bagong tao. Pinoprotektahan ka nito kahit may makakuha ng invite link.",
-        "rotation": "Kapag may miyembrong umalis sa bahay, pinapalitan ang encryption key. Hindi na niya mababasa ang anumang idadagdag pagkatapos noon.",
+        "rotation": "Kapag may umalis sa bahay o may inalis na device, wala na silang mailo-load mula rito.",
         "disclosure": "Maaaring may kopya pa rin siya ng mga nakita na niya sa device niya. Hindi iyon mababawi ng encryption."
       }
     },
@@ -853,7 +868,8 @@
     "selectItems": "Pumili ng mga item",
     "selectItemsHint": "Bubuksan ang multi-select para sa sabay-sabay na aksyon",
     "selectedCount_one": "{{count}} ang napili",
-    "selectedCount_other": "{{count}} ang napili"
+    "selectedCount_other": "{{count}} ang napili",
+    "deleteTitle": "Burahin ang mga napiling item?"
   },
   "support": {
     "appInfoTitle": "Impormasyon ng App",
@@ -877,7 +893,7 @@
     "responseTime": "Sinisikap naming sagutin ang lahat ng tanong sa loob ng 48 oras.",
     "subtitle": "Nandito kami para tumulong",
     "title": "Support",
-    "troubleExpenses": "Kung mukhang mali ang kuwenta ng mga gastos, tiyaking tama ang currency na nakatakda sa Settings ng lahat ng miyembro.",
+    "troubleExpenses": "Kung mukhang mali ang balanse, buksan ang gastos at tingnan kung sino ang nagbayad, paano ito hinati, at anong currency ang gamit.",
     "troubleLoading": "Kung hindi nalo-load ang app, tingnan ang koneksyon mo sa internet at i-restart ang app.",
     "troubleNotifications": "Kung hindi gumagana ang mga notification, tiyaking naka-on ang mga ito sa settings ng device mo.",
     "troubleSignIn": "Kung hindi ka makapag-sign in, gamitin ang parehong button na ginamit mo noong una: 'Magpatuloy gamit ang Google' o 'Magpatuloy gamit ang Apple'. Walang sariling password ang Wohnly, kaya walang kailangang i-reset. Kung hindi mo na ma-access ang Google o Apple account mo, i-recover muna ito sa Google o Apple. Kung hindi ka pa rin makapasok, mag-email sa amin sa address sa ibaba.",
@@ -949,5 +965,22 @@
     "title": "Hindi nahanap",
     "heading": "Walang ganitong page",
     "goHome": "Pumunta sa home"
+  },
+  "feedback": {
+    "button": "Magpadala ng feedback",
+    "subtitle": "Mag-ulat ng problema o magmungkahi",
+    "subject": "Feedback sa Wohnly",
+    "prompt": "Ano ang nangyari, o ano ang gusto mong baguhin?",
+    "details": "Makakatulong ang mga detalyeng ito para mahanap namin ang problema. Puwede mong burahin ang mga ito:",
+    "noMailTitle": "Walang nakitang mail app",
+    "noMailBody": "Sumulat sa amin sa {{email}}."
+  },
+  "update": {
+    "title": "May available na update",
+    "body": "Handa nang i-install ang Wohnly {{version}}. Magre-restart ang app pagkatapos.",
+    "now": "I-update na",
+    "later": "Mamaya",
+    "failed": "Hindi na-install ang update. Puwede mo itong i-download at ikaw na mismo ang mag-install.",
+    "download": "I-download"
   }
 }
