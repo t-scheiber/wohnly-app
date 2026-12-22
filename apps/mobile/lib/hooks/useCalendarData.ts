@@ -39,7 +39,12 @@ export function useCalendarData(month: Date, filters: Filters, deviceEvents?: De
   const { data: choresData, refetch: refetchChores, isLoading: choresLoading } = useChores();
   const { data: subsData, refetch: refetchSubs, isLoading: subsLoading } = useSubscriptions();
 
+  // Numbers, so the list below is only rebuilt when the month really changes.
+  const monthStartTime = monthStart.getTime();
+  const monthEndTime = monthEnd.getTime();
   const { markedDates, allItems } = useMemo(() => {
+    const monthStart = new Date(monthStartTime);
+    const monthEnd = new Date(monthEndTime);
     const marks: Record<string, DayMarkers> = {};
     const items: { date: string; item: CalendarItem }[] = [];
 
@@ -160,7 +165,7 @@ export function useCalendarData(month: Date, filters: Filters, deviceEvents?: De
     }
 
     return { markedDates: marks, allItems: items };
-  }, [eventsData, choresData, subsData, deviceEvents, filters, monthStart.getTime(), monthEnd.getTime(), t, i18n.language, timeFormat]);
+  }, [eventsData, choresData, subsData, deviceEvents, filters, monthStartTime, monthEndTime, t, i18n.language, timeFormat]);
 
   const getItemsForDate = (date: Date): CalendarItem[] => {
     const dateStr = format(date, "yyyy-MM-dd");
