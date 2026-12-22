@@ -80,8 +80,11 @@ export default function SwipeableListItem({
   const renderRightActions = () => (
     <TouchableOpacity
       onPress={handleDelete}
-      accessibilityRole="button"
-      accessibilityLabel={deleteConfirmTitle}
+      // It sits behind every closed row, so screen readers would read it out
+      // before each one. They delete through the row's own action instead.
+      accessible={false}
+      accessibilityElementsHidden
+      importantForAccessibility="no-hide-descendants"
       style={styles.deleteAction}
       activeOpacity={0.8}
     >

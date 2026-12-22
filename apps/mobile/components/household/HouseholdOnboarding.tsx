@@ -116,6 +116,10 @@ export function HouseholdOnboarding({ userName, onCreated, onFinished, initialJo
     };
   }, [initialJoinCode]);
 
+  // Lists asked for before there was a household have failed and would stay
+  // empty until the next app start, which also hid the introduction card.
+  const refreshEverything = () => void queryClient.invalidateQueries();
+
   const showError = (title: string, message: string) => Alert.alert(title, message);
 
   const handleCreate = async () => {
@@ -216,9 +220,7 @@ export function HouseholdOnboarding({ userName, onCreated, onFinished, initialJo
         await fetchAndCacheHouseholdKey(res.householdId);
       } catch {}
 
-      queryClient.invalidateQueries({ queryKey: ["members"] });
-      queryClient.invalidateQueries({ queryKey: ["balances"] });
-      queryClient.invalidateQueries({ queryKey: ["household"] });
+      refreshEverything();
     } catch (err: unknown) {
       showError(t("common.error"), joinErrorMessage(err));
     } finally {
@@ -235,9 +237,7 @@ export function HouseholdOnboarding({ userName, onCreated, onFinished, initialJo
         detectedHousehold.id,
       );
       if (alreadyHasKey) {
-        queryClient.invalidateQueries({ queryKey: ["members"] });
-        queryClient.invalidateQueries({ queryKey: ["balances"] });
-        queryClient.invalidateQueries({ queryKey: ["household"] });
+        refreshEverything();
         return;
       }
       // Otherwise create a DEVICE_ENROLLMENT AccessRequest and wait for approval.
@@ -273,9 +273,7 @@ export function HouseholdOnboarding({ userName, onCreated, onFinished, initialJo
   };
 
   const handleDone = () => {
-    queryClient.invalidateQueries({ queryKey: ["members"] });
-    queryClient.invalidateQueries({ queryKey: ["balances"] });
-    queryClient.invalidateQueries({ queryKey: ["household"] });
+    refreshEverything();
     onFinished?.();
   };
 
@@ -325,7 +323,7 @@ export function HouseholdOnboarding({ userName, onCreated, onFinished, initialJo
           >
             <Link size={isSmallPhone ? 32 : 40} color={colors.primary} />
           </View>
-          <Text
+          <Text accessibilityRole="header" maxFontSizeMultiplier={TITLE_MAX_FONT_SCALE}
             style={{
               fontSize: isSmallPhone ? 21 : 24,
               fontWeight: "bold",
@@ -387,7 +385,7 @@ export function HouseholdOnboarding({ userName, onCreated, onFinished, initialJo
           >
             <Users size={isSmallPhone ? 32 : 40} color={colors.primary} />
           </View>
-          <Text
+          <Text accessibilityRole="header" maxFontSizeMultiplier={TITLE_MAX_FONT_SCALE}
             style={{
               fontSize: isSmallPhone ? 22 : 26,
               fontWeight: "bold",
@@ -718,6 +716,9 @@ export function HouseholdOnboarding({ userName, onCreated, onFinished, initialJo
             line at 28pt. Sharing the link is the main path, so the code is
             smaller, centered and selectable for copying by hand. */}
         <Text
+          // The code is one word, so it shrinks instead of breaking. The web can't shrink text.
+          numberOfLines={Platform.OS === "web" ? undefined : 1}
+          adjustsFontSizeToFit
           selectable
           maxFontSizeMultiplier={TITLE_MAX_FONT_SCALE}
           style={{

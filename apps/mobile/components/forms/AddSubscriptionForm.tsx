@@ -144,6 +144,7 @@ export function AddSubscriptionForm({ onSuccess, onCancel, editItem }: AddSubscr
           <Button
             key={f}
             variant={frequency === f ? "primary" : "outline"}
+            selected={frequency === f}
             size="sm"
             onPress={() => setFrequency(f)}
           >

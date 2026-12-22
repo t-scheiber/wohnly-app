@@ -112,7 +112,7 @@ export function CalendarDayAgenda({ date, items, onEditItem, onDeleteItem }: Cal
     }
 
     return (
-      <View key={`${item.type}-${item.id}`}>
+      <View key={`${item.type}-${item.id}`} accessible>
         {itemContent}
       </View>
     );

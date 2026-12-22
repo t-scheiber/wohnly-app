@@ -315,9 +315,11 @@ export default function FinancesScreen() {
 
   return (
     <ScreenView style={{ flex: 1, backgroundColor: colors.background }} edges={["top"]}>
-      <View style={{ padding: screenPadding, paddingBottom: 8, flexDirection: "row", justifyContent: "space-between", alignItems: "center" }}>
-        <View style={{ flex: 1, minWidth: 0, flexDirection: "row", alignItems: "center", gap: 4 }}>
-          <Text accessibilityRole="header" maxFontSizeMultiplier={TITLE_MAX_FONT_SCALE} numberOfLines={1} adjustsFontSizeToFit minimumFontScale={0.8} style={{ flexShrink: 1, fontSize: titleFontSize, fontWeight: "bold", color: colors.text }}>{t("finances.title")}</Text>
+      {/* The buttons move to a second line when the title needs the room: long
+          languages and large text left it unreadably small, or gone. */}
+      <View style={{ padding: screenPadding, paddingBottom: 8, flexDirection: "row", flexWrap: "wrap", justifyContent: "space-between", alignItems: "center", rowGap: 4 }}>
+        <View style={{ maxWidth: "100%", flexDirection: "row", alignItems: "center", gap: 4 }}>
+          <Text accessibilityRole="header" maxFontSizeMultiplier={TITLE_MAX_FONT_SCALE} numberOfLines={1} style={{ flexShrink: 1, fontSize: titleFontSize, fontWeight: "bold", color: colors.text }}>{t("finances.title")}</Text>
           <TouchableOpacity
             onPress={() => setShowHelp(true)}
             accessibilityRole="button"

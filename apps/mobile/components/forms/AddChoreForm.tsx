@@ -153,6 +153,7 @@ export function AddChoreForm({ onSuccess, onCancel, editItem }: AddChoreFormProp
           <Button
             key={f.value}
             variant={frequency === f.value ? "primary" : "outline"}
+            selected={frequency === f.value}
             size="sm"
             onPress={() => setFrequency(f.value as "daily" | "weekly" | "biweekly" | "monthly")}
           >
@@ -172,6 +173,7 @@ export function AddChoreForm({ onSuccess, onCancel, editItem }: AddChoreFormProp
               <Button
                 key={day.value}
                 variant={dayOfWeek === day.value ? "primary" : "outline"}
+                selected={dayOfWeek === day.value}
                 size="sm"
                 onPress={() => setDayOfWeek(dayOfWeek === day.value ? null : day.value)}
                 style={{ flex: 1, paddingHorizontal: 0 }}
@@ -194,6 +196,7 @@ export function AddChoreForm({ onSuccess, onCancel, editItem }: AddChoreFormProp
               <Button
                 key={d}
                 variant={dayOfMonth === d ? "primary" : "outline"}
+                selected={dayOfMonth === d}
                 size="sm"
                 onPress={() => setDayOfMonth(dayOfMonth === d ? null : d)}
               >
@@ -291,13 +294,13 @@ export function AddChoreForm({ onSuccess, onCancel, editItem }: AddChoreFormProp
                   opacity: pressed ? 0.7 : 1,
                 })}
               >
-                <Text style={{ fontSize: 16, fontWeight: "800", color: isSelected ? level.color : colors.textSecondary }}>
+                <Text style={{ fontSize: 16, fontWeight: "800", color: isSelected ? colors.text : colors.textSecondary }}>
                   {level.emoji}
                 </Text>
                 <Text style={{
                   fontSize: 10,
                   fontWeight: "600",
-                  color: isSelected ? level.color : colors.textSecondary,
+                  color: isSelected ? colors.text : colors.textSecondary,
                 }}>
                   {level.label}
                 </Text>

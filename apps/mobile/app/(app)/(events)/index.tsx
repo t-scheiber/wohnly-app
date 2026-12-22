@@ -199,13 +199,15 @@ export default function CalendarScreen() {
       <View
         style={{
           flexDirection: "row",
+          // The buttons move to a second line when large text needs the room.
+          flexWrap: "wrap",
           justifyContent: "space-between",
           alignItems: "center",
           paddingHorizontal: screenPadding,
           paddingVertical: 8,
         }}
       >
-        <View style={{ flex: 1, minWidth: 0, flexDirection: "row", alignItems: "center", gap: 4 }}>
+        <View style={{ maxWidth: "100%", flexDirection: "row", alignItems: "center", gap: 4 }}>
           <Text accessibilityRole="header" maxFontSizeMultiplier={TITLE_MAX_FONT_SCALE} numberOfLines={1} style={{ flexShrink: 1, fontSize: titleFontSize, fontWeight: "bold", color: colors.text }}>
             {t("events.title")}
           </Text>
