@@ -50,6 +50,8 @@ export function CalendarDayAgenda({ date, items, onEditItem, onDeleteItem }: Cal
   };
 
   const renderItem = (item: CalendarItem) => {
+    const time = item.allDay ? t("calendar.allDay", "All day") : item.time;
+    const details = [time, item.subtitle].filter(Boolean).join(" · ");
     const itemContent = (
       <View
         style={{
@@ -85,10 +87,9 @@ export function CalendarDayAgenda({ date, items, onEditItem, onDeleteItem }: Cal
             </Text>
           </View>
         </View>
-        {(item.time || item.subtitle) && (
+        {details && (
           <Text style={{ fontSize: 13, color: colors.textSecondary, marginTop: 4 }}>
-            {item.allDay ? t("calendar.allDay", "All day") : item.time}
-            {item.subtitle ? (item.time ? ` · ${item.subtitle}` : item.subtitle) : ""}
+            {details}
           </Text>
         )}
       </View>

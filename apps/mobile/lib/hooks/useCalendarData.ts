@@ -3,6 +3,8 @@ import { useTranslation } from "react-i18next";
 import { startOfMonth, endOfMonth, format, isSameDay, eachDayOfInterval, max, min, startOfDay } from "date-fns";
 import { useEvents, useChores, useSubscriptions } from "@/lib/api/queries";
 import { getChoreOccurrences, getSubscriptionBillingDates } from "@wohnly/shared";
+import { formatTime } from "@/lib/format/date";
+import { useTimeFormat } from "@/lib/hooks/useTimeFormat";
 import { formatCurrency } from "@/lib/format/currency";
 import type { DayMarkers } from "@/components/calendar/CalendarMonthView";
 import type { CalendarItem } from "@/components/calendar/CalendarDayAgenda";
@@ -25,7 +27,8 @@ interface DeviceEvent {
 }
 
 export function useCalendarData(month: Date, filters: Filters, deviceEvents?: DeviceEvent[]) {
-  const { t } = useTranslation();
+  const { t, i18n } = useTranslation();
+  const timeFormat = useTimeFormat();
   const monthStart = startOfMonth(month);
   const monthEnd = endOfMonth(month);
 
@@ -60,7 +63,7 @@ export function useCalendarData(month: Date, filters: Filters, deviceEvents?: De
             id: event.id,
             type: "event",
             title: event.title,
-            time: event.allDay ? undefined : format(new Date(event.startDate), "HH:mm"),
+            time: event.allDay ? undefined : formatTime(new Date(event.startDate), i18n.language, timeFormat),
             allDay: event.allDay,
             subtitle: event.location ?? undefined,
             color: event.color ?? undefined,
@@ -147,7 +150,7 @@ export function useCalendarData(month: Date, filters: Filters, deviceEvents?: De
             id: `device-${de.id}`,
             type: "device",
             title: de.title,
-            time: de.allDay ? undefined : format(new Date(de.startDate), "HH:mm"),
+            time: de.allDay ? undefined : formatTime(new Date(de.startDate), i18n.language, timeFormat),
             allDay: de.allDay,
             subtitle: de.location,
             color: de.calendarColor,
@@ -157,7 +160,7 @@ export function useCalendarData(month: Date, filters: Filters, deviceEvents?: De
     }
 
     return { markedDates: marks, allItems: items };
-  }, [eventsData, choresData, subsData, deviceEvents, filters, monthStart.getTime(), monthEnd.getTime(), t]);
+  }, [eventsData, choresData, subsData, deviceEvents, filters, monthStart.getTime(), monthEnd.getTime(), t, i18n.language, timeFormat]);
 
   const getItemsForDate = (date: Date): CalendarItem[] => {
     const dateStr = format(date, "yyyy-MM-dd");
