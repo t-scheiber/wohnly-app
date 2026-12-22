@@ -15,6 +15,7 @@ credential for it in CI.
 ## What's new, 1.7.0
 
 - Send feedback from the More tab. The app version and system are filled in for you, and you can delete them.
+- Signing in on a second device now offers to link it with a code. Before, that device couldn't save anything.
 - Lost a device? Remove it under Access & security. It can't open your household again until someone approves it with a new code.
 - Date fields open a calendar, and every list row has an edit button.
 - Settle Up asks before it records a payment.
