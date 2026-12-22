@@ -22,4 +22,4 @@ credential for it in CI.
 - Refunds, bottle deposits and bill splits are now translated into all 42 languages, and dates follow your language.
 - When something can't be saved, Wohnly says so and keeps what you typed.
 
-Fixes: balances convert expenses in other currencies, editing an old expense no longer changes who shares it, bills due on the 31st stay on the 31st, and chores every two weeks keep their rhythm when done a day late.
+Fixes: balances convert expenses in other currencies, editing an old expense no longer changes who shares it, bills due on the 31st stay on the 31st, chores every two weeks keep their rhythm when done a day late, buttons are easier to read in dark mode, and Wohnly Pro opens right away.
