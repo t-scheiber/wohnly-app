@@ -438,8 +438,6 @@
     "purchaseSuccess": "Willkommen bei Wohnly Pro!",
     "restoreSuccess": "Käufe erfolgreich wiederhergestellt",
     "restoreNone": "Keine früheren Käufe gefunden",
-    "premiumMissingRevenueCatKey": "In-App-Käufe sind in dieser App-Version nicht verfügbar. Installiere das neueste Update aus dem App Store oder kontaktiere den Support, falls das Problem bleibt.",
-    "premiumOfferingNotConfigured": "Käufe sind in diesem App-Store noch nicht verfügbar. Füge im RevenueCat-Dashboard App-Store- oder Google-Play-Produkte zum aktuellen Angebot hinzu und verknüpfe sie mit dem Entitlement „Wohnly Pro“.",
     "premiumCouldNotLoadOfferings": "Kaufoptionen konnten nicht geladen werden. Prüfe deine Verbindung und versuche es erneut.",
     "premiumWebOnly": "Wohnly Pro kannst du in der Wohnly-App für iOS und Android kaufen.",
     "paywallLifetimeBadge": "EINMALKAUF",

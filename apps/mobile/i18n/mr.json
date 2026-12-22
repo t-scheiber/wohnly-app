@@ -456,8 +456,6 @@
     "pro": "Pro",
     "upgradeToPro": "Pro वर अपग्रेड करा",
     "checkoutCouldNotStart": "चेकआउट सुरू करता आलं नाही. कृपया थोड्या वेळाने पुन्हा प्रयत्न करा.",
-    "premiumMissingRevenueCatKey": "या बिल्डमध्ये ॲपमधली खरेदी उपलब्ध नाही. App Store वरून ॲपचं नवीन अपडेट इन्स्टॉल करा. अडचण राहिली तर सपोर्टशी संपर्क करा.",
-    "premiumOfferingNotConfigured": "या ॲप स्टोअरवर Wohnly Pro अजून खरेदी करता येत नाही. RevenueCat डॅशबोर्डमध्ये तुमच्या सध्याच्या ऑफरिंगमध्ये App Store किंवा Google Play चे प्रोडक्ट्स जोडा आणि ते \"Wohnly Pro\" एन्टायटलमेंटला जोडा.",
     "premiumCouldNotLoadOfferings": "खरेदीचे पर्याय लोड होऊ शकले नाहीत. तुमचं नेटवर्क कनेक्शन तपासा आणि पुन्हा प्रयत्न करा.",
     "premiumWebOnly": "Wohnly Pro, Wohnly मोबाइल ॲपमध्ये विकत घेता येते.",
     "paywallLifetimeBadge": "कायमचं",

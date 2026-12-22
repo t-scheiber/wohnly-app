@@ -453,8 +453,6 @@
     "pro": "Pro",
     "upgradeToPro": "Pro로 업그레이드",
     "checkoutCouldNotStart": "결제를 시작하지 못했어요. 잠시 후 다시 시도해 주세요.",
-    "premiumMissingRevenueCatKey": "이 빌드에서는 인앱 결제를 사용할 수 없어요. App Store에서 최신 앱 업데이트를 설치해 주세요. 문제가 계속되면 고객 지원에 문의해 주세요.",
-    "premiumOfferingNotConfigured": "이 앱 스토어에서는 아직 구매할 수 없어요. RevenueCat 대시보드에서 App Store 또는 Google Play 상품을 현재 오퍼링에 추가하고 \"Wohnly Pro\" 권한에 연결해 주세요.",
     "premiumCouldNotLoadOfferings": "구매 옵션을 불러오지 못했어요. 네트워크 연결을 확인하고 다시 시도해 주세요.",
     "premiumWebOnly": "Wohnly Pro는 Wohnly 모바일 앱에서 구매할 수 있어요.",
     "paywallLifetimeBadge": "평생",

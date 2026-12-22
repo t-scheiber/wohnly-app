@@ -456,8 +456,6 @@
     "pro": "Pro",
     "upgradeToPro": "Mag-upgrade sa Pro",
     "checkoutCouldNotStart": "Hindi masimulan ang checkout. Pakisubukan ulit mamaya.",
-    "premiumMissingRevenueCatKey": "Hindi available ang in-app purchases sa build na ito. I-install ang pinakabagong update ng app mula sa App Store, o makipag-ugnayan sa support kung magpapatuloy ang problema.",
-    "premiumOfferingNotConfigured": "Hindi pa available ang in-app purchases para sa app store na ito. Sa RevenueCat dashboard, magdagdag ng mga produkto ng App Store o Google Play sa kasalukuyang offering mo at i-attach ang mga ito sa \"Wohnly Pro\" entitlement.",
     "premiumCouldNotLoadOfferings": "Hindi ma-load ang mga opsyon sa pagbili. Tingnan ang koneksyon mo sa network at subukan ulit.",
     "premiumWebOnly": "Mabibili ang Wohnly Pro sa mobile app ng Wohnly.",
     "paywallLifetimeBadge": "HABAMBUHAY",

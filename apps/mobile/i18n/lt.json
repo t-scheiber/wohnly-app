@@ -462,8 +462,6 @@
     "pro": "Pro",
     "upgradeToPro": "Gauti Pro",
     "checkoutCouldNotStart": "Nepavyko pradėti apmokėjimo. Bandyk dar kartą vėliau.",
-    "premiumMissingRevenueCatKey": "Pirkiniai programoje šioje versijoje neprieinami. Įdiek naujausią atnaujinimą iš App Store arba susisiek su pagalba, jei problema išlieka.",
-    "premiumOfferingNotConfigured": "Pirkiniai šioje programų parduotuvėje dar neprieinami. RevenueCat skydelyje pridėk App Store arba Google Play produktus prie dabartinio pasiūlymo ir susiek juos su teise „Wohnly Pro“.",
     "premiumCouldNotLoadOfferings": "Nepavyko įkelti pirkimo parinkčių. Patikrink tinklo ryšį ir bandyk dar kartą.",
     "premiumWebOnly": "Wohnly Pro galima įsigyti Wohnly mobiliojoje programoje.",
     "paywallLifetimeBadge": "AMŽINAI",

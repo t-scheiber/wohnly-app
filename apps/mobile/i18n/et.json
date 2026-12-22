@@ -456,8 +456,6 @@
     "pro": "Pro",
     "upgradeToPro": "Uuenda Proile",
     "checkoutCouldNotStart": "Maksmist ei saanud alustada. Proovi hiljem uuesti.",
-    "premiumMissingRevenueCatKey": "Rakendusesiseseid oste selles versioonis pole. Paigalda App Store'ist uusim värskendus või võta probleemi püsimisel ühendust toega.",
-    "premiumOfferingNotConfigured": "Oste pole selles poes veel saadaval. Lisa RevenueCati töölaual App Store'i või Google Play tooted oma praegusele pakkumisele ja seo need õigusega „Wohnly Pro“.",
     "premiumCouldNotLoadOfferings": "Ostuvalikuid ei saanud laadida. Kontrolli ühendust ja proovi uuesti.",
     "premiumWebOnly": "Wohnly Pro saab osta Wohnly mobiilirakenduses.",
     "paywallLifetimeBadge": "ELUKESTEV",

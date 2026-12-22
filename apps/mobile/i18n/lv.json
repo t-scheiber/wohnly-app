@@ -459,8 +459,6 @@
     "pro": "Pro",
     "upgradeToPro": "Uzlabot līdz Pro",
     "checkoutCouldNotStart": "Neizdevās sākt norēķinu. Mēģini vēlāk vēlreiz.",
-    "premiumMissingRevenueCatKey": "Pirkumi lietotnē šajā versijā nav pieejami. Instalē jaunāko atjauninājumu no App Store vai sazinies ar atbalstu, ja problēma saglabājas.",
-    "premiumOfferingNotConfigured": "Pirkumi šajā veikalā vēl nav pieejami. RevenueCat informācijas panelī pievieno App Store vai Google Play produktus savam pašreizējam piedāvājumam un sasaisti tos ar tiesību „Wohnly Pro“.",
     "premiumCouldNotLoadOfferings": "Neizdevās ielādēt pirkuma iespējas. Pārbaudi savienojumu un mēģini vēlreiz.",
     "premiumWebOnly": "Wohnly Pro var iegādāties Wohnly mobilajā lietotnē.",
     "paywallLifetimeBadge": "UZ MŪŽU",

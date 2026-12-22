@@ -443,8 +443,6 @@
     "checkoutCouldNotStart": "A fizetést nem sikerült elindítani. Próbáld újra később.",
     "restoreSuccess": "Vásárlások sikeresen visszaállítva",
     "restoreNone": "Nem találhatók korábbi vásárlások",
-    "premiumMissingRevenueCatKey": "Az alkalmazáson belüli vásárlás nem érhető el ebben a verzióban. Telepítsd a legújabb frissítést az App Store-ból, vagy fordulj az ügyfélszolgálathoz, ha a probléma nem szűnik meg.",
-    "premiumOfferingNotConfigured": "A vásárlás még nem érhető el ehhez az alkalmazásbolthoz. A RevenueCat irányítópultján add hozzá az App Store vagy Google Play termékeket az aktuális ajánlathoz, és kösd őket a „Wohnly Pro” jogosultsághoz.",
     "premiumCouldNotLoadOfferings": "A vásárlási lehetőségek nem tölthetők be. Ellenőrizd a hálózati kapcsolatot, és próbáld újra.",
     "premiumWebOnly": "A Wohnly Pro a Wohnly mobilalkalmazásban vásárolható meg.",
     "paywallLifetimeBadge": "ÉLETRE SZÓLÓ",

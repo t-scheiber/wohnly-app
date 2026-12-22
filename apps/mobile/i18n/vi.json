@@ -456,8 +456,6 @@
     "pro": "Pro",
     "upgradeToPro": "Nâng cấp lên Pro",
     "checkoutCouldNotStart": "Không thể bắt đầu thanh toán. Vui lòng thử lại sau.",
-    "premiumMissingRevenueCatKey": "Bản dựng này không hỗ trợ mua trong ứng dụng. Hãy cài bản cập nhật mới nhất từ App Store, hoặc liên hệ hỗ trợ nếu sự cố vẫn tiếp diễn.",
-    "premiumOfferingNotConfigured": "Cửa hàng ứng dụng này chưa hỗ trợ mua trong ứng dụng. Trong bảng điều khiển RevenueCat, hãy thêm sản phẩm App Store hoặc Google Play vào offering hiện tại và gắn chúng với quyền \"Wohnly Pro\".",
     "premiumCouldNotLoadOfferings": "Không tải được các tùy chọn mua. Kiểm tra kết nối mạng rồi thử lại.",
     "premiumWebOnly": "Bạn có thể mua Wohnly Pro trong ứng dụng Wohnly trên điện thoại.",
     "paywallLifetimeBadge": "TRỌN ĐỜI",

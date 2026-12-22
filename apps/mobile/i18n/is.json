@@ -456,8 +456,6 @@
     "pro": "Pro",
     "upgradeToPro": "Uppfæra í Pro",
     "checkoutCouldNotStart": "Ekki tókst að hefja kaupin. Reyndu aftur síðar.",
-    "premiumMissingRevenueCatKey": "Kaup í appinu eru ekki í boði í þessari útgáfu. Settu upp nýjustu uppfærslu appsins úr App Store eða hafðu samband við þjónustuver ef vandamálið heldur áfram.",
-    "premiumOfferingNotConfigured": "Kaup eru ekki í boði ennþá í þessari appverslun. Bættu vörum úr App Store eða Google Play við núverandi tilboð í RevenueCat-mælaborðinu og tengdu þær við réttinn \"Wohnly Pro\".",
     "premiumCouldNotLoadOfferings": "Ekki tókst að hlaða kaupmöguleikum. Athugaðu nettenginguna og reyndu aftur.",
     "premiumWebOnly": "Wohnly Pro er hægt að kaupa í Wohnly-appinu í símanum.",
     "paywallLifetimeBadge": "ÆVILANGT",

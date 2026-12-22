@@ -456,8 +456,6 @@
     "pro": "Pro",
     "upgradeToPro": "Päivitä Prohon",
     "checkoutCouldNotStart": "Ostoa ei voitu aloittaa. Yritä myöhemmin uudelleen.",
-    "premiumMissingRevenueCatKey": "Sovelluksen sisäiset ostot eivät ole käytettävissä tässä versiossa. Asenna uusin sovelluspäivitys App Storesta tai ota yhteyttä tukeen, jos ongelma jatkuu.",
-    "premiumOfferingNotConfigured": "Ostot eivät ole vielä käytettävissä tässä sovelluskaupassa. Lisää RevenueCat-hallintapaneelissa App Storen tai Google Playn tuotteita nykyiseen tarjontaan ja liitä ne \"Wohnly Pro\" -oikeuteen.",
     "premiumCouldNotLoadOfferings": "Ostovaihtoehtoja ei voitu ladata. Tarkista verkkoyhteytesi ja yritä uudelleen.",
     "premiumWebOnly": "Wohnly Pro on ostettavissa Wohnlyn mobiilisovelluksessa.",
     "paywallLifetimeBadge": "ELINIKÄINEN",

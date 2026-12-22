@@ -453,8 +453,6 @@
     "pro": "Pro",
     "upgradeToPro": "升级到 Pro",
     "checkoutCouldNotStart": "无法开始结账，请稍后再试。",
-    "premiumMissingRevenueCatKey": "此版本不支持应用内购买。请从 App Store 安装最新的应用更新，如果问题仍然存在，请联系客服。",
-    "premiumOfferingNotConfigured": "此应用商店暂时还不支持购买。请在 RevenueCat 后台，把 App Store 或 Google Play 的商品添加到当前的 offering，并关联到“Wohnly Pro”权益。",
     "premiumCouldNotLoadOfferings": "无法加载购买选项。请检查网络连接后重试。",
     "premiumWebOnly": "Wohnly Pro 仅可在 Wohnly 手机应用中购买。",
     "paywallLifetimeBadge": "永久",

@@ -459,8 +459,6 @@
     "pro": "Pro",
     "upgradeToPro": "Mudar para o Pro",
     "checkoutCouldNotStart": "Não foi possível iniciar o pagamento. Tenta novamente mais tarde.",
-    "premiumMissingRevenueCatKey": "As compras na app não estão disponíveis nesta versão. Instala a atualização mais recente da App Store ou contacta o suporte se o problema continuar.",
-    "premiumOfferingNotConfigured": "As compras ainda não estão disponíveis nesta loja. No painel do RevenueCat, adiciona produtos da App Store ou do Google Play à oferta atual e associa-os ao direito \"Wohnly Pro\".",
     "premiumCouldNotLoadOfferings": "Não foi possível carregar as opções de compra. Verifica a ligação e tenta novamente.",
     "premiumWebOnly": "O Wohnly Pro pode ser comprado na app móvel do Wohnly.",
     "paywallLifetimeBadge": "VITALÍCIO",

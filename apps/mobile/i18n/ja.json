@@ -453,8 +453,6 @@
     "pro": "Pro",
     "upgradeToPro": "Proにアップグレード",
     "checkoutCouldNotStart": "決済を開始できませんでした。しばらくしてからもう一度お試しください。",
-    "premiumMissingRevenueCatKey": "このビルドではアプリ内課金を利用できません。App Storeから最新のアップデートをインストールしてください。問題が続く場合はサポートに連絡してください。",
-    "premiumOfferingNotConfigured": "このアプリストアでは、まだ購入オプションを利用できません。RevenueCatのダッシュボードで、App StoreまたはGoogle Playの商品を現在のオファリングに追加し、「Wohnly Pro」エンタイトルメントに紐付けてください。",
     "premiumCouldNotLoadOfferings": "購入オプションを読み込めませんでした。ネットワーク接続を確認して、もう一度お試しください。",
     "premiumWebOnly": "Wohnly ProはWohnlyモバイルアプリで購入できます。",
     "paywallLifetimeBadge": "買い切り",

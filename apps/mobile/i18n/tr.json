@@ -456,8 +456,6 @@
     "pro": "Pro",
     "upgradeToPro": "Pro'ya yükselt",
     "checkoutCouldNotStart": "Ödeme başlatılamadı. Lütfen daha sonra tekrar dene.",
-    "premiumMissingRevenueCatKey": "Uygulama içi satın alma bu sürümde kullanılamıyor. App Store'dan en son güncellemeyi yükle ya da sorun sürerse destekle iletişime geç.",
-    "premiumOfferingNotConfigured": "Satın alımlar bu uygulama mağazası için henüz kullanılamıyor. RevenueCat panelinde mevcut teklife App Store veya Google Play ürünlerini ekle ve bunları \"Wohnly Pro\" yetkisine bağla.",
     "premiumCouldNotLoadOfferings": "Satın alma seçenekleri yüklenemedi. Ağ bağlantını kontrol edip tekrar dene.",
     "premiumWebOnly": "Wohnly Pro, Wohnly mobil uygulamasından satın alınabilir.",
     "paywallLifetimeBadge": "ÖMÜR BOYU",

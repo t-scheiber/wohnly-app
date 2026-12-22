@@ -456,8 +456,6 @@
     "pro": "Pro",
     "upgradeToPro": "Upgraden naar Pro",
     "checkoutCouldNotStart": "De aankoop kon niet worden gestart. Probeer het later opnieuw.",
-    "premiumMissingRevenueCatKey": "In-app aankopen zijn niet beschikbaar in deze versie. Installeer de nieuwste app-update uit de App Store of neem contact op met support als het probleem blijft.",
-    "premiumOfferingNotConfigured": "Aankopen zijn nog niet beschikbaar voor deze appstore. Voeg in het RevenueCat-dashboard producten uit de App Store of Google Play toe aan je huidige aanbod en koppel ze aan het recht \"Wohnly Pro\".",
     "premiumCouldNotLoadOfferings": "We konden de aankoopopties niet laden. Controleer je netwerkverbinding en probeer het opnieuw.",
     "premiumWebOnly": "Wohnly Pro kun je kopen in de mobiele Wohnly-app.",
     "paywallLifetimeBadge": "LEVENSLANG",

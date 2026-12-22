@@ -459,8 +459,6 @@
     "pro": "Pro",
     "upgradeToPro": "Passer à Pro",
     "checkoutCouldNotStart": "Impossible de lancer le paiement. Réessaie plus tard.",
-    "premiumMissingRevenueCatKey": "Les achats intégrés ne sont pas disponibles dans cette version. Installe la dernière mise à jour depuis l'App Store, ou contacte le support si le problème persiste.",
-    "premiumOfferingNotConfigured": "Les achats ne sont pas encore disponibles pour cette boutique. Dans le tableau de bord RevenueCat, ajoute des produits App Store ou Google Play à ton offre actuelle et rattache-les à l'accès « Wohnly Pro ».",
     "premiumCouldNotLoadOfferings": "Impossible de charger les offres. Vérifie ta connexion et réessaie.",
     "premiumWebOnly": "Wohnly Pro s'achète dans l'app mobile Wohnly.",
     "paywallLifetimeBadge": "À VIE",

@@ -453,8 +453,6 @@
     "pro": "Pro",
     "upgradeToPro": "Upgrade ke Pro",
     "checkoutCouldNotStart": "Checkout tidak bisa dimulai. Coba lagi nanti.",
-    "premiumMissingRevenueCatKey": "Pembelian dalam aplikasi tidak tersedia di build ini. Instal pembaruan aplikasi terbaru dari App Store, atau hubungi dukungan jika masalah berlanjut.",
-    "premiumOfferingNotConfigured": "Pembelian dalam aplikasi belum tersedia untuk toko aplikasi ini. Di dasbor RevenueCat, tambahkan produk App Store atau Google Play ke offering saat ini dan kaitkan dengan entitlement \"Wohnly Pro\".",
     "premiumCouldNotLoadOfferings": "Opsi pembelian tidak bisa dimuat. Periksa koneksi jaringanmu lalu coba lagi.",
     "premiumWebOnly": "Wohnly Pro bisa dibeli di aplikasi seluler Wohnly.",
     "paywallLifetimeBadge": "SEUMUR HIDUP",

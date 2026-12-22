@@ -456,8 +456,6 @@
     "pro": "Pro",
     "upgradeToPro": "Panda hadi Pro",
     "checkoutCouldNotStart": "Malipo hayakuweza kuanza. Tafadhali jaribu tena baadaye.",
-    "premiumMissingRevenueCatKey": "Manunuzi ndani ya programu hayapatikani kwenye toleo hili. Sakinisha sasisho jipya la programu kutoka App Store, au wasiliana na msaada tatizo likiendelea.",
-    "premiumOfferingNotConfigured": "Manunuzi bado hayapatikani kwa duka hili la programu. Kwenye dashibodi ya RevenueCat, ongeza bidhaa za App Store au Google Play kwenye ofa yako ya sasa kisha uziunganishe na haki ya \"Wohnly Pro\".",
     "premiumCouldNotLoadOfferings": "Chaguo za ununuzi hazikuweza kupakiwa. Angalia muunganisho wako wa mtandao kisha ujaribu tena.",
     "premiumWebOnly": "Unaweza kununua Wohnly Pro kwenye programu ya simu ya Wohnly.",
     "paywallLifetimeBadge": "MAISHA YOTE",
