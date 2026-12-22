@@ -1,5 +1,7 @@
 import { Pressable, StyleSheet, Text, View } from "react-native";
 import { useTranslation } from "react-i18next";
+import { formatLongDateTime } from "@/lib/format/date";
+import { useTimeFormat } from "@/lib/hooks/useTimeFormat";
 import { UserPlus, Smartphone } from "lucide-react-native";
 import { Colors } from "@/constants/Colors";
 import { useTheme } from "@/lib/hooks/useTheme";
@@ -16,6 +18,7 @@ export function AccessPendingList({
   onTap: (r: AccessRequestSummary) => void;
 }) {
   const { t, i18n } = useTranslation();
+  const timeFormat = useTimeFormat();
   const { colorScheme } = useTheme();
   const colors = Colors[colorScheme];
   const { data: session } = authClient.useSession();
@@ -53,7 +56,7 @@ export function AccessPendingList({
               <View style={{ flex: 1 }}>
                 <Text style={[styles.rowTitle, { color: colors.text }]}>{label}</Text>
                 <Text style={[styles.time, { color: colors.textSecondary }]}>
-                  {new Date(r.createdAt).toLocaleString(i18n.language)}
+                  {formatLongDateTime(new Date(r.createdAt), i18n.language, timeFormat)}
                 </Text>
               </View>
             </Pressable>

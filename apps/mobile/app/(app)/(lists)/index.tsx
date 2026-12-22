@@ -8,7 +8,7 @@ import { useColorScheme } from "@/hooks/use-color-scheme";
 import { AdBanner } from "@/components/common/AdBanner";
 import { HelpButton } from "@/components/common/HelpButton";
 import { useResponsiveLayout } from "@/lib/hooks/useResponsiveLayout";
-import { TITLE_MAX_FONT_SCALE } from "@/constants/typography";
+import { TITLE_MAX_FONT_SCALE, LIST_TITLE_MAX_FONT_SCALE } from "@/constants/typography";
 
 export default function ListsScreen() {
   const colorScheme = useColorScheme() ?? "light";
@@ -78,7 +78,7 @@ export default function ListsScreen() {
                 {item.icon}
               </View>
               <View style={{ flex: 1 }}>
-                <Text style={{ fontSize: isSmallPhone ? 15 : 17, fontWeight: "600", color: colors.text }}>{item.label}</Text>
+                <Text maxFontSizeMultiplier={LIST_TITLE_MAX_FONT_SCALE} style={{ fontSize: isSmallPhone ? 15 : 17, fontWeight: "600", color: colors.text }}>{item.label}</Text>
                 <Text style={{ fontSize: isSmallPhone ? 12 : 13, color: colors.textSecondary, marginTop: 2 }}>{item.sublabel}</Text>
               </View>
               <ChevronRight size={20} color={colors.textSecondary} />

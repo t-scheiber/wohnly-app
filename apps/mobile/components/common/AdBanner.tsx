@@ -114,7 +114,12 @@ export function AdBanner({ style }: AdBannerProps) {
         });
 
   return (
-    <View style={[{ alignItems: "center", paddingVertical: 4 }, style]}>
+    <View
+      // TalkBack gets stuck in front of the ad's web view: swiping never reaches
+      // the input field or the tabs below it. On Android it skips the ad.
+      importantForAccessibility={Platform.OS === "android" ? "no-hide-descendants" : "auto"}
+      style={[{ alignItems: "center", paddingVertical: 4 }, style]}
+    >
       <BannerAd
         unitId={adUnitId}
         size={BannerAdSize.ANCHORED_ADAPTIVE_BANNER}
