@@ -58,7 +58,7 @@ The client code is in `apps/mobile/lib/crypto`. It uses libsodium, loaded throug
 
 **A new device.** A new device or a new member sends an access request (`POST /api/access/requests`) with its public key. The API creates a six digit code and stores only a SHA-256 hash of it. The code shows on the new device. A member whose device already holds the key types it in on an approved device. That device seals the household key to the new public key and sends the sealed key together with the code to `POST /api/access/requests/:id/approve`. The API compares the code in constant time and stores the envelope only if it matches. Five wrong tries expire the request, and the endpoint is rate limited. The new device then downloads its envelope and unseals it. Missing envelopes can also be uploaded later through `POST /api/households/:id/envelopes`.
 
-**Rotation.** When a member or a device is removed, or the owner asks for it (`/epochs/rotate`), the household moves to the next key epoch. A remaining device generates the new key, seals it to every approved device and commits it through `/epochs/commit`. The table `EpochRotation` tracks each attempt. Rows record the epoch they were encrypted with, so old content stays readable with the old key.
+**Removing a device or member.** The server deletes the device's sealed keys and records the removal in `RevokedHouseholdDevice`. No other device seals the key to it again until someone approves it with a new code. Removing a device also ends its owner's sessions, except the one that asked for it. A member who left can't load household data any more. The household key itself stays the same: the API has the endpoints and the table for moving to a new key epoch (`/epochs/rotate`, `/epochs/commit`, `EpochRotation`), but no client generates a new key yet. Someone who copied the key before being removed could still decrypt content if they also got hold of the stored data.
 
 **Server side.** `apps/api/src/lib/crypto.ts` has an AES-256-GCM helper keyed by `ENCRYPTION_KEY`, meant for secrets the server itself has to store. No route calls it yet. The recovery steps for stuck key distribution are in `docs/ops`.
 
@@ -74,12 +74,12 @@ This is what the repository shows, in order.
 
 - **One build setup per platform.** Expo and EAS build the iOS and Android apps. Tauri builds the macOS and Windows apps from the same Expo web export. The web app is that export served by Caddy. The repo has 11 GitHub Actions workflows, including four for macOS App Store Connect.
 - **First review, April 2026.** The first iOS submission, version 1.2.0 build 8, was rejected on 2026-04-14. The review cited four guidelines: an unreachable support URL, buttons that failed on an iPad Air, unclear camera and photo purpose strings, and an error in the in-app purchase screen. A commit the same day is titled "resolve App Store, MS Store, and Play Store submission issues".
-- **Version numbers.** On 2026-04-18 I switched EAS to remote version numbers (`appVersionSource: remote`) because CI builds collided. The release commits then run through 1.3.2 and 1.3.3 (2026-05-19), 1.3.4 (2026-06-21), 1.3.5 (2026-07-18) and 1.4.0 (2026-09-22).
+- **Version numbers.** On 2026-04-18 I switched EAS to remote version numbers (`appVersionSource: remote`) because CI builds collided. The release commits then run through 1.3.2 and 1.3.3 (2026-05-19), 1.3.4 (2026-06-21), 1.3.5 (2026-07-18), 1.4.0 (2026-09-22), 1.5.0, 1.5.1, 1.6.0 and 1.7.0 (2026-12-22).
 - **Windows.** The first plan was an MSI installer. On 2026-04-07 I dropped MSI for NSIS and removed an Azure Trusted Signing step, because the Microsoft Store signs packages itself. On 2026-04-10 Windows distribution moved to an MSIX package for the Microsoft Store (`apps/desktop/build-msix.ps1`). The workflow uploads it as an artifact, and I upload it by hand in Partner Center, because the Store account has no Microsoft Entra tenant for automated publishing.
 - **Desktop updater.** Direct-download builds of the desktop app check `latest.json` on the `desktop-latest` GitHub release and verify a signature. The Mac App Store build sets `createUpdaterArtifacts` to false and has no updater, because the Store delivers updates.
 - **Code signing.** The macOS workflow signs and notarizes the app. The repository's `.gitignore` excludes signing material such as `.p8`, `.p12` and `.mobileprovision` files.
 - **Mac App Store review.** `docs/app-store/macos-review-notes.md` has seven entries between 2026-05-29 and 2026-08-10, with builds from 1.3.3 to 1.3.12. The first rejections were about Sign in with Apple opening a browser. The later ones were about the native sign-in failing. The fix was a native `AuthenticationServices` sheet, an in-app fallback and Better Auth's bearer token plugin. The last round also found a Sign Out button that did nothing, because WKWebView did not show a browser `confirm()` dialog. In August I added the four `asc-macos-*` workflows to resubmit, inspect TestFlight builds and upload a candidate gated on a checksum.
-- **Google Play.** Closed testing submission arrived on 2026-06-21. `data_safety_import.csv` holds the data safety form answers, 156 rows, in the format Play Console imports.
+- **Google Play.** Closed testing submission arrived on 2026-06-21. Google counts 12 testers who stay opted in for 14 days in a row before it opens production. On 2026-12-22 Play Console showed 12 testers for 10 days, so the earliest date to apply is 2026-12-26. `data_safety_import.csv` holds the data safety form answers, 156 rows, in the format Play Console imports.
 - **Store listings.** `iOSlistings` has 7 iPhone screenshots, `iPadOSlistings` 6, `MacOSlistings` 8 and `Androidlistings` 6. `MSStorelistings` has one listing CSV for each of 42 languages, plus scripts that generate them.
 
 ## Architecture
@@ -98,7 +98,7 @@ Versions below come from the manifests and the installed lockfile on 2026-11-12.
 | Part | Technology |
 | --- | --- |
 | API | Hono 4.13 on `@hono/node-server` 2.1, Node.js, TypeScript 6.0 |
-| Database | PostgreSQL through Prisma 7.10 with `@prisma/adapter-pg`, 40 models in `schema.prisma` |
+| Database | PostgreSQL through Prisma 7.10 with `@prisma/adapter-pg`, 49 models in `schema.prisma` |
 | Auth | Better Auth 1.7 with email, Google and Apple sign-in |
 | Mobile and web | Expo 57, React Native 0.86, React 19.2, Expo Router 57 |
 | Desktop | Tauri 2.11 with the shell, deep-link, updater and process plugins |

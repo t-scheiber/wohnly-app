@@ -19,7 +19,6 @@ import { ArrowLeftRight, Bell, PauseCircle, Plus, X } from "lucide-react-native"
 import SwipeableListItem from "@/components/list/SwipeableListItem";
 import SelectModeBar from "@/components/list/SelectModeBar";
 import { useSelectMode } from "@/hooks/useSelectMode";
-import { confirmAction } from "@/lib/utils/confirm";
 import { notifySuccess, notifyWarning } from "@/lib/utils/haptics";
 import { Colors } from "@/constants/Colors";
 import { useColorScheme } from "@/hooks/use-color-scheme";

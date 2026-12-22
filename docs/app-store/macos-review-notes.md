@@ -1,14 +1,14 @@
 # macOS App Review notes
 
-Use the text below for the current 1.3.9 marketing-version submission with
-replacement build 1.3.12. The normal desktop release remains 1.3.10 in
-`tauri.conf.json`; `tauri.appstore.conf.json` overrides the Mac App Store
-marketing version and monotonically increasing build number.
+Updated for 1.7.0 (build 1.7.0) on 2026-12-22. Version 1.6.0 (build 1.6.1) was
+approved and is live; nothing is open with App Review. The rejection history
+below ends with the August round and is kept for its root causes.
+`tauri.appstore.conf.json` holds the Mac App Store version and build number.
 
 ## Notes for App Review
 
-This build resolves the Guideline 2.1(a) issue reported on August 10, where
-Continue with Apple displayed "Sign-in failed. Please try again."
+Wohnly is a household app for shared expenses, chores, lists and a calendar.
+No invitation or existing account is needed to review it.
 
 1. Sign in with Apple is presented through the native macOS
    AuthenticationServices authorization sheet and never opens Safari. After
