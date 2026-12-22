@@ -772,7 +772,8 @@
     "errors": {
       "noKey": "Tvoj ključ za šifriranje še ni naložen. Poskusi čez trenutek.",
       "noPubKey": "Tej zahtevi manjka ključ naprave.",
-      "notLinked": "Ta naprava še ni povezana s tvojim gospodinjstvom. Odpri »{{tab}}« in tapni »{{button}}«."
+      "notLinked": "Ta naprava še ni povezana s tvojim gospodinjstvom. Odpri »{{tab}}« in tapni »{{button}}«.",
+      "lockedEntry": "Ta vnos je bil shranjen s starejšim ključem, ki ga ta naprava še nima. Odpri Wohnly v drugi napravi v svojem gospodinjstvu in poskusi znova."
     },
     "help": {
       "invitePeople": {
@@ -815,7 +816,8 @@
       "ownerDescription": "Lahko vabi ljudi, odobri nove naprave in spreminja vloge.",
       "memberDescription": "Lahko uporablja vse, kar gospodinjstvo deli.",
       "title": "Vloga: {{name}}"
-    }
+    },
+    "lockedEntry": "Zaklenjen vnos"
   },
   "forceUpdate": {
     "title": "Potrebna je posodobitev",

@@ -768,7 +768,8 @@
     "errors": {
       "noKey": "Tu clave de cifrado aún no se ha cargado. Vuelve a intentarlo en un momento.",
       "noPubKey": "A esta solicitud le falta la clave del dispositivo.",
-      "notLinked": "Este dispositivo aún no está vinculado a tu hogar. Abre «{{tab}}» y toca «{{button}}»."
+      "notLinked": "Este dispositivo aún no está vinculado a tu hogar. Abre «{{tab}}» y toca «{{button}}».",
+      "lockedEntry": "Esta entrada se guardó con una clave anterior que este dispositivo aún no tiene. Abre Wohnly en otro dispositivo de tu hogar y vuelve a intentarlo."
     },
     "help": {
       "invitePeople": {
@@ -811,7 +812,8 @@
       "ownerDescription": "Puede invitar a personas, aprobar dispositivos nuevos y cambiar roles.",
       "memberDescription": "Puede usar todo lo que comparte el hogar.",
       "title": "Rol de {{name}}"
-    }
+    },
+    "lockedEntry": "Entrada bloqueada"
   },
   "forceUpdate": {
     "title": "Actualización necesaria",

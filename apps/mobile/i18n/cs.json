@@ -772,7 +772,8 @@
     "errors": {
       "noKey": "Tvůj šifrovací klíč se ještě nenačetl. Zkus to za chvíli.",
       "noPubKey": "V této žádosti chybí klíč zařízení.",
-      "notLinked": "Toto zařízení ještě není propojené s tvou domácností. Otevři „{{tab}}“ a klepni na „{{button}}“."
+      "notLinked": "Toto zařízení ještě není propojené s tvou domácností. Otevři „{{tab}}“ a klepni na „{{button}}“.",
+      "lockedEntry": "Tato položka byla uložena starším klíčem, který toto zařízení ještě nemá. Otevři Wohnly na jiném zařízení ve své domácnosti a zkus to znovu."
     },
     "help": {
       "invitePeople": {
@@ -815,7 +816,8 @@
       "ownerDescription": "Může zvát lidi, schvalovat nová zařízení a měnit role.",
       "memberDescription": "Může používat vše, co domácnost sdílí.",
       "title": "Role: {{name}}"
-    }
+    },
+    "lockedEntry": "Uzamčená položka"
   },
   "forceUpdate": {
     "title": "Vyžadována aktualizace",

@@ -764,7 +764,8 @@
     "errors": {
       "noKey": "Şifreleme anahtarın henüz yüklenmedi. Birazdan tekrar dene.",
       "noPubKey": "Bu istekte cihaz anahtarı bilgisi eksik.",
-      "notLinked": "Bu cihaz henüz hanene bağlı değil. “{{tab}}” sekmesini aç ve “{{button}}” seçeneğine dokun."
+      "notLinked": "Bu cihaz henüz hanene bağlı değil. “{{tab}}” sekmesini aç ve “{{button}}” seçeneğine dokun.",
+      "lockedEntry": "Bu kayıt, bu cihazda henüz bulunmayan eski bir anahtarla kaydedildi. Hanendeki başka bir cihazda Wohnly'yi aç, sonra tekrar dene."
     },
     "help": {
       "invitePeople": {
@@ -807,7 +808,8 @@
       "ownerDescription": "İnsanları davet edebilir, yeni cihazları onaylayabilir ve rolleri değiştirebilir.",
       "memberDescription": "Evin paylaştığı her şeyi kullanabilir.",
       "title": "{{name}} için rol"
-    }
+    },
+    "lockedEntry": "Kilitli kayıt"
   },
   "forceUpdate": {
     "title": "Güncelleme gerekli",

@@ -764,7 +764,8 @@
     "errors": {
       "noKey": "Ufunguo wako wa usimbaji fiche bado haujapakiwa. Jaribu tena baada ya muda mfupi.",
       "noPubKey": "Ombi hili halina taarifa za ufunguo wa kifaa.",
-      "notLinked": "Kifaa hiki bado hakijaunganishwa na kaya yako. Fungua “{{tab}}” kisha gusa “{{button}}”."
+      "notLinked": "Kifaa hiki bado hakijaunganishwa na kaya yako. Fungua “{{tab}}” kisha gusa “{{button}}”.",
+      "lockedEntry": "Ingizo hili lilihifadhiwa kwa ufunguo wa zamani ambao kifaa hiki bado hakina. Fungua Wohnly kwenye kifaa kingine katika kaya yako, kisha ujaribu tena."
     },
     "help": {
       "invitePeople": {
@@ -807,7 +808,8 @@
       "ownerDescription": "Anaweza kualika watu, kuidhinisha vifaa vipya na kubadilisha majukumu.",
       "memberDescription": "Anaweza kutumia kila kitu ambacho nyumba inashiriki.",
       "title": "Jukumu la {{name}}"
-    }
+    },
+    "lockedEntry": "Ingizo limefungwa"
   },
   "forceUpdate": {
     "title": "Sasisho linahitajika",

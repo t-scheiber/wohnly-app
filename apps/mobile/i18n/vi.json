@@ -764,7 +764,8 @@
     "errors": {
       "noKey": "Khóa mã hóa của bạn chưa được tải. Hãy thử lại sau giây lát.",
       "noPubKey": "Yêu cầu này thiếu thông tin khóa của thiết bị.",
-      "notLinked": "Thiết bị này chưa được liên kết với hộ gia đình của bạn. Mở “{{tab}}” rồi nhấn “{{button}}”."
+      "notLinked": "Thiết bị này chưa được liên kết với hộ gia đình của bạn. Mở “{{tab}}” rồi nhấn “{{button}}”.",
+      "lockedEntry": "Mục này được lưu bằng khóa cũ mà thiết bị này chưa có. Mở Wohnly trên một thiết bị khác trong hộ gia đình của bạn rồi thử lại."
     },
     "help": {
       "invitePeople": {
@@ -807,7 +808,8 @@
       "ownerDescription": "Có thể mời mọi người, duyệt thiết bị mới và đổi vai trò.",
       "memberDescription": "Có thể dùng mọi thứ mà hộ chia sẻ.",
       "title": "Vai trò của {{name}}"
-    }
+    },
+    "lockedEntry": "Mục bị khóa"
   },
   "forceUpdate": {
     "title": "Cần cập nhật",

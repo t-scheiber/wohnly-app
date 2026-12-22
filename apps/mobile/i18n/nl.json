@@ -764,7 +764,8 @@
     "errors": {
       "noKey": "Je versleutelingssleutel is nog niet geladen. Probeer het over een moment opnieuw.",
       "noPubKey": "Bij dit verzoek ontbreken de sleutelgegevens van het apparaat.",
-      "notLinked": "Dit apparaat is nog niet aan je huishouden gekoppeld. Open ‘{{tab}}’ en tik op ‘{{button}}’."
+      "notLinked": "Dit apparaat is nog niet aan je huishouden gekoppeld. Open ‘{{tab}}’ en tik op ‘{{button}}’.",
+      "lockedEntry": "Dit item is opgeslagen met een oudere sleutel die dit apparaat nog niet heeft. Open Wohnly op een ander apparaat in je huishouden en probeer het opnieuw."
     },
     "help": {
       "invitePeople": {
@@ -807,7 +808,8 @@
       "ownerDescription": "Kan mensen uitnodigen, nieuwe apparaten goedkeuren en rollen wijzigen.",
       "memberDescription": "Kan alles gebruiken wat het huishouden deelt.",
       "title": "Rol voor {{name}}"
-    }
+    },
+    "lockedEntry": "Vergrendeld item"
   },
   "forceUpdate": {
     "title": "Update vereist",

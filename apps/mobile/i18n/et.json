@@ -764,7 +764,8 @@
     "errors": {
       "noKey": "Sinu krüpteerimisvõti pole veel laaditud. Proovi hetke pärast uuesti.",
       "noPubKey": "Sellest päringust puudub seadme võti.",
-      "notLinked": "See seade pole veel sinu majapidamisega seotud. Ava „{{tab}}“ ja puuduta „{{button}}“."
+      "notLinked": "See seade pole veel sinu majapidamisega seotud. Ava „{{tab}}“ ja puuduta „{{button}}“.",
+      "lockedEntry": "See kirje salvestati vanema võtmega, mida selles seadmes veel ei ole. Ava Wohnly mõnes teises oma majapidamise seadmes ja proovi uuesti."
     },
     "help": {
       "invitePeople": {
@@ -807,7 +808,8 @@
       "ownerDescription": "Saab inimesi kutsuda, uusi seadmeid kinnitada ja rolle muuta.",
       "memberDescription": "Saab kasutada kõike, mida majapidamine jagab.",
       "title": "Roll: {{name}}"
-    }
+    },
+    "lockedEntry": "Lukustatud kirje"
   },
   "forceUpdate": {
     "title": "Värskendus on vajalik",

@@ -764,7 +764,8 @@
     "errors": {
       "noKey": "Salausavaintasi ei ole vielä ladattu. Yritä hetken kuluttua uudelleen.",
       "noPubKey": "Pyynnöstä puuttuu laitteen avaintieto.",
-      "notLinked": "Tätä laitetta ei ole vielä linkitetty kotitalouteesi. Avaa ”{{tab}}” ja napauta ”{{button}}”."
+      "notLinked": "Tätä laitetta ei ole vielä linkitetty kotitalouteesi. Avaa ”{{tab}}” ja napauta ”{{button}}”.",
+      "lockedEntry": "Tämä merkintä tallennettiin vanhemmalla avaimella, jota tällä laitteella ei vielä ole. Avaa Wohnly toisella kotitaloutesi laitteella ja yritä uudelleen."
     },
     "help": {
       "invitePeople": {
@@ -807,7 +808,8 @@
       "ownerDescription": "Voi kutsua ihmisiä, hyväksyä uusia laitteita ja muuttaa rooleja.",
       "memberDescription": "Voi käyttää kaikkea, mitä talous jakaa.",
       "title": "Rooli: {{name}}"
-    }
+    },
+    "lockedEntry": "Lukittu merkintä"
   },
   "forceUpdate": {
     "title": "Päivitys vaaditaan",

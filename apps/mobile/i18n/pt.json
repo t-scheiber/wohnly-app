@@ -768,7 +768,8 @@
     "errors": {
       "noKey": "A tua chave de encriptação ainda não foi carregada. Tenta novamente daqui a um momento.",
       "noPubKey": "Este pedido não tem a chave do dispositivo.",
-      "notLinked": "Este dispositivo ainda não está associado ao teu agregado. Abre «{{tab}}» e toca em «{{button}}»."
+      "notLinked": "Este dispositivo ainda não está associado ao teu agregado. Abre «{{tab}}» e toca em «{{button}}».",
+      "lockedEntry": "Esta entrada foi guardada com uma chave mais antiga que este dispositivo ainda não tem. Abre o Wohnly noutro dispositivo do teu agregado e tenta novamente."
     },
     "help": {
       "invitePeople": {
@@ -811,7 +812,8 @@
       "ownerDescription": "Pode convidar pessoas, aprovar novos dispositivos e alterar funções.",
       "memberDescription": "Pode usar tudo o que a casa partilha.",
       "title": "Função de {{name}}"
-    }
+    },
+    "lockedEntry": "Entrada bloqueada"
   },
   "forceUpdate": {
     "title": "Atualização necessária",

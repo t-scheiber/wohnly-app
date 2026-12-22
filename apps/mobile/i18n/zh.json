@@ -760,7 +760,8 @@
     "errors": {
       "noKey": "你的加密密钥尚未加载，请稍后再试。",
       "noPubKey": "此请求缺少设备密钥信息。",
-      "notLinked": "此设备尚未关联到你的家庭。请打开“{{tab}}”，然后点击“{{button}}”。"
+      "notLinked": "此设备尚未关联到你的家庭。请打开“{{tab}}”，然后点击“{{button}}”。",
+      "lockedEntry": "此条目使用较旧的密钥保存，而此设备尚未获得该密钥。请在家庭中的另一台设备上打开 Wohnly，然后重试。"
     },
     "help": {
       "invitePeople": {
@@ -803,7 +804,8 @@
       "ownerDescription": "可以邀请成员、批准新设备和更改角色。",
       "memberDescription": "可以使用家庭共享的所有内容。",
       "title": "{{name}} 的角色"
-    }
+    },
+    "lockedEntry": "已锁定的条目"
   },
   "forceUpdate": {
     "title": "需要更新",

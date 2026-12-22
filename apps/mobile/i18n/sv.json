@@ -764,7 +764,8 @@
     "errors": {
       "noKey": "Din krypteringsnyckel har inte laddats än. Försök igen om en stund.",
       "noPubKey": "Begäran saknar enhetens nyckeldata.",
-      "notLinked": "Den här enheten är inte länkad till ditt hushåll än. Öppna ”{{tab}}” och tryck på ”{{button}}”."
+      "notLinked": "Den här enheten är inte länkad till ditt hushåll än. Öppna ”{{tab}}” och tryck på ”{{button}}”.",
+      "lockedEntry": "Den här posten sparades med en äldre nyckel som den här enheten inte har än. Öppna Wohnly på en annan enhet i ditt hushåll och försök igen."
     },
     "help": {
       "invitePeople": {
@@ -807,7 +808,8 @@
       "ownerDescription": "Kan bjuda in personer, godkänna nya enheter och ändra roller.",
       "memberDescription": "Kan använda allt som hushållet delar.",
       "title": "Roll för {{name}}"
-    }
+    },
+    "lockedEntry": "Låst post"
   },
   "forceUpdate": {
     "title": "Uppdatering krävs",

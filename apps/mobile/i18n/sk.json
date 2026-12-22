@@ -772,7 +772,8 @@
     "errors": {
       "noKey": "Tvoj šifrovací kľúč sa ešte nenačítal. Skús to o chvíľu.",
       "noPubKey": "V tejto žiadosti chýba kľúč zariadenia.",
-      "notLinked": "Toto zariadenie ešte nie je prepojené s tvojou domácnosťou. Otvor „{{tab}}“ a klepni na „{{button}}“."
+      "notLinked": "Toto zariadenie ešte nie je prepojené s tvojou domácnosťou. Otvor „{{tab}}“ a klepni na „{{button}}“.",
+      "lockedEntry": "Táto položka bola uložená starším kľúčom, ktorý toto zariadenie ešte nemá. Otvor Wohnly na inom zariadení vo svojej domácnosti a skús to znova."
     },
     "help": {
       "invitePeople": {
@@ -815,7 +816,8 @@
       "ownerDescription": "Môže pozývať ľudí, schvaľovať nové zariadenia a meniť roly.",
       "memberDescription": "Môže používať všetko, čo domácnosť zdieľa.",
       "title": "Rola: {{name}}"
-    }
+    },
+    "lockedEntry": "Uzamknutá položka"
   },
   "forceUpdate": {
     "title": "Vyžaduje sa aktualizácia",

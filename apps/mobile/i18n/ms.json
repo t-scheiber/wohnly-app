@@ -760,7 +760,8 @@
     "errors": {
       "noKey": "Kunci penyulitan anda belum dimuatkan. Cuba lagi sebentar lagi.",
       "noPubKey": "Permintaan ini tiada maklumat kunci peranti.",
-      "notLinked": "Peranti ini belum dipautkan dengan isi rumah anda. Buka “{{tab}}” dan ketik “{{button}}”."
+      "notLinked": "Peranti ini belum dipautkan dengan isi rumah anda. Buka “{{tab}}” dan ketik “{{button}}”.",
+      "lockedEntry": "Entri ini disimpan dengan kunci lama yang belum ada pada peranti ini. Buka Wohnly pada peranti lain dalam isi rumah anda, kemudian cuba lagi."
     },
     "help": {
       "invitePeople": {
@@ -803,7 +804,8 @@
       "ownerDescription": "Boleh menjemput orang, meluluskan peranti baharu dan menukar peranan.",
       "memberDescription": "Boleh menggunakan semua yang dikongsi rumah.",
       "title": "Peranan untuk {{name}}"
-    }
+    },
+    "lockedEntry": "Entri berkunci"
   },
   "forceUpdate": {
     "title": "Kemas kini diperlukan",

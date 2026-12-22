@@ -768,7 +768,8 @@
     "errors": {
       "noKey": "La tua chiave di crittografia non è ancora caricata. Riprova tra un momento.",
       "noPubKey": "In questa richiesta manca la chiave del dispositivo.",
-      "notLinked": "Questo dispositivo non è ancora collegato alla tua casa. Apri «{{tab}}» e tocca «{{button}}»."
+      "notLinked": "Questo dispositivo non è ancora collegato alla tua casa. Apri «{{tab}}» e tocca «{{button}}».",
+      "lockedEntry": "Questa voce è stata salvata con una chiave precedente che questo dispositivo non ha ancora. Apri Wohnly su un altro dispositivo della tua casa e riprova."
     },
     "help": {
       "invitePeople": {
@@ -811,7 +812,8 @@
       "ownerDescription": "Può invitare persone, approvare nuovi dispositivi e cambiare i ruoli.",
       "memberDescription": "Può usare tutto ciò che la casa condivide.",
       "title": "Ruolo di {{name}}"
-    }
+    },
+    "lockedEntry": "Voce bloccata"
   },
   "forceUpdate": {
     "title": "Aggiornamento richiesto",

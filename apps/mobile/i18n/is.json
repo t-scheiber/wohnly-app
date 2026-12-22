@@ -764,7 +764,8 @@
     "errors": {
       "noKey": "Dulkóðunarlykillinn þinn er ekki hlaðinn ennþá. Reyndu aftur að augnabliki liðnu.",
       "noPubKey": "Beiðnina vantar lyklagögn tækisins.",
-      "notLinked": "Þetta tæki er ekki tengt heimilinu þínu ennþá. Opnaðu „{{tab}}“ og pikkaðu á „{{button}}“."
+      "notLinked": "Þetta tæki er ekki tengt heimilinu þínu ennþá. Opnaðu „{{tab}}“ og pikkaðu á „{{button}}“.",
+      "lockedEntry": "Þessi færsla var vistuð með eldri lykli sem þetta tæki er ekki enn með. Opnaðu Wohnly í öðru tæki á heimilinu þínu og reyndu aftur."
     },
     "help": {
       "invitePeople": {
@@ -807,7 +808,8 @@
       "ownerDescription": "Getur boðið fólki, samþykkt ný tæki og breytt hlutverkum.",
       "memberDescription": "Getur notað allt sem heimilið deilir.",
       "title": "Hlutverk: {{name}}"
-    }
+    },
+    "lockedEntry": "Læst færsla"
   },
   "forceUpdate": {
     "title": "Uppfærsla nauðsynleg",

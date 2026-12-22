@@ -1,15 +1,18 @@
 /**
  * Heal-forward key distribution.
  *
- * When /key-state reports devices in this household missing the current epoch
- * AND we hold that epoch, seal the key to each missing device and upload.
+ * First this device fetches every key version it was given, so older entries
+ * stay readable. Then it passes on what other approved devices lack.
+ *
+ * When /key-state reports devices in this household missing a key version
+ * AND we hold that version, seal the key to each missing device and upload.
  * The server upload endpoint is idempotent on (householdId, deviceId, keyEpoch)
  * so racing distributors are harmless — first writer wins.
  *
  * Election: no explicit election — the idempotency handles concurrent writers.
  * A small jitter on the first attempt avoids thundering-herd.
  *
- * Retry: single-pass per (missingAtEpoch) snapshot. Rely on React Query
+ * Retry: single-pass per snapshot of missing keys. Rely on React Query
  * invalidations from SSE to retrigger when state changes.
  */
 import { useEffect, useRef } from "react";
@@ -23,7 +26,7 @@ import {
   getCachedHouseholdKey,
   loadHouseholdKeyFromStorage,
 } from "@/lib/crypto/household-key-cache";
-import { fetchAndCacheHouseholdKey, sealHKToDevice } from "@/lib/crypto/e2ee-setup";
+import { fetchAndCacheHouseholdKey, fetchOlderKeyVersions, sealHKToDevice } from "@/lib/crypto/e2ee-setup";
 import { api } from "@/lib/api/client";
 import { useHousehold } from "@/lib/hooks/useHousehold";
 
@@ -37,7 +40,11 @@ export function useKeyDistribution(): void {
   const qc = useQueryClient();
   const runSignatureRef = useRef<string>("");
   const currentEpoch = keyState.data?.currentEpoch;
-  const missingSignature = JSON.stringify(keyState.data?.missingAtEpoch ?? []);
+  const missingSignature = JSON.stringify([
+    ...(keyState.data?.missingAtEpoch ?? []),
+    ...(keyState.data?.missingOlderKeys ?? []),
+  ]);
+  const heldSignature = JSON.stringify(keyState.data?.myEpochs ?? []);
 
   // Keep active-household module in sync so mutations can resolve the current key.
   useEffect(() => {
@@ -50,11 +57,11 @@ export function useKeyDistribution(): void {
 
   useEffect(() => {
     if (!householdId || !currentEpoch) return;
-    const missingAtEpoch: { deviceId: string; epoch: number }[] =
+    const missingKeys: { deviceId: string; epoch: number }[] =
       JSON.parse(missingSignature);
 
     // Build a stable signature so we only act once per distinct snapshot.
-    const sig = `${householdId}:${currentEpoch}:${missingAtEpoch.map((m) => `${m.deviceId}@${m.epoch}`).sort().join(",")}`;
+    const sig = `${householdId}:${currentEpoch}:${heldSignature}:${missingKeys.map((m) => `${m.deviceId}@${m.epoch}`).sort().join(",")}`;
     if (sig === runSignatureRef.current) return;
     runSignatureRef.current = sig;
 
@@ -76,17 +83,24 @@ export function useKeyDistribution(): void {
         if (!hk) return;
       }
 
+      const gotOlderKeys = await fetchOlderKeyVersions(householdId, currentEpoch, JSON.parse(heldSignature));
+
       // Queries can race this cold-start hydration and temporarily return the
       // encrypted payload. Refetch active encrypted surfaces once the key is
       // available in memory.
-      if (!keyWasAlreadyInMemory && !cancelled) {
+      if ((!keyWasAlreadyInMemory || gotOlderKeys) && !cancelled) {
         const encryptedQueryRoots = new Set([
           "todos",
           "shopping",
           "chores",
           "events",
+          "meals",
           "expenses",
+          "expense-attachments",
+          "expense-credits",
+          "refundable",
           "subscriptions",
+          "chore-restock-image",
         ]);
         await qc.invalidateQueries({
           predicate: (query) =>
@@ -94,19 +108,20 @@ export function useKeyDistribution(): void {
         });
       }
 
-      for (const missing of missingAtEpoch) {
+      for (const missing of missingKeys) {
         if (cancelled) return;
-        if (missing.epoch !== currentEpoch) continue; // We only heal the current epoch.
+        const key = await loadHouseholdKeyFromStorage(householdId, missing.epoch);
+        if (!key) continue; // Another device has this version, or nobody does.
         try {
           const target = await api<{ device: { id: string; publicKey: string } }>(
             `/api/households/${householdId}/devices/${missing.deviceId}/public-key`,
           );
-          const sealedHK = await sealHKToDevice(hk, target.device.publicKey);
+          const sealedHK = await sealHKToDevice(key, target.device.publicKey);
           await upload.mutateAsync({
             householdId,
             deviceId: missing.deviceId,
             sealedHK,
-            keyEpoch: currentEpoch,
+            keyEpoch: missing.epoch,
           });
         } catch (err) {
           // Log but don't retry — the next /key-state snapshot will trigger us again.
@@ -119,5 +134,5 @@ export function useKeyDistribution(): void {
     return () => {
       cancelled = true;
     };
-  }, [householdId, currentEpoch, missingSignature, upload, qc]);
+  }, [householdId, currentEpoch, missingSignature, heldSignature, upload, qc]);
 }

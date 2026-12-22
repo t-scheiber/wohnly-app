@@ -9,35 +9,39 @@ import {
   getCachedHouseholdKey,
   loadHouseholdKeyFromStorage,
 } from "./household-key-cache";
-import { fetchAndCacheHouseholdKey } from "./e2ee-setup";
+import { fetchAndCacheKeyVersion } from "./e2ee-setup";
 import { api } from "@/lib/api/client";
 import { deviceNotLinkedMessage } from "./not-linked-message";
+import { lockEntry, unlockEntry } from "./locked-entry";
 
 let _householdId: string | null = null;
 let _currentEpoch: number = 1;
 let _currentEpochReady = false;
 
-// A device without the key fails for every row of every list. One request
-// answers them all, and the answer holds for a few seconds.
+// A device without the key fails for every row of every list. One request per
+// key version answers them all, and the answer holds for a few seconds.
 const MISS_MS = 5_000;
-let _lookup: { householdId: string; promise: Promise<boolean> } | null = null;
-let _lastMiss = 0;
+const _lookups = new Map<string, Promise<boolean>>();
+const _misses = new Map<string, number>();
 
-function lookUpKey(householdId: string): Promise<boolean> {
-  if (_lookup?.householdId === householdId) return _lookup.promise;
-  if (Date.now() - _lastMiss < MISS_MS) return Promise.resolve(false);
-  const promise = fetchAndCacheHouseholdKey(householdId)
+function lookUpKey(householdId: string, epoch: number): Promise<boolean> {
+  const slot = `${householdId}:${epoch}`;
+  const running = _lookups.get(slot);
+  if (running) return running;
+  if (Date.now() - (_misses.get(slot) ?? 0) < MISS_MS) return Promise.resolve(false);
+  const promise = fetchAndCacheKeyVersion(householdId, epoch)
     .then((found) => {
-      if (!found) _lastMiss = Date.now();
+      if (found) _misses.delete(slot);
+      else _misses.set(slot, Date.now());
       return found;
     })
-    .finally(() => { _lookup = null; });
-  _lookup = { householdId, promise };
+    .finally(() => { _lookups.delete(slot); });
+  _lookups.set(slot, promise);
   return promise;
 }
 
 export function setActiveHouseholdId(id: string | null) {
-  if (id !== _householdId) { _lastMiss = 0; _currentEpochReady = false; _currentEpoch = 1; }
+  if (id !== _householdId) { _misses.clear(); _currentEpochReady = false; _currentEpoch = 1; }
   _householdId = id;
 }
 
@@ -85,8 +89,8 @@ export function requireEncryptionKey(epoch: number = _currentEpoch): Uint8Array 
  *
  * The synchronous cache is intentionally only a fast path. On restart, the
  * key normally still exists in SecureStore/IndexedDB but has not been loaded
- * into memory yet. If storage does not contain it, try the device's current
- * server envelope before reporting that approval/distribution is incomplete.
+ * into memory yet. If storage does not contain it, try the device's envelope for
+ * that key version before reporting that approval/distribution is incomplete.
  */
 export async function resolveEncryptionKey(
   epoch: number = _currentEpoch,
@@ -99,13 +103,10 @@ export async function resolveEncryptionKey(
   const persisted = await loadHouseholdKeyFromStorage(_householdId, epoch);
   if (persisted) return persisted;
 
-  // fetchAndCacheHouseholdKey resolves the current epoch. Avoid using it for a
-  // historical write epoch, which could return a different key after rotation.
-  if (epoch === _currentEpoch) {
-    await lookUpKey(_householdId);
-    const fetched = getCachedHouseholdKey(_householdId, epoch);
-    if (fetched) return fetched;
-  }
+  const householdId = _householdId;
+  await lookUpKey(householdId, epoch);
+  const fetched = getCachedHouseholdKey(householdId, epoch);
+  if (fetched) return fetched;
 
   throw new EncryptionKeyMissingError();
 }
@@ -137,6 +138,29 @@ export async function resolveActiveEncryptionKey(): Promise<{
   const epoch = _currentEpoch;
   const key = await resolveEncryptionKey(epoch);
   return { key, epoch };
+}
+
+/**
+ * Decrypt an entry with the key version it was written with. A device that
+ * holds the current key but not that version gets the entry marked as locked. A
+ * device without the current key isn't linked, and that still throws.
+ */
+export async function openEntry<T extends { id: string; encrypted?: boolean | null; encryptionEpoch?: number | null }>(
+  entry: T,
+  decrypt: (entry: T, key: Uint8Array) => Promise<T>,
+): Promise<T> {
+  if (!entry.encrypted) return entry;
+  let key: Uint8Array;
+  try {
+    key = await resolveEncryptionKey(entry.encryptionEpoch ?? 1);
+  } catch (error) {
+    if (!(error instanceof EncryptionKeyMissingError)) throw error;
+    const { epoch } = await resolveActiveEncryptionKey();
+    if (epoch === (entry.encryptionEpoch ?? 1)) throw error;
+    return lockEntry(entry);
+  }
+  unlockEntry(entry.id);
+  return decrypt(entry, key);
 }
 
 export class EncryptionKeyMissingError extends Error {

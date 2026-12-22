@@ -764,7 +764,8 @@
     "errors": {
       "noKey": "Din krypteringsnøgle er ikke indlæst endnu. Prøv igen om et øjeblik.",
       "noPubKey": "Anmodningen mangler enhedens nøgledata.",
-      "notLinked": "Denne enhed er ikke knyttet til din husstand endnu. Åbn “{{tab}}”, og tryk på “{{button}}”."
+      "notLinked": "Denne enhed er ikke knyttet til din husstand endnu. Åbn “{{tab}}”, og tryk på “{{button}}”.",
+      "lockedEntry": "Denne post blev gemt med en ældre nøgle, som denne enhed ikke har endnu. Åbn Wohnly på en anden enhed i din husstand, og prøv igen."
     },
     "help": {
       "invitePeople": {
@@ -807,7 +808,8 @@
       "ownerDescription": "Kan invitere folk, godkende nye enheder og ændre roller.",
       "memberDescription": "Kan bruge alt, hvad husstanden deler.",
       "title": "Rolle for {{name}}"
-    }
+    },
+    "lockedEntry": "Låst post"
   },
   "forceUpdate": {
     "title": "Opdatering påkrævet",

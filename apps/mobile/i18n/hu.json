@@ -769,7 +769,8 @@
     "errors": {
       "noKey": "A titkosítási kulcsod még nincs betöltve. Próbáld újra egy pillanat múlva.",
       "noPubKey": "Ebből a kérésből hiányzik az eszköz kulcsadata.",
-      "notLinked": "Ez az eszköz még nincs összekapcsolva a háztartásoddal. Nyisd meg ezt: „{{tab}}”, majd koppints erre: „{{button}}”."
+      "notLinked": "Ez az eszköz még nincs összekapcsolva a háztartásoddal. Nyisd meg ezt: „{{tab}}”, majd koppints erre: „{{button}}”.",
+      "lockedEntry": "Ezt a bejegyzést egy régebbi kulccsal mentették, amely még nincs meg ezen az eszközön. Nyisd meg a Wohnlyt a háztartásod egy másik eszközén, majd próbáld újra."
     },
     "help": {
       "invitePeople": {
@@ -812,7 +813,8 @@
       "ownerDescription": "Meghívhat embereket, jóváhagyhat új eszközöket és módosíthatja a szerepköröket.",
       "memberDescription": "Mindent használhat, amit a háztartás megoszt.",
       "title": "Szerepkör: {{name}}"
-    }
+    },
+    "lockedEntry": "Zárolt bejegyzés"
   },
   "calendar": {
     "previousMonth": "Előző hónap",

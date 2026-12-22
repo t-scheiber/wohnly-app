@@ -760,7 +760,8 @@
     "errors": {
       "noKey": "암호화 키가 아직 로드되지 않았어요. 잠시 후 다시 시도해 주세요.",
       "noPubKey": "이 요청에는 기기 키 정보가 없어요.",
-      "notLinked": "이 기기는 아직 가구에 연결되지 않았어요. ‘{{tab}}’을(를) 열고 ‘{{button}}’을(를) 탭하세요."
+      "notLinked": "이 기기는 아직 가구에 연결되지 않았어요. ‘{{tab}}’을(를) 열고 ‘{{button}}’을(를) 탭하세요.",
+      "lockedEntry": "이 항목은 이 기기에 아직 없는 이전 키로 저장되었어요. 가구의 다른 기기에서 Wohnly를 연 다음 다시 시도하세요."
     },
     "help": {
       "invitePeople": {
@@ -803,7 +804,8 @@
       "ownerDescription": "사람을 초대하고, 새 기기를 승인하고, 역할을 바꿀 수 있어요.",
       "memberDescription": "하우스홀드에서 공유하는 모든 기능을 사용할 수 있어요.",
       "title": "{{name}} 님의 역할"
-    }
+    },
+    "lockedEntry": "잠긴 항목"
   },
   "forceUpdate": {
     "title": "업데이트 필요",

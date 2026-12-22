@@ -768,7 +768,8 @@
     "errors": {
       "noKey": "Tvoj ključ za šifriranje još nije učitan. Pokušaj za trenutak.",
       "noPubKey": "Ovom zahtjevu nedostaje ključ uređaja.",
-      "notLinked": "Ovaj uređaj još nije povezan s tvojim kućanstvom. Otvori „{{tab}}” i dodirni „{{button}}”."
+      "notLinked": "Ovaj uređaj još nije povezan s tvojim kućanstvom. Otvori „{{tab}}” i dodirni „{{button}}”.",
+      "lockedEntry": "Ovaj je unos spremljen starijim ključem koji ovaj uređaj još nema. Otvori Wohnly na drugom uređaju u svojem kućanstvu i pokušaj ponovno."
     },
     "help": {
       "invitePeople": {
@@ -811,7 +812,8 @@
       "ownerDescription": "Može pozivati ljude, odobravati nove uređaje i mijenjati uloge.",
       "memberDescription": "Može koristiti sve što kućanstvo dijeli.",
       "title": "Uloga za: {{name}}"
-    }
+    },
+    "lockedEntry": "Zaključan unos"
   },
   "forceUpdate": {
     "title": "Potrebno je ažuriranje",

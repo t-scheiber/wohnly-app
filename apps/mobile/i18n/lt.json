@@ -772,7 +772,8 @@
     "errors": {
       "noKey": "Tavo šifravimo raktas dar neįkeltas. Pabandyk po akimirkos.",
       "noPubKey": "Šiai užklausai trūksta įrenginio rakto.",
-      "notLinked": "Šis įrenginys dar nesusietas su tavo namų ūkiu. Atidaryk „{{tab}}“ ir bakstelėk „{{button}}“."
+      "notLinked": "Šis įrenginys dar nesusietas su tavo namų ūkiu. Atidaryk „{{tab}}“ ir bakstelėk „{{button}}“.",
+      "lockedEntry": "Šis įrašas išsaugotas su senesniu raktu, kurio šis įrenginys dar neturi. Atidaryk „Wohnly“ kitame savo namų ūkio įrenginyje ir bandyk dar kartą."
     },
     "help": {
       "invitePeople": {
@@ -815,7 +816,8 @@
       "ownerDescription": "Gali kviesti žmones, tvirtinti naujus įrenginius ir keisti vaidmenis.",
       "memberDescription": "Gali naudotis viskuo, kuo dalijasi namų ūkis.",
       "title": "Vaidmuo: {{name}}"
-    }
+    },
+    "lockedEntry": "Užrakintas įrašas"
   },
   "forceUpdate": {
     "title": "Būtinas atnaujinimas",

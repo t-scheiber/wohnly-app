@@ -764,7 +764,8 @@
     "errors": {
       "noKey": "Hindi pa na-load ang encryption key mo. Subukan ulit sa ilang sandali.",
       "noPubKey": "Kulang sa impormasyon ng device key ang request na ito.",
-      "notLinked": "Hindi pa naka-link ang device na ito sa sambahayan mo. Buksan ang “{{tab}}” at i-tap ang “{{button}}”."
+      "notLinked": "Hindi pa naka-link ang device na ito sa sambahayan mo. Buksan ang “{{tab}}” at i-tap ang “{{button}}”.",
+      "lockedEntry": "Na-save ang entry na ito gamit ang mas lumang key na wala pa sa device na ito. Buksan ang Wohnly sa ibang device sa sambahayan mo, saka subukan ulit."
     },
     "help": {
       "invitePeople": {
@@ -807,7 +808,8 @@
       "ownerDescription": "Puwedeng mag-invite ng tao, mag-approve ng mga bagong device, at magpalit ng mga role.",
       "memberDescription": "Magagamit ang lahat ng ibinabahagi ng bahay.",
       "title": "Role ni {{name}}"
-    }
+    },
+    "lockedEntry": "Naka-lock na entry"
   },
   "forceUpdate": {
     "title": "Kailangan ng update",

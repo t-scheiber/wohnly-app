@@ -768,7 +768,8 @@
     "errors": {
       "noKey": "Tava šifrēšanas atslēga vēl nav ielādēta. Pēc brīža mēģini vēlreiz.",
       "noPubKey": "Šim pieprasījumam trūkst ierīces atslēgas.",
-      "notLinked": "Šī ierīce vēl nav piesaistīta tavai mājsaimniecībai. Atver “{{tab}}” un pieskaries “{{button}}”."
+      "notLinked": "Šī ierīce vēl nav piesaistīta tavai mājsaimniecībai. Atver “{{tab}}” un pieskaries “{{button}}”.",
+      "lockedEntry": "Šis ieraksts tika saglabāts ar vecāku atslēgu, kuras šajā ierīcē vēl nav. Atver Wohnly citā savas mājsaimniecības ierīcē un mēģini vēlreiz."
     },
     "help": {
       "invitePeople": {
@@ -811,7 +812,8 @@
       "ownerDescription": "Var uzaicināt cilvēkus, apstiprināt jaunas ierīces un mainīt lomas.",
       "memberDescription": "Var izmantot visu, ko mājsaimniecība koplieto.",
       "title": "Loma: {{name}}"
-    }
+    },
+    "lockedEntry": "Bloķēts ieraksts"
   },
   "forceUpdate": {
     "title": "Nepieciešams atjauninājums",

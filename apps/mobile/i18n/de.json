@@ -769,7 +769,8 @@
     "errors": {
       "noKey": "Dein Verschlüsselungsschlüssel ist noch nicht geladen. Versuche es gleich erneut.",
       "noPubKey": "Dieser Anfrage fehlt das Schlüsselmaterial des Geräts.",
-      "notLinked": "Dieses Gerät ist noch nicht mit deinem Haushalt verknüpft. Öffne „{{tab}}“ und tippe auf „{{button}}“."
+      "notLinked": "Dieses Gerät ist noch nicht mit deinem Haushalt verknüpft. Öffne „{{tab}}“ und tippe auf „{{button}}“.",
+      "lockedEntry": "Dieser Eintrag wurde mit einem älteren Schlüssel gespeichert, den dieses Gerät noch nicht hat. Öffne Wohnly auf einem anderen Gerät in deinem Haushalt und versuche es dann noch einmal."
     },
     "help": {
       "invitePeople": {
@@ -812,7 +813,8 @@
       "ownerDescription": "Kann Personen einladen, neue Geräte freigeben und Rollen ändern.",
       "memberDescription": "Kann alles nutzen, was der Haushalt teilt.",
       "title": "Rolle für {{name}}"
-    }
+    },
+    "lockedEntry": "Gesperrter Eintrag"
   },
   "calendar": {
     "previousMonth": "Vorheriger Monat",

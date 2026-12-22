@@ -772,7 +772,8 @@
     "errors": {
       "noKey": "Twój klucz szyfrowania nie jest jeszcze wczytany. Spróbuj za chwilę.",
       "noPubKey": "W tym żądaniu brakuje klucza urządzenia.",
-      "notLinked": "To urządzenie nie jest jeszcze połączone z Twoim gospodarstwem domowym. Otwórz „{{tab}}” i stuknij „{{button}}”."
+      "notLinked": "To urządzenie nie jest jeszcze połączone z Twoim gospodarstwem domowym. Otwórz „{{tab}}” i stuknij „{{button}}”.",
+      "lockedEntry": "Ten wpis zapisano starszym kluczem, którego to urządzenie jeszcze nie ma. Otwórz Wohnly na innym urządzeniu w swoim gospodarstwie domowym i spróbuj ponownie."
     },
     "help": {
       "invitePeople": {
@@ -815,7 +816,8 @@
       "ownerDescription": "Może zapraszać osoby, zatwierdzać nowe urządzenia i zmieniać role.",
       "memberDescription": "Może korzystać ze wszystkiego, co gospodarstwo udostępnia.",
       "title": "Rola: {{name}}"
-    }
+    },
+    "lockedEntry": "Zablokowany wpis"
   },
   "forceUpdate": {
     "title": "Wymagana aktualizacja",

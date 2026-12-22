@@ -769,7 +769,8 @@
     "errors": {
       "noKey": "Your encryption key isn't loaded yet. Try again in a moment.",
       "noPubKey": "This request is missing device key material.",
-      "notLinked": "This device isn't linked to your household yet. Open “{{tab}}” and tap “{{button}}”."
+      "notLinked": "This device isn't linked to your household yet. Open “{{tab}}” and tap “{{button}}”.",
+      "lockedEntry": "This entry was saved with an older key that this device doesn't have yet. Open Wohnly on another device in your household, then try again."
     },
     "help": {
       "invitePeople": {
@@ -812,7 +813,8 @@
       "ownerDescription": "Can invite people, approve new devices and change roles.",
       "memberDescription": "Can use everything the household shares.",
       "title": "Role for {{name}}"
-    }
+    },
+    "lockedEntry": "Locked entry"
   },
   "calendar": {
     "previousMonth": "Previous month",
