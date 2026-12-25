@@ -8,10 +8,13 @@
  *   app, and on every path other than "/", it starts the app instead. The
  *   server sends index.html for unknown paths, so it has to do both.
  * - Guides, tools and the about page are separate .html files, because the
- *   server only finds pages by their exact file name.
+ *   server can also serve them by their exact file name.
+ * - /delete-account serves delete-account.html without app JavaScript.
+ *   In-app navigation to the confirmation screen stays in Expo Router.
  * - app.html, privacy-policy.html, terms-of-service.html and support.html are
  *   the app without the home page, for the routing in deploy/Caddyfile.wohnly.
  */
+import { checkSite } from "./check-site.mjs";
 import { stripTypeScriptTypes } from "node:module";
 import { existsSync, readFileSync, writeFileSync } from "node:fs";
 import { dirname, resolve } from "node:path";
@@ -36,6 +39,7 @@ const tools = [
   { slug: "chore-rota-generator", title: "Chore rota generator", description: "Make a printable chore rota that shares the effort evenly between flatmates or family.", code: ["lib/site-tools/chore-rota.ts"] },
 ];
 const others = [
+  { slug: "delete-account", path: "/delete-account", title: "Delete your Wohnly account or data", description: "How to delete your account or request removal of specific data, even if you cannot sign in." },
   { slug: "guides", title: "Guides and tools for sharing a home", description: "Guides on rent, shared expenses, chores and moving in together, plus three free calculators." },
   { slug: "about", title: "About Wohnly", description: "Who makes Wohnly, how it's paid for and how the guides are written." },
 ];
@@ -77,11 +81,15 @@ ${content}
   <a href="/about.html">About</a>
   <a href="/support">Support</a>
   <a href="/privacy-policy">Privacy policy</a>
+  <a href="/delete-account">Delete account or data</a>
   <a href="/terms-of-service">Terms</a>
 </nav></footer>`;
 
-function page({ slug, title, description, code }, isGuide = false) {
-  const url = `${ORIGIN}/${slug}.html`;
+const publicPath = (p) => p.path ?? `/${p.slug}.html`;
+
+function page(info, isGuide = false) {
+  const { slug, title, description, code } = info;
+  const url = ORIGIN + publicPath(info);
   let content = body(slug);
   if (isGuide) content = content.replace("</h1>", `</h1>\n<p class="meta">Updated <time datetime="${UPDATED}">${new Date(UPDATED).toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" })}</time></p>`);
   const hasAd = content.includes("adsbygoogle");
@@ -121,6 +129,11 @@ ${script}
 const HEAD_SCRIPT = `
 (function () {
   var path = location.pathname, home = path === "/" || path === "/index.html";
+  // Older hosts may still send the SPA fallback for extensionless URLs.
+  if (path === "/delete-account" || path === "/delete-account/") {
+    location.replace("/delete-account.html");
+    return;
+  }
   // Released apps link to /privacy.
   if (path === "/privacy") { location.replace("/privacy-policy"); return; }
   var isPublic = /^\\/(privacy-policy|terms-of-service|support)\\/?$/.test(path);
@@ -203,12 +216,13 @@ function main() {
   for (const g of guides) write(`${g.slug}.html`, page(g, true));
   for (const p of [...tools, ...others]) write(`${p.slug}.html`, page(p));
 
-  const urls = ["/", ...[...others, ...guides, ...tools].map((p) => `/${p.slug}.html`), ...legal.map((l) => l.path)];
+  const urls = ["/", ...[...others, ...guides, ...tools].map(publicPath), ...legal.map((l) => l.path)];
   write("sitemap.xml", `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
 ${urls.map((u) => `  <url><loc>${ORIGIN}${u}</loc></url>`).join("\n")}
 </urlset>
 `);
+  checkSite();
   console.log(`Built the home page and ${guides.length + tools.length + others.length} public pages`);
 }
 
