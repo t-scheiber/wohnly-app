@@ -200,9 +200,20 @@ The API reads these from `apps/api/.env`. The list is the template in `apps/api/
 | `APPLE_CLIENT_ID`, `APPLE_CLIENT_SECRET` | Apple sign-in |
 | `APPLE_TEAM_ID`, `APPLE_KEY_ID`, `APPLE_PRIVATE_KEY_PATH` | Signing key that renews the Apple client secret |
 | `SMTP_HOST`, `SMTP_PORT`, `SMTP_USER`, `SMTP_PASSWORD`, `EMAIL_FROM` | Outgoing email |
-| `REVENUECAT_WEBHOOK_SECRET`, `STRIPE_SECRET_KEY`, `STRIPE_WEBHOOK_SECRET` | Payment webhooks |
+| `REVENUECAT_WEBHOOK_SECRET` | RevenueCat webhook |
+| `STRIPE_SECRET_KEY`, `STRIPE_WEBHOOK_SECRET`, `STRIPE_PRICE_ID` | Stripe Checkout and webhook for the one-time Wohnly Pro purchase |
+| `APP_URL` | Web origin for Checkout redirects, defaults to https://wohnly.app |
 | `ENCRYPTION_KEY` | Key for the AES-256-GCM helper |
 | `WOHNLY_MIN_APP_VERSION`, `WOHNLY_CURRENT_APP_VERSION` | Minimum app version the API accepts |
+
+### Before deploying Stripe Checkout
+
+**Set `STRIPE_PRICE_ID` before updating an existing Stripe installation.** Earlier builds used a fixed price when the variable was missing. A missing price, API key or webhook secret now returns HTTP 503 for new checkouts. Existing signed webhooks can still reconcile earlier payments without a configured price.
+
+1. In each Wohnly environment, match the API key to the intended Stripe account and mode. Verify the price is active, one-time, in the intended currency and amount, and attached to Wohnly Pro in that same account and mode. Check variable presence without printing credentials.
+2. In live mode, deliver `checkout.session.completed`, `checkout.session.async_payment_succeeded` and `charge.refunded` to `https://api.wohnly.app/api/webhooks/stripe`. Use that destination's signing secret. Give the sandbox a separate API, database, signing secret, price and `APP_URL`. Never send test events to production.
+3. Back up the database. The API deployment runs Prisma generation and `db push` before restart. The [schema change](apps/api/prisma/sql/20261224_stripe_refund_before_checkout.sql) permits an unknown buyer on a refund received before checkout. Keep those rows on rollback.
+4. In the sandbox, confirm a paid checkout grants Pro once, cancellation grants nothing, a delayed payment waits for success, and a full refund removes access unless another purchase covers it. Verify delivery responses in Stripe and access in Wohnly. A redirect or a healthy API alone proves neither.
 
 ## Deployment
 

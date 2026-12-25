@@ -161,18 +161,36 @@ test("editing an old equal expense keeps the people it was shared with", options
   assert.ok(balances.members.every((m: any) => Number.isFinite(m.net ?? m.balance ?? 0)));
 });
 
-test("Pro survives a partial Stripe refund and a refund of one of two payments", options, async () => {
-  const { webhooks, getEntitlements } = mods;
-  const stripe = new Stripe("sk_test_placeholder");
-  const deliver = async (type: string, object: unknown) => {
-    const payload = JSON.stringify({ id: `evt_${randomUUID()}`, object: "event", type, data: { object } });
-    const res = await webhooks.request("/stripe", { method: "POST", body: payload, headers: { "stripe-signature": stripe.webhooks.generateTestHeaderString({ payload, secret: STRIPE_WEBHOOK_SECRET }) } });
-    assert.equal(res.status, 200, await res.clone().text());
-  };
-  const paid = (payment: string) => deliver("checkout.session.completed", { payment_status: "paid", payment_intent: payment, metadata: { userId: id("eve") } });
-  const refund = (payment: string, refunded: boolean) => deliver("charge.refunded", { payment_intent: payment, refunded });
-  const pro = async () => (await getEntitlements(id("eve"))).pro;
+const stripe = new Stripe("sk_test_placeholder");
+async function deliver(type: string, object: unknown) {
+  const payload = JSON.stringify({ id: `evt_${randomUUID()}`, object: "event", type, data: { object } });
+  const res = await mods.webhooks.request("/stripe", {
+    method: "POST", body: payload,
+    headers: { "stripe-signature": stripe.webhooks.generateTestHeaderString({ payload, secret: STRIPE_WEBHOOK_SECRET }) },
+  });
+  assert.equal(res.status, 200, await res.clone().text());
+}
+const paid = (payment: string) => deliver("checkout.session.completed", {
+  mode: "payment", payment_status: "paid", payment_intent: payment, metadata: { userId: id("eve") },
+});
+const refund = (payment: string, refunded: boolean) => deliver("charge.refunded", { payment_intent: payment, refunded });
+const pro = async () => (await mods.getEntitlements(id("eve"))).pro;
 
+test("missing Stripe price or signing secret blocks checkout before contacting Stripe", options, async () => {
+  as("eve");
+  delete process.env.STRIPE_PRICE_ID;
+  assert.equal((await send(mods.webhooks, "/stripe/checkout", {})).status, 503);
+  process.env.STRIPE_PRICE_ID = "price_fixture";
+  delete process.env.STRIPE_WEBHOOK_SECRET;
+  try {
+    assert.equal((await send(mods.webhooks, "/stripe/checkout", {})).status, 503);
+  } finally {
+    process.env.STRIPE_WEBHOOK_SECRET = STRIPE_WEBHOOK_SECRET;
+    delete process.env.STRIPE_PRICE_ID;
+  }
+});
+
+test("Pro survives a partial Stripe refund and a refund of one of two payments", options, async () => {
   await paid(id("pi_1"));
   assert.equal(await pro(), true);
   await refund(id("pi_1"), false);
@@ -182,5 +200,44 @@ test("Pro survives a partial Stripe refund and a refund of one of two payments",
   assert.equal(await pro(), true);
   await paid(id("pi_1")); // Stripe repeats an old event
   await refund(id("pi_2"), true);
+  assert.equal(await pro(), false);
+});
+
+test("a delayed payment grants Pro only after successful payment, once", options, async () => {
+  const payment = id("pi_async");
+  const session = { mode: "payment", payment_intent: { id: payment }, client_reference_id: id("eve") };
+  await deliver("checkout.session.completed", { ...session, payment_status: "unpaid" });
+  await deliver("checkout.session.async_payment_failed", { ...session, payment_status: "unpaid" });
+  assert.equal(await pro(), false);
+  const success = () => deliver("checkout.session.async_payment_succeeded", { ...session, payment_status: "paid" });
+  await Promise.all([success(), success()]);
+  assert.equal(await pro(), true);
+  assert.equal(await mods.prisma.stripePurchase.count({ where: { paymentId: payment } }), 1);
+  await refund(payment, true);
+  await success();
+  assert.equal(await pro(), false);
+});
+
+test("a full refund delivered before or alongside checkout remains final", options, async () => {
+  const payment = id("pi_early");
+  await refund(payment, true);
+  await refund(payment, true);
+  assert.equal(await pro(), false);
+  await paid(payment);
+  assert.equal(await pro(), false);
+  const stored = await mods.prisma.stripePurchase.findUniqueOrThrow({ where: { paymentId: payment } });
+  assert.equal(stored.userId, id("eve"));
+  assert.equal(stored.active, false);
+  const concurrent = id("pi_concurrent");
+  await Promise.all([paid(concurrent), refund(concurrent, true)]);
+  assert.equal(await pro(), false);
+});
+
+test("a partial refund before checkout does not block Pro", options, async () => {
+  const payment = id("pi_partial_early");
+  await refund(payment, false);
+  await paid(payment);
+  assert.equal(await pro(), true);
+  await refund(payment, true);
   assert.equal(await pro(), false);
 });
