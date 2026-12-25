@@ -4,7 +4,7 @@ import { Colors } from "@/constants/Colors";
 import { useColorScheme } from "@/hooks/use-color-scheme";
 import { TITLE_MAX_FONT_SCALE } from "@/constants/typography";
 
-const EFFECTIVE_DATE = "2026-12-22";
+const EFFECTIVE_DATE = "2026-12-25";
 const CONTACT_EMAIL = "privacy@wohnly.app";
 
 function Section({ title, children, colors }: { title: string; children: React.ReactNode; colors: typeof Colors.light }) {
@@ -117,6 +117,7 @@ export default function PrivacyPolicyScreen() {
           <Bullet colors={colors}>Apple / Google: process the payment for the one-time Wohnly Pro purchase through their respective app stores</Bullet>
           <Bullet colors={colors}>Expo (Push Notifications): delivers push notifications to your device using your device token</Bullet>
           <Bullet colors={colors}>Google AdMob: shows ads on the free plan. Depending on the choices you make in the consent form, it may use your device&apos;s advertising identifier, IP address and ad interactions. Wohnly Pro has no ads. Where the law requires consent, you can change your ad choices any time under Settings, Privacy.</Bullet>
+          <Bullet colors={colors}>Google AdSense: shows ads in some of the public guides on wohnly.app, not inside the web or desktop app. Google and its partners may use cookies, your IP address and similar identifiers to show and measure those ads. Google explains how it uses this data at policies.google.com/technologies/partner-sites.</Bullet>
           <Bullet colors={colors}>When required by law or to protect the safety of our users</Bullet>
         </Section>
 

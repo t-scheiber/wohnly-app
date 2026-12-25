@@ -1,0 +1,25 @@
+<h1>Rent split calculator</h1>
+<p class="lead">Compare four ways to divide the rent. The example is filled in, so change the numbers to match your flat.</p>
+
+<form id="tool" class="tool" novalidate>
+  <div class="row">
+    <label>Monthly rent <input id="rent" type="number" inputmode="decimal" min="0" step="any" value="1500"></label>
+    <label>Shared space in m² <input id="shared" type="number" inputmode="decimal" min="0" step="any" value="30"></label>
+  </div>
+  <fieldset><legend>People</legend><div id="people"></div>
+    <button type="button" id="add" class="button quiet">Add a person</button></fieldset>
+</form>
+<div id="result" class="result" aria-live="polite"></div>
+<noscript><p>The calculator needs JavaScript. The <a href="/how-to-split-rent.html">rent guide</a> shows the same calculation by hand.</p></noscript>
+
+<h2>How it works out the numbers</h2>
+<ul>
+  <li><strong>Equal</strong> divides the rent by the number of people.</li>
+  <li><strong>By room</strong> adds an equal part of the shared space to each bedroom, then divides the rent by total space. Shared space is the kitchen, bathroom, hallway and living room.</li>
+  <li><strong>By income</strong> charges everyone the same percentage of their take-home pay.</li>
+  <li><strong>Halfway</strong> is the average of the last two.</li>
+</ul>
+<p>Results are rounded to whole cents, and any leftover cents are handed out so the shares always add up to the full rent. If you measure in square feet, use square feet everywhere. Only the proportions matter.</p>
+
+<h2>Which one should you pick?</h2>
+<p>If the rooms are about the same, split equally and save yourself the discussion. If one room is clearly better, go by room. If you share your lives as well as a flat, income is usually the fairer basis. The <a href="/how-to-split-rent.html">guide to splitting rent</a> explains the trade-offs and covers balconies, couples and bills.</p>

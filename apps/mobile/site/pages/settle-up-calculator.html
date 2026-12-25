@@ -1,0 +1,22 @@
+<h1>Settle up calculator</h1>
+<p class="lead">Enter who paid for what. You get everyone's balance and a short list of payments that clears it.</p>
+
+<form id="tool" class="tool" novalidate>
+  <label>Names, separated by commas <input id="names" type="text" autocomplete="off" value="Ana, Ben, Cleo"></label>
+  <fieldset><legend>Expenses</legend><div id="expenses"></div>
+    <button type="button" id="add" class="button quiet">Add an expense</button></fieldset>
+</form>
+<div id="result" class="result" aria-live="polite"></div>
+<noscript><p>The calculator needs JavaScript. The <a href="/how-to-settle-shared-expenses.html">settling guide</a> shows the same calculation by hand.</p></noscript>
+
+<h2>How to use it</h2>
+<ol>
+  <li>Type everyone's name. Use different names if two people share one.</li>
+  <li>Add each expense with the amount and the person who paid.</li>
+  <li>Untick anyone who didn't take part in that expense.</li>
+</ol>
+<p>For a refund, enter a negative amount and choose the person who got the money back.</p>
+
+<h2>What happens to the numbers</h2>
+<p>Each expense is split equally between the people ticked. The calculator adds up what everyone paid, subtracts their shares and gets one balance per person. Then the person who owes most pays the person who is owed most, and that repeats until everyone is at zero. A group never needs more payments than its number of people minus one.</p>
+<p>Your entries stay in this browser tab and are gone when you close it. The <a href="/how-to-settle-shared-expenses.html">guide to settling expenses</a> goes through the example above step by step. If you want to keep a running tally with flatmates, that's what the <a href="/">Wohnly app</a> does.</p>
