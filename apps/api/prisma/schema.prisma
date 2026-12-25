@@ -938,11 +938,12 @@ model RevenueCatPurchase {
 /// remove Pro that another payment still covers.
 model StripePurchase {
   paymentId String   @id
-  userId    String
+  /// A full refund can arrive before checkout tells us who bought Pro.
+  userId    String?
   active    Boolean  @default(true)
   createdAt DateTime @default(now())
 
-  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+  user User? @relation(fields: [userId], references: [id], onDelete: Cascade)
 
   @@index([userId, active])
 }

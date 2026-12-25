@@ -5,7 +5,7 @@ import { Colors } from "@/constants/Colors";
 import { useColorScheme } from "@/hooks/use-color-scheme";
 import { TITLE_MAX_FONT_SCALE } from "@/constants/typography";
 
-const EFFECTIVE_DATE = "2026-05-19";
+const EFFECTIVE_DATE = "2026-12-25";
 const SUPPORT_EMAIL = "support@wohnly.app";
 
 function Section({ title, children, colors }: { title: string; children: React.ReactNode; colors: typeof Colors.light }) {
@@ -110,11 +110,11 @@ export default function TermsOfServiceScreen() {
           </Link>
         </Section>
 
-        <Section title="5. Subscriptions and Payments" colors={colors}>
+        <Section title="5. Payments" colors={colors}>
           <Paragraph colors={colors}>
-            Wohnly may offer paid features through Wohnly Pro. Native app purchases
-            are handled by Apple App Store or Google Play. Web and desktop purchases
-            may be handled by Stripe. Prices, taxes, renewals, refunds, and payment
+            Wohnly Pro is a one-time purchase. Stripe handles payments on the web.
+            Apple, Google and Microsoft handle purchases made through their
+            respective app stores. Prices, taxes, refunds and payment
             management are subject to the payment provider&apos;s terms.
           </Paragraph>
         </Section>

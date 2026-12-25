@@ -113,8 +113,9 @@ export default function PrivacyPolicyScreen() {
             core to how Wohnly works. Outside of your household, we do not sell, rent, or
             share your personal data with third parties, except:
           </Paragraph>
-          <Bullet colors={colors}>RevenueCat: processes the one-time Wohnly Pro purchase (receives your Wohnly user ID)</Bullet>
-          <Bullet colors={colors}>Apple / Google: process the payment for the one-time Wohnly Pro purchase through their respective app stores</Bullet>
+          <Bullet colors={colors}>On iPhone, iPad and Android, RevenueCat receives your Wohnly user ID to check whether you have Pro and to handle purchases and restores.</Bullet>
+          <Bullet colors={colors}>Apple, Google and Microsoft process purchases made through their respective app stores.</Bullet>
+          <Bullet colors={colors}>When you start checkout on the web, we send Stripe your Wohnly user ID and email address so it can process your payment and we can match it to your account.</Bullet>
           <Bullet colors={colors}>Expo (Push Notifications): delivers push notifications to your device using your device token</Bullet>
           <Bullet colors={colors}>Google AdMob: shows ads on the free plan. Depending on the choices you make in the consent form, it may use your device&apos;s advertising identifier, IP address and ad interactions. Wohnly Pro has no ads. Where the law requires consent, you can change your ad choices any time under Settings, Privacy.</Bullet>
           <Bullet colors={colors}>Google AdSense: shows ads in some of the public guides on wohnly.app, not inside the web or desktop app. Google and its partners may use cookies, your IP address and similar identifiers to show and measure those ads. Google explains how it uses this data at policies.google.com/technologies/partner-sites.</Bullet>

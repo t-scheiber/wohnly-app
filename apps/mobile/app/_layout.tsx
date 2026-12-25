@@ -8,7 +8,9 @@ import { AppModal } from "@/components/ui/AppModal";
 import { Colors } from "@/constants/Colors";
 import i18n from "@/i18n";
 import { createMutationCache } from "@/lib/api/report-failure";
-import { apiPatch } from "@/lib/api/client";
+import { api, apiPatch } from "@/lib/api/client";
+import { confirmStripeAccess } from "@/lib/payments/stripe-return";
+import type { UserEntitlements } from "@wohnly/shared";
 import { authClient } from "@/lib/auth/client";
 import { ensureDeviceRegistered } from "@/lib/crypto/e2ee-setup";
 import { useTauriUpdater } from "@/lib/hooks/use-tauri-updater";
@@ -26,7 +28,7 @@ import {
 import { QueryClient, QueryClientProvider, useQueryClient } from "@tanstack/react-query";
 import { Slot, Stack, useRouter, useSegments } from "expo-router";
 import { StatusBar } from "expo-status-bar";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
 import {
     Platform,
@@ -220,20 +222,38 @@ function AuthGate({ children }: { children: React.ReactNode }) {
     setNamePromptDismissedFor(null);
   }
 
-  // Handle Stripe checkout return on web
+  // Keep the return flag through the development effect remount, but wait
+  // for the signed-in query client before consuming it.
+  const checkoutReturn = useRef<string | null>(null);
+  const userId = session?.user?.id;
   useEffect(() => {
-    if (Platform.OS !== "web") return;
-    const params = new URLSearchParams(window.location.search);
-    const purchase = params.get("purchase");
-    if (purchase === "success") {
-      // Clean up URL and refresh entitlements
-      window.history.replaceState({}, "", window.location.pathname);
-      queryClient.invalidateQueries({ queryKey: ["entitlements"] });
-      Alert.alert("Wohnly Pro", i18n.t("settings.proWelcome", "Welcome to Wohnly Pro. Ads are now removed."));
-    } else if (purchase === "cancelled") {
-      window.history.replaceState({}, "", window.location.pathname);
-    }
-  }, [queryClient]);
+    if (Platform.OS !== "web" || isPending || !userId) return;
+    const url = new URL(window.location.href);
+    const purchase = url.searchParams.get("purchase") ?? checkoutReturn.current;
+    if (purchase !== "success" && purchase !== "cancelled") return;
+    url.searchParams.delete("purchase");
+    window.history.replaceState(window.history.state, "", url);
+    if (purchase === "cancelled") return;
+
+    checkoutReturn.current = purchase;
+    const controller = new AbortController();
+    const queryKey = ["entitlements", userId];
+    void confirmStripeAccess(() => queryClient.fetchQuery({
+      queryKey,
+      queryFn: ({ signal }) => api<UserEntitlements>("/api/user/entitlements", { signal }),
+      staleTime: 0,
+      retry: false,
+    }), controller.signal).then(confirmed => {
+      if (controller.signal.aborted) return;
+      checkoutReturn.current = null;
+      if (confirmed) {
+        Alert.alert("Wohnly Pro", i18n.t("settings.proWelcome", "Welcome to Wohnly Pro. Ads are now removed."));
+      } else {
+        void queryClient.invalidateQueries({ queryKey, refetchType: "none" });
+      }
+    });
+    return () => controller.abort();
+  }, [isPending, userId, queryClient]);
 
   // Stream server events — access/key/rotation notifications invalidate the
   // relevant React Query caches so surfaces A–D react in real time.

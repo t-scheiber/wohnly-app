@@ -12,12 +12,12 @@ const stripe = process.env.STRIPE_SECRET_KEY
     })
   : null;
 
-const STRIPE_PRICE_ID = process.env.STRIPE_PRICE_ID || "price_1TG6k2BZI8X1eLjmOGHKyybA";
-
 const app = new Hono<AppEnv>();
 
 /** Pro follows the payments: active while at least one of them was not refunded. */
 async function syncStripeSubscription(tx: Prisma.TransactionClient, userId: string) {
+  // Serialize the entitlement calculation across different payments for this user.
+  await tx.$queryRaw`SELECT id FROM "User" WHERE id = ${userId} FOR NO KEY UPDATE`;
   const paid = await tx.stripePurchase.findFirst({ where: { userId, active: true }, orderBy: { createdAt: "asc" } });
   if (paid) {
     const data = { status: "active", plan: "lifetime", provider: "stripe", providerSubId: paid.paymentId };
@@ -29,26 +29,34 @@ async function syncStripeSubscription(tx: Prisma.TransactionClient, userId: stri
 
 async function recordStripePayment(userId: string, paymentId: string) {
   await prisma.$transaction(async (tx) => {
-    // Stripe can deliver this event again after a refund. The first delivery
-    // decides; a known payment is never switched back on.
-    const known = await tx.stripePurchase.findUnique({ where: { paymentId } });
-    if (!known) {
-      const refundedBefore = await tx.userSubscription.findFirst({
-        where: { userId, provider: "stripe", providerSubId: paymentId, status: "expired" },
-        select: { id: true },
-      });
-      await tx.stripePurchase.create({ data: { paymentId, userId, active: !refundedBefore } });
-    }
-    await syncStripeSubscription(tx, userId);
+    const legacyRefund = await tx.userSubscription.findFirst({
+      where: { userId, provider: "stripe", providerSubId: paymentId, status: "expired" },
+      select: { id: true },
+    });
+    // The conflict path only fills in a missing owner. A retry or late checkout
+    // must never change ownership or reactivate a fully refunded payment.
+    const [purchase] = await tx.$queryRaw<{ userId: string; active: boolean }[]>`
+      INSERT INTO "StripePurchase" ("paymentId", "userId", "active")
+      SELECT ${paymentId}, id, ${!legacyRefund} FROM "User" WHERE id = ${userId}
+      ON CONFLICT ("paymentId") DO UPDATE
+      SET "userId" = COALESCE("StripePurchase"."userId", EXCLUDED."userId")
+      RETURNING "userId", "active"
+    `;
+    if (purchase?.userId === userId && purchase.active) await syncStripeSubscription(tx, userId);
   });
 }
 
 async function recordStripeRefund(paymentId: string) {
   await prisma.$transaction(async (tx) => {
-    const known = await tx.stripePurchase.findUnique({ where: { paymentId } });
-    if (known) {
-      await tx.stripePurchase.update({ where: { paymentId }, data: { active: false } });
-      await syncStripeSubscription(tx, known.userId);
+    // Stripe does not guarantee delivery order. Keep the payment ID even if
+    // the checkout event hasn't yet supplied its owner.
+    const purchase = await tx.stripePurchase.upsert({
+      where: { paymentId },
+      create: { paymentId, active: false },
+      update: { active: false },
+    });
+    if (purchase.userId) {
+      await syncStripeSubscription(tx, purchase.userId);
       return;
     }
     // Bought before payments had their own table.
@@ -136,13 +144,16 @@ app.post("/stripe/checkout", requireAuth, async (c) => {
     return c.json({ error: "Already pro" }, 400);
   }
 
+  const price = process.env.STRIPE_PRICE_ID?.trim();
+  if (!stripe || !process.env.STRIPE_WEBHOOK_SECRET?.trim() || !price?.startsWith("price_")) {
+    return c.json({ error: "Stripe Checkout not configured" }, 503);
+  }
   const user = await prisma.user.findUnique({ where: { id: userId } });
   const appUrl = process.env.APP_URL || "https://wohnly.app";
 
-  if (!stripe) return c.json({ error: "Stripe not configured" }, 503);
   const session = await stripe.checkout.sessions.create({
     mode: "payment",
-    line_items: [{ price: STRIPE_PRICE_ID, quantity: 1 }],
+    line_items: [{ price, quantity: 1 }],
     success_url: `${appUrl}/?purchase=success`,
     cancel_url: `${appUrl}/?purchase=cancelled`,
     customer_email: user?.email || undefined,
@@ -168,17 +179,18 @@ app.post("/stripe", async (c) => {
   }
 
   switch (event.type) {
-    case "checkout.session.completed": {
+    case "checkout.session.completed":
+    case "checkout.session.async_payment_succeeded": {
       const session = event.data.object as Stripe.Checkout.Session;
       const userId = session.client_reference_id || session.metadata?.userId;
 
-      if (userId && session.payment_status === "paid") {
+      if (userId && session.payment_status === "paid" && session.mode === "payment") {
         // Store payment_intent as providerSubId so charge.refunded events can match
         const paymentIntentId = typeof session.payment_intent === "string"
           ? session.payment_intent
-          : session.payment_intent?.id ?? session.id;
+          : session.payment_intent?.id;
 
-        await recordStripePayment(userId, paymentIntentId);
+        if (paymentIntentId) await recordStripePayment(userId, paymentIntentId);
       }
       break;
     }
