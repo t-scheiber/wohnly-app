@@ -1,0 +1,39 @@
+<h1>What Wohnly can and can't read about your household</h1>
+<p class="lead">"End-to-end encrypted" rarely means everything is. Here is the full list for Wohnly, including the parts our server can see and why.</p>
+
+<h2>The short version</h2>
+<div class="scroll"><table>
+  <caption>What the server sees</caption>
+  <thead><tr><th scope="col">Part of the app</th><th scope="col">Encrypted on your device</th><th scope="col">Readable by the server</th></tr></thead>
+  <tbody>
+    <tr><th scope="row">Expenses</th><td>Title, notes, item names, receipt photos</td><td>Amount, currency, date, category, who paid, the split</td></tr>
+    <tr><th scope="row">Bills</th><td>Name</td><td>Amount, billing date, how often, the split</td></tr>
+    <tr><th scope="row">Chores</th><td>Title, description</td><td>How often, effort level, whose turn it is</td></tr>
+    <tr><th scope="row">Calendar</th><td>Title, description, location</td><td>Date and time</td></tr>
+    <tr><th scope="row">Meals</th><td>Title, recipe, ingredients</td><td>Date and which meal it is</td></tr>
+    <tr><th scope="row">Todos and shopping</th><td>The text you write</td><td>That an item exists, its dates, whether it's done</td></tr>
+    <tr><th scope="row">Household</th><td></td><td>Its name, its members and their names</td></tr>
+  </tbody>
+</table></div>
+<p>So the server can see that someone in your household spent €42.50 on groceries on Tuesday. It can't see that the title says "Birthday cake for Ben".</p>
+
+<h2>Why amounts and dates aren't encrypted</h2>
+<p>The server works out balances, sends chore reminders and fills the home screen widgets. It can't add up numbers it can't read. An app could do all of that on the phone instead, but then every device would need the complete history before it could show you a balance. We chose the first option, and the cost of that choice is the right-hand column in the table above.</p>
+
+<h2>How the encryption works</h2>
+<p>When your household is created, a device generates one random key for it. Text is encrypted with that key using XChaCha20-Poly1305, a widely used modern cipher, before it's sent. The server stores the result without being able to open it.</p>
+<p>Each device also has its own pair of keys. The private one stays on the device. When a new phone joins, a device that already has the household key locks a copy of it so that only the new phone can open it. The server passes that locked copy along.</p>
+
+<h2>What the six-digit code is for</h2>
+<p>When you sign in on a new device, it shows a six-digit code. You type that code on a device that already has access. Without this step, anyone who got into your Google or Apple account could also read your household's text. With it, they'd need one of your approved devices too. After five wrong attempts the request expires.</p>
+<p>This also means we can't restore your text for you. If you lose your only device, the household owner can approve your new one. If nobody in the household has an approved device any more, nobody can decrypt the old text, and that includes us.</p>
+
+<h2>Where the limits are</h2>
+<ul>
+  <li><strong>Your flatmates can read everything shared.</strong> Encryption protects the household from outsiders, not from its own members. Personal todos use a separate key that only your devices have.</li>
+  <li><strong>Removing someone doesn't change the key yet.</strong> A removed device loses access to the server and deletes its keys the next time the app opens. The household key itself stays the same for now. Someone who had copied it beforehand and also got hold of our stored data could still decrypt it.</li>
+  <li><strong>An unlocked phone is an open door.</strong> Anyone holding your unlocked phone sees what you see.</li>
+</ul>
+
+<h2>Check it yourself</h2>
+<p>The app's code is public. The encryption is in the folder <code>apps/mobile/lib/crypto</code> in the <a href="https://github.com/t-scheiber/wohnly-app">Wohnly repository</a>, and the README describes each step in more technical detail. If you find a problem, please write to <a href="mailto:security@wohnly.app">security@wohnly.app</a>. How we handle account data in general is in the <a href="/privacy-policy">privacy policy</a>.</p>

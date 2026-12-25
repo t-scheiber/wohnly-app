@@ -44,7 +44,7 @@ Everything below is a route in `apps/api/src/routes` plus a screen in `apps/mobi
 
 **Languages.** 42 languages, one JSON file each in `apps/mobile/i18n`.
 
-**Pro.** An optional lifetime purchase named "Wohnly Pro" removes ads. Mobile purchases go through RevenueCat. The API also has RevenueCat and Stripe webhook routes. Free users see AdMob banners on native and an AdSense banner on web and desktop.
+**Pro.** An optional lifetime purchase named "Wohnly Pro" removes ads. Mobile purchases go through RevenueCat. The API also has RevenueCat and Stripe webhook routes. Free users see AdMob banners on native. The web and desktop apps have no ads. AdSense runs only in the public guides on wohnly.app.
 
 ## How the encryption works
 
@@ -206,4 +206,4 @@ The API reads these from `apps/api/.env`. The list is the template in `apps/api/
 
 ## Deployment
 
-Workflows under `.github/workflows` deploy on pushes to `main`. The API workflow runs on changes to `apps/api` or `packages/shared`, and the web workflow on changes to `apps/mobile` or `packages/shared`. Mobile builds run through EAS from `deploy-mobile.yml`, and desktop builds from `deploy-desktop.yml`. `deploy/` holds the Caddyfile, the PM2 config, a health check script and a database backup script.
+Workflows under `.github/workflows` deploy on pushes to `main`. The API workflow runs on changes to `apps/api` or `packages/shared`, and the web workflow on changes to `apps/mobile` or `packages/shared`. The web workflow also builds the public home page, guides and calculators from `apps/mobile/site` with `scripts/build-site.mjs`. Mobile builds run through EAS from `deploy-mobile.yml`, and desktop builds from `deploy-desktop.yml`. `deploy/` holds the Caddyfile, the PM2 config, a health check script and a database backup script.

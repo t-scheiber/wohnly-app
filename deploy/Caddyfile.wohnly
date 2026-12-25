@@ -21,8 +21,12 @@ wohnly.app, www.wohnly.app {
     encode gzip zstd
     file_server
 
-    # SPA fallback
-    try_files {path} /index.html
+    # Released apps link to /privacy
+    redir /privacy /privacy-policy permanent
+
+    # "/" is the public home page, /support finds support.html, and every other
+    # path starts the app from app.html. See apps/mobile/scripts/build-site.mjs.
+    try_files {path} {path}.html {path}index.html /app.html /index.html
 
     # Security headers (all responses)
     header {

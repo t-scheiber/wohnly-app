@@ -1,0 +1,24 @@
+<h1>Chore rota generator</h1>
+<p class="lead">List your chores, say how much work each one is, and get a rota that shares the effort evenly. You can print it for the fridge.</p>
+
+<form id="tool" class="tool" novalidate>
+  <label>Names, separated by commas <input id="names" type="text" autocomplete="off" value="Ana, Ben, Cleo"></label>
+  <label>Number of weeks <select id="weeks"><option>4</option><option selected>8</option><option>12</option></select></label>
+  <fieldset><legend>Chores</legend><div id="chores"></div>
+    <button type="button" id="add" class="button quiet">Add a chore</button></fieldset>
+</form>
+<div id="result" class="result" aria-live="polite"></div>
+<p><button type="button" id="print" class="button">Print the rota</button></p>
+<noscript><p>The generator needs JavaScript. The <a href="/chore-rota-that-lasts.html">rota guide</a> explains how to make one by hand.</p></noscript>
+
+<h2>How it shares the work</h2>
+<p>Every chore has an effort level from 1 (trivial) to 5 (major). Each week, the generator goes through the chores that are due, heaviest first, and gives each one to the person with the fewest points so far. If two people are level, it picks the one who did that chore longest ago. The total under each name shows how even the result is.</p>
+<p>The totals rarely match exactly, because a chore can't be cut in half. Over more weeks the gap matters less.</p>
+
+<h2>Getting good results</h2>
+<ul>
+  <li>Score the chores together. If people disagree, take the average.</li>
+  <li>Combine tiny jobs such as "bins and recycling", so the list stays short enough to read.</li>
+  <li>Use "every 4 weeks" for the oven, windows and fridge. They're easy to forget and take the most effort.</li>
+</ul>
+<p>The <a href="/chore-rota-that-lasts.html">guide to chore rotas</a> covers what to do about missed turns and holidays, which is where most rotas fall apart.</p>

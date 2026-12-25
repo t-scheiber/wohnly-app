@@ -10,7 +10,6 @@ import i18n from "@/i18n";
 import { createMutationCache } from "@/lib/api/report-failure";
 import { apiPatch } from "@/lib/api/client";
 import { authClient } from "@/lib/auth/client";
-import { isTauri } from "@/lib/auth/tauri";
 import { ensureDeviceRegistered } from "@/lib/crypto/e2ee-setup";
 import { useTauriUpdater } from "@/lib/hooks/use-tauri-updater";
 import { useConsent } from "@/lib/hooks/useConsent";
@@ -198,32 +197,6 @@ function NamePromptModal({
   );
 }
 
-function AdSenseLoader({ enabled }: { enabled: boolean }) {
-  useEffect(() => {
-    if (Platform.OS !== "web" || isTauri()) return;
-
-    const scriptId = "adsense-script";
-    const existingScript = document.getElementById(scriptId);
-
-    if (enabled) {
-      if (!existingScript) {
-        const script = document.createElement("script");
-        script.id = scriptId;
-        script.async = true;
-        script.src = "https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9336334259937355";
-        script.setAttribute("crossorigin", "anonymous");
-        document.head.appendChild(script);
-      }
-    } else {
-      if (existingScript) {
-        existingScript.remove();
-      }
-    }
-  }, [enabled]);
-
-  return null;
-}
-
 function AuthGate({ children }: { children: React.ReactNode }) {
   const queryClient = useQueryClient();
   const { data: session, isPending } = authClient.useSession();
@@ -349,7 +322,6 @@ function AuthGate({ children }: { children: React.ReactNode }) {
 
   return (
     <>
-      <AdSenseLoader enabled={Boolean(session) && canShowAds} />
       {children}
       {needsName && (
         <NamePromptModal
