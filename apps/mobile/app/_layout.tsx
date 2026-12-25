@@ -12,6 +12,7 @@ import { api, apiPatch } from "@/lib/api/client";
 import { confirmStripeAccess } from "@/lib/payments/stripe-return";
 import type { UserEntitlements } from "@wohnly/shared";
 import { authClient } from "@/lib/auth/client";
+import { isTauri } from "@/lib/auth/tauri";
 import { ensureDeviceRegistered } from "@/lib/crypto/e2ee-setup";
 import { useTauriUpdater } from "@/lib/hooks/use-tauri-updater";
 import { useConsent } from "@/lib/hooks/useConsent";
@@ -227,7 +228,7 @@ function AuthGate({ children }: { children: React.ReactNode }) {
   const checkoutReturn = useRef<string | null>(null);
   const userId = session?.user?.id;
   useEffect(() => {
-    if (Platform.OS !== "web" || isPending || !userId) return;
+    if (Platform.OS !== "web" || isTauri() || isPending || !userId) return;
     const url = new URL(window.location.href);
     const purchase = url.searchParams.get("purchase") ?? checkoutReturn.current;
     if (purchase !== "success" && purchase !== "cancelled") return;
