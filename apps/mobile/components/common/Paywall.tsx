@@ -86,7 +86,9 @@ export function Paywall({ onPurchased, onDismiss }: PaywallProps) {
     );
   }
 
+  const canPurchase = price.status === "ready" && !purchasing && !restoring;
   const handlePurchase = async () => {
+    if (!canPurchase) return;
     setPurchasing(true);
     try {
       const outcome = isTauri()
@@ -200,11 +202,11 @@ export function Paywall({ onPurchased, onDismiss }: PaywallProps) {
         ))}
       </Card>
 
-      <Button onPress={handlePurchase} loading={purchasing} size="lg">
+      <Button onPress={handlePurchase} disabled={!canPurchase} loading={purchasing} size="lg">
         {paywallCtaLabel(price, t)}
       </Button>
 
-      <Button variant="ghost" onPress={handleRestore} loading={restoring} size="sm">
+      <Button variant="ghost" onPress={handleRestore} disabled={purchasing} loading={restoring} size="sm">
         {t("settings.restorePurchases")}
       </Button>
 
