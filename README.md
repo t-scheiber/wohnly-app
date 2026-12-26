@@ -79,23 +79,25 @@ This is what the repository shows, in order.
 - **Desktop updater.** Direct-download builds of the desktop app check `latest.json` on the `desktop-latest` GitHub release and verify a signature. The Mac App Store build sets `createUpdaterArtifacts` to false and has no updater, because the Store delivers updates.
 - **Code signing.** The macOS workflow signs and notarizes the app. The repository's `.gitignore` excludes signing material such as `.p8`, `.p12` and `.mobileprovision` files.
 - **Mac App Store review.** `docs/app-store/macos-review-notes.md` has seven entries between 2026-05-29 and 2026-08-10, with builds from 1.3.3 to 1.3.12. The first rejections were about Sign in with Apple opening a browser. The later ones were about the native sign-in failing. The fix was a native `AuthenticationServices` sheet, an in-app fallback and Better Auth's bearer token plugin. The last round also found a Sign Out button that did nothing, because WKWebView did not show a browser `confirm()` dialog. In August I added the four `asc-macos-*` workflows to resubmit, inspect TestFlight builds and upload a candidate gated on a checksum.
-- **Google Play.** Closed testing submission arrived on 2026-06-21. Google counts 12 testers who stay opted in for 14 days in a row before it opens production. On 2026-12-22 Play Console showed 12 testers for 10 days, so the earliest date to apply is 2026-12-26. `data_safety_import.csv` holds the data safety form answers, 156 rows, in the format Play Console imports.
+- **Google Play.** Closed testing submission arrived on 2026-06-21. Google counts 12 testers who stay opted in for 14 days in a row before it opens production. Google received the production access application at 13:59 Vienna time on 26 December 2026. The application is under review. `data_safety_import.csv` holds the data safety form answers, 156 rows, in the format Play Console imports.
 - **Store listings.** `iOSlistings` has 7 iPhone screenshots, `iPadOSlistings` 6, `MacOSlistings` 8 and `Androidlistings` 6. `MSStorelistings` has one listing CSV for each of 42 languages, plus scripts that generate them.
 
-### Release status on 2026-12-22
+### Release status on 26 December 2026
 
-Read from the stores and the live servers after the 1.7.0 release. The stores are right when they disagree with this table.
-
-| Platform | Live before | 1.7.0 |
+| Platform | Available version | Next check |
 | --- | --- | --- |
-| API and web | 1.6.0 | Live |
-| iPhone and iPad | 1.6.0 (39) | Build 40, approved and live |
-| Mac App Store | 1.6.0 (1.6.1) | Build 1.7.0, submitted, waiting for review, goes live after approval. Submitted without a live sign-in test on a Mac |
-| Mac direct download | 1.5.1 | Live, automatic update tested from a 1.6.9 test build |
-| Android | 1.6.0 (38), closed test | versionCode 39 on the closed test "First Test", production not open yet |
-| Windows | 1.5.1 | Package 1.7.0.0 built, uploaded by hand (`docs/app-store/microsoft-store-update.md`) |
+| API and web | 1.7.2 live | Confirm live Stripe fulfillment after migration. The [account deletion page](https://wohnly.app/delete-account) is public. |
+| iPhone and iPad | 1.7.0 build 40 | 1.7.1 build 41 awaits review with automatic release. |
+| Mac App Store | 1.6.0 build 1.6.1 | Apple is reviewing 1.7.0. Keep the processed 1.7.1 build on hold pending TestFlight verification. |
+| Mac direct download | 1.7.1 installed and launched to sign-in | Verify sign-in, session persistence after reopening and household navigation on the exact installed build. Repeat on the TestFlight build. |
+| Android | 1.7.1 code 40 in closed testing on First Test | Production access is under review. No public rollout has started. |
+| Windows | Microsoft Store lists 1.7.1.0 x64 in Austria, Germany, the UK and the US | Verify installation and sign-in on Windows. |
 
-The updater in the 1.5.1 direct download never worked, so people on that version have to download 1.7.0 once by hand. Later versions update themselves.
+The updater in direct Mac version 1.5.1 never worked. Users on that version need to download the current version manually.
+
+- Stripe reconciliation now preserves earlier payments and refunds when a customer pays again. API revision `81462dc` is deployed. Sandbox checkout and refund replay passed. The migrated account and live configuration matched, but no completed live checkout was found.
+- The iPhone sandbox purchase unlocked Pro and survived restart. The RevenueCat test reached the API. Access to the private project and production purchase delivery still need verification.
+- Google enabled AdMob serving for iOS. AdSense still showed "Getting ready" and reported ads.txt missing despite the live seller file. Check the four public guide pages for ad delivery after approval.
 
 ## Architecture
 
