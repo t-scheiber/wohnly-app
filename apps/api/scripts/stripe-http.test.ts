@@ -91,6 +91,35 @@ test("Stripe webhook delivery over loopback HTTP", {
     assert.equal(await prisma.stripePurchase.count({ where: { userId: buyer, active: false } }), 1);
   });
 
+  for (const status of ["active", "expired"]) {
+    await t.test(`a new payment preserves an ${status} pre-migration payment through refund and replay`, async () => {
+      const userId = randomUUID();
+      const prior = "pi_" + randomUUID();
+      const newer = "pi_" + randomUUID();
+      await prisma.user.create({ data: {
+        id: userId, name: "Migration fixture", email: userId + "@example.invalid",
+        subscription: { create: { status, plan: "lifetime", provider: "stripe", providerSubId: prior } },
+      } });
+      try {
+        const paid = (id: string) => deliver(event("checkout.session.completed", {
+          mode: "payment", client_reference_id: userId, payment_intent: id, payment_status: "paid",
+        }));
+        const refund = (id: string) => deliver(event("charge.refunded", { payment_intent: id, refunded: true }));
+        await paid(newer);
+        assert.equal((await getEntitlements(userId)).pro, true);
+        await refund(newer);
+        assert.equal((await getEntitlements(userId)).pro, status === "active");
+        await paid(prior);
+        assert.equal((await getEntitlements(userId)).pro, status === "active");
+        await Promise.all([refund(prior), refund(newer)]);
+        await Promise.all([paid(prior), paid(newer)]);
+        assert.equal((await getEntitlements(userId)).pro, false);
+      } finally {
+        await prisma.user.delete({ where: { id: userId } });
+      }
+    });
+  }
+
   await t.test("a pre-migration subscription stays expired after refund and a late checkout", async () => {
     await prisma.userSubscription.create({ data: {
       userId: legacy, status: "active", plan: "lifetime", provider: "stripe", providerSubId: oldPayment,
