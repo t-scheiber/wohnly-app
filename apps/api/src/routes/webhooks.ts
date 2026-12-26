@@ -18,6 +18,18 @@ const app = new Hono<AppEnv>();
 async function syncStripeSubscription(tx: Prisma.TransactionClient, userId: string) {
   // Serialize the entitlement calculation across different payments for this user.
   await tx.$queryRaw`SELECT id FROM "User" WHERE id = ${userId} FOR NO KEY UPDATE`;
+  // Older accounts kept their only payment ID in UserSubscription. Preserve
+  // both grants and refunds before replacing it with another payment. Never
+  // overwrite a refund or owner already recorded in the per-payment table.
+  await tx.$executeRaw`
+    INSERT INTO "StripePurchase" ("paymentId", "userId", "active", "createdAt")
+    SELECT "providerSubId", "userId", "status" = 'active', "createdAt"
+    FROM "UserSubscription" s
+    WHERE "userId" = ${userId} AND "provider" = 'stripe'
+      AND "providerSubId" IS NOT NULL AND "status" IN ('active', 'expired')
+      AND NOT EXISTS (SELECT 1 FROM "StripePurchase" p WHERE p."paymentId" = s."providerSubId")
+    ON CONFLICT ("paymentId") DO NOTHING
+  `;
   const paid = await tx.stripePurchase.findFirst({ where: { userId, active: true }, orderBy: { createdAt: "asc" } });
   if (paid) {
     const data = { status: "active", plan: "lifetime", provider: "stripe", providerSubId: paid.paymentId };
