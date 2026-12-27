@@ -21,7 +21,7 @@ import { useKeyReconciliation } from "@/lib/hooks/useKeyReconciliation";
 import { useMinVersion } from "@/lib/hooks/useMinVersion";
 import { useServerEvents } from "@/lib/hooks/useServerEvents";
 import { ThemeContext, useTheme, useThemeProvider } from "@/lib/hooks/useTheme";
-import { usePro } from "@/lib/hooks/usePro";
+import { ProContext, useProProvider } from "@/lib/hooks/usePro";
 import {
     addNotificationListeners,
     registerForPushNotifications,
@@ -32,6 +32,7 @@ import { StatusBar } from "expo-status-bar";
 import { useEffect, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
 import {
+    AppState,
     Platform,
     Pressable,
     Text,
@@ -212,8 +213,8 @@ function AuthGate({ children }: { children: React.ReactNode }) {
   >(null);
   // GDPR consent for AdMob. It waits until the account is confirmed free,
   // so paid and still-loading accounts never see the form or start the SDK.
-  const { canShowAds } = usePro();
-  useConsent(canShowAds);
+  const pro = useProProvider();
+  useConsent(pro.canShowAds);
 
   // Reset dismissal when the session user changes (new login) — done as a
   // render-time state adjustment (React docs pattern) instead of an effect.
@@ -227,6 +228,24 @@ function AuthGate({ children }: { children: React.ReactNode }) {
   // for the signed-in query client before consuming it.
   const checkoutReturn = useRef<string | null>(null);
   const userId = session?.user?.id;
+
+  // A web checkout or refund can happen on a different device while this
+  // account stays open. Refresh once per app, regardless of banner count.
+  useEffect(() => {
+    if (!userId) return;
+    const refresh = () => {
+      if (AppState.currentState === "active") {
+        void queryClient.invalidateQueries({ queryKey: ["entitlements", userId] }, { cancelRefetch: false });
+      }
+    };
+    const timer = setInterval(refresh, 5 * 60_000);
+    const subscription = AppState.addEventListener("change", refresh);
+    return () => {
+      clearInterval(timer);
+      subscription.remove();
+    };
+  }, [queryClient, userId]);
+
   useEffect(() => {
     if (Platform.OS !== "web" || isTauri() || isPending || !userId) return;
     const url = new URL(window.location.href);
@@ -342,7 +361,7 @@ function AuthGate({ children }: { children: React.ReactNode }) {
     namePromptDismissedFor !== session.user.id;
 
   return (
-    <>
+    <ProContext.Provider value={pro}>
       {children}
       {needsName && (
         <NamePromptModal
@@ -351,7 +370,7 @@ function AuthGate({ children }: { children: React.ReactNode }) {
         />
       )}
       <ForceUpdateModal visible={versionBlocked} />
-    </>
+    </ProContext.Provider>
   );
 }
 

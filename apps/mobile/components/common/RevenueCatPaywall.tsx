@@ -1,3 +1,4 @@
+import { usePro } from "@/lib/hooks/usePro";
 import { useState } from "react";
 import { Platform, Text, View } from "react-native";
 import { Paywall } from "@/components/common/Paywall";
@@ -15,6 +16,7 @@ interface RevenueCatPaywallProps {
  * once products are linked in the RevenueCat dashboard — no remote paywall required.
  */
 export function RevenueCatPaywall({ onPurchased, onDismiss }: RevenueCatPaywallProps) {
+  const { canUpgrade } = usePro();
   const colorScheme = useColorScheme() ?? "light";
   const colors = Colors[colorScheme];
 
@@ -28,7 +30,7 @@ export function RevenueCatPaywall({ onPurchased, onDismiss }: RevenueCatPaywallP
     );
   }
 
-  return <Paywall onPurchased={onPurchased} onDismiss={onDismiss} />;
+  return <Paywall canBuy={canUpgrade} onPurchased={onPurchased} onDismiss={onDismiss} />;
 }
 
 /**

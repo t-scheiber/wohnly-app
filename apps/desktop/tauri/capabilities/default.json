@@ -12,7 +12,8 @@
     "allow-platform-os",
     "allow-distribution-channel",
     "allow-exchange-apple-identity-token",
-    "iap:default",
+    "iap:allow-get-product-status",
+    "iap:allow-restore-purchases",
     "updater:default",
     "process:allow-restart"
   ]
