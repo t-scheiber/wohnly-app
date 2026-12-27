@@ -82,12 +82,18 @@ This is what the repository shows, in order.
 - **Google Play.** Closed testing submission arrived on 2026-06-21. Google counts 12 testers who stay opted in for 14 days in a row before it opens production. Google received the production access application at 13:59 Vienna time on 26 December 2026. The application is under review. `data_safety_import.csv` holds the data safety form answers, 156 rows, in the format Play Console imports.
 - **Store listings.** `iOSlistings` has 7 iPhone screenshots, `iPadOSlistings` 6, `MacOSlistings` 8 and `Androidlistings` 6. `MSStorelistings` has one listing CSV for each of 42 languages, plus scripts that generate them.
 
-### Release status on 26 December 2026
+### Local candidate 1.7.3
+
+The mobile paywall offers only the one-time ad removal product. Settings keeps Restore Purchases available after activation. Banners and Settings share the same Pro status. If the check fails, retry it in Settings. Desktop can still check existing local ownership and restore purchases. Leave new Mac and Windows sales disabled until the server can verify receipts, link them to the right account and handle refunds. An existing desktop receipt alone does not grant Pro on mobile.
+
+A push to main with a changed Expo version triggers mobile builds and submission to Apple and the closed Play track. Confirm the release plan before merging.
+
+### Release status on 27 December 2026
 
 | Platform | Available version | Next check |
 | --- | --- | --- |
 | API and web | 1.7.2 live | Confirm live Stripe fulfillment after migration. The [account deletion page](https://wohnly.app/delete-account) is public. |
-| iPhone and iPad | 1.7.0 build 40 | 1.7.1 build 41 awaits review with automatic release. |
+| iPhone and iPad | 1.7.1 build 41 | Verify a clean restore and production grant on a second device. |
 | Mac App Store | 1.6.0 build 1.6.1 | Apple is reviewing 1.7.0. Keep the processed 1.7.1 build on hold pending TestFlight verification. |
 | Mac direct download | 1.7.1 installed and launched to sign-in | Verify sign-in, session persistence after reopening and household navigation on the exact installed build. Repeat on the TestFlight build. |
 | Android | 1.7.1 code 40 in closed testing on First Test | Production access is under review. No public rollout has started. |
@@ -96,7 +102,7 @@ This is what the repository shows, in order.
 The updater in direct Mac version 1.5.1 never worked. Users on that version need to download the current version manually.
 
 - Stripe reconciliation now preserves earlier payments and refunds when a customer pays again. API revision `81462dc` is deployed. Sandbox checkout and refund replay passed. The migrated account and live configuration matched, but no completed live checkout was found.
-- The iPhone sandbox purchase unlocked Pro and survived restart. The RevenueCat test reached the API. Access to the private project and production purchase delivery still need verification.
+- The iPhone sandbox purchase unlocked Pro and survived restart. The RevenueCat test reached the API. After the project transfer both store connections reported valid credentials. Production purchase delivery still needs verification.
 - Google enabled AdMob serving for iOS. AdSense still showed "Getting ready" and reported ads.txt missing despite the live seller file. Check the four public guide pages for ad delivery after approval.
 
 ## Architecture

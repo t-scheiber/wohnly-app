@@ -7,6 +7,7 @@ import Purchases, {
   type PurchasesPackage,
   type PurchasesStoreProduct,
 } from "react-native-purchases";
+import { isLifetimeProduct, LIFETIME_SKU } from "./lifetime";
 import { Platform } from "react-native";
 import { isPurchaseCancelled, StoreUnavailableError, withStoreTimeout, type PurchaseOutcome } from "./store-request";
 
@@ -17,11 +18,6 @@ export const REVENUECAT_ENTITLEMENT_ID = "Wohnly Pro";
 const REVENUECAT_PUBLIC_API_KEYS = {
   ios: "appl_RAWeWdPXRbUnvPgaegDJzmpHCwO",
   android: "goog_drczxITwJXQiqAzjihMOBakvibf",
-} as const;
-
-const DEFAULT_STORE_PRODUCT_IDS = {
-  ios: "wohnly_pro_lifetime",
-  android: "wohnly_pro_lifetime",
 } as const;
 
 /** Show paywall UI without a live store product (dev / App Store screenshot). */
@@ -45,20 +41,6 @@ export function getRevenueCatPublicApiKey(): string | undefined {
 
 function getConfiguredOfferingIdentifier(): string | undefined {
   const raw = process.env.EXPO_PUBLIC_REVENUECAT_OFFERING_ID;
-  return typeof raw === "string" && raw.trim() !== "" ? raw.trim() : undefined;
-}
-
-function getConfiguredStoreProductId(): string | undefined {
-  const raw = Platform.select({
-    ios:
-      process.env.EXPO_PUBLIC_REVENUECAT_IOS_PRODUCT_ID ?? DEFAULT_STORE_PRODUCT_IDS.ios,
-    android:
-      process.env.EXPO_PUBLIC_REVENUECAT_ANDROID_PRODUCT_ID ??
-      DEFAULT_STORE_PRODUCT_IDS.android,
-    default:
-      process.env.EXPO_PUBLIC_REVENUECAT_ANDROID_PRODUCT_ID ??
-      DEFAULT_STORE_PRODUCT_IDS.android,
-  });
   return typeof raw === "string" && raw.trim() !== "" ? raw.trim() : undefined;
 }
 
@@ -87,33 +69,13 @@ export function isRevenueCatStoreSetupError(error: PurchasesError | Error | unkn
   );
 }
 
-/** Package is only purchasable when the native store returned product metadata (price). */
-export function packageHasStoreProduct(pkg: PurchasesPackage | null | undefined): boolean {
-  const product = pkg?.product;
-  if (!product?.identifier) return false;
-  return product.price > 0 || Boolean(product.priceString);
-}
-
-export function pickPurchasablePackage(
-  offering: PurchasesOffering | null | undefined,
-): PurchasesPackage | null {
-  if (!offering) return null;
-  const candidates = [
-    offering.lifetime,
-    offering.annual,
-    offering.monthly,
-    offering.weekly,
-    offering.sixMonth,
-    offering.threeMonth,
-    offering.twoMonth,
-    ...(offering.availablePackages ?? []),
-  ].filter(Boolean) as PurchasesPackage[];
-
-  for (const pkg of candidates) {
-    if (packageHasStoreProduct(pkg)) return pkg;
-  }
-
-  return null;
+function pickPurchasablePackage(
+  offering: PurchasesOffering | null,
+): PurchasesPackage | undefined {
+  if (!offering) return undefined;
+  return [offering.lifetime, ...offering.availablePackages].find(
+    (pkg): pkg is PurchasesPackage => !!pkg && isLifetimeProduct(pkg.product),
+  );
 }
 
 function getOfferingByIdentifier(
@@ -152,42 +114,25 @@ export type PaywallPurchaseTarget =
 /**
  * Resolves a package (preferred) or store product for the current platform.
  */
-export async function resolvePaywallPurchaseTarget(): Promise<PaywallPurchaseTarget | null> {
+export async function resolvePaywallPurchaseTarget(userId: string): Promise<PaywallPurchaseTarget | null> {
+  await verifyStoreUser(userId);
+  const configuredSku = Platform.OS === "ios"
+    ? process.env.EXPO_PUBLIC_REVENUECAT_IOS_PRODUCT_ID
+    : process.env.EXPO_PUBLIC_REVENUECAT_ANDROID_PRODUCT_ID;
+  if (configuredSku != null && configuredSku.trim() !== LIFETIME_SKU) return null;
   const offerings = await withStoreTimeout(Purchases.getOfferings());
   const offering = findOfferingWithPurchasablePackage(offerings);
   const pkg = pickPurchasablePackage(offering);
+  if (offering && pkg) return { kind: "package", pkg, offering };
 
-  if (offering && pkg && packageHasStoreProduct(pkg)) {
-    return { kind: "package", pkg, offering };
-  }
-
-  const productId = getConfiguredStoreProductId();
-  if (!productId) return null;
-
-  try {
-    const products = await withStoreTimeout(
-      Purchases.getProducts([productId], PRODUCT_CATEGORY.NON_SUBSCRIPTION),
-    );
-    const product = products[0];
-    if (product && (product.price > 0 || product.priceString)) {
-      return { kind: "product", product };
-    }
-  } catch (err) {
-    console.error("[RevenueCat] getProducts failed:", err);
-  }
-
-  return null;
+  const products = await withStoreTimeout(
+    Purchases.getProducts([LIFETIME_SKU], PRODUCT_CATEGORY.NON_SUBSCRIPTION),
+  );
+  const product = products.find(isLifetimeProduct);
+  return product ? { kind: "product", product } : null;
 }
 
-export async function getPaywallPriceString(): Promise<string | null> {
-  const target = await resolvePaywallPurchaseTarget();
-  if (!target) return null;
-  if (target.kind === "package") return target.pkg.product.priceString;
-  return target.product.priceString;
-}
-
-// Multiple banners and the app root can mount together. Serialize SDK identity
-// changes and share the same initialization across hooks for the current user.
+// Serialize SDK account changes, including development remounts.
 let pending: { userId: string; ready: Promise<void> } | undefined;
 
 export function initRevenueCat(userId: string): Promise<void> {
@@ -208,14 +153,7 @@ async function configureRevenueCat(userId: string) {
   Purchases.setLogLevel(__DEV__ ? LOG_LEVEL.DEBUG : LOG_LEVEL.ERROR);
 
   const apiKey = getRevenueCatPublicApiKey();
-  if (!apiKey) {
-    if (__DEV__) {
-      console.warn(
-        "[RevenueCat] Missing EXPO_PUBLIC_REVENUECAT_IOS_KEY / EXPO_PUBLIC_REVENUECAT_ANDROID_KEY — in-app purchases are disabled.",
-      );
-    }
-    return;
-  }
+  if (!apiKey) throw new StoreUnavailableError("Purchases are unavailable.");
 
   if (await Purchases.isConfigured()) {
     if (await Purchases.getAppUserID() !== userId) await Purchases.logIn(userId);
@@ -239,6 +177,19 @@ export async function checkPro(): Promise<boolean> {
   }
 }
 
+// A user action must never switch the SDK back to a previous account.
+async function verifyStoreUser(userId: string) {
+  const identity = pending;
+  if (Platform.OS === "web" || !userId || identity?.userId !== userId) {
+    throw new StoreUnavailableError("Store account unavailable.");
+  }
+  await withStoreTimeout(identity.ready);
+  const storeUser = await withStoreTimeout(Purchases.getAppUserID());
+  if (identity !== pending || storeUser !== userId) {
+    throw new StoreUnavailableError("Store account changed.");
+  }
+}
+
 async function executePurchase(target: PaywallPurchaseTarget) {
   if (target.kind === "package") {
     return Purchases.purchasePackage(target.pkg);
@@ -247,10 +198,10 @@ async function executePurchase(target: PaywallPurchaseTarget) {
 }
 
 /** Purchase the lifetime "Wohnly Pro" package. */
-export async function purchaseLifetime(): Promise<PurchaseOutcome> {
+export async function purchaseLifetime(userId: string, target: PaywallPurchaseTarget): Promise<PurchaseOutcome> {
   try {
-    const target = await resolvePaywallPurchaseTarget();
-    if (!target) {
+    await verifyStoreUser(userId);
+    if (!isLifetimeProduct(target.kind === "package" ? target.pkg.product : target.product)) {
       throw new StoreUnavailableError("No lifetime package or product found in offerings. Please check your RevenueCat dashboard configuration.");
     }
 
@@ -268,8 +219,9 @@ export async function purchaseLifetime(): Promise<PurchaseOutcome> {
 /**
  * Restore previous purchases (e.g., after reinstall or new device).
  */
-export async function restorePurchases(): Promise<boolean> {
+export async function restorePurchases(userId: string): Promise<boolean> {
   try {
+    await verifyStoreUser(userId);
     const customerInfo = await Purchases.restorePurchases();
     return customerInfo.entitlements.active[REVENUECAT_ENTITLEMENT_ID] !== undefined;
   } catch (err) {

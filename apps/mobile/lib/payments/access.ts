@@ -1,8 +1,14 @@
-// A single verified purchase grants Pro. Ads need every applicable source
-// to confirm free access. Undefined includes pending and unavailable checks.
-export function resolveAccess(apiPro: boolean | undefined, storePro: boolean | undefined, adsAllowed: boolean) {
+// One verified grant is enough. An unanswered check is never evidence
+// that the account is free, even if the other source says it is.
+export function resolveAccess(
+  apiPro: boolean | undefined,
+  storePro: boolean | undefined,
+  platform: "native" | "web" | "desktop",
+) {
+  const free = apiPro === false && storePro === false;
   return {
     isPro: apiPro === true || storePro === true,
-    canShowAds: adsAllowed && apiPro === false && storePro === false,
+    canShowAds: free && platform === "native",
+    canUpgrade: free && platform !== "desktop",
   };
 }

@@ -41,7 +41,8 @@ import { useRouter } from "expo-router";
 import * as Sharing from "expo-sharing";
 import { restoreDesktopPro } from "@/lib/payments/desktop-store";
 import { Check } from "lucide-react-native";
-import { useState } from "react";
+import { useRef, useState } from "react";
+import { StoreUnavailableError } from "@/lib/payments/store-request";
 import { useTranslation } from "react-i18next";
 import {
     Platform,
@@ -324,7 +325,9 @@ export default function SettingsScreen() {
   const { t, i18n } = useTranslation();
   const { data: session } = authClient.useSession();
   const { data: membersData } = useHouseholdMembers();
-  const { isPro } = usePro();
+  const { isPro, canUpgrade, isLoading: checkingPro, needsRetry, retryAccess } = usePro();
+  const billingBusy = useRef(false);
+  const canRestore = Platform.OS !== "web" || isTauri();
   const adPrivacyRequired = usePrivacyOptionsRequired();
   const setNickname = useSetNickname();
   const leaveHousehold = useLeaveHousehold();
@@ -469,6 +472,8 @@ export default function SettingsScreen() {
   };
 
   const handleUpgrade = async () => {
+    if (!canUpgrade || billingBusy.current || isTauri()) return;
+    billingBusy.current = true;
     try {
       // The paywall loads the price itself and offers a retry, so open it at once
       // instead of leaving the tap without a response while the store answers.
@@ -497,10 +502,14 @@ export default function SettingsScreen() {
         t("common.error"),
         err instanceof Error ? err.message : t("common.error"),
       );
+    } finally {
+      billingBusy.current = false;
     }
   };
 
   const handleRestore = async () => {
+    if (!session?.user.id || billingBusy.current || !canRestore) return;
+    billingBusy.current = true;
     try {
       if (Platform.OS === "web") {
         if (!isTauri()) return;
@@ -511,7 +520,7 @@ export default function SettingsScreen() {
         );
         return;
       }
-      const success = await restorePurchases();
+      const success = await restorePurchases(session.user.id);
       if (success) {
         await queryClient.invalidateQueries({ queryKey: ["entitlements"] });
       }
@@ -520,7 +529,7 @@ export default function SettingsScreen() {
         success ? t("settings.restoreSuccess") : t("settings.restoreNone"),
       );
     } catch (err) {
-      if (isRevenueCatStoreSetupError(err)) {
+      if (err instanceof StoreUnavailableError || isRevenueCatStoreSetupError(err)) {
         Alert.alert(t("settings.premium", "Wohnly Pro"), t("settings.premiumCouldNotLoadOfferings"));
         return;
       }
@@ -528,6 +537,8 @@ export default function SettingsScreen() {
         t("common.error"),
         err instanceof Error ? err.message : t("common.error"),
       );
+    } finally {
+      billingBusy.current = false;
     }
   };
 
@@ -793,17 +804,18 @@ export default function SettingsScreen() {
             colors={colors}
             label={t("settings.subscription")}
             value={
-              isPro ? t("settings.active") : t("settings.free")
+              isPro ? t("settings.active") : checkingPro ? t("common.loading")
+                : needsRetry ? t("common.retry") : t("settings.free")
             }
-            onPress={isPro ? undefined : handleUpgrade}
-            isLast={isPro}
+            onPress={needsRetry ? retryAccess : canUpgrade ? handleUpgrade : undefined}
+            isLast={!canRestore}
           />
-          {!isPro && (Platform.OS !== "web" || isTauri()) && (
+          {canRestore && (
             <SettingsRow
               colors={colors}
               label={t("settings.restorePurchases")}
               onPress={handleRestore}
-              isLast={!isPaywallPreviewEnabled()}
+              isLast={isPro || Platform.OS === "web" || !isPaywallPreviewEnabled()}
             />
           )}
           {!isPro &&
@@ -1405,7 +1417,7 @@ export default function SettingsScreen() {
         </Pressable>
       </AppModal>
 
-      {(Platform.OS !== "web" || isTauri()) && (
+      {Platform.OS !== "web" && paywallModalOpen && (
         <AppModal
           visible={paywallModalOpen}
           animationType="slide"
@@ -1414,6 +1426,11 @@ export default function SettingsScreen() {
         >
           <View style={{ flex: 1, backgroundColor: colors.background }}>
             <Paywall
+              canBuy={canUpgrade}
+              onRestored={() => {
+                setPaywallModalOpen(false);
+                void queryClient.invalidateQueries({ queryKey: ["entitlements"] });
+              }}
               onPurchased={() => {
                 setPaywallModalOpen(false);
                 void queryClient.invalidateQueries({

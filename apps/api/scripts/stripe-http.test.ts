@@ -13,7 +13,9 @@ test("Stripe webhook delivery over loopback HTTP", {
 }, async (t) => {
   assert.match(new URL(process.env.DATABASE_URL!).pathname, /_test$/);
   const secret = "whsec_" + randomUUID();
-  process.env.STRIPE_SECRET_KEY = "sk_test_placeholder";
+  // Only the webhook verifier is exercised. A synthetic prefix makes the
+  // handler enforce live mode without using a credential or calling Stripe.
+  process.env.STRIPE_SECRET_KEY = ["sk", "live", "fixture"].join("_");
   process.env.STRIPE_WEBHOOK_SECRET = secret;
   const stripe = new Stripe("sk_test_placeholder");
   const { default: webhooks } = await import("../src/routes/webhooks.js");
@@ -45,8 +47,8 @@ test("Stripe webhook delivery over loopback HTTP", {
   const url = `http://127.0.0.1:${address.port}/api/webhooks/stripe`;
 
   // Use non-compact JSON so parsing and reserializing before verification would fail.
-  function event(type: string, object: unknown) {
-    return JSON.stringify({ id: "evt_" + randomUUID(), object: "event", type, data: { object } }, null, 2);
+  function event(type: string, object: unknown, livemode = true) {
+    return JSON.stringify({ id: "evt_" + randomUUID(), object: "event", livemode, type, data: { object } }, null, 2);
   }
   const sign = (payload: string, timestamp?: number) =>
     stripe.webhooks.generateTestHeaderString({ payload, secret, timestamp });
@@ -60,7 +62,9 @@ test("Stripe webhook delivery over loopback HTTP", {
     else assert.deepEqual(data, { error: signature ? "Invalid signature" : "Missing signature" });
   }
   const session = { mode: "payment", client_reference_id: buyer, payment_intent: payment };
-  const success = event("checkout.session.async_payment_succeeded", { ...session, payment_status: "paid" });
+  const success = event("checkout.session.async_payment_succeeded", {
+    ...session, payment_status: "paid", metadata: { userId: buyer, product: "wohnly_pro_lifetime" },
+  });
 
   await t.test("missing, mismatched and stale signatures leave no payment or entitlement", async () => {
     await deliver(success, "", 400);
@@ -68,6 +72,33 @@ test("Stripe webhook delivery over loopback HTTP", {
     await deliver(success, sign(success, Math.floor(Date.now() / 1000) - 3600), 400);
     assert.equal(await prisma.stripePurchase.count({ where: { paymentId: payment } }), 0);
     assert.equal(await prisma.userSubscription.count({ where: { userId: buyer } }), 0);
+  });
+
+  await t.test("test-mode charges and refunds leave no record in live mode", async () => {
+    const payloads = [
+      event("checkout.session.completed", { ...session, payment_status: "paid" }, false),
+      event("charge.refunded", { payment_intent: payment, refunded: true }, false),
+    ];
+    for (const body of payloads) {
+      const response = await fetch(url, {
+        method: "POST", headers: { "stripe-signature": sign(body) }, body,
+      });
+      assert.equal(response.status, 200);
+      assert.deepEqual(await response.json(), { ignored: true });
+    }
+    assert.equal(await prisma.stripePurchase.count({ where: { paymentId: payment } }), 0);
+    assert.equal((await getEntitlements(buyer)).pro, false);
+  });
+
+  await t.test("conflicting accounts and other products never grant access", async () => {
+    for (const metadata of [{ userId: legacy }, { userId: buyer, product: "other" }]) {
+      await deliver(event("checkout.session.completed", {
+        ...session, payment_status: "paid", metadata,
+      }));
+    }
+    assert.equal(await prisma.stripePurchase.count({ where: { paymentId: payment } }), 0);
+    assert.equal((await getEntitlements(buyer)).pro, false);
+    assert.equal((await getEntitlements(legacy)).pro, false);
   });
 
   await t.test("delayed success and exact replays grant once, full refund stays final", async () => {

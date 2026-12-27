@@ -6,8 +6,10 @@ import type { AppEnv } from "../types.js";
 import Stripe from "stripe";
 import type { Prisma } from "@prisma/client";
 
-const stripe = process.env.STRIPE_SECRET_KEY
-  ? new Stripe(process.env.STRIPE_SECRET_KEY, {
+const lifetimeProduct = "wohnly_pro_lifetime";
+const stripeKey = process.env.STRIPE_SECRET_KEY;
+const stripe = stripeKey
+  ? new Stripe(stripeKey, {
       apiVersion: "2025-04-30.basil" as any,
     })
   : null;
@@ -95,7 +97,7 @@ app.post("/revenuecat", async (c) => {
 
   const payload = await c.req.json();
   const event = payload?.event ?? payload;
-  if (event?.product_id !== "wohnly_pro_lifetime" ||
+  if (event?.product_id !== lifetimeProduct ||
       !["APP_STORE", "PLAY_STORE", "MAC_APP_STORE"].includes(event.store) ||
       (process.env.NODE_ENV === "production" && event.environment !== "PRODUCTION")) {
     return c.json({ ignored: true });
@@ -170,7 +172,7 @@ app.post("/stripe/checkout", requireAuth, async (c) => {
     cancel_url: `${appUrl}/?purchase=cancelled`,
     customer_email: user?.email || undefined,
     client_reference_id: userId,
-    metadata: { userId },
+    metadata: { userId, product: lifetimeProduct },
   });
 
   return c.json({ url: session.url });
@@ -190,11 +192,24 @@ app.post("/stripe", async (c) => {
     return c.json({ error: "Invalid signature" }, 400);
   }
 
+  // Test events must never grant or revoke access on the live account.
+  if (/^(sk|rk)_live_/.test(stripeKey ?? "") && event.livemode !== true) {
+    return c.json({ ignored: true });
+  }
+
   switch (event.type) {
     case "checkout.session.completed":
     case "checkout.session.async_payment_succeeded": {
       const session = event.data.object as Stripe.Checkout.Session;
-      const userId = session.client_reference_id || session.metadata?.userId;
+      // Historical sessions used either owner field and had no product tag.
+      // Reject conflicting owners and explicitly unrelated products.
+      const owner = session.metadata?.userId;
+      const product = session.metadata?.product;
+      if ((product != null && product !== lifetimeProduct) ||
+          (owner && session.client_reference_id && owner !== session.client_reference_id)) {
+        break;
+      }
+      const userId = session.client_reference_id || owner;
 
       if (userId && session.payment_status === "paid" && session.mode === "payment") {
         // Store payment_intent as providerSubId so charge.refunded events can match

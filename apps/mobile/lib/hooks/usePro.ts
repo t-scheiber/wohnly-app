@@ -1,5 +1,6 @@
-import { useState, useEffect } from "react";
+import { createContext, useContext, useState, useEffect } from "react";
 import { Platform } from "react-native";
+import { withStoreTimeout } from "@/lib/payments/store-request";
 import { resolveAccess } from "@/lib/payments/access";
 import { initRevenueCat, REVENUECAT_ENTITLEMENT_ID } from "@/lib/payments/setup";
 import Purchases from "react-native-purchases";
@@ -12,18 +13,12 @@ import {
   DESKTOP_PRO_CHANGED_EVENT,
 } from "@/lib/payments/desktop-store";
 
-/**
- * Hook to check and reactively track the user's Pro status.
- *
- * Combines two sources so paying on ANY platform grants Pro everywhere:
- * - RevenueCat (mobile in-app purchases — iOS/Android)
- * - API entitlements (database — Stripe web/desktop purchases + RevenueCat webhooks)
- *
- * A user is Pro if EITHER source says so.
- */
-export function usePro() {
+// The API shares web and mobile grants across the user's devices.
+// A legacy desktop receipt applies only to the local store installation.
+export function useProProvider() {
   const [customer, setCustomer] = useState<{ userId: string; info: CustomerInfo | null }>();
-  const [desktopPro, setDesktopPro] = useState(false);
+  const [attempt, setAttempt] = useState(0);
+  const [desktopPro, setDesktopPro] = useState<boolean | undefined>(false);
   const [desktopLoading, setDesktopLoading] = useState(isTauri());
 
   const { data: session } = authClient.useSession();
@@ -43,11 +38,11 @@ export function usePro() {
     };
 
     setCustomer(undefined);
-    void initRevenueCat(userId).then(async () => {
+    void withStoreTimeout(initRevenueCat(userId)).then(async () => {
       if (disposed) return;
       Purchases.addCustomerInfoUpdateListener(update);
       listening = true;
-      const info = await Purchases.getCustomerInfo();
+      const info = await withStoreTimeout(Purchases.getCustomerInfo());
       if (!receivedUpdate) update(info);
     }).catch(() => {
       if (!disposed && !receivedUpdate) setCustomer({ userId, info: null });
@@ -56,31 +51,56 @@ export function usePro() {
       disposed = true;
       if (listening) Purchases.removeCustomerInfoUpdateListener(update);
     };
-  }, [userId]);
+  }, [userId, attempt]);
 
   useEffect(() => {
     if (!isTauri()) return;
-    if (!session) {
+    if (!userId) {
       setDesktopPro(false);
       setDesktopLoading(false);
       return;
     }
 
-    const refresh = () => checkDesktopPro()
-      .then(setDesktopPro)
-      .catch(() => setDesktopPro(false))
-      .finally(() => setDesktopLoading(false));
-
+    let request = 0;
+    const refresh = async () => {
+      const current = ++request;
+      const owned = await checkDesktopPro().catch(() => undefined);
+      if (request === current) {
+        setDesktopPro(owned);
+        setDesktopLoading(false);
+      }
+    };
     setDesktopLoading(true);
     void refresh();
     window.addEventListener(DESKTOP_PRO_CHANGED_EVENT, refresh);
-    return () => window.removeEventListener(DESKTOP_PRO_CHANGED_EVENT, refresh);
-  }, [session]);
+    return () => {
+      request++;
+      window.removeEventListener(DESKTOP_PRO_CHANGED_EVENT, refresh);
+    };
+  }, [userId, attempt]);
 
   const storePro = Platform.OS === "web" ? desktopPro :
     customerInfo ? !!customerInfo.entitlements.active[REVENUECAT_ENTITLEMENT_ID] : undefined;
-  const access = resolveAccess(api.data?.pro, storePro, !!userId && !isTauri() && !api.isError);
+  const platform = isTauri() ? "desktop" : Platform.OS === "web" ? "web" : "native";
+  const apiPro = !userId || (api.isError && !api.data?.pro) ? undefined : api.data?.pro;
+  const access = resolveAccess(apiPro, storePro, platform);
   const isLoading = api.isLoading || desktopLoading ||
     (!!userId && Platform.OS !== "web" && customerInfo === undefined);
-  return { ...access, isLoading, customerInfo: customerInfo ?? null };
+  const needsRetry = !access.isPro && !isLoading && (apiPro == null || storePro == null);
+  const retryAccess = () => {
+    if (!userId || !needsRetry) return;
+    if (apiPro == null) void api.refetch();
+    if (storePro == null) setAttempt((value) => value + 1);
+  };
+  return { ...access, isLoading, needsRetry, retryAccess, customerInfo: customerInfo ?? null };
+}
+
+// Settings, consent and every banner must see the same SDK result. A retry in
+// Settings also repairs the app-wide check after an offline launch.
+export const ProContext = createContext<ReturnType<typeof useProProvider> | null>(null);
+
+export function usePro() {
+  const pro = useContext(ProContext);
+  if (!pro) throw new Error("usePro requires the signed-in app provider");
+  return pro;
 }

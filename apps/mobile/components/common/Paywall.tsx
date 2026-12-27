@@ -1,5 +1,5 @@
 import { openUrl } from "@/lib/utils/open-url";
-import { useCallback, useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { View, Text, Platform, ScrollView, TouchableOpacity } from "react-native";
 import { Alert } from "@/lib/utils/alert";
 import { useTranslation } from "react-i18next";
@@ -8,75 +8,63 @@ import { Card } from "../ui/Card";
 import { Badge } from "../ui/Badge";
 import { Spinner } from "../ui/Spinner";
 import {
-  getPaywallPriceString,
+  resolvePaywallPurchaseTarget,
+  type PaywallPurchaseTarget,
   isRevenueCatStoreSetupError,
   purchaseLifetime,
   restorePurchases,
 } from "@/lib/payments/setup";
 import { Colors } from "@/constants/Colors";
 import { useColorScheme } from "@/hooks/use-color-scheme";
-import { isTauri } from "@/lib/auth/tauri";
-import {
-  getDesktopStorePrice,
-  purchaseDesktopPro,
-  restoreDesktopPro,
-} from "@/lib/payments/desktop-store";
+import { authClient } from "@/lib/auth/client";
 import { TITLE_MAX_FONT_SCALE } from "@/constants/typography";
 import { paywallCtaLabel, toPaywallPrice, type PaywallPrice } from "@/lib/payments/paywallPrice";
 import { StoreUnavailableError } from "@/lib/payments/store-request";
 
 interface PaywallProps {
+  canBuy: boolean;
   onPurchased?: () => void;
+  onRestored?: () => void;
   onDismiss?: () => void;
 }
 
-const proFeatures = [
-  "paywallFeatureMembers",
-  "paywallFeatureChores",
-  "paywallFeatureCalendar",
-  "paywallFeatureExpenses",
-  "paywallFeatureSubscriptions",
-  "paywallFeatureEncryption",
-  "paywallFeatureNotifications",
-  "paywallFeatureDarkMode",
-  "paywallFeatureNoAds",
-] as const;
-
-export function Paywall({ onPurchased, onDismiss }: PaywallProps) {
+export function Paywall({ canBuy, onPurchased, onRestored, onDismiss }: PaywallProps) {
+  const { data: session } = authClient.useSession();
+  const userId = session?.user?.id;
   const { t } = useTranslation();
   const colorScheme = useColorScheme() ?? "light";
   const colors = Colors[colorScheme];
   const [purchasing, setPurchasing] = useState(false);
   const [restoring, setRestoring] = useState(false);
-  const [price, setPrice] = useState<PaywallPrice>({ status: "loading" });
-
-  const fetchPrice = useCallback((): Promise<PaywallPrice> => {
-    const request = isTauri()
-      ? getDesktopStorePrice()
-      : Platform.OS !== "web"
-        ? getPaywallPriceString()
-        : Promise.resolve(null);
-    return request
-      .then((priceString) => toPaywallPrice(priceString))
-      .catch((): PaywallPrice => ({ status: "unavailable" }));
-  }, []);
+  const inFlight = useRef(false);
+  const [attempt, setAttempt] = useState(0);
+  const [offer, setOffer] = useState<{
+    userId: string;
+    target: PaywallPurchaseTarget | null;
+  }>();
 
   useEffect(() => {
+    if (!userId || Platform.OS === "web") return;
     let active = true;
-    void fetchPrice().then((next) => {
-      if (active) setPrice(next);
+    void resolvePaywallPurchaseTarget(userId).catch(() => null).then((target) => {
+      if (active) setOffer({ userId, target });
     });
-    return () => {
-      active = false;
-    };
-  }, [fetchPrice]);
+    return () => { active = false; };
+  }, [userId, attempt]);
 
-  const retryPrice = useCallback(() => {
-    setPrice({ status: "loading" });
-    void fetchPrice().then(setPrice);
-  }, [fetchPrice]);
+  const retryPrice = () => {
+    setOffer(undefined);
+    setAttempt((value) => value + 1);
+  };
 
-  if (Platform.OS === "web" && !isTauri()) {
+  // Keep the exact store item the user saw. A second lookup at purchase
+  // time could return a different offering or a different price.
+  const target = offer?.userId === userId ? offer?.target : undefined;
+  const price: PaywallPrice = target === undefined
+    ? { status: "loading" }
+    : toPaywallPrice(target?.kind === "package" ? target.pkg.product.priceString : target?.product.priceString);
+
+  if (Platform.OS === "web") {
     return (
       <View style={{ padding: 24, alignItems: "center" }}>
         <Text style={{ color: colors.text, fontSize: 16 }}>
@@ -86,14 +74,13 @@ export function Paywall({ onPurchased, onDismiss }: PaywallProps) {
     );
   }
 
-  const canPurchase = price.status === "ready" && !purchasing && !restoring;
+  const canPurchase = canBuy && price.status === "ready" && !purchasing && !restoring;
   const handlePurchase = async () => {
-    if (!canPurchase) return;
+    if (!canPurchase || !userId || !target || inFlight.current) return;
+    inFlight.current = true;
     setPurchasing(true);
     try {
-      const outcome = isTauri()
-        ? await purchaseDesktopPro()
-        : await purchaseLifetime();
+      const outcome = await purchaseLifetime(userId, target);
       if (outcome === "purchased") {
         onPurchased?.();
       } else if (outcome === "not_active") {
@@ -109,24 +96,25 @@ export function Paywall({ onPurchased, onDismiss }: PaywallProps) {
         err instanceof Error ? err.message : t("common.error"),
       );
     } finally {
+      inFlight.current = false;
       setPurchasing(false);
     }
   };
 
   const handleRestore = async () => {
+    if (!userId || inFlight.current) return;
+    inFlight.current = true;
     setRestoring(true);
     try {
-      const success = isTauri()
-        ? await restoreDesktopPro()
-        : await restorePurchases();
+      const success = await restorePurchases(userId);
       if (success) {
         Alert.alert(t("settings.pro"), t("settings.restoreSuccess"));
-        onPurchased?.();
+        (onRestored ?? onPurchased)?.();
       } else {
         Alert.alert(t("settings.pro"), t("settings.restoreNone"));
       }
     } catch (err: unknown) {
-      if (isRevenueCatStoreSetupError(err)) {
+      if (err instanceof StoreUnavailableError || isRevenueCatStoreSetupError(err)) {
         Alert.alert(t("settings.pro"), t("settings.premiumCouldNotLoadOfferings"));
         return;
       }
@@ -135,6 +123,7 @@ export function Paywall({ onPurchased, onDismiss }: PaywallProps) {
         err instanceof Error ? err.message : t("common.error"),
       );
     } finally {
+      inFlight.current = false;
       setRestoring(false);
     }
   };
@@ -182,36 +171,21 @@ export function Paywall({ onPurchased, onDismiss }: PaywallProps) {
       </View>
 
       <Card>
-        {proFeatures.map((key, i) => (
-          <View
-            key={key}
-            style={{
-              flexDirection: "row",
-              alignItems: "center",
-              paddingVertical: 10,
-              borderBottomWidth: i < proFeatures.length - 1 ? 1 : 0,
-              borderBottomColor: colors.border,
-              gap: 10,
-            }}
-          >
-            <Text style={{ color: colors.success, fontSize: 16 }}>✓</Text>
-            <Text style={{ color: colors.text, fontSize: 15, flex: 1 }}>
-              {t(`settings.${key}`)}
-            </Text>
-          </View>
-        ))}
+        <Text style={{ color: colors.text, fontSize: 17, textAlign: "center" }}>
+          {t("settings.paywallFeatureNoAds")}
+        </Text>
       </Card>
 
       <Button onPress={handlePurchase} disabled={!canPurchase} loading={purchasing} size="lg">
         {paywallCtaLabel(price, t)}
       </Button>
 
-      <Button variant="ghost" onPress={handleRestore} disabled={purchasing} loading={restoring} size="sm">
+      <Button variant="ghost" onPress={handleRestore} disabled={purchasing || restoring} loading={restoring} size="sm">
         {t("settings.restorePurchases")}
       </Button>
 
       {onDismiss && (
-        <Button variant="ghost" onPress={onDismiss} size="sm">
+        <Button variant="ghost" onPress={onDismiss} disabled={purchasing || restoring} size="sm">
           {t("settings.paywallMaybeLater")}
         </Button>
       )}
@@ -223,7 +197,9 @@ export function Paywall({ onPurchased, onDismiss }: PaywallProps) {
         </Text>
         <View style={{ flexDirection: "row", gap: 16 }}>
           <TouchableOpacity
-            onPress={() => void openUrl("https://www.apple.com/legal/internet-services/itunes/dev/stgula/").catch(() => {})}
+            onPress={() => void openUrl(Platform.OS === "ios"
+              ? "https://www.apple.com/legal/internet-services/itunes/dev/stgula/"
+              : "https://wohnly.app/terms-of-service").catch(() => {})}
             accessibilityRole="link"
             accessibilityLabel={t("settings.paywallTermsOfUse", "Terms of Use (EULA)")}
           >
