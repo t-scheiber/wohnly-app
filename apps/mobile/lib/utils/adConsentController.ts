@@ -44,6 +44,7 @@ export function createAdConsentController(
   let sdkStarted = false;
   let sdkStarting: Promise<boolean> | null = null;
   let gathering: Promise<void> | null = null;
+  let privacyForm: Promise<void> | null = null;
 
   function update(next: Partial<AdConsentState>) {
     const merged = { ...state, ...next };
@@ -106,6 +107,12 @@ export function createAdConsentController(
   async function start() {
     if (!freeAccount) return;
     const id = ++run;
+    // A free account can return while the previous form is still open.
+    // Wait for dismissal before reading the new choice or showing another form.
+    if (privacyForm) {
+      await privacyForm.catch(() => {});
+      if (!isCurrent(id)) return;
+    }
     // Google's order: gather consent first (UMP shows the form only where
     // it is required, e.g. the EEA), then start the SDK and load ads.
     // A quick free -> unknown -> free flip reuses the form already open.
@@ -144,17 +151,22 @@ export function createAdConsentController(
     },
 
     /** Re-opens Google's consent form, then re-applies the user's choice. */
-    async showPrivacyOptions(): Promise<void> {
+    showPrivacyOptions(): Promise<void> {
+      // A second presentation can fail immediately and restore a banner
+      // beneath the first form while the user is still editing their choice.
+      if (privacyForm) return privacyForm;
       // Hide ads while the choice may be changing, and cancel older runs.
       const id = ++run;
       update({ adsReady: false });
-      try {
-        await deps.showPrivacyOptionsForm();
-      } finally {
-        // Re-read consent even when the form failed to open, so an error
-        // does not leave a free account without its consented ads.
+      privacyForm = (async () => {
+        if (gathering) await gathering;
+        if (id === run) await deps.showPrivacyOptionsForm();
+      })().finally(async () => {
+        privacyForm = null;
+        // A failed presentation may still leave a valid stored choice.
         if (isCurrent(id)) await applyConsentInfo(id);
-      }
+      });
+      return privacyForm;
     },
   };
 }

@@ -16,6 +16,7 @@ import {
 } from "@/lib/payments/setup";
 import { Colors } from "@/constants/Colors";
 import { useColorScheme } from "@/hooks/use-color-scheme";
+import { usePro } from "@/lib/hooks/usePro";
 import { authClient } from "@/lib/auth/client";
 import { TITLE_MAX_FONT_SCALE } from "@/constants/typography";
 import { paywallCtaLabel, toPaywallPrice, type PaywallPrice } from "@/lib/payments/paywallPrice";
@@ -29,6 +30,7 @@ interface PaywallProps {
 }
 
 export function Paywall({ canBuy, onPurchased, onRestored, onDismiss }: PaywallProps) {
+  const { applyStoreResult } = usePro();
   const { data: session } = authClient.useSession();
   const userId = session?.user?.id;
   const { t } = useTranslation();
@@ -80,7 +82,7 @@ export function Paywall({ canBuy, onPurchased, onRestored, onDismiss }: PaywallP
     inFlight.current = true;
     setPurchasing(true);
     try {
-      const outcome = await purchaseLifetime(userId, target);
+      const outcome = await purchaseLifetime(userId, target, applyStoreResult);
       if (outcome === "purchased") {
         onPurchased?.();
       } else if (outcome === "not_active") {
@@ -106,7 +108,7 @@ export function Paywall({ canBuy, onPurchased, onRestored, onDismiss }: PaywallP
     inFlight.current = true;
     setRestoring(true);
     try {
-      const success = await restorePurchases(userId);
+      const success = await restorePurchases(userId, applyStoreResult);
       if (success) {
         Alert.alert(t("settings.pro"), t("settings.restoreSuccess"));
         (onRestored ?? onPurchased)?.();

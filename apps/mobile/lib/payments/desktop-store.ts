@@ -1,9 +1,8 @@
 import { isTauri, tauriInvoke } from "@/lib/auth/tauri";
-import { withStoreTimeout } from "./store-request";
+import { StoreUnavailableError, withStoreTimeout } from "./store-request";
 
 export const DESKTOP_PRO_PRODUCT_ID =
   process.env.EXPO_PUBLIC_DESKTOP_PRO_PRODUCT_ID ?? "wohnly_pro_lifetime";
-export const DESKTOP_PRO_CHANGED_EVENT = "wohnly:desktop-pro-changed";
 
 interface Purchase {
   productId: string;
@@ -15,6 +14,7 @@ interface RestoreResponse {
 }
 
 interface ProductStatus {
+  productId: string;
   isOwned: boolean;
   purchaseState?: number;
 }
@@ -27,15 +27,16 @@ function requireDesktopStore() {
 // sale with the signed-in Wohnly account or revoke it on another platform.
 export async function restoreDesktopPro(): Promise<boolean> {
   requireDesktopStore();
-  const result = await tauriInvoke<RestoreResponse>("plugin:iap|restore_purchases", {
+  const result = await withStoreTimeout(tauriInvoke<RestoreResponse>("plugin:iap|restore_purchases", {
     payload: { productType: "inapp" },
-  });
+  }));
   const restored = result.purchases.some(
     (purchase) =>
       purchase.productId === DESKTOP_PRO_PRODUCT_ID && purchase.purchaseState === 0,
   );
-  window.dispatchEvent(new Event(DESKTOP_PRO_CHANGED_EVENT));
-  return restored;
+  // The macOS plugin skips receipts when the catalog lookup fails.
+  // Its direct status check can still see the verified entitlement.
+  return restored || checkDesktopPro();
 }
 
 export async function checkDesktopPro(): Promise<boolean> {
@@ -46,5 +47,9 @@ export async function checkDesktopPro(): Promise<boolean> {
       productType: "inapp",
     },
   }));
+  if (status.productId !== DESKTOP_PRO_PRODUCT_ID || typeof status.isOwned !== "boolean" ||
+      (status.isOwned && status.purchaseState == null)) {
+    throw new StoreUnavailableError("The store returned an incomplete ownership check.");
+  }
   return status.isOwned && status.purchaseState === 0;
 }

@@ -214,3 +214,35 @@ test("a failed consent info read keeps the settings entry visible", async () => 
   await controller.showPrivacyOptions();
   assert.deepEqual(controller.getState(), { adsReady: false, privacyOptionsRequired: true });
 });
+
+test("repeat privacy taps share one form and keep ads hidden until dismissal", async () => {
+  const dismissal = deferred<void>();
+  const { controller, calls } = setup({ showPrivacyOptionsForm: () => dismissal.promise });
+  await controller.setFreeAccount(true);
+  const first = controller.showPrivacyOptions();
+  const second = controller.showPrivacyOptions();
+  await new Promise(resolve => setImmediate(resolve));
+  assert.equal(calls.form, 1);
+  assert.equal(controller.getState().adsReady, false);
+  assert.equal(calls.info, 1);
+  dismissal.resolve();
+  await Promise.all([first, second]);
+  assert.equal(calls.info, 2);
+  assert.equal(controller.getState().adsReady, true);
+});
+
+test("returning to free waits for an open privacy form before gathering again", async () => {
+  const dismissal = deferred<void>();
+  const { controller, calls } = setup({ showPrivacyOptionsForm: () => dismissal.promise });
+  await controller.setFreeAccount(true);
+  const editing = controller.showPrivacyOptions();
+  await controller.setFreeAccount(false);
+  const resume = controller.setFreeAccount(true);
+  await new Promise(resolve => setImmediate(resolve));
+  assert.equal(calls.gather, 1);
+  assert.equal(controller.getState().adsReady, false);
+  dismissal.resolve();
+  await Promise.all([editing, resume]);
+  assert.equal(calls.gather, 2);
+  assert.equal(controller.getState().adsReady, true);
+});

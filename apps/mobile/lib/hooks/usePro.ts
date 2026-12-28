@@ -1,5 +1,6 @@
-import { createContext, useContext, useState, useEffect } from "react";
+import { createContext, useContext, useState, useEffect, useRef, useCallback } from "react";
 import { Platform } from "react-native";
+import { createStoreMonitor } from "@/lib/payments/store-monitor";
 import { withStoreTimeout } from "@/lib/payments/store-request";
 import { resolveAccess } from "@/lib/payments/access";
 import { initRevenueCat, REVENUECAT_ENTITLEMENT_ID } from "@/lib/payments/setup";
@@ -10,7 +11,7 @@ import { authClient } from "@/lib/auth/client";
 import { isTauri } from "@/lib/auth/tauri";
 import {
   checkDesktopPro,
-  DESKTOP_PRO_CHANGED_EVENT,
+  restoreDesktopPro,
 } from "@/lib/payments/desktop-store";
 
 // The API shares web and mobile grants across the user's devices.
@@ -27,55 +28,59 @@ export function useProProvider() {
   const api = useEntitlements(userId);
   const customerInfo = customer?.userId === userId ? customer?.info : undefined;
 
+  const refresh = useRef<() => Promise<void>>(undefined);
+  const refreshStore = useCallback(() => { void refresh.current?.(); }, []);
+  const receiveDesktop = useRef<(owned: boolean) => void>(undefined);
+  const restoreDesktop = useCallback(async () => {
+    const owned = await restoreDesktopPro();
+    receiveDesktop.current?.(owned);
+    return owned;
+  }, []);
+  const receive = useRef<(info: CustomerInfo) => void>(undefined);
+  const applyStoreResult = useCallback((info: CustomerInfo) => receive.current?.(info), []);
+
   useEffect(() => {
     if (Platform.OS === "web" || !userId) return;
     let disposed = false;
-    let listening = false;
-    let receivedUpdate = false;
-    const update = (info: CustomerInfo) => {
-      receivedUpdate = true;
-      if (!disposed) setCustomer({ userId, info });
-    };
+    const monitor = createStoreMonitor(
+      () => withStoreTimeout(Purchases.getCustomerInfo()),
+      info => setCustomer({ userId, info: info ?? null }),
+      info => !!info.entitlements.active[REVENUECAT_ENTITLEMENT_ID],
+    );
 
     setCustomer(undefined);
-    void withStoreTimeout(initRevenueCat(userId)).then(async () => {
+    void withStoreTimeout(initRevenueCat(userId)).then(() => {
       if (disposed) return;
-      Purchases.addCustomerInfoUpdateListener(update);
-      listening = true;
-      const info = await withStoreTimeout(Purchases.getCustomerInfo());
-      if (!receivedUpdate) update(info);
+      Purchases.addCustomerInfoUpdateListener(monitor.receive);
+      receive.current = monitor.receive;
+      refresh.current = monitor.refresh;
+      return monitor.refresh();
     }).catch(() => {
-      if (!disposed && !receivedUpdate) setCustomer({ userId, info: null });
+      if (!disposed) setCustomer({ userId, info: null });
     });
     return () => {
       disposed = true;
-      if (listening) Purchases.removeCustomerInfoUpdateListener(update);
+      monitor.dispose();
+      if (receive.current) Purchases.removeCustomerInfoUpdateListener(monitor.receive);
+      receive.current = undefined;
+      refresh.current = undefined;
     };
   }, [userId, attempt]);
 
   useEffect(() => {
-    if (!isTauri()) return;
-    if (!userId) {
-      setDesktopPro(false);
+    if (!isTauri() || !userId) return;
+    const monitor = createStoreMonitor(checkDesktopPro, owned => {
+      setDesktopPro(owned);
       setDesktopLoading(false);
-      return;
-    }
-
-    let request = 0;
-    const refresh = async () => {
-      const current = ++request;
-      const owned = await checkDesktopPro().catch(() => undefined);
-      if (request === current) {
-        setDesktopPro(owned);
-        setDesktopLoading(false);
-      }
-    };
+    }, owned => owned);
     setDesktopLoading(true);
-    void refresh();
-    window.addEventListener(DESKTOP_PRO_CHANGED_EVENT, refresh);
+    refresh.current = monitor.refresh;
+    void monitor.refresh();
+    receiveDesktop.current = monitor.receive;
     return () => {
-      request++;
-      window.removeEventListener(DESKTOP_PRO_CHANGED_EVENT, refresh);
+      monitor.dispose();
+      refresh.current = undefined;
+      receiveDesktop.current = undefined;
     };
   }, [userId, attempt]);
 
@@ -92,7 +97,10 @@ export function useProProvider() {
     if (apiPro == null) void api.refetch();
     if (storePro == null) setAttempt((value) => value + 1);
   };
-  return { ...access, isLoading, needsRetry, retryAccess, customerInfo: customerInfo ?? null };
+  return {
+    ...access, isLoading, needsRetry, retryAccess, refreshStore,
+    applyStoreResult, restoreDesktop, customerInfo: customerInfo ?? null,
+  };
 }
 
 // Settings, consent and every banner must see the same SDK result. A retry in

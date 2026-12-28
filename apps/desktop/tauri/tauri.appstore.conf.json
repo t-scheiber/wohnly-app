@@ -1,13 +1,13 @@
 {
   "$schema": "https://schema.tauri.app/config/2",
-  "version": "1.7.3",
+  "version": "1.7.4",
   "bundle": {
     "targets": [
       "app"
     ],
     "createUpdaterArtifacts": false,
     "macOS": {
-      "bundleVersion": "1.7.3"
+      "bundleVersion": "1.7.4"
     }
   },
   "plugins": {

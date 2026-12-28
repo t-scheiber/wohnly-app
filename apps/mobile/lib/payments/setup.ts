@@ -1,6 +1,7 @@
 import Purchases, {
   LOG_LEVEL,
   PRODUCT_CATEGORY,
+  type CustomerInfo,
   type PurchasesError,
   type PurchasesOffering,
   type PurchasesOfferings,
@@ -188,6 +189,7 @@ async function verifyStoreUser(userId: string) {
   if (identity !== pending || storeUser !== userId) {
     throw new StoreUnavailableError("Store account changed.");
   }
+  return identity;
 }
 
 async function executePurchase(target: PaywallPurchaseTarget) {
@@ -198,14 +200,20 @@ async function executePurchase(target: PaywallPurchaseTarget) {
 }
 
 /** Purchase the lifetime "Wohnly Pro" package. */
-export async function purchaseLifetime(userId: string, target: PaywallPurchaseTarget): Promise<PurchaseOutcome> {
+export async function purchaseLifetime(
+  userId: string,
+  target: PaywallPurchaseTarget,
+  onResult: (info: CustomerInfo) => void,
+): Promise<PurchaseOutcome> {
   try {
-    await verifyStoreUser(userId);
+    const identity = await verifyStoreUser(userId);
     if (!isLifetimeProduct(target.kind === "package" ? target.pkg.product : target.product)) {
       throw new StoreUnavailableError("No lifetime package or product found in offerings. Please check your RevenueCat dashboard configuration.");
     }
 
     const { customerInfo } = await executePurchase(target);
+    if (identity !== pending) throw new StoreUnavailableError("Store account changed.");
+    onResult(customerInfo);
     return customerInfo.entitlements.active[REVENUECAT_ENTITLEMENT_ID] !== undefined
       ? "purchased"
       : "not_active";
@@ -219,10 +227,15 @@ export async function purchaseLifetime(userId: string, target: PaywallPurchaseTa
 /**
  * Restore previous purchases (e.g., after reinstall or new device).
  */
-export async function restorePurchases(userId: string): Promise<boolean> {
+export async function restorePurchases(
+  userId: string,
+  onResult: (info: CustomerInfo) => void,
+): Promise<boolean> {
   try {
-    await verifyStoreUser(userId);
+    const identity = await verifyStoreUser(userId);
     const customerInfo = await Purchases.restorePurchases();
+    if (identity !== pending) throw new StoreUnavailableError("Store account changed.");
+    onResult(customerInfo);
     return customerInfo.entitlements.active[REVENUECAT_ENTITLEMENT_ID] !== undefined;
   } catch (err) {
     console.error("Restore failed:", err);
