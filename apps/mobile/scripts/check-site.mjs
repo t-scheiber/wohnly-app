@@ -23,6 +23,8 @@ export function checkSite() {
   ]);
   for (const file of readdirSync(dist).filter((name) => name.endsWith(".html"))) {
     const html = read(file);
+    // Keep platform claims in sync with the public download options.
+    assert.doesNotMatch(html, /<meta name="description"[^>]*Android|"operatingSystem":\s*"[^"]*Android/i, file);
     if (guides.delete(file)) {
       assert.match(html, /adsbygoogle\.js\?client=ca-pub-9336334259937355/, file);
       assert.match(html, /data-ad-slot="[0-9]+"/, file);
