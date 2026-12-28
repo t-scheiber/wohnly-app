@@ -44,7 +44,7 @@ const seoTags = `
     </style>
 
     <!-- SEO -->
-    <meta name="description" content="Wohnly helps roommates and families manage shared expenses, chores, events, shopping lists, and more \u2014 all in one app. Available on iOS, Android, Web, and Desktop." />
+    <meta name="description" content="Manage shared expenses, chores, events and shopping lists with your roommates or family. Use Wohnly on the web, iPhone, iPad, Mac or Windows." />
     <meta name="keywords" content="household management, roommate app, shared expenses, chore tracker, family organizer, household chores, expense splitting, shopping list, shared calendar" />
     <meta name="author" content="Wohnly" />
     <link rel="canonical" href="https://wohnly.app" />
@@ -85,7 +85,7 @@ const seoTags = `
       "description": "Household management app for roommates and families. Track shared expenses, chores, events, and shopping lists.",
       "url": "https://wohnly.app",
       "applicationCategory": "LifestyleApplication",
-      "operatingSystem": "iOS, Android, Windows, macOS, Web",
+      "operatingSystem": "iOS, iPadOS, macOS, Windows, Web",
       "offers": {
         "@type": "Offer",
         "price": "0",
