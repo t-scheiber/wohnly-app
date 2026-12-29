@@ -1,6 +1,12 @@
 name: Build & Deploy Desktop (macOS + Windows)
 
 on:
+  pull_request:
+    branches: [main]
+    paths:
+      - "apps/desktop/tauri/**"
+      - "apps/mobile/lib/payments/windows*.ts"
+      - ".github/workflows/deploy-desktop.yml"
   push:
     branches: [main]
     paths:
@@ -28,6 +34,9 @@ on:
         required: false
         type: boolean
         default: false
+
+permissions:
+  contents: read
 
 jobs:
   build-web:
@@ -459,6 +468,7 @@ jobs:
     name: Build Windows MSIX
     needs: build-web
     if: >
+      github.event_name == 'pull_request' ||
       github.event_name == 'push' ||
       inputs.platform == 'all' ||
       inputs.platform == 'windows'
@@ -512,7 +522,7 @@ jobs:
       - name: Get version
         id: version
         shell: bash
-        run: echo "version=$(jq -r '.version' apps/desktop/tauri/tauri.conf.json)" >> "$GITHUB_OUTPUT"
+        run: echo "version=$(jq -r '.version' apps/desktop/tauri/tauri.windows.conf.json)" >> "$GITHUB_OUTPUT"
 
       - name: Package as MSIX
         shell: powershell

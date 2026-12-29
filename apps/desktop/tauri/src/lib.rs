@@ -23,10 +23,30 @@ fn platform_os() -> &'static str {
     std::env::consts::OS
 }
 
-/// The distribution flavor is compiled into the app so store-only behavior
-/// cannot depend on a user agent, environment variable, or network request.
+#[cfg(target_os = "windows")]
+fn is_wohnly_package() -> bool {
+    #[link(name = "kernel32")]
+    extern "system" {
+        fn GetCurrentPackageFamilyName(length: *mut u32, name: *mut u16) -> i32;
+    }
+    let mut name = [0u16; 128];
+    let mut length = name.len() as u32;
+    // SAFETY: the length includes the terminator and is in UTF-16 code units.
+    // Unpackaged builds have no family name and must not offer checkout.
+    let result = unsafe { GetCurrentPackageFamilyName(&mut length, name.as_mut_ptr()) };
+    result == 0
+        && (1..=name.len() as u32).contains(&length)
+        && String::from_utf16_lossy(&name[..length as usize - 1])
+            == "Wohnlyapp.wohnly.app_6vzypgh3s0c7c"
+}
+
+/// Identify Store builds using native metadata, never the webview user agent.
 #[tauri::command]
 fn distribution_channel() -> &'static str {
+    #[cfg(target_os = "windows")]
+    if is_wohnly_package() {
+        return "microsoft_store";
+    }
     if cfg!(feature = "mas") {
         "mac_app_store"
     } else {

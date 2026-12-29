@@ -453,6 +453,8 @@
     "paywallCta": "Get Wohnly Pro · {{price}}",
     "paywallCtaNoPrice": "Get Wohnly Pro",
     "paywallMaybeLater": "Maybe Later",
+    "windowsVerificationPending": "Microsoft Store may have charged you. Use Restore Purchases with the same Wohnly and Microsoft accounts to confirm Pro. Do not buy again.",
+    "windowsPaywallLegal": "Microsoft Store charges your Microsoft account once. Pro is linked to the Wohnly account you are signed into. By purchasing, you agree to our Terms of Service and confirm that you have read our Privacy Policy.",
     "paywallLegal": "Payment is charged to your App Store / Google Play account. By purchasing, you agree to our Terms of Service and confirm that you have read our Privacy Policy.",
     "paywallFeatureMembers": "Unlimited household members",
     "paywallFeatureChores": "Recurring chore schedules",

@@ -81,7 +81,7 @@ export async function isMacTauriAsync(): Promise<boolean> {
   return (await getHostOs()) === "macos";
 }
 
-export type DistributionChannel = "mac_app_store" | "direct" | "web";
+export type DistributionChannel = "mac_app_store" | "microsoft_store" | "direct" | "web";
 
 /** Signed build flavor reported by Rust. Store policy must not rely on UA. */
 export async function getDistributionChannel(): Promise<DistributionChannel> {

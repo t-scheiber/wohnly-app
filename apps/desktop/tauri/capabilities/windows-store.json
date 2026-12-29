@@ -1,0 +1,8 @@
+{
+  "$schema": "../gen/schemas/desktop-schema.json",
+  "identifier": "windows-store",
+  "description": "Windows Store product lookup and checkout in the main window",
+  "platforms": ["windows"],
+  "windows": ["main"],
+  "permissions": ["iap:allow-get-products", "iap:allow-purchase"]
+}
