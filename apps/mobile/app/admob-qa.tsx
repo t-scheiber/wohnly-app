@@ -6,6 +6,7 @@ import { useEffect, useState } from "react";
 import { Pressable, ScrollView, Text, View } from "react-native";
 import { Redirect } from "expo-router";
 import { authClient } from "@/lib/auth/client";
+import { bannerRequestOptions } from "@/lib/utils/bannerConsent";
 import { usePro } from "@/lib/hooks/usePro";
 import {
   resetQaConsent, showAdPrivacyOptions, useAdsReady, usePrivacyOptionsRequired,
@@ -104,6 +105,7 @@ function DemoBanner({ sdk, unitId }: DemoProps) {
       </Text>
       <BannerAd
         unitId={unitId}
+        requestOptions={bannerRequestOptions}
         size={BannerAdSize.ANCHORED_ADAPTIVE_BANNER}
         onAdLoaded={() => { setStatus("loaded"); setFailure(""); }}
         onAdFailedToLoad={(error) => { setStatus("failed"); setFailure(error.message); }}

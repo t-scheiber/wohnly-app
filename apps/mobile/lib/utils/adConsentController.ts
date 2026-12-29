@@ -1,22 +1,8 @@
-/**
- * Decides when native AdMob banners may load. Kept free of React Native
- * imports so the rules run under node tests.
- *
- * Banners load only when all of these hold for the latest run:
- * - the account is confirmed free (paid and still-unknown accounts get nothing),
- * - Google's UMP SDK returned consent info with canRequestAds === true,
- * - MobileAds().initialize() resolved.
- *
- * A declined EEA user still gets canRequestAds (limited or non-personalized
- * ads). The SDK reads the stored TCF choices itself, so no extra flag is set.
- */
+import { permitsBanner, type AdConsentInfo, type BannerConsentReader } from "./bannerConsent";
 
-export interface AdConsentInfo {
-  canRequestAds?: unknown;
-  privacyOptionsRequirementStatus?: unknown;
-}
+export type { AdConsentInfo } from "./bannerConsent";
 
-export interface AdConsentDeps {
+export interface AdConsentDeps extends BannerConsentReader {
   /** UMP requestInfoUpdate + loadAndShowConsentFormIfRequired. */
   gatherConsent(): Promise<unknown>;
   getConsentInfo(): Promise<AdConsentInfo | null | undefined>;
@@ -43,7 +29,7 @@ export function createAdConsentController(
   let run = 0;
   let sdkStarted = false;
   let sdkStarting: Promise<boolean> | null = null;
-  let gathering: Promise<void> | null = null;
+  let gathering: Promise<boolean> | null = null;
   let privacyForm: Promise<void> | null = null;
 
   function update(next: Partial<AdConsentState>) {
@@ -78,7 +64,7 @@ export function createAdConsentController(
     return sdkStarting;
   }
 
-  async function applyConsentInfo(id: number) {
+  async function applyConsentInfo(id: number, completed: boolean) {
     let info: AdConsentInfo | null | undefined;
     try {
       info = await deps.getConsentInfo();
@@ -87,16 +73,18 @@ export function createAdConsentController(
     }
     if (!isCurrent(id)) return;
 
-    if (info) {
-      update({
-        privacyOptionsRequired: info.privacyOptionsRequirementStatus === "REQUIRED",
-      });
+    // Keep Settings available after an error, even if the SDK still
+    // reports a previous session's consent.
+    if (info?.privacyOptionsRequirementStatus === "REQUIRED") {
+      update({ privacyOptionsRequired: true });
+    } else if (completed && info?.privacyOptionsRequirementStatus === "NOT_REQUIRED") {
+      update({ privacyOptionsRequired: false });
     }
-    // Missing or failed consent info is not permission to request ads.
-    if (info?.canRequestAds !== true) {
-      update({ adsReady: false });
+    if (!completed || !info || !await permitsBanner(info, deps)) {
+      if (isCurrent(id)) update({ adsReady: false });
       return;
     }
+    if (!isCurrent(id)) return;
 
     const started = await startSdk();
     if (!isCurrent(id)) return;
@@ -118,18 +106,15 @@ export function createAdConsentController(
     // A quick free -> unknown -> free flip reuses the form already open.
     if (!gathering) {
       gathering = deps.gatherConsent().then(
-        () => {},
-        () => {
-          // Offline or form error. UMP may still hold the last session's
-          // choice, which getConsentInfo reports below.
-        },
+        () => true,
+        () => false,
       ).finally(() => {
         gathering = null;
       });
     }
-    await gathering;
+    const completed = await gathering;
     if (!isCurrent(id)) return;
-    await applyConsentInfo(id);
+    await applyConsentInfo(id, completed);
   }
 
   return {
@@ -158,13 +143,15 @@ export function createAdConsentController(
       // Hide ads while the choice may be changing, and cancel older runs.
       const id = ++run;
       update({ adsReady: false });
+      let completed = false;
       privacyForm = (async () => {
         if (gathering) await gathering;
-        if (id === run) await deps.showPrivacyOptionsForm();
+        if (id !== run) return;
+        await deps.showPrivacyOptionsForm();
+        completed = true;
       })().finally(async () => {
         privacyForm = null;
-        // A failed presentation may still leave a valid stored choice.
-        if (isCurrent(id)) await applyConsentInfo(id);
+        if (isCurrent(id)) await applyConsentInfo(id, completed);
       });
       return privacyForm;
     },

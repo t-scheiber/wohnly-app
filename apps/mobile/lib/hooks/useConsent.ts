@@ -1,6 +1,6 @@
 /**
  * GDPR consent management for Google Mobile Ads.
- * Required for EU users before showing personalized ads.
+ * Native banners request non-personalized ads only.
  * Uses Google's User Messaging Platform (UMP) SDK bundled with react-native-google-mobile-ads.
  * The rules for when banners may load live in adConsentController.
  */
@@ -29,6 +29,8 @@ const controller: AdConsentController | null =
               consentRequestOptions(AD_QA_ENABLED, nativeAds?.AdsConsentDebugGeography?.EEA),
             ),
           getConsentInfo: () => AdsConsent.getConsentInfo(),
+          getGdprApplies: () => AdsConsent.getGdprApplies(),
+          getTCModel: () => AdsConsent.getTCModel(),
           showPrivacyOptionsForm: () => AdsConsent.showPrivacyOptionsForm(),
           initializeSdk: async () => {
             if (!MobileAds) throw new Error("Google Mobile Ads SDK is unavailable.");

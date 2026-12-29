@@ -8,6 +8,7 @@
  * (apps/mobile/site).
  */
 import { View, Platform } from "react-native";
+import { bannerRequestOptions } from "@/lib/utils/bannerConsent";
 import { usePro } from "@/lib/hooks/usePro";
 import { useAdsReady } from "@/lib/hooks/useConsent";
 import { bannerId, nativeAds } from "@/lib/ads";
@@ -29,9 +30,7 @@ export function AdBanner({ style }: AdBannerProps) {
       <BannerAd
         unitId={bannerId}
         size={BannerAdSize.ANCHORED_ADAPTIVE_BANNER}
-        requestOptions={{
-          requestNonPersonalizedAdsOnly: false,
-        }}
+        requestOptions={bannerRequestOptions}
         onAdLoaded={() => {
           if (__DEV__) console.log("[Ads] Banner loaded", Platform.OS, bannerId);
         }}

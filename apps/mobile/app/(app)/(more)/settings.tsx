@@ -880,7 +880,7 @@ export default function SettingsScreen() {
           />
         </SettingsSection>
 
-        {adPrivacyRequired && !isPro && (
+        {adPrivacyRequired && (
           <SettingsSection title={t("settings.privacy", "Privacy")} colors={colors}>
             <SettingsRow
               colors={colors}
