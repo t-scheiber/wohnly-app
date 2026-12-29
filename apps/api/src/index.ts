@@ -21,6 +21,8 @@ import financeRouter from "./routes/finance.js";
 import itemsRouter from "./routes/items.js";
 import pushRouter from "./routes/push.js";
 import userRouter from "./routes/user.js";
+import windowsStoreRouter from "./routes/windows-store.js";
+import { startWindowsKeyRenewal } from "./lib/windows-purchases.js";
 import webhooksRouter from "./routes/webhooks.js";
 import widgetsRouter from "./routes/widgets.js";
 import mealsRouter from "./routes/meals.js";
@@ -173,6 +175,7 @@ app.route("/api/finance", financeRouter);
 app.route("/api/items", itemsRouter);
 app.route("/api/push", pushRouter);
 app.route("/api/user", userRouter);
+app.route("/api/windows-store", windowsStoreRouter);
 app.route("/api/webhooks", webhooksRouter);
 app.route("/api/widgets", widgetsRouter);
 app.route("/api/meals", mealsRouter);
@@ -244,5 +247,6 @@ eventListener.start().catch((err) => {
 });
 
 startExpireAccessRequestsCron();
+startWindowsKeyRenewal();
 
 serve({ fetch: app.fetch, port });

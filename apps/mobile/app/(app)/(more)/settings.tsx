@@ -325,7 +325,7 @@ export default function SettingsScreen() {
   const { t, i18n } = useTranslation();
   const { data: session } = authClient.useSession();
   const { data: membersData } = useHouseholdMembers();
-  const { isPro, canUpgrade, isLoading: checkingPro, needsRetry, retryAccess } = usePro();
+  const { isPro, canUpgrade, windowsCheckout, isLoading: checkingPro, needsRetry, retryAccess } = usePro();
   const billingBusy = useRef(false);
   const canRestore = Platform.OS !== "web" || isTauri();
   const adPrivacyRequired = usePrivacyOptionsRequired();
@@ -472,7 +472,7 @@ export default function SettingsScreen() {
   };
 
   const handleUpgrade = async () => {
-    if (!canUpgrade || billingBusy.current || isTauri()) return;
+    if (!canUpgrade || billingBusy.current || (isTauri() && !windowsCheckout)) return;
     billingBusy.current = true;
     try {
       // The paywall loads the price itself and offers a retry, so open it at once
@@ -513,7 +513,8 @@ export default function SettingsScreen() {
     try {
       if (Platform.OS === "web") {
         if (!isTauri()) return;
-        const success = await restoreDesktopPro();
+        const success = await restoreDesktopPro(session.user.id);
+        if (success) await queryClient.invalidateQueries({ queryKey: ["entitlements"] });
         Alert.alert(
           t("settings.pro"),
           success ? t("settings.restoreSuccess") : t("settings.restoreNone"),
@@ -1417,7 +1418,7 @@ export default function SettingsScreen() {
         </Pressable>
       </AppModal>
 
-      {Platform.OS !== "web" && paywallModalOpen && (
+      {(Platform.OS !== "web" || windowsCheckout) && paywallModalOpen && (
         <AppModal
           visible={paywallModalOpen}
           animationType="slide"
@@ -1426,6 +1427,7 @@ export default function SettingsScreen() {
         >
           <View style={{ flex: 1, backgroundColor: colors.background }}>
             <Paywall
+              windowsCheckout={windowsCheckout}
               canBuy={canUpgrade}
               onRestored={() => {
                 setPaywallModalOpen(false);

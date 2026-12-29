@@ -9,7 +9,7 @@ import { useEntitlements } from "@/lib/api/queries";
 import { authClient } from "@/lib/auth/client";
 import { isTauri } from "@/lib/auth/tauri";
 import {
-  checkDesktopPro,
+  desktopAccess,
   DESKTOP_PRO_CHANGED_EVENT,
 } from "@/lib/payments/desktop-store";
 
@@ -19,6 +19,7 @@ export function useProProvider() {
   const [customer, setCustomer] = useState<{ userId: string; info: CustomerInfo | null }>();
   const [attempt, setAttempt] = useState(0);
   const [desktopPro, setDesktopPro] = useState<boolean | undefined>(false);
+  const [windowsBuyer, setWindowsBuyer] = useState<string>();
   const [desktopLoading, setDesktopLoading] = useState(isTauri());
 
   const { data: session } = authClient.useSession();
@@ -55,6 +56,7 @@ export function useProProvider() {
 
   useEffect(() => {
     if (!isTauri()) return;
+    setWindowsBuyer(undefined);
     if (!userId) {
       setDesktopPro(false);
       setDesktopLoading(false);
@@ -64,9 +66,10 @@ export function useProProvider() {
     let request = 0;
     const refresh = async () => {
       const current = ++request;
-      const owned = await checkDesktopPro().catch(() => undefined);
+      const store = await withStoreTimeout(desktopAccess()).catch(() => undefined);
       if (request === current) {
-        setDesktopPro(owned);
+        setDesktopPro(store?.local);
+        setWindowsBuyer(store?.canBuy ? userId : undefined);
         setDesktopLoading(false);
       }
     };
@@ -92,7 +95,10 @@ export function useProProvider() {
     if (apiPro == null) void api.refetch();
     if (storePro == null) setAttempt((value) => value + 1);
   };
-  return { ...access, isLoading, needsRetry, retryAccess, customerInfo: customerInfo ?? null };
+  const windowsCheckout = isTauri() && !!userId && windowsBuyer === userId && !isLoading &&
+    apiPro === false && storePro === false;
+  return { ...access, windowsCheckout, canUpgrade: access.canUpgrade || windowsCheckout,
+    isLoading, needsRetry, retryAccess, customerInfo: customerInfo ?? null };
 }
 
 // Settings, consent and every banner must see the same SDK result. A retry in

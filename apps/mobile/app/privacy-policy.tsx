@@ -115,6 +115,7 @@ export default function PrivacyPolicyScreen() {
           </Paragraph>
           <Bullet colors={colors}>On iPhone, iPad and Android, RevenueCat receives your Wohnly user ID to check whether you have Pro and to handle purchases and restores.</Bullet>
           <Bullet colors={colors}>Apple, Google and Microsoft process purchases made through their respective app stores.</Bullet>
+          <Bullet colors={colors}>For Microsoft Store purchases and restores, we send Microsoft a pseudonymous account identifier. We store the purchase identifier and an encrypted Store key to check ownership, apply refunds and share Pro across your devices.</Bullet>
           <Bullet colors={colors}>When you start checkout on the web, we send Stripe your Wohnly user ID and email address so it can process your payment and we can match it to your account.</Bullet>
           <Bullet colors={colors}>Expo (Push Notifications): delivers push notifications to your device using your device token</Bullet>
           <Bullet colors={colors}>Google AdMob: shows ads on the free plan. Depending on the choices you make in the consent form, it may use your device&apos;s advertising identifier, IP address and ad interactions. Wohnly Pro has no ads. Where the law requires consent, you can change your ad choices any time under Settings, Privacy.</Bullet>
