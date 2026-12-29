@@ -44,7 +44,8 @@ export async function restoreDesktopPro(userId: string) {
     const restored = await withStoreTimeout(getDistributionChannel()) === "microsoft_store"
       && await windowsStore.restore(userId);
     // Only the API can grant Windows access, even after a successful Restore.
-    return { restored, local: false };
+    // An empty collection tells us nothing about checkout eligibility.
+    return { restored, access: restored ? { local: false, canBuy: false } : undefined };
   }
   const result = await withStoreTimeout(tauriInvoke<RestoreResponse>("plugin:iap|restore_purchases", {
     payload: { productType: "inapp" },
@@ -56,7 +57,7 @@ export async function restoreDesktopPro(userId: string) {
   // The macOS plugin skips receipts when the catalog lookup fails.
   // Its direct status check can still see the verified entitlement.
   const local = restored || await checkDesktopPro();
-  return { restored: local, local };
+  return { restored: local, access: { local, canBuy: false } };
 }
 
 export async function checkDesktopPro(): Promise<boolean> {

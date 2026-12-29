@@ -1,4 +1,4 @@
-import { createContext, useContext, useState, useEffect, useRef, useCallback } from "react";
+import { createContext, useContext, useState, useEffect, useRef, useCallback, useMemo } from "react";
 import { Platform } from "react-native";
 import { createStoreMonitor } from "@/lib/payments/store-monitor";
 import { StoreUnavailableError, withStoreTimeout } from "@/lib/payments/store-request";
@@ -17,16 +17,17 @@ import {
 // The API shares web and mobile grants across the user's devices.
 // A legacy desktop receipt applies only to the local store installation.
 export function useProProvider() {
-  const [customer, setCustomer] = useState<{ userId: string; info: CustomerInfo | null }>();
-  const [attempt, setAttempt] = useState(0);
-  type DesktopAccess = Awaited<ReturnType<typeof desktopAccess>>;
-  const [desktop, setDesktop] = useState<{ userId: string; store?: DesktopAccess }>();
-
   const { data: session } = authClient.useSession();
-
   const userId = session?.user?.id;
   const api = useEntitlements(userId);
-  const customerInfo = customer?.userId === userId ? customer?.info : undefined;
+  const [attempt, setAttempt] = useState(0);
+  // A retry or a new login (even to the same account) starts with unknown
+  // ownership. Ignore prior results before effects have a chance to run.
+  const check = useMemo(() => ({ userId, attempt }), [userId, attempt]);
+  type DesktopAccess = Awaited<ReturnType<typeof desktopAccess>>;
+  const [customer, setCustomer] = useState<{ check: typeof check; info: CustomerInfo | null }>();
+  const [desktop, setDesktop] = useState<{ check: typeof check; store?: DesktopAccess }>();
+  const customerInfo = customer?.check === check ? customer.info : undefined;
 
   const refresh = useRef<() => Promise<void>>(undefined);
   const refreshStore = useCallback(() => { void refresh.current?.(); }, []);
@@ -34,9 +35,9 @@ export function useProProvider() {
   const restoreDesktop = useCallback(async () => {
     const receive = receiveDesktop.current;
     if (!userId || !receive) throw new StoreUnavailableError("Store account unavailable.");
-    const { restored, local } = await restoreDesktopPro(userId);
+    const { restored, access } = await restoreDesktopPro(userId);
     // Keep the original account's receiver. Sign-out disposes it.
-    if (restored) receive({ local, canBuy: false });
+    if (access) receive(access);
     return restored;
   }, [userId]);
   const receive = useRef<(info: CustomerInfo) => void>(undefined);
@@ -47,11 +48,10 @@ export function useProProvider() {
     let disposed = false;
     const monitor = createStoreMonitor(
       () => withStoreTimeout(Purchases.getCustomerInfo()),
-      info => setCustomer({ userId, info: info ?? null }),
+      info => setCustomer({ check, info: info ?? null }),
       info => !!info.entitlements.active[REVENUECAT_ENTITLEMENT_ID],
     );
 
-    setCustomer(undefined);
     void withStoreTimeout(initRevenueCat(userId)).then(() => {
       if (disposed) return;
       Purchases.addCustomerInfoUpdateListener(monitor.receive);
@@ -59,7 +59,7 @@ export function useProProvider() {
       refresh.current = monitor.refresh;
       return monitor.refresh();
     }).catch(() => {
-      if (!disposed) setCustomer({ userId, info: null });
+      if (!disposed) setCustomer({ check, info: null });
     });
     return () => {
       disposed = true;
@@ -68,16 +68,15 @@ export function useProProvider() {
       receive.current = undefined;
       refresh.current = undefined;
     };
-  }, [userId, attempt]);
+  }, [userId, check]);
 
   useEffect(() => {
     if (!isTauri() || !userId) return;
     const monitor = createStoreMonitor(
       () => withStoreTimeout(desktopAccess()),
-      store => setDesktop({ userId, store }),
+      store => setDesktop({ check, store }),
       store => store.local,
     );
-    setDesktop(undefined);
     refresh.current = monitor.refresh;
     void monitor.refresh();
     receiveDesktop.current = monitor.receive;
@@ -86,9 +85,9 @@ export function useProProvider() {
       refresh.current = undefined;
       receiveDesktop.current = undefined;
     };
-  }, [userId, attempt]);
+  }, [userId, check]);
 
-  const desktopStatus = desktop?.userId === userId ? desktop : undefined;
+  const desktopStatus = desktop?.check === check ? desktop : undefined;
   const desktopLoading = isTauri() && !!userId && !desktopStatus;
   const desktopPro = isTauri() ? desktopStatus?.store?.local : false;
   const storePro = Platform.OS === "web" ? desktopPro :
