@@ -30,6 +30,7 @@ model User {
   subscription         UserSubscription?
   storePurchases       RevenueCatPurchase[]
   stripePurchases      StripePurchase[]
+  windowsPurchases     WindowsPurchase[]
   pushTokens           PushToken[]
   householdMembers     HouseholdMember[]
   accessRequests       AccessRequest[]       @relation("AccessRequester")
@@ -932,6 +933,24 @@ model RevenueCatPurchase {
 
   @@id([store, transactionId])
   @@index([userId, active])
+}
+
+/// Bind a Store collection item to the first verified account. Keep the
+/// binding after revocation, without retaining its customer key.
+model WindowsPurchase {
+  itemId       String   @id
+  userId       String
+  encryptedKey String?
+  verifiedAt   DateTime
+  validUntil   DateTime
+  nextCheck    DateTime?
+  renewAt      DateTime?
+  keyExpiresAt DateTime?
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId, validUntil])
+  @@index([renewAt])
 }
 
 /// One row per Stripe payment for Wohnly Pro, so refunding one payment does not

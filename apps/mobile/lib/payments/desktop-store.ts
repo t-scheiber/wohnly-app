@@ -1,4 +1,6 @@
-import { isTauri, tauriInvoke } from "@/lib/auth/tauri";
+import { api, apiPost } from "@/lib/api/client";
+import { windowsBilling } from "./windows";
+import { getDistributionChannel, isTauri, tauriInvoke } from "@/lib/auth/tauri";
 import { StoreUnavailableError, withStoreTimeout } from "./store-request";
 
 export const DESKTOP_PRO_PRODUCT_ID =
@@ -23,10 +25,27 @@ function requireDesktopStore() {
   if (!isTauri()) throw new Error("Desktop store purchases require the desktop app.");
 }
 
-// Keep legacy restores available. The plugin alone cannot associate a new
-// sale with the signed-in Wohnly account or revoke it on another platform.
-export async function restoreDesktopPro(): Promise<boolean> {
+export const windowsStore = windowsBilling({ invoke: tauriInvoke, post: apiPost });
+
+export async function desktopAccess() {
+  const os = await tauriInvoke<string>("platform_os");
+  if (os !== "windows") return { local: await checkDesktopPro(), canBuy: false };
+  // Microsoft ownership is account-bound on the API. A local license only
+  // suppresses duplicate purchases, even when the user switches accounts.
+  if (await getDistributionChannel() !== "microsoft_store") return { local: false, canBuy: false };
+  const enabled = await withStoreTimeout(api<{ enabled: boolean }>("/api/windows-store/status"))
+    .then(status => status.enabled === true).catch(() => false);
+  return { local: false, canBuy: enabled && !(await checkDesktopPro()) };
+}
+
+export async function restoreDesktopPro(userId: string) {
   requireDesktopStore();
+  if (await withStoreTimeout(tauriInvoke<string>("platform_os")) === "windows") {
+    const restored = await withStoreTimeout(getDistributionChannel()) === "microsoft_store"
+      && await windowsStore.restore(userId);
+    // Only the API can grant Windows access, even after a successful Restore.
+    return { restored, local: false };
+  }
   const result = await withStoreTimeout(tauriInvoke<RestoreResponse>("plugin:iap|restore_purchases", {
     payload: { productType: "inapp" },
   }));
@@ -36,7 +55,8 @@ export async function restoreDesktopPro(): Promise<boolean> {
   );
   // The macOS plugin skips receipts when the catalog lookup fails.
   // Its direct status check can still see the verified entitlement.
-  return restored || checkDesktopPro();
+  const local = restored || await checkDesktopPro();
+  return { restored: local, local };
 }
 
 export async function checkDesktopPro(): Promise<boolean> {

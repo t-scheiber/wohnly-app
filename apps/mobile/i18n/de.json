@@ -448,6 +448,8 @@
     "paywallCta": "Wohnly Pro kaufen · {{price}}",
     "paywallCtaNoPrice": "Wohnly Pro kaufen",
     "paywallMaybeLater": "Vielleicht später",
+    "windowsVerificationPending": "Der Microsoft Store hat den Betrag möglicherweise bereits abgebucht. Verwende „Käufe wiederherstellen“ mit demselben Wohnly- und Microsoft-Konto. Kaufe Pro nicht erneut.",
+    "windowsPaywallLegal": "Der Microsoft Store belastet dein Microsoft-Konto einmalig. Pro wird mit dem aktuell angemeldeten Wohnly-Konto verknüpft. Mit dem Kauf stimmst du den Nutzungsbedingungen zu und bestätigst, die Datenschutzerklärung gelesen zu haben.",
     "paywallLegal": "Die Zahlung erfolgt über dein App-Store- oder Google-Play-Konto. Mit dem Kauf stimmst du unseren Nutzungsbedingungen zu und bestätigst, die Datenschutzerklärung gelesen zu haben.",
     "paywallFeatureMembers": "Unbegrenzt viele Haushaltsmitglieder",
     "paywallFeatureChores": "Pläne für wiederkehrende Hausarbeit",

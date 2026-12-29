@@ -416,7 +416,7 @@ export interface UserPreferences {
 export interface UserEntitlements {
   pro: boolean;
   plan: "free" | "lifetime" | null;
-  provider: "revenuecat" | "stripe" | null;
+  provider: "revenuecat" | "stripe" | "microsoft" | null;
 }
 
 export interface MemberBalance {

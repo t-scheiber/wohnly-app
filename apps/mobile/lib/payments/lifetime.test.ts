@@ -29,7 +29,7 @@ test("both production builds use the lifetime SKU", () => {
   }
 });
 
-test("desktop store permissions allow legacy ownership and restore only", () => {
+test("default desktop permissions allow legacy ownership and restore only", () => {
   const path = resolve(__dirname, "../../../desktop/tauri/capabilities/default.json");
   const permissions: string[] = JSON.parse(readFileSync(path, "utf8")).permissions;
   assert.deepEqual(permissions.filter((key) => key.startsWith("iap:")).sort(), [

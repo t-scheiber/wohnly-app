@@ -1253,6 +1253,7 @@ export function useEntitlements(userId: string | undefined) {
   return useQuery({
     queryKey: ["entitlements", userId],
     queryFn: () => api<UserEntitlements>("/api/user/entitlements"),
+    refetchInterval: query => query.state.data?.provider === "microsoft" ? 5 * 60 * 1000 : false,
     staleTime: 5 * 60 * 1000,
     enabled: !!userId,
   });

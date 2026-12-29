@@ -22,14 +22,18 @@ import { TITLE_MAX_FONT_SCALE } from "@/constants/typography";
 import { paywallCtaLabel, toPaywallPrice, type PaywallPrice } from "@/lib/payments/paywallPrice";
 import { StoreUnavailableError } from "@/lib/payments/store-request";
 
+import { windowsStore } from "@/lib/payments/desktop-store";
+import { WindowsVerificationError, type WindowsOffer } from "@/lib/payments/windows";
+
 interface PaywallProps {
+  windowsCheckout?: boolean;
   canBuy: boolean;
   onPurchased?: () => void;
   onRestored?: () => void;
   onDismiss?: () => void;
 }
 
-export function Paywall({ canBuy, onPurchased, onRestored, onDismiss }: PaywallProps) {
+export function Paywall({ windowsCheckout = false, canBuy, onPurchased, onRestored, onDismiss }: PaywallProps) {
   const { applyStoreResult } = usePro();
   const { data: session } = authClient.useSession();
   const userId = session?.user?.id;
@@ -37,22 +41,23 @@ export function Paywall({ canBuy, onPurchased, onRestored, onDismiss }: PaywallP
   const colorScheme = useColorScheme() ?? "light";
   const colors = Colors[colorScheme];
   const [purchasing, setPurchasing] = useState(false);
+  const [verifyPending, setVerifyPending] = useState(false);
   const [restoring, setRestoring] = useState(false);
   const inFlight = useRef(false);
   const [attempt, setAttempt] = useState(0);
   const [offer, setOffer] = useState<{
     userId: string;
-    target: PaywallPurchaseTarget | null;
+    target: PaywallPurchaseTarget | WindowsOffer | null;
   }>();
 
   useEffect(() => {
-    if (!userId || Platform.OS === "web") return;
+    if (!userId || (Platform.OS === "web" && !windowsCheckout)) return;
     let active = true;
-    void resolvePaywallPurchaseTarget(userId).catch(() => null).then((target) => {
+    void (windowsCheckout ? windowsStore.offer() : resolvePaywallPurchaseTarget(userId)).catch(() => null).then((target) => {
       if (active) setOffer({ userId, target });
     });
     return () => { active = false; };
-  }, [userId, attempt]);
+  }, [userId, attempt, windowsCheckout]);
 
   const retryPrice = () => {
     setOffer(undefined);
@@ -64,9 +69,9 @@ export function Paywall({ canBuy, onPurchased, onRestored, onDismiss }: PaywallP
   const target = offer?.userId === userId ? offer?.target : undefined;
   const price: PaywallPrice = target === undefined
     ? { status: "loading" }
-    : toPaywallPrice(target?.kind === "package" ? target.pkg.product.priceString : target?.product.priceString);
+    : toPaywallPrice(target?.kind === "windows" ? target.priceString : target?.kind === "package" ? target.pkg.product.priceString : target?.product.priceString);
 
-  if (Platform.OS === "web") {
+  if (Platform.OS === "web" && !windowsCheckout) {
     return (
       <View style={{ padding: 24, alignItems: "center" }}>
         <Text style={{ color: colors.text, fontSize: 16 }}>
@@ -76,19 +81,26 @@ export function Paywall({ canBuy, onPurchased, onRestored, onDismiss }: PaywallP
     );
   }
 
-  const canPurchase = canBuy && price.status === "ready" && !purchasing && !restoring;
+  const canPurchase = canBuy && !verifyPending && price.status === "ready" && !purchasing && !restoring;
   const handlePurchase = async () => {
     if (!canPurchase || !userId || !target || inFlight.current) return;
     inFlight.current = true;
     setPurchasing(true);
     try {
-      const outcome = await purchaseLifetime(userId, target, applyStoreResult);
+      const outcome = target.kind === "windows"
+        ? await windowsStore.buy(userId, target)
+        : await purchaseLifetime(userId, target, applyStoreResult);
       if (outcome === "purchased") {
         onPurchased?.();
       } else if (outcome === "not_active") {
         Alert.alert(t("settings.pro"), t("settings.premiumCouldNotLoadOfferings"));
       }
     } catch (err: unknown) {
+      if (err instanceof WindowsVerificationError) {
+        setVerifyPending(true);
+        Alert.alert(t("settings.pro"), t("settings.windowsVerificationPending"));
+        return;
+      }
       if (err instanceof StoreUnavailableError || isRevenueCatStoreSetupError(err)) {
         Alert.alert(t("settings.pro"), t("settings.premiumCouldNotLoadOfferings"));
         return;
@@ -108,7 +120,9 @@ export function Paywall({ canBuy, onPurchased, onRestored, onDismiss }: PaywallP
     inFlight.current = true;
     setRestoring(true);
     try {
-      const success = await restorePurchases(userId, applyStoreResult);
+      const success = windowsCheckout
+        ? await windowsStore.restore(userId)
+        : await restorePurchases(userId, applyStoreResult);
       if (success) {
         Alert.alert(t("settings.pro"), t("settings.restoreSuccess"));
         (onRestored ?? onPurchased)?.();
@@ -195,7 +209,7 @@ export function Paywall({ canBuy, onPurchased, onRestored, onDismiss }: PaywallP
       {/* Legal */}
       <View style={{ gap: 8, alignItems: "center", marginTop: 8 }}>
         <Text style={{ fontSize: 11, color: colors.textSecondary, textAlign: "center", lineHeight: 16 }}>
-          {t("settings.paywallLegal")}
+          {t(windowsCheckout ? "settings.windowsPaywallLegal" : "settings.paywallLegal")}
         </Text>
         <View style={{ flexDirection: "row", gap: 16 }}>
           <TouchableOpacity

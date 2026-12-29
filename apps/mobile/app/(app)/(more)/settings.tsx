@@ -325,7 +325,7 @@ export default function SettingsScreen() {
   const { data: session } = authClient.useSession();
   const { data: membersData } = useHouseholdMembers();
   const {
-    isPro, canUpgrade, canShowAds, isLoading: checkingPro, needsRetry,
+    isPro, canUpgrade, windowsCheckout, canShowAds, isLoading: checkingPro, needsRetry,
     retryAccess, applyStoreResult, restoreDesktop,
   } = usePro();
   const billingBusy = useRef(false);
@@ -475,7 +475,7 @@ export default function SettingsScreen() {
   };
 
   const handleUpgrade = async () => {
-    if (!canUpgrade || billingBusy.current || isTauri()) return;
+    if (!canUpgrade || billingBusy.current || (isTauri() && !windowsCheckout)) return;
     billingBusy.current = true;
     try {
       // The paywall loads the price itself and offers a retry, so open it at once
@@ -517,6 +517,7 @@ export default function SettingsScreen() {
       if (Platform.OS === "web") {
         if (!isTauri()) return;
         const success = await restoreDesktop();
+        if (success) await queryClient.invalidateQueries({ queryKey: ["entitlements", session.user.id] });
         Alert.alert(
           t("settings.pro"),
           success ? t("settings.restoreSuccess") : t("settings.restoreNone"),
@@ -1418,7 +1419,7 @@ export default function SettingsScreen() {
         </Pressable>
       </AppModal>
 
-      {Platform.OS !== "web" && paywallModalOpen && (
+      {(Platform.OS !== "web" || windowsCheckout) && paywallModalOpen && (
         <AppModal
           visible={paywallModalOpen}
           animationType="slide"
@@ -1427,6 +1428,7 @@ export default function SettingsScreen() {
         >
           <View style={{ flex: 1, backgroundColor: colors.background }}>
             <Paywall
+              windowsCheckout={windowsCheckout}
               canBuy={canUpgrade}
               onRestored={() => {
                 setPaywallModalOpen(false);

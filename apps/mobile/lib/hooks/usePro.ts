@@ -1,7 +1,7 @@
 import { createContext, useContext, useState, useEffect, useRef, useCallback } from "react";
 import { Platform } from "react-native";
 import { createStoreMonitor } from "@/lib/payments/store-monitor";
-import { withStoreTimeout } from "@/lib/payments/store-request";
+import { StoreUnavailableError, withStoreTimeout } from "@/lib/payments/store-request";
 import { resolveAccess } from "@/lib/payments/access";
 import { initRevenueCat, REVENUECAT_ENTITLEMENT_ID } from "@/lib/payments/setup";
 import Purchases from "react-native-purchases";
@@ -10,7 +10,7 @@ import { useEntitlements } from "@/lib/api/queries";
 import { authClient } from "@/lib/auth/client";
 import { isTauri } from "@/lib/auth/tauri";
 import {
-  checkDesktopPro,
+  desktopAccess,
   restoreDesktopPro,
 } from "@/lib/payments/desktop-store";
 
@@ -19,8 +19,8 @@ import {
 export function useProProvider() {
   const [customer, setCustomer] = useState<{ userId: string; info: CustomerInfo | null }>();
   const [attempt, setAttempt] = useState(0);
-  const [desktopPro, setDesktopPro] = useState<boolean | undefined>(false);
-  const [desktopLoading, setDesktopLoading] = useState(isTauri());
+  type DesktopAccess = Awaited<ReturnType<typeof desktopAccess>>;
+  const [desktop, setDesktop] = useState<{ userId: string; store?: DesktopAccess }>();
 
   const { data: session } = authClient.useSession();
 
@@ -30,12 +30,15 @@ export function useProProvider() {
 
   const refresh = useRef<() => Promise<void>>(undefined);
   const refreshStore = useCallback(() => { void refresh.current?.(); }, []);
-  const receiveDesktop = useRef<(owned: boolean) => void>(undefined);
+  const receiveDesktop = useRef<(store: DesktopAccess) => void>(undefined);
   const restoreDesktop = useCallback(async () => {
-    const owned = await restoreDesktopPro();
-    receiveDesktop.current?.(owned);
-    return owned;
-  }, []);
+    const receive = receiveDesktop.current;
+    if (!userId || !receive) throw new StoreUnavailableError("Store account unavailable.");
+    const { restored, local } = await restoreDesktopPro(userId);
+    // Keep the original account's receiver. Sign-out disposes it.
+    if (restored) receive({ local, canBuy: false });
+    return restored;
+  }, [userId]);
   const receive = useRef<(info: CustomerInfo) => void>(undefined);
   const applyStoreResult = useCallback((info: CustomerInfo) => receive.current?.(info), []);
 
@@ -69,11 +72,12 @@ export function useProProvider() {
 
   useEffect(() => {
     if (!isTauri() || !userId) return;
-    const monitor = createStoreMonitor(checkDesktopPro, owned => {
-      setDesktopPro(owned);
-      setDesktopLoading(false);
-    }, owned => owned);
-    setDesktopLoading(true);
+    const monitor = createStoreMonitor(
+      () => withStoreTimeout(desktopAccess()),
+      store => setDesktop({ userId, store }),
+      store => store.local,
+    );
+    setDesktop(undefined);
     refresh.current = monitor.refresh;
     void monitor.refresh();
     receiveDesktop.current = monitor.receive;
@@ -84,6 +88,9 @@ export function useProProvider() {
     };
   }, [userId, attempt]);
 
+  const desktopStatus = desktop?.userId === userId ? desktop : undefined;
+  const desktopLoading = isTauri() && !!userId && !desktopStatus;
+  const desktopPro = isTauri() ? desktopStatus?.store?.local : false;
   const storePro = Platform.OS === "web" ? desktopPro :
     customerInfo ? !!customerInfo.entitlements.active[REVENUECAT_ENTITLEMENT_ID] : undefined;
   const platform = isTauri() ? "desktop" : Platform.OS === "web" ? "web" : "native";
@@ -97,8 +104,11 @@ export function useProProvider() {
     if (apiPro == null) void api.refetch();
     if (storePro == null) setAttempt((value) => value + 1);
   };
+  const windowsCheckout = !!desktopStatus?.store?.canBuy && !isLoading &&
+    apiPro === false && storePro === false;
   return {
-    ...access, isLoading, needsRetry, retryAccess, refreshStore,
+    ...access, windowsCheckout, canUpgrade: access.canUpgrade || windowsCheckout,
+    isLoading, needsRetry, retryAccess, refreshStore,
     applyStoreResult, restoreDesktop, customerInfo: customerInfo ?? null,
   };
 }
