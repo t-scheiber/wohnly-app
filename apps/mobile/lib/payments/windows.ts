@@ -44,6 +44,11 @@ export function windowsBilling(bridge: Bridge) {
 
   async function buy(userId: string, shown: WindowsOffer): Promise<PurchaseOutcome> {
     if ((await offer())?.priceString !== shown.priceString) throw unavailable();
+    // Ownership may have changed since the paywall opened.
+    const license = await withStoreTimeout(bridge.invoke<{ productId: string; isOwned: boolean }>(
+      "plugin:iap|get_product_status", { payload: product }));
+    if (license.productId !== LIFETIME_SKU || typeof license.isOwned !== "boolean") throw unavailable();
+    if (license.isOwned) throw new WindowsVerificationError();
     const options = await ticket(userId, "buy");
     let purchase: Receipt;
     try {
@@ -51,7 +56,8 @@ export function windowsBilling(bridge: Bridge) {
       purchase = await bridge.invoke<Receipt>("plugin:iap|purchase", { payload: { ...product, ...options } });
     } catch (error) {
       if (isPurchaseCancelled(error)) return "cancelled";
-      throw unavailable();
+      // The plugin can fail while minting a key after a successful charge.
+      throw new WindowsVerificationError();
     }
     try {
       await verify(purchase);

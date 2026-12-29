@@ -8,12 +8,13 @@ import { LIFETIME_SKU } from "./lifetime";
 const product = { productId: LIFETIME_SKU, productType: "inapp", priceAmountMicros: 5990000, formattedPrice: "5,99 €" };
 const purchase = { productId: LIFETIME_SKU, purchaseState: 0, jwsRepresentation: "fixture" };
 const target = { kind: "windows" as const, priceString: product.formattedPrice };
-function fixture(options: { cancelled?: boolean; item?: typeof product; receipt?: typeof purchase; verified?: boolean } = {}) {
+function fixture(options: { cancelled?: boolean; owned?: boolean; keyFailed?: boolean; item?: typeof product; receipt?: typeof purchase; verified?: boolean } = {}) {
   const calls: string[] = [];
   const billing = windowsBilling({
     async invoke<T>(command: string, args: Record<string, unknown>) {
       calls.push(command);
       if (command.endsWith("get_products")) return { products: [options.item ?? product] } as T;
+      if (command.endsWith("get_product_status")) return { productId: LIFETIME_SKU, isOwned: !!options.owned } as T;
       const payload = args.payload as Record<string, unknown>;
       assert.equal(payload.serviceTicket, "collections");
       assert.equal(payload.publisherUserId, "owner");
@@ -22,6 +23,7 @@ function fixture(options: { cancelled?: boolean; item?: typeof product; receipt?
       assert.equal(command, "plugin:iap|purchase");
       assert.equal(payload.productId, LIFETIME_SKU);
       if (options.cancelled) throw "Purchase was not completed";
+      if (options.keyFailed) throw new Error("Store key unavailable after checkout");
       return receipt as T;
     },
     async post<T>(path: string, body: unknown) {
@@ -40,13 +42,17 @@ function fixture(options: { cancelled?: boolean; item?: typeof product; receipt?
 test("Microsoft Store checkout requires the visible one-time price and a verified collection", async () => {
   const client = fixture();
   assert.equal(await client.buy("buyer", target), "purchased");
-  assert.deepEqual(client.calls, ["plugin:iap|get_products", "/api/windows-store/ticket",
+  assert.deepEqual(client.calls, ["plugin:iap|get_products", "plugin:iap|get_product_status", "/api/windows-store/ticket",
     "plugin:iap|purchase", "/api/windows-store/verify"]);
   for (const change of [{ productId: "other" }, { productType: "subs" }, { priceAmountMicros: 0 }, { formattedPrice: "7 €" }]) {
     const changed = fixture({ item: { ...product, ...change } });
     await assert.rejects(changed.buy("buyer", target));
     assert.deepEqual(changed.calls, ["plugin:iap|get_products"]);
   }
+  const owned = fixture({ owned: true });
+  await assert.rejects(owned.buy("buyer", target), WindowsVerificationError);
+  assert.deepEqual(owned.calls, ["plugin:iap|get_products", "plugin:iap|get_product_status"]);
+  await assert.rejects(fixture({ keyFailed: true }).buy("buyer", target), WindowsVerificationError);
   const cancelled = fixture({ cancelled: true });
   assert.equal(await cancelled.buy("buyer", target), "cancelled");
   assert.equal(cancelled.calls.includes("/api/windows-store/verify"), false);
