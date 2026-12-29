@@ -42,3 +42,6 @@ jobs:
           npx expo prebuild --platform ios --no-install
           grep -q EXExpoAppSceneDelegate ios/Wohnly/Info.plist
       - run: npm run build:web
+      - name: Build and verify public pages, ad placements and seller files
+        working-directory: apps/mobile
+        run: node scripts/build-site.mjs
