@@ -34,6 +34,7 @@ import appVersionRouter from "./routes/app-version.js";
 import householdResetRouter from "./routes/household-reset.js";
 import personalKeysRouter from "./routes/personal-keys.js";
 import { eventListener } from "./lib/events/listener.js";
+import { startNotificationLogCleanup } from "./cron/notification-logs.js";
 import { startExpireAccessRequestsCron } from "./cron/expire-access-requests.js";
 
 const app = new Hono<AppEnv>();
@@ -248,5 +249,6 @@ eventListener.start().catch((err) => {
 
 startExpireAccessRequestsCron();
 startWindowsKeyRenewal();
+if (process.env.NODE_ENV === "production") startNotificationLogCleanup();
 
 serve({ fetch: app.fetch, port });

@@ -339,7 +339,7 @@ export async function notifyDeviceApprovalRequest(
  */
 export async function cleanupOldNotifications() {
   const thirtyDaysAgo = new Date();
-  thirtyDaysAgo.setDate(thirtyDaysAgo.getDate() - 30);
+  thirtyDaysAgo.setUTCDate(thirtyDaysAgo.getUTCDate() - 30);
 
   return await prisma.notificationLog.deleteMany({
     where: {
