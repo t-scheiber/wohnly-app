@@ -2,6 +2,7 @@ import { allocateMoney, expenseSplits } from "../lib/money-splits.js";
 import { readBody, schemas, requireHouseholdMembers, pagination, badRequest } from "../lib/request-validation.js";
 import { Hono } from "hono";
 import { requireAuth } from "../middleware/auth.js";
+import { alertExpenseAdded } from "../lib/household-alerts.js";
 import { prisma } from "../lib/prisma.js";
 import { Decimal } from "@prisma/client-runtime-utils";
 import { getExchangeRates, convertAmount, converterTo } from "../lib/exchange-rates.js";
@@ -87,6 +88,8 @@ app.post("/", async (c) => {
     },
     include: { splits: true, lineItems: { include: { assignments: true } } },
   });
+
+  void alertExpenseAdded(expense, userId);
 
   return c.json({ success: true, expense }, 201);
 });

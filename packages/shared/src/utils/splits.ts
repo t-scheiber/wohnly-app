@@ -65,7 +65,8 @@ export function validateSplits(
 }
 
 /**
- * Calculate member balance from expenses and subscriptions
+ * Calculate member balance from expenses. Recurring bills are reported next to
+ * it and join the balance once they are entered as expenses.
  *
  * Positive balance = others owe you
  * Negative balance = you owe others
@@ -111,7 +112,8 @@ export function calculateMemberBalance(
     }
   }
 
-  const totalBalance = expensesPaid - expensesOwed - subscriptionsOwed;
+  // Recurring bills stay out: nobody has paid them for the others yet.
+  const totalBalance = expensesPaid - expensesOwed;
 
   return {
     expensesPaid: Math.round(expensesPaid * 100) / 100,

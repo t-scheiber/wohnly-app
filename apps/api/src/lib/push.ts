@@ -93,7 +93,7 @@ export async function sendPushNotification(
   // Keep the delivery outcome without copying the message or routing IDs.
   // The existing schema requires both text fields.
   const logDelivery = (delivered: boolean) => prisma.notificationLog.create({
-    data: { userId, type: payload.channelId || "general", title: "", body: "", delivered },
+    data: { userId, type: payload.channelId || (typeof payload.data?.type === "string" ? payload.data.type : "general"), title: "", body: "", delivered },
   });
 
   // Expo recommends sending in chunks
@@ -161,48 +161,6 @@ export async function notifyTaskAssigned(
       type: "task_assigned",
       todoId,
       url: "/todos",
-    },
-  });
-}
-
-/**
- * Send notification when a chore is due
- */
-export async function notifyChoreDue(
-  assignedUserId: string,
-  choreTitle: string,
-  choreId: string
-) {
-  return await sendPushNotification(assignedUserId, {
-    title: "Chore Due",
-    body: `"${choreTitle}" is due today`,
-    channelId: "chore_due",
-    data: {
-      type: "chore_due",
-      choreId,
-      url: "/chores",
-    },
-  });
-}
-
-/**
- * Send notification when an expense is added that involves the user
- */
-export async function notifyExpenseAdded(
-  affectedUserId: string,
-  amount: number,
-  description: string,
-  paidByName: string,
-  expenseId: string
-) {
-  return await sendPushNotification(affectedUserId, {
-    title: "New Expense Added",
-    body: `${paidByName} paid ${amount.toFixed(2)} for "${description}"`,
-    channelId: "expense_added",
-    data: {
-      type: "expense_added",
-      expenseId,
-      url: "/finances/expenses",
     },
   });
 }
