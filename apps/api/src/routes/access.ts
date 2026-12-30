@@ -137,7 +137,7 @@ app.post("/requests", zValidator(createAccessRequestSchema), async (c) => {
     kind: body.kind,
     requesterUserId: userId,
     requesterDeviceName: body.requesterDeviceName ?? null,
-  }).catch((err) => console.error("[access-push] failed", err));
+  }).catch(() => console.error("[access-push] failed"));
 
   return c.json(
     { id, verificationCode: code, expiresAt: expiresAt.toISOString() },

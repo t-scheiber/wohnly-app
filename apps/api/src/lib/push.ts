@@ -1,5 +1,4 @@
 import { prisma } from "./prisma.js";
-import { Prisma } from "@prisma/client";
 import { Expo, ExpoPushMessage, ExpoPushTicket } from "expo-server-sdk";
 
 // Create a new Expo SDK client
@@ -72,7 +71,7 @@ export async function sendPushNotification(
   for (const token of tokens) {
     // Validate that this is an Expo push token
     if (!Expo.isExpoPushToken(token.token)) {
-      console.warn(`Push token ${token.token} is not a valid Expo push token`);
+      console.warn("Skipping invalid Expo push token");
       continue;
     }
 
@@ -91,6 +90,12 @@ export async function sendPushNotification(
     return { sent: 0, failed: 0 };
   }
 
+  // Keep the delivery outcome without copying the message or routing IDs.
+  // The existing schema requires both text fields.
+  const logDelivery = (delivered: boolean) => prisma.notificationLog.create({
+    data: { userId, type: payload.channelId || "general", title: "", body: "", delivered },
+  });
+
   // Expo recommends sending in chunks
   const chunks = expo.chunkPushNotifications(messages);
   let sent = 0;
@@ -106,17 +111,7 @@ export async function sendPushNotification(
         if (ticket.status === "ok") {
           sent++;
 
-          // Log the notification
-          await prisma.notificationLog.create({
-            data: {
-              userId,
-              type: payload.channelId || "general",
-              title: payload.title,
-              body: payload.body,
-              data: payload.data ? (payload.data as Prisma.InputJsonValue) : Prisma.JsonNull,
-              delivered: true,
-            },
-          });
+          await logDelivery(true);
         } else {
           failed++;
 
@@ -132,35 +127,16 @@ export async function sendPushNotification(
             }
           }
 
-          // Log failed notification
-          await prisma.notificationLog.create({
-            data: {
-              userId,
-              type: payload.channelId || "general",
-              title: payload.title,
-              body: payload.body,
-              data: payload.data ? (payload.data as Prisma.InputJsonValue) : Prisma.JsonNull,
-              delivered: false,
-            },
-          });
+          await logDelivery(false);
         }
       }
-    } catch (error) {
-      console.error("Failed to send push notification chunk:", error);
+    } catch {
+      console.error("Failed to send push notification chunk");
       failed += chunk.length;
 
       // Log failed notifications for the entire chunk
       for (const _msg of chunk) {
-        await prisma.notificationLog.create({
-          data: {
-            userId,
-            type: payload.channelId || "general",
-            title: payload.title,
-            body: payload.body,
-            data: payload.data ? (payload.data as Prisma.InputJsonValue) : Prisma.JsonNull,
-            delivered: false,
-          },
-        });
+        await logDelivery(false);
       }
     }
   }
