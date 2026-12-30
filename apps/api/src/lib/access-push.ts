@@ -67,8 +67,8 @@ export async function sendAccessRequestPush(input: AccessPushInput): Promise<voi
 
   await Promise.all(
     recipientUserIds.map((uid) =>
-      sendPushNotification(uid, payload).catch((err) =>
-        console.error(`[access-push] failed for user ${uid}`, err),
+      sendPushNotification(uid, payload).catch(() =>
+        console.error("[access-push] delivery failed"),
       ),
     ),
   );

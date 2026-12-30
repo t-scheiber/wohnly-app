@@ -307,7 +307,7 @@ app.post("/join", async (c) => {
     kind: "HOUSEHOLD_JOIN",
     requesterUserId: userId,
     requesterDeviceName: requesterDeviceName ?? null,
-  }).catch((err) => console.error("[access-push] failed", err));
+  }).catch(() => console.error("[access-push] failed"));
 
   return c.json(
     {
