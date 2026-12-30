@@ -1,4 +1,8 @@
 {
+  "houseAd": {
+    "label": "Oglas",
+    "description": "Preveri spremembe najemnine v Avstriji"
+  },
   "common": {
     "save": "Shrani",
     "cancel": "Prekliči",

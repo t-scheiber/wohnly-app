@@ -1,4 +1,8 @@
 {
+  "houseAd": {
+    "label": "Reklam",
+    "description": "Avusturya'daki kira değişikliklerini kontrol edin"
+  },
   "common": {
     "save": "Kaydet",
     "cancel": "İptal",

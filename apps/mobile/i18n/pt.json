@@ -1,4 +1,8 @@
 {
+  "houseAd": {
+    "label": "Publicidade",
+    "description": "Verifique os ajustes de renda na Áustria"
+  },
   "common": {
     "save": "Guardar",
     "cancel": "Cancelar",

@@ -1,4 +1,8 @@
 {
+  "houseAd": {
+    "label": "Reklaam",
+    "description": "Kontrolli üüri muutusi Austrias"
+  },
   "common": {
     "save": "Salvesta",
     "cancel": "Tühista",

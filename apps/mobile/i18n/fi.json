@@ -1,4 +1,8 @@
 {
+  "houseAd": {
+    "label": "Mainos",
+    "description": "Tarkista vuokran muutokset Itävallassa"
+  },
   "common": {
     "save": "Tallenna",
     "cancel": "Peruuta",

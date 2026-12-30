@@ -27,6 +27,10 @@ export function checkSite() {
     assert.doesNotMatch(html, /<meta name="description"[^>]*Android|"operatingSystem":\s*"[^"]*Android/i, file);
     if (guides.delete(file)) {
       assert.match(html, /adsbygoogle\.js\?client=ca-pub-9336334259937355/, file);
+      assert.doesNotMatch(html, /<script[^>]+src="[^"]*adsbygoogle/, file);
+      assert.match(html, /data-guide-ad hidden/, file);
+      assert.match(html, /CONSENT_API_READY/, file);
+      assert.match(html, /rel="noopener noreferrer"/, file);
       assert.match(html, /data-ad-slot="[0-9]+"/, file);
     } else {
       assert.doesNotMatch(html, /adsbygoogle|data-ad-slot|googlesyndication\.com/, file);

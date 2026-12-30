@@ -1,4 +1,8 @@
 {
+  "houseAd": {
+    "label": "Reklama",
+    "description": "Sprawdź zmiany czynszu w Austrii"
+  },
   "common": {
     "save": "Zapisz",
     "cancel": "Anuluj",

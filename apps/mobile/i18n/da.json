@@ -1,4 +1,8 @@
 {
+  "houseAd": {
+    "label": "Annonce",
+    "description": "Tjek huslejeændringer i Østrig"
+  },
   "common": {
     "save": "Gem",
     "cancel": "Annuller",

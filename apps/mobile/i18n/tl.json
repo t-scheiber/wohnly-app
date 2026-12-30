@@ -1,4 +1,8 @@
 {
+  "houseAd": {
+    "label": "Patalastas",
+    "description": "Suriin ang mga pagbabago sa upa sa Austria"
+  },
   "common": {
     "save": "I-save",
     "cancel": "Kanselahin",

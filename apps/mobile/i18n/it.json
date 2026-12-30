@@ -1,4 +1,8 @@
 {
+  "houseAd": {
+    "label": "Pubblicità",
+    "description": "Verifica le variazioni dell'affitto in Austria"
+  },
   "common": {
     "save": "Salva",
     "cancel": "Annulla",

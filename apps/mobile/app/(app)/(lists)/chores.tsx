@@ -491,7 +491,7 @@ export default function ChoresScreen() {
         }
         stickySectionHeadersEnabled={false}
       />
-      <AdBanner />
+      {!isModalVisible && !selectMode.isSelectMode && <AdBanner />}
 
       <ChoreSwapSheet
         draft={swapDraft}

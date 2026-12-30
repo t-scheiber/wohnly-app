@@ -1,4 +1,8 @@
 {
+  "houseAd": {
+    "label": "Oglas",
+    "description": "Provjeri promjene najamnine u Austriji"
+  },
   "common": {
     "save": "Spremi",
     "cancel": "Odustani",

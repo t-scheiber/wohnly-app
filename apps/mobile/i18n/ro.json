@@ -1,4 +1,8 @@
 {
+  "houseAd": {
+    "label": "Publicitate",
+    "description": "Verifică modificările chiriei în Austria"
+  },
   "common": {
     "save": "Salvează",
     "cancel": "Anulează",

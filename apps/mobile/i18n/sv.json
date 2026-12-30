@@ -1,4 +1,8 @@
 {
+  "houseAd": {
+    "label": "Annons",
+    "description": "Kontrollera hyresändringar i Österrike"
+  },
   "common": {
     "save": "Spara",
     "cancel": "Avbryt",

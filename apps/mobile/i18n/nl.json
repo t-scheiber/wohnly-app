@@ -1,4 +1,8 @@
 {
+  "houseAd": {
+    "label": "Advertentie",
+    "description": "Controleer huurwijzigingen in Oostenrijk"
+  },
   "common": {
     "save": "Opslaan",
     "cancel": "Annuleren",

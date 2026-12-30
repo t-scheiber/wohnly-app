@@ -1,4 +1,8 @@
 {
+  "houseAd": {
+    "label": "广告",
+    "description": "核对奥地利的租金调整"
+  },
   "common": {
     "save": "保存",
     "cancel": "取消",

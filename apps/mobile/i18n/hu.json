@@ -1,4 +1,8 @@
 {
+  "houseAd": {
+    "label": "Hirdetés",
+    "description": "Lakbérváltozások ellenőrzése Ausztriában"
+  },
   "common": {
     "save": "Mentés",
     "cancel": "Mégse",

@@ -1,4 +1,8 @@
 {
+  "houseAd": {
+    "label": "Publicidad",
+    "description": "Revisa los cambios de alquiler en Austria"
+  },
   "common": {
     "save": "Guardar",
     "cancel": "Cancelar",

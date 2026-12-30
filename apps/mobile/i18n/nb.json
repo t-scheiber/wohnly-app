@@ -1,4 +1,8 @@
 {
+  "houseAd": {
+    "label": "Annonse",
+    "description": "Sjekk husleieendringer i Østerrike"
+  },
   "common": {
     "save": "Lagre",
     "cancel": "Avbryt",

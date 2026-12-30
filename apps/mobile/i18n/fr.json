@@ -1,4 +1,8 @@
 {
+  "houseAd": {
+    "label": "Publicité",
+    "description": "Vérifier les révisions de loyer en Autriche"
+  },
   "common": {
     "save": "Enregistrer",
     "cancel": "Annuler",

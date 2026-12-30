@@ -1,4 +1,8 @@
 {
+  "houseAd": {
+    "label": "광고",
+    "description": "오스트리아 임대료 변동 확인"
+  },
   "common": {
     "save": "저장",
     "cancel": "취소",

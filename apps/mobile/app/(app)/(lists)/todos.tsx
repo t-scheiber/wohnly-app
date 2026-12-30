@@ -382,7 +382,7 @@ export default function TodosScreen() {
         }
       />
 
-      <AdBanner />
+      {!editTodo && !assignPickerOpen && !newTitle && !selectMode.isSelectMode && <AdBanner />}
 
       {/* Quick add */}
       <View

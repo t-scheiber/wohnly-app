@@ -1,4 +1,8 @@
 {
+  "houseAd": {
+    "label": "Reklāma",
+    "description": "Pārbaudi īres maksas izmaiņas Austrijā"
+  },
   "common": {
     "save": "Saglabāt",
     "cancel": "Atcelt",

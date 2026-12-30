@@ -1,4 +1,8 @@
 {
+  "houseAd": {
+    "label": "Tangazo",
+    "description": "Kagua mabadiliko ya kodi ya nyumba nchini Austria"
+  },
   "common": {
     "save": "Hifadhi",
     "cancel": "Ghairi",

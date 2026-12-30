@@ -366,7 +366,7 @@ export default function ShoppingScreen() {
         }
       />
 
-      <AdBanner />
+      {!editItem && !photoItem && !newItem && !selectMode.isSelectMode && <AdBanner />}
 
       {/* Quick add */}
       <View

@@ -1,4 +1,8 @@
 {
+  "houseAd": {
+    "label": "Quảng cáo",
+    "description": "Kiểm tra thay đổi tiền thuê nhà ở Áo"
+  },
   "common": {
     "save": "Lưu",
     "cancel": "Hủy",

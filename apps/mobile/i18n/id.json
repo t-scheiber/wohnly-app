@@ -1,4 +1,8 @@
 {
+  "houseAd": {
+    "label": "Iklan",
+    "description": "Periksa perubahan biaya sewa di Austria"
+  },
   "common": {
     "save": "Simpan",
     "cancel": "Batal",

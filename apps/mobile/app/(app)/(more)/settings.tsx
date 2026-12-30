@@ -25,7 +25,7 @@ import { clearHouseholdKeyMemory } from "@/lib/crypto/household-key-cache";
 import { clearPersonalKeyMemory } from "@/lib/crypto/personal-key-cache";
 import { useHousehold } from "@/lib/hooks/useHousehold";
 import { useNotificationSettings } from "@/lib/hooks/useNotificationSettings";
-import { openAdInspector, showAdPrivacyOptions, usePrivacyOptionsRequired } from "@/lib/hooks/useConsent";
+import { openAdInspector, showAdPrivacyOptions, useAdsReady, usePrivacyOptionsRequired } from "@/lib/hooks/useConsent";
 import { useTheme } from "@/lib/hooks/useTheme";
 import { usePro } from "@/lib/hooks/usePro";
 import { AppModal } from "@/components/ui/AppModal";
@@ -325,9 +325,13 @@ export default function SettingsScreen() {
   const { t, i18n } = useTranslation();
   const { data: session } = authClient.useSession();
   const { data: membersData } = useHouseholdMembers();
-  const { isPro, canUpgrade, windowsCheckout, isLoading: checkingPro, needsRetry, retryAccess } = usePro();
+  const {
+    isPro, canUpgrade, windowsCheckout, isLoading: checkingPro, needsRetry,
+    retryAccess, canShowAds, checkPurchase,
+  } = usePro();
   const billingBusy = useRef(false);
   const canRestore = Platform.OS !== "web" || isTauri();
+  const adsReady = useAdsReady();
   const adPrivacyRequired = usePrivacyOptionsRequired();
   const setNickname = useSetNickname();
   const leaveHousehold = useLeaveHousehold();
@@ -521,7 +525,7 @@ export default function SettingsScreen() {
         );
         return;
       }
-      const success = await restorePurchases(session.user.id);
+      const success = await checkPurchase(publish => restorePurchases(session.user.id, publish));
       if (success) {
         await queryClient.invalidateQueries({ queryKey: ["entitlements"] });
       }
@@ -879,7 +883,7 @@ export default function SettingsScreen() {
           />
         </SettingsSection>
 
-        {adPrivacyRequired && !isPro && (
+        {adPrivacyRequired && (
           <SettingsSection title={t("settings.privacy", "Privacy")} colors={colors}>
             <SettingsRow
               colors={colors}
@@ -895,7 +899,7 @@ export default function SettingsScreen() {
           </SettingsSection>
         )}
 
-        {__DEV__ && Platform.OS !== "web" && (
+        {__DEV__ && Platform.OS !== "web" && adsReady && canShowAds && (
           <SettingsSection title="Development" colors={colors}>
             <SettingsRow
               colors={colors}

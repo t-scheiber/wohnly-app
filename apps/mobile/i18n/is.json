@@ -1,4 +1,8 @@
 {
+  "houseAd": {
+    "label": "Auglýsing",
+    "description": "Athugaðu breytingar á húsaleigu í Austurríki"
+  },
   "common": {
     "save": "Vista",
     "cancel": "Hætta við",

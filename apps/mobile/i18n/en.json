@@ -1,4 +1,8 @@
 {
+  "houseAd": {
+    "label": "Advertisement",
+    "description": "Check rent changes in Austria"
+  },
   "common": {
     "save": "Save",
     "cancel": "Cancel",

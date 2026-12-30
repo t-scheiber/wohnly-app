@@ -1,4 +1,8 @@
 {
+  "houseAd": {
+    "label": "Oglas",
+    "description": "Proveri promene kirije u Austriji"
+  },
   "common": {
     "save": "Sačuvaj",
     "cancel": "Otkaži",

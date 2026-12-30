@@ -98,7 +98,20 @@ test("web checkout, Play ownership and refunds control when a second session can
   const initializeSdk = t.mock.fn(async () => {});
   const consent = createAdConsentController({
     gatherConsent, initializeSdk,
-    getConsentInfo: async () => ({ canRequestAds: permission, privacyOptionsRequirementStatus: "REQUIRED" }),
+    // UMP can allow limited ads even after the user declines device storage.
+    getConsentInfo: async () => ({ status: "OBTAINED", canRequestAds: true, privacyOptionsRequirementStatus: "REQUIRED" }),
+    getGdprApplies: async () => true,
+    getTCString: async () => "C" + "A".repeat(55) + ".IABC",
+    getPurposeConsents: async () => permission ? "10000000000" : "00000000000",
+    getPurposeLegitimateInterests: async () => "01000010110",
+    getTCModel: async () => ({
+      vendorsDisclosed: new Set([755]),
+      purposeConsents: new Set(permission ? [1] : []),
+      vendorConsents: new Set([755]),
+      purposeLegitimateInterests: new Set([2, 7, 9, 10]),
+      vendorLegitimateInterests: new Set([755]),
+      publisherRestrictions: { getRestrictionType: () => undefined },
+    }),
     showPrivacyOptionsForm: async () => {},
   });
   async function refreshPhone(storePro: boolean | undefined) {
@@ -117,7 +130,7 @@ test("web checkout, Play ownership and refunds control when a second session can
   await refreshPhone(undefined);
   assert.equal(gatherConsent.mock.callCount(), 0);
   assert.equal(await refreshPhone(false), false);
-  assert.deepEqual(consent.getState(), { adsReady: false, privacyOptionsRequired: true });
+  assert.deepEqual(consent.getState(), { adsReady: false, localReady: true, privacyOptionsRequired: true });
   assert.equal(initializeSdk.mock.callCount(), 0);
   permission = true;
   await consent.showPrivacyOptions();

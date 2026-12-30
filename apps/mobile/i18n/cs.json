@@ -1,4 +1,8 @@
 {
+  "houseAd": {
+    "label": "Reklama",
+    "description": "Zkontrolujte změny nájemného v Rakousku"
+  },
   "common": {
     "save": "Uložit",
     "cancel": "Zrušit",
