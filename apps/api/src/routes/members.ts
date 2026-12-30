@@ -216,8 +216,9 @@ app.get("/balances", async (c) => {
       }
     }
 
-    const totalBalance =
-      Math.round((expensesPaid - expensesOwed - subscriptionsOwed) * 100) / 100;
+    // Same rule as settle-up. A recurring bill counts once somebody enters it
+    // as an expense, because until then nobody has paid it for the others.
+    const totalBalance = Math.round((expensesPaid - expensesOwed) * 100) / 100;
 
     return {
       memberId: m.id,
