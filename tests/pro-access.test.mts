@@ -97,8 +97,15 @@ test("web checkout, Play ownership and refunds control when a second session can
   const gatherConsent = t.mock.fn(async () => {});
   const initializeSdk = t.mock.fn(async () => {});
   const consent = createAdConsentController({
+    tracking: "android",
     gatherConsent, initializeSdk,
-    getConsentInfo: async () => ({ canRequestAds: permission, privacyOptionsRequirementStatus: "REQUIRED" }),
+    // UMP can allow limited ads even after the user declines device storage.
+    getConsentInfo: async () => ({ status: "OBTAINED", canRequestAds: true, privacyOptionsRequirementStatus: "REQUIRED" }),
+    getGdprApplies: async () => true,
+    getTCModel: async () => ({
+      purposeConsents: new Set(permission ? [1] : []),
+      vendorConsents: new Set([755]),
+    }),
     showPrivacyOptionsForm: async () => {},
   });
   async function refreshPhone(storePro: boolean | undefined) {

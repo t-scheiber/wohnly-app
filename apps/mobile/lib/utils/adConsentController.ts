@@ -1,22 +1,21 @@
-/**
- * Decides when native AdMob banners may load. Kept free of React Native
- * imports so the rules run under node tests.
- *
- * Banners load only when all of these hold for the latest run:
- * - the account is confirmed free (paid and still-unknown accounts get nothing),
- * - Google's UMP SDK returned consent info with canRequestAds === true,
- * - MobileAds().initialize() resolved.
- *
- * A declined EEA user still gets canRequestAds (limited or non-personalized
- * ads). The SDK reads the stored TCF choices itself, so no extra flag is set.
- */
+import { permitsBanner, type AdConsentInfo, type BannerConsentReader } from "./bannerConsent";
 
-export interface AdConsentInfo {
-  canRequestAds?: unknown;
-  privacyOptionsRequirementStatus?: unknown;
+export type { AdConsentInfo } from "./bannerConsent";
+
+interface Permission {
+  status: string;
+  granted: boolean;
+  canAskAgain: boolean;
 }
 
-export interface AdConsentDeps {
+const authorized = (permission: Permission) =>
+  permission.status === "granted" && permission.granted === true;
+
+export interface AdConsentDeps extends BannerConsentReader {
+  tracking: "android" | {
+    read(): Promise<Permission>;
+    request(): Promise<Permission>;
+  };
   /** UMP requestInfoUpdate + loadAndShowConsentFormIfRequired. */
   gatherConsent(): Promise<unknown>;
   getConsentInfo(): Promise<AdConsentInfo | null | undefined>;
@@ -38,12 +37,16 @@ export function createAdConsentController(
 ) {
   const state: AdConsentState = { adsReady: false, privacyOptionsRequired: false };
   let freeAccount = false;
+  let active = true;
+  let resume = false;
+  let prompt: Promise<Permission> | null = null;
   // Every start, refresh or status change bumps the run. Older async work
   // that resolves later sees a different run and drops its result.
   let run = 0;
   let sdkStarted = false;
   let sdkStarting: Promise<boolean> | null = null;
-  let gathering: Promise<void> | null = null;
+  let gathering: Promise<boolean> | null = null;
+  let privacyForm: Promise<void> | null = null;
 
   function update(next: Partial<AdConsentState>) {
     const merged = { ...state, ...next };
@@ -77,7 +80,34 @@ export function createAdConsentController(
     return sdkStarting;
   }
 
-  async function applyConsentInfo(id: number) {
+  // iOS can become inactive while displaying either system dialog. Defer
+  // the next step until the app becomes active without reopening a dialog.
+  function canProceed(id: number) {
+    if (!isCurrent(id)) return false;
+    if (!active) resume = true;
+    return active;
+  }
+
+  async function hasTrackingPermission(id: number, info: AdConsentInfo) {
+    const tracking = deps.tracking;
+    if (tracking === "android") return true;
+    // A regional exemption is not an affirmative choice on iOS.
+    if (info.status !== "OBTAINED") return false;
+    try {
+      const current = await tracking.read();
+      if (!canProceed(id)) return false;
+      if (current.status !== "undetermined") return authorized(current);
+      if (current.canAskAgain !== true) return false;
+      prompt ??= tracking.request().finally(() => { prompt = null; });
+      const result = await prompt;
+      if (!authorized(result) || !canProceed(id)) return false;
+      return authorized(await tracking.read());
+    } catch {
+      return false;
+    }
+  }
+
+  async function applyConsentInfo(id: number, completed: boolean) {
     let info: AdConsentInfo | null | undefined;
     try {
       info = await deps.getConsentInfo();
@@ -86,19 +116,21 @@ export function createAdConsentController(
     }
     if (!isCurrent(id)) return;
 
-    if (info) {
-      update({
-        privacyOptionsRequired: info.privacyOptionsRequirementStatus === "REQUIRED",
-      });
+    // Keep Settings available after an error, even if the SDK still
+    // reports a previous session's consent.
+    if (info?.privacyOptionsRequirementStatus === "REQUIRED") {
+      update({ privacyOptionsRequired: true });
+    } else if (completed && info?.privacyOptionsRequirementStatus === "NOT_REQUIRED") {
+      update({ privacyOptionsRequired: false });
     }
-    // Missing or failed consent info is not permission to request ads.
-    if (info?.canRequestAds !== true) {
-      update({ adsReady: false });
+    if (!completed || !info || !await permitsBanner(info, deps)) {
+      if (isCurrent(id)) update({ adsReady: false });
       return;
     }
+    if (!canProceed(id) || !await hasTrackingPermission(id, info) || !canProceed(id)) return;
 
     const started = await startSdk();
-    if (!isCurrent(id)) return;
+    if (!canProceed(id)) return;
     update({ adsReady: started });
   }
 
@@ -106,27 +138,50 @@ export function createAdConsentController(
   async function start() {
     if (!freeAccount) return;
     const id = ++run;
+    if (!canProceed(id)) return;
+    if (prompt) {
+      await prompt.catch(() => {});
+      if (!canProceed(id)) return;
+    }
+    // A free account can return while the previous form is still open.
+    // Wait for dismissal before reading the new choice or showing another form.
+    if (privacyForm) {
+      await privacyForm.catch(() => {});
+      if (!isCurrent(id)) return;
+    }
     // Google's order: gather consent first (UMP shows the form only where
     // it is required, e.g. the EEA), then start the SDK and load ads.
     // A quick free -> unknown -> free flip reuses the form already open.
     if (!gathering) {
       gathering = deps.gatherConsent().then(
-        () => {},
-        () => {
-          // Offline or form error. UMP may still hold the last session's
-          // choice, which getConsentInfo reports below.
-        },
+        () => true,
+        () => false,
       ).finally(() => {
         gathering = null;
       });
     }
-    await gathering;
+    const completed = await gathering;
     if (!isCurrent(id)) return;
-    await applyConsentInfo(id);
+    await applyConsentInfo(id, completed);
   }
 
   return {
     getState: (): AdConsentState => ({ ...state }),
+
+    async setAppState(next: string | null) {
+      active = next === "active";
+      if (!active) {
+        if (next !== "inactive" || state.adsReady) {
+          run++;
+          resume = true;
+          update({ adsReady: false });
+        }
+        return;
+      }
+      if (!resume) return;
+      resume = false;
+      await start();
+    },
 
     /**
      * Pass the latest confirmed-free status. Turning it on gathers consent;
@@ -137,6 +192,7 @@ export function createAdConsentController(
       freeAccount = next;
       run++;
       if (!next) {
+        resume = false;
         update({ adsReady: false });
         return Promise.resolve();
       }
@@ -144,17 +200,25 @@ export function createAdConsentController(
     },
 
     /** Re-opens Google's consent form, then re-applies the user's choice. */
-    async showPrivacyOptions(): Promise<void> {
+    showPrivacyOptions(): Promise<void> {
+      // A second presentation can fail immediately and restore a banner
+      // beneath the first form while the user is still editing their choice.
+      if (privacyForm) return privacyForm;
       // Hide ads while the choice may be changing, and cancel older runs.
       const id = ++run;
       update({ adsReady: false });
-      try {
+      let completed = false;
+      privacyForm = (async () => {
+        if (gathering) await gathering;
+        if (prompt) await prompt.catch(() => {});
+        if (id !== run) return;
         await deps.showPrivacyOptionsForm();
-      } finally {
-        // Re-read consent even when the form failed to open, so an error
-        // does not leave a free account without its consented ads.
-        if (isCurrent(id)) await applyConsentInfo(id);
-      }
+        completed = true;
+      })().finally(async () => {
+        privacyForm = null;
+        if (isCurrent(id)) await applyConsentInfo(id, completed);
+      });
+      return privacyForm;
     },
   };
 }
