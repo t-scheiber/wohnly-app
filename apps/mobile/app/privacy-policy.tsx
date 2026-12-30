@@ -4,7 +4,7 @@ import { Colors } from "@/constants/Colors";
 import { useColorScheme } from "@/hooks/use-color-scheme";
 import { TITLE_MAX_FONT_SCALE } from "@/constants/typography";
 
-const EFFECTIVE_DATE = "2026-12-25";
+const EFFECTIVE_DATE = "2026-12-30";
 const CONTACT_EMAIL = "privacy@wohnly.app";
 
 function Section({ title, children, colors }: { title: string; children: React.ReactNode; colors: typeof Colors.light }) {
@@ -118,7 +118,25 @@ export default function PrivacyPolicyScreen() {
           <Bullet colors={colors}>For Microsoft Store purchases and restores, we send Microsoft a pseudonymous account identifier. We store the purchase identifier and an encrypted Store key to check ownership, apply refunds and share Pro across your devices.</Bullet>
           <Bullet colors={colors}>When you start checkout on the web, we send Stripe your Wohnly user ID and email address so it can process your payment and we can match it to your account.</Bullet>
           <Bullet colors={colors}>Expo (Push Notifications): delivers push notifications to your device using your device token</Bullet>
-          <Bullet colors={colors}>Google AdMob: shows ads on the free plan. Depending on the choices you make in the consent form, it may use your device&apos;s advertising identifier, IP address and ad interactions. Wohnly Pro has no ads. Where the law requires consent, you can change your ad choices any time under Settings, Privacy.</Bullet>
+          <Bullet colors={colors}>
+            On the free plan, Wohnly requests only non-personalized ads from Google AdMob.
+            Google may use your IP address to estimate your general location. It may also use
+            device identifiers, ad views, interactions and diagnostic data to deliver and measure
+            ads, prevent fraud and improve performance. Wohnly Pro has no ads.
+          </Bullet>
+          <Bullet colors={colors}>
+            On iPhone and iPad, Wohnly requests an ad only if you consent to device storage
+            and Google as an advertising partner and allow tracking in iOS. With your permission,
+            Google may use your device identifier to measure ads across other companies&apos; apps
+            and websites. If either permission is missing or you withdraw it, Wohnly hides the ads.
+            You can change tracking permission in the Settings app under Privacy &amp; Security,
+            then Tracking.
+          </Bullet>
+          <Bullet colors={colors}>
+            On Android, Wohnly can request ads without a consent form if Google confirms that
+            consent is not required. Where Google offers a choice, you can change or withdraw
+            it on either platform in Wohnly under Settings, Privacy, Ad privacy choices.
+          </Bullet>
           <Bullet colors={colors}>Google AdSense: shows ads in some of the public guides on wohnly.app, not inside the web or desktop app. Google and its partners may use cookies, your IP address and similar identifiers to show and measure those ads. Google explains how it uses this data at policies.google.com/technologies/partner-sites.</Bullet>
           <Bullet colors={colors}>When required by law or to protect the safety of our users</Bullet>
         </Section>
@@ -162,11 +180,16 @@ export default function PrivacyPolicyScreen() {
 
         <Section title="6. Data Retention" colors={colors}>
           <Paragraph colors={colors}>
-            We retain your account data for as long as your account is active. When you leave a
-            household, your membership data for that household is deleted. If you delete your
-            account, all personal data is permanently removed from our systems. Household data
-            you contributed (e.g. shared expenses) may be retained in anonymized form for the
-            remaining household members.
+            We keep your account data while your account is active. When you leave a household,
+            we delete your membership. When you delete your account, we remove your account
+            and notification logs from the active database. Shared records such as expenses may
+            remain for other household members without your account attached.
+          </Paragraph>
+          <Paragraph colors={colors}>
+            To check push notification delivery, we record your account ID, the notification
+            type, the time and the delivery result. New log entries omit the message title and
+            text. An hourly cleanup removes entries older than 30 days. Older copies may remain
+            in database backups until we replace those backups.
           </Paragraph>
         </Section>
 
