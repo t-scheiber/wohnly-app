@@ -49,3 +49,8 @@ jobs:
             chmod +x deploy/healthcheck.sh
             CRON_CMD="*/2 * * * * /var/www/wohnly/deploy/healthcheck.sh >> /var/log/wohnly-health.log 2>&1"
             ( crontab -l 2>/dev/null | grep -v "healthcheck.sh" || true; echo "$CRON_CMD" ) | crontab -
+
+            # Nightly database backup. latest-backup.sh hands it to the off-site copy.
+            chmod +x deploy/latest-backup.sh
+            echo "15 1 * * * root cd /var/www/wohnly && $(command -v node) --env-file=apps/api/.env deploy/backup-db.mjs nightly >> /var/log/wohnly-backup.log 2>&1" > /etc/cron.d/wohnly-backup
+            chmod 644 /etc/cron.d/wohnly-backup
