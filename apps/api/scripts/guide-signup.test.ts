@@ -15,9 +15,14 @@ test("only new web OAuth accounts have verified history, and native sign-in ends
   const baseURL = "https://api.test.invalid";
   const fixture = betterAuth({
     ...auth.options, baseURL, secret: randomUUID(),
-    socialProviders: { google: { clientId: "test", clientSecret: "test" } },
+    socialProviders: {
+      google: { clientId: "test", clientSecret: "test" },
+      apple: { clientId: "test", clientSecret: "test", verifyIdToken: async token => token === "fixture" },
+    },
   });
-  const provider = (await fixture.$context).socialProviders.find(p => p.id === "google")!;
+  const providers = (await fixture.$context).socialProviders;
+  const provider = providers.find(p => p.id === "google")!;
+  const apple = providers.find(p => p.id === "apple")!;
   let id = randomUUID();
   const emails = [id + "@example.test"];
   t.after(async () => {
@@ -26,22 +31,23 @@ test("only new web OAuth accounts have verified history, and native sign-in ends
   });
   t.mock.method(globalThis, "fetch", async () => { throw new Error("unexpected network"); });
   t.mock.method(provider, "validateAuthorizationCode", async () => ({ accessToken: "fixture" }));
-  t.mock.method(provider, "getUserInfo", async () => ({
+  for (const service of [provider, apple]) t.mock.method(service, "getUserInfo", async () => ({
     user: { id, email: id + "@example.test", emailVerified: true, name: "Guide test" }, data: { sub: id },
   }));
+  t.mock.method(apple, "validateAuthorizationCode", async () => ({ accessToken: "fixture" }));
   let cookie = "";
-  async function login(web: boolean) {
+  async function login(web: boolean, service = "google") {
     const callbackURL = web ? "https://wohnly.app" : "wohnly://auth/callback";
     const res = await fixture.handler(new Request(baseURL + "/api/auth/sign-in/social", {
       method: "POST",
       headers: { cookie, "content-type": "application/json", origin: "https://wohnly.app", "sec-fetch-site": "same-site" },
-      body: JSON.stringify({ provider: "google", callbackURL, disableRedirect: true,
+      body: JSON.stringify({ provider: service, callbackURL, disableRedirect: true,
         additionalData: { serverContext: { webSignup: true } } }),
     }));
     assert.equal(res.status, 200);
     const state = new URL((await res.json()).url).searchParams.get("state");
     const headers = { cookie: res.headers.getSetCookie().map(c => c.split(";")[0]).join("; ") };
-    const result = await fixture.handler(new Request(baseURL + "/api/auth/callback/google?code=fixture&state=" + state, { headers }));
+    const result = await fixture.handler(new Request(baseURL + "/api/auth/callback/" + service + "?code=fixture&state=" + state, { headers }));
     assert.equal(result.status, 302);
     assert.ok(result.headers.getSetCookie().some(c => c.includes("session_token=")));
     cookie = result.headers.getSetCookie().find(c => c.includes("session_token="))!.split(";")[0];
@@ -78,4 +84,21 @@ test("only new web OAuth accounts have verified history, and native sign-in ends
   id = randomUUID();
   emails.push(id + "@example.test");
   assert.equal((await login(false)).guideWebOnly, false);
+
+  id = randomUUID();
+  emails.push(id + "@example.test");
+  cookie = "";
+  const before = await login(true, "apple");
+  assert.equal(before.guideWebOnly, true);
+  let invalidated = false;
+  const stopToken = watchGuides(before.id, () => { invalidated = true; });
+  const result = await fixture.handler(new Request(baseURL + "/api/auth/sign-in/social", {
+    method: "POST",
+    headers: { "content-type": "application/json", origin: "https://wohnly.app", "sec-fetch-site": "same-site" },
+    body: JSON.stringify({ provider: "apple", idToken: { token: "fixture" }, callbackURL: "https://wohnly.app" }),
+  }));
+  assert.equal(result.status, 200);
+  assert.ok(invalidated);
+  stopToken();
+  assert.equal((await prisma.user.findUniqueOrThrow({ where: { id: before.id } })).guideWebOnly, false);
 });

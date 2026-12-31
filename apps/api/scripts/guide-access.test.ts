@@ -7,7 +7,7 @@ import { memoryAdapter } from "better-auth/adapters/memory";
 import { randomUUID } from "node:crypto";
 
 test("guide verification reads signed, fresh, explicitly free sessions only", {
-  skip: process.env.RUN_PURCHASE_DB_TESTS !== "1",
+  skip: process.env.RUN_PURCHASE_DB_TESTS !== "1", timeout: 15000,
 }, async t => {
   const dbUrl = new URL(process.env.DATABASE_URL!);
   assert.ok(["localhost", "127.0.0.1"].includes(dbUrl.hostname));
@@ -58,7 +58,8 @@ test("guide verification reads signed, fresh, explicitly free sessions only", {
   }
   await prisma.user.create({ data: { id: userId, email, emailVerified: true, name: "Guide fixture" } });
   t.after(async () => {
-    await prisma.user.delete({ where: { id: userId } });
+    await prisma.household.deleteMany({ where: { createdBy: userId } });
+    await prisma.user.deleteMany({ where: { id: userId } });
     await prisma.$disconnect();
   });
   const token = db.session[0].token;
@@ -68,6 +69,14 @@ test("guide verification reads signed, fresh, explicitly free sessions only", {
   await check(false);
   await prisma.user.update({ where: { id: userId }, data: { guideWebOnly: true } });
   await check(false);
+  const { publishEvent } = await import("../src/lib/events/publisher.js");
+  const remote = await Promise.all(Array.from({ length: 8 }, () => watch(cookie)));
+  const extra = await app.request("/api/guide-access", {
+    headers: { ...headers, accept: "text/event-stream" },
+  });
+  assert.equal(await extra.text(), "data: false\n\n");
+  await prisma.$transaction(tx => publishEvent(tx, { type: "guide.closed", userId }));
+  for (const stream of remote) assert.equal(await stream.read(), "data: false\n\n");
   const first = await watch(cookie);
   handle = first.handle;
   await check(true);
@@ -110,6 +119,25 @@ test("guide verification reads signed, fresh, explicitly free sessions only", {
   assert.notEqual(second.handle, handle);
   await check(false, { cookie: secondCookie });
   await check(true, { cookie: secondCookie, "x-guide-stream": second.handle });
+  const epochRoutes = (await import("../src/routes/epochs.js")).default;
+  const household = await prisma.household.create({
+    data: { createdBy: userId, name: "test", members: { create: { userId, role: "OWNER" } } },
+  });
+  const device = () => prisma.device.create({ data: { userId, publicKey: randomUUID(), status: "approved" } });
+  const removed = await device();
+  const retained = await device();
+  await prisma.householdKeyEnvelope.createMany({
+    data: [removed, retained].map(d => ({ deviceId: d.id, householdId: household.id, sealedHK: "fixture" })),
+  });
+  const removal = await epochRoutes.request(`/${household.id}/devices/${removed.id}`, { method: "DELETE", headers });
+  assert.equal(removal.status, 200);
+  assert.equal(await first.read(), "data: false\n\n");
+  assert.equal(await second.read(), "data: false\n\n");
+  await check(false);
+  await prisma.session.create({ data: { token: db.session[1].token, userId, expiresAt: future } });
+  const tabA = await watch(cookie);
+  const tabB = await watch(secondCookie);
+  handle = tabA.handle;
   const create = t.mock.method(Object.getPrototypeOf(stripe.checkout.sessions), "create", async () => {
     const current = await prisma.user.findUniqueOrThrow({ where: { id: userId } });
     assert.equal(current.guideWebOnly, false);
@@ -118,8 +146,8 @@ test("guide verification reads signed, fresh, explicitly free sessions only", {
   const checkout = await webhooks.request("/stripe/checkout", { method: "POST", headers });
   assert.equal(checkout.status, 200);
   assert.equal(create.mock.callCount(), 1);
-  assert.equal(await first.read(), "data: false\n\n");
-  assert.equal(await second.read(), "data: false\n\n");
+  assert.equal(await tabA.read(), "data: false\n\n");
+  assert.equal(await tabB.read(), "data: false\n\n");
   await check(false);
   await prisma.user.update({ where: { id: userId }, data: { guideWebOnly: true } });
   await check(false);
@@ -135,6 +163,29 @@ test("guide verification reads signed, fresh, explicitly free sessions only", {
   await prisma.session.delete({ where: { token } });
   await check(false);
   const original = prisma.session.findFirst;
+  // Revoke between the initial read and the post-registration check.
+  const { endGuideAccess } = await import("../src/lib/guide-access.js");
+  let reads = 0;
+  try {
+    prisma.session.findFirst = ((args: Parameters<typeof original>[0]) => {
+      if (++reads === 2) return endGuideAccess(userId).then(() => original(args));
+      return original(args);
+    }) as typeof original;
+    const racing = await app.request("/api/guide-access", {
+      headers: { ...headers, cookie: secondCookie, accept: "text/event-stream" },
+    });
+    assert.equal(await racing.text(), "data: false\n\n");
+    assert.equal(reads, 2);
+  } finally {
+    prisma.session.findFirst = original;
+  }
+  await prisma.user.update({ where: { id: userId }, data: { guideWebOnly: true } });
+  const last = await watch(secondCookie);
+  const users = (await import("../src/routes/user.js")).default;
+  assert.equal((await users.request("/account", {
+    method: "DELETE", headers: { ...headers, cookie: secondCookie },
+  })).status, 200);
+  assert.equal(await last.read(), "data: false\n\n");
   const down = t.mock.fn(() => { throw new Error("offline"); });
   try {
     prisma.session.findFirst = down;

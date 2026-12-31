@@ -21,6 +21,10 @@ eventListener.on("disconnect", () => {
 export function watchGuides(userId: string, close: () => void) {
   let group = watchers.get(userId);
   if (!group) watchers.set(userId, group = new Set());
+  if (group.size >= 8) {
+    close();
+    return () => {};
+  }
   group.add(close);
   return () => {
     group.delete(close);

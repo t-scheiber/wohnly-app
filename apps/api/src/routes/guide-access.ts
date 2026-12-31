@@ -65,6 +65,9 @@ app.get("/", async (c) => {
       const unsubscribe = watchGuides(session.userId, close);
       stream.onAbort(close);
       const timeout = setTimeout(close, 15 * 60_000);
+      const heartbeat = setInterval(() => {
+        if (!closed) void stream.write(": keep-alive\n\n").catch(close);
+      }, 20_000);
       try {
         const current = await verify();
         if (!closed && current?.id === session.id && current.userId === session.userId &&
@@ -77,6 +80,7 @@ app.get("/", async (c) => {
       } finally {
         close();
         clearTimeout(timeout);
+        clearInterval(heartbeat);
         unsubscribe();
       }
     });

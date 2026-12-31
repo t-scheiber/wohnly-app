@@ -134,6 +134,20 @@ for (const page of pages) {
     assert.equal(h.requests.length, 0);
   });
 
+  test(page + " keeps the frame when focus stays in the document", async () => {
+    const g = open();
+    g.choice(grant, true);
+    await g.reply(free);
+    g.loader[0].onload();
+    await g.reply(free);
+    g.events.blur();
+    g.tick(0);
+    assert.ok(g.box.visibleSlot);
+    g.blur();
+    g.tick(0);
+    g.hidden();
+  });
+
   test(page + " requires a live stream and drops pending replies on a remote purchase", async () => {
     const g = open();
     g.manual();
@@ -235,6 +249,7 @@ for (const page of pages) {
     const g = open();
     g.choice(grant, true);
     g.blur();
+    g.tick(0);
     g.focus();
     await g.reply({ eligible: false });
     await g.reply(free, 200, "no-store", 0);

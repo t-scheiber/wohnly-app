@@ -82,7 +82,10 @@ export function subscribeGuideAccess(notify) {
   window.addEventListener("pagehide", () => { visible = false; hide(); });
   window.addEventListener("pageshow", () => { visible = true; resume(); });
   document.addEventListener("visibilitychange", resume);
-  window.addEventListener("blur", hide);
+  // An embedded frame can take focus while this document stays active.
+  window.addEventListener("blur", () => {
+    setTimeout(() => { if (!document.hasFocus()) hide(); }, 0);
+  });
   window.addEventListener("focus", resume);
   window.addEventListener("offline", hide);
   window.addEventListener("online", resume);

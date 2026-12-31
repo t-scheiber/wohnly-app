@@ -45,3 +45,8 @@ jobs:
       - name: Build and verify public pages, ad placements and seller files
         working-directory: apps/mobile
         run: node scripts/build-site.mjs
+      - name: Exercise all four exported guide scripts
+        working-directory: apps/mobile
+        run: npx tsx --test lib/site-tools/guide-ads.test.ts
+        env:
+          VERIFY_GUIDE_EXPORT: "1"
