@@ -35,7 +35,7 @@ before(async () => {
     headers: new Headers(),
   }));
   mods = { prisma, epochs: epochs.default, envelopes: envelopes.default, access: access.default, households: households.default, expenses: expenses.default, members: members.default, webhooks: webhooks.default, getEntitlements };
-  await prisma.user.createMany({ data: ["ann", "ben", "cat", "dan", "eve"].map((n) => ({ id: id(n), name: `Name ${id(n)}`, email: `${id(n)}@test.invalid` })) });
+  await prisma.user.createMany({ data: ["ann", "ben", "cat", "dan", "eve", "fay"].map((n) => ({ id: id(n), name: `Name ${id(n)}`, email: `${id(n)}@test.invalid` })) });
 });
 
 after(async () => {
@@ -130,6 +130,57 @@ test("a removed device gets no key until it is approved again, and its owner is 
   // No device of Ben's had his personal key, so he can start a new one.
   const ben = await prisma.user.findUniqueOrThrow({ where: { id: id("ben") } });
   assert.deepEqual([ben.personalKeyEpoch, ben.personalKeyInitializedAt], [2, null]);
+});
+
+test("a device gets the older key versions too, but only from someone who holds them and only once approved", options, async () => {
+  const { prisma, households, epochs, envelopes, access } = mods;
+  const json = async (res: Response) => { assert.ok(res.ok, `${res.status} ${await res.clone().text()}`); return res.json(); };
+  const keyState = async (name: string) => { as(name); return json(await send(envelopes, `/${home}/key-state`, undefined, "GET")); };
+  const versions = async (deviceId: string) => (await prisma.householdKeyEnvelope.findMany({ where: { householdId: home, deviceId }, orderBy: { keyEpoch: "asc" } })).map((e: any) => [e.keyEpoch, e.sealedHK]);
+
+  as("fay");
+  const created = await json(await send(households, "/", { name: "Fay's", ...device("fay"), fingerprint: randomUUID() }));
+  const home = created.household.id;
+  const fayDevice = created.deviceId;
+  assert.deepEqual((await keyState("fay")).missingOlderKeys, []);
+  await json(await send(epochs, `/${home}/epochs/commit`, { fromEpoch: 1, toEpoch: 2, envelopes: [{ deviceId: fayDevice, sealedHK: "fay-2" }] }));
+
+  // Fay approves a second phone. The old key must not be stored as version 2.
+  const enroll = async () => {
+    as("fay");
+    return json(await send(access, "/requests", { kind: "DEVICE_ENROLLMENT", householdId: home, requesterDevicePublicKey: `pk-${randomUUID()}`, requesterDeviceFingerprint: randomUUID() }));
+  };
+  const second = await enroll();
+  const approve = (request: any, body: object) => send(access, `/requests/${request.id}/approve`, { verificationCode: request.verificationCode, ...body });
+  const stale = await approve(second, { sealedHK: "old-key", keyEpoch: 1 });
+  assert.equal(stale.status, 409);
+  assert.equal((await stale.json()).code, "key_changed");
+  const phone = (await json(await approve(second, { sealedHK: "phone-2", keyEpoch: 2, olderKeys: [{ epoch: 1, sealedHK: "phone-1" }, { epoch: 2, sealedHK: "wrong" }, { epoch: 7, sealedHK: "future" }] }))).deviceId;
+  assert.deepEqual(await versions(phone), [[1, "phone-1"], [2, "phone-2"]]);
+  assert.deepEqual((await keyState("fay")).missingOlderKeys, []);
+
+  // An app up to 1.7.0 sends only the current key. The gap is listed and can be filled.
+  const third = (await json(await approve(await enroll(), { sealedHK: "tablet-2" }))).deviceId;
+  assert.deepEqual(await versions(third), [[2, "tablet-2"]]);
+  const state = await keyState("fay");
+  assert.deepEqual(state.missingOlderKeys, [{ deviceId: third, epoch: 1 }]);
+  assert.deepEqual(state.missingAtEpoch, []);
+  await json(await send(envelopes, `/${home}/envelopes`, { deviceId: third, keyEpoch: 1, sealedHK: "tablet-1" }));
+  assert.deepEqual((await keyState("fay")).missingOlderKeys, []);
+
+  // A device nobody has given the current key yet isn't offered older ones.
+  const waiting = await prisma.device.create({ data: { userId: id("fay"), publicKey: `pk-waiting-${run}`, status: "approved" } });
+  assert.deepEqual((await keyState("fay")).missingOlderKeys, []);
+  await prisma.device.delete({ where: { id: waiting.id } });
+
+  // An approver can't pass on a version they never held.
+  await prisma.householdKeyEnvelope.deleteMany({ where: { householdId: home, keyEpoch: 1 } });
+  const fourth = (await json(await approve(await enroll(), { sealedHK: "x-2", keyEpoch: 2, olderKeys: [{ epoch: 1, sealedHK: "made-up" }] }))).deviceId;
+  assert.deepEqual(await versions(fourth), [[2, "x-2"]]);
+
+  // Someone outside the household learns nothing.
+  as("eve");
+  assert.equal((await send(envelopes, `/${home}/key-state`, undefined, "GET")).status, 403);
 });
 
 test("a cancelled request can't be approved", options, async () => {

@@ -35,6 +35,10 @@ type CreateAccessRequest = z.infer<typeof createAccessRequestSchema>;
 const approveAccessRequestSchema = z.object({
   verificationCode: z.string().regex(/^\d{6}$/),
   sealedHK: z.string().min(1),
+  // The version sealedHK belongs to. Apps up to 1.7.0 don't send it.
+  keyEpoch: z.number().int().min(1).optional(),
+  // Earlier versions of the household key, so older entries open too.
+  olderKeys: z.array(z.object({ epoch: z.number().int().min(1), sealedHK: z.string().min(1).max(2048) })).max(200).optional(),
   sealedPersonalKey: z.string().min(1).max(2048).optional(),
 });
 type ApproveAccessRequest = z.infer<typeof approveAccessRequestSchema>;
@@ -320,6 +324,11 @@ app.post(
         select: { keyEpoch: true },
       });
       const currentEpoch = hh.keyEpoch;
+      // The household got a new key while the approver was typing the code.
+      // Storing the old key as the new version would lock the device out.
+      if (body.keyEpoch !== undefined && body.keyEpoch !== currentEpoch) {
+        return { status: 409 as const, body: { error: "The household key changed. Try again.", code: "key_changed" } };
+      }
 
       // Deduplicate device by (userId, fingerprint). If the same fingerprint
       // returns with a new publicKey (app reinstall, SecureStore wiped), refresh
@@ -374,6 +383,22 @@ app.post(
         },
         update: {},
       });
+
+      // Only versions the approver holds. The app fills any gap later, from
+      // another device (see missingOlderKeys in envelopes.ts).
+      const olderKeys = (body.olderKeys ?? []).filter((key) => key.epoch < currentEpoch);
+      if (olderKeys.length > 0) {
+        const held = new Set((await tx.householdKeyEnvelope.findMany({
+          where: { householdId: req.householdId, device: { userId }, keyEpoch: { in: olderKeys.map((key) => key.epoch) } },
+          select: { keyEpoch: true },
+        })).map((row) => row.keyEpoch));
+        await tx.householdKeyEnvelope.createMany({
+          data: olderKeys.filter((key) => held.has(key.epoch)).map((key) => ({
+            householdId: req.householdId, deviceId: device.id, keyEpoch: key.epoch, sealedHK: key.sealedHK,
+          })),
+          skipDuplicates: true,
+        });
+      }
 
       // A user approving their own second device can deliver their personal
       // key in the same approval. An owner approving someone else's device must
