@@ -71,7 +71,7 @@ app.get("/entitlements", async (c) => {
   return c.json(await getEntitlements(userId));
 });
 
-// DELETE /api/user/account - Delete user account and all associated data
+// DELETE /api/user/account - Delete the account and preserve shared household records
 app.delete("/account", async (c) => {
   const userId = c.get("userId") as string;
 
@@ -121,7 +121,7 @@ app.delete("/account", async (c) => {
   });
 
   closeGuides(userId);
-  return c.json({ success: true, message: "Account and all associated data have been deleted." });
+  return c.json({ success: true, message: "Your account has been deleted." });
 });
 
 export default app;

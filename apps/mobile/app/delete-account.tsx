@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { View, Text, TextInput, Pressable, Platform, ActivityIndicator } from "react-native";
+import { View, Text, TextInput, Pressable, ActivityIndicator } from "react-native";
 import { Alert } from "@/lib/utils/alert";
 import { Stack, useRouter } from "expo-router";
 import { useTranslation } from "react-i18next";
@@ -37,8 +37,9 @@ export default function DeleteAccountScreen() {
   const confirmPhrase = t("deleteAccount.confirmPhrase", ENGLISH_DELETE_PHRASE);
   // Accepts the phrase in the user's language or in English.
   const canDelete = matchesConfirmPhrase(confirmText, confirmPhrase);
+  const retainedData = t("deleteAccount.retainedData");
   const permanentText = t("deleteAccount.permanentWarning", {
-    defaultValue: "This action is {{emphasis}}. Once deleted, your data cannot be recovered.",
+    defaultValue: "This action is {{emphasis}}.",
     emphasis: EMPHASIS_TOKEN,
   });
   const permanentParts = splitAround(permanentText);
@@ -70,7 +71,7 @@ export default function DeleteAccountScreen() {
 
     Alert.alert(
       t("deleteAccount.confirmTitle", "Delete Account Permanently"),
-      t("deleteAccount.confirmMessage", "This action is permanent and cannot be undone. All your data will be permanently deleted."),
+      [t("deleteAccount.confirmMessage", "This action is permanent and cannot be undone."), retainedData].join("\n\n"),
       [
         { text: t("common.cancel"), style: "cancel" },
         { text: t("deleteAccount.deleteForever", "Delete Forever"), style: "destructive", onPress: doDelete },
@@ -86,7 +87,7 @@ export default function DeleteAccountScreen() {
           <Text maxFontSizeMultiplier={TITLE_MAX_FONT_SCALE} style={{ fontSize: 48, marginBottom: 16 }}>✓</Text>
           <Text style={{ fontSize: 20, fontWeight: "bold", color: colors.text, marginBottom: 8 }}>{t("deleteAccount.deletedTitle", "Account Deleted")}</Text>
           <Text style={{ fontSize: 16, color: colors.textSecondary, textAlign: "center" }}>
-            {t("deleteAccount.deletedBody", "Your account and all associated data have been permanently deleted. Redirecting...")}
+            {retainedData}
           </Text>
         </View>
       </>
@@ -118,14 +119,17 @@ export default function DeleteAccountScreen() {
           <Text style={{ fontSize: 14, lineHeight: 22, color: colors.text }}>
             {"\u2022"} {t("deleteAccount.itemAccount", "Your user account and profile")}{"\n"}
             {"\u2022"} {t("deleteAccount.itemLists", "All personal todos and shopping lists")}{"\n"}
-            {"\u2022"} {t("deleteAccount.itemExpenses", "Your expense records and subscription data")}{"\n"}
             {"\u2022"} {t("deleteAccount.itemChores", "Your chore assignments and event attendances")}{"\n"}
-            {"\u2022"} {t("deleteAccount.itemKeys", "All device keys and encryption data")}{"\n"}
+            {"\u2022"} {t("deleteAccount.itemMembershipsAndKeys", "Your household memberships and device keys")}{"\n"}
             {"\u2022"} {t("deleteAccount.itemNotifications", "Push notification tokens and preferences")}{"\n"}
             {"\u2022"} {t("deleteAccount.itemNicknames", "Nicknames given to or by you")}{"\n"}
             {"\n"}{t("deleteAccount.lastMemberNote", "If you are the last member of a household, the entire household and all its shared data will also be deleted.")}
           </Text>
         </View>
+
+        <Text style={{ fontSize: 15, lineHeight: 22, color: colors.text, marginBottom: 16 }}>
+          {retainedData}
+        </Text>
 
         {session?.user?.email && (
           <Text style={{ fontSize: 14, color: colors.textSecondary, marginBottom: 16 }}>

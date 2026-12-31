@@ -292,3 +292,32 @@ test("a partial refund before checkout does not block Pro", options, async () =>
   await refund(payment, true);
   assert.equal(await pro(), false);
 });
+
+test("account deletion removes personal data and a sole-member household but keeps shared expenses", options, async () => {
+  const users = (await import("../src/routes/user.js")).default;
+  const { prisma } = mods;
+  const owner = id("departing");
+  const shared = id("shared-home");
+  const solo = id("solo-home");
+  await prisma.user.create({ data: { id: owner, email: `${owner}@test.invalid`, name: "Owner" } });
+  for (const householdId of [solo, shared]) {
+    const members = [{ userId: owner, role: "OWNER" }];
+    if (householdId === shared) members.push({ userId: id("ben"), role: "MEMBER" });
+    await prisma.household.create({
+      data: { id: householdId, name: householdId, createdBy: owner, members: { create: members } },
+    });
+    await prisma.expense.create({ data: { householdId, title: "Groceries", amount: 25, paidById: owner } });
+    await prisma.shoppingItem.create({ data: { householdId, name: "Milk", addedBy: owner, isPersonal: true } });
+  }
+
+  as("departing");
+  const response = await send(users, "/account", undefined, "DELETE");
+  assert.equal(response.status, 200);
+  assert.deepEqual(await response.json(), { success: true, message: "Your account has been deleted." });
+  assert.equal(await prisma.user.count({ where: { id: owner } }), 0);
+  assert.equal(await prisma.shoppingItem.count({ where: { addedBy: owner } }), 0);
+  assert.equal(await prisma.household.count({ where: { id: solo } }), 0);
+  assert.equal(await prisma.expense.count({ where: { householdId: solo } }), 0);
+  assert.equal(await prisma.householdMember.count({ where: { householdId: shared, userId: id("ben"), role: "OWNER" } }), 1);
+  assert.equal(await prisma.expense.count({ where: { householdId: shared } }), 1);
+});

@@ -51,3 +51,18 @@ test("every locale has its own phrase, typeable and different from English", () 
     assert.equal(matchesConfirmPhrase(phrase, phrase), true, `${file} phrase doesn't match itself`);
   }
 });
+
+test("each locale explains retention separately from the items deleted", () => {
+  const dir = join(__dirname, "..", "..", "i18n");
+  for (const file of readdirSync(dir).filter((f) => f.endsWith(".json"))) {
+    const { deleteAccount, support } = JSON.parse(readFileSync(join(dir, file), "utf8"));
+    assert.match(deleteAccount.retainedData, /Stripe/, file);
+    assert.ok(deleteAccount.itemMembershipsAndKeys?.trim(), file);
+    assert.ok(deleteAccount.confirmMessage?.trim() && support.faqDeleteA?.trim(), file);
+    assert.doesNotMatch(
+      [deleteAccount.confirmMessage, support.faqDeleteA].join(" "),
+      /all (your|personal|associated) data/i,
+      file,
+    );
+  }
+});
