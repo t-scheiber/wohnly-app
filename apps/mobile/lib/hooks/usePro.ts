@@ -1,5 +1,6 @@
 import { createContext, useContext, useState, useEffect, useRef, useCallback, useMemo } from "react";
 import { Platform } from "react-native";
+import { WindowsVerificationError, type WindowsOffer } from "@/lib/payments/windows";
 import { createStoreMonitor } from "@/lib/payments/store-monitor";
 import { StoreUnavailableError, withStoreTimeout } from "@/lib/payments/store-request";
 import { resolveAccess } from "@/lib/payments/access";
@@ -11,6 +12,7 @@ import { authClient } from "@/lib/auth/client";
 import { isTauri } from "@/lib/auth/tauri";
 import {
   desktopAccess,
+  windowsStore,
   restoreDesktopPro,
 } from "@/lib/payments/desktop-store";
 
@@ -38,6 +40,20 @@ export function useProProvider() {
     void read().finally(() => setChecking(n => n - 1));
   }, []);
   const receiveDesktop = useRef<(store: DesktopAccess) => void>(undefined);
+  const buyWindows = useCallback(async (offer: WindowsOffer) => {
+    const receive = receiveDesktop.current;
+    if (!userId || !receive) throw new StoreUnavailableError("Store account unavailable.");
+    // A completed or uncertain charge closes checkout, even after the
+    // paywall unmounts. Only the API can grant Pro on Windows.
+    try {
+      const outcome = await windowsStore.buy(userId, offer);
+      if (outcome === "purchased") receive({ local: false, canBuy: false });
+      return outcome;
+    } catch (error) {
+      if (error instanceof WindowsVerificationError) receive({ local: false, canBuy: false });
+      throw error;
+    }
+  }, [userId]);
   const restoreDesktop = useCallback(async () => {
     const receive = receiveDesktop.current;
     if (!userId || !receive) throw new StoreUnavailableError("Store account unavailable.");
@@ -128,12 +144,14 @@ export function useProProvider() {
   };
   const windowsCheckout = isTauri() && !!userId && !!desktopStatus?.store?.canBuy && !isLoading &&
     apiPro === false && storePro === false;
-  const canShowAds = access.canShowAds && !isPending && !sessionError &&
-    checking === 0 && api.fetchStatus === "idle" && !api.isPlaceholderData;
+  // Hide placements during a background refresh without cancelling a
+  // consent dialog when iOS returns to the foreground.
+  const consentEligible = access.canShowAds && !isPending && !sessionError && !api.isPlaceholderData;
+  const canShowAds = consentEligible && checking === 0 && api.fetchStatus === "idle";
   return {
-    ...access, canShowAds, windowsCheckout, canUpgrade: access.canUpgrade || windowsCheckout,
+    ...access, consentEligible, canShowAds, windowsCheckout, canUpgrade: access.canUpgrade || windowsCheckout,
     isLoading, needsRetry, retryAccess, refreshStore,
-    checkPurchase, restoreDesktop, customerInfo: customerInfo ?? null,
+    checkPurchase, buyWindows, restoreDesktop, customerInfo: customerInfo ?? null,
   };
 }
 

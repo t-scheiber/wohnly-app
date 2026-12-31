@@ -180,7 +180,7 @@ export function createAdConsentController(
     async setAppState(next: string | null) {
       active = next === "active";
       if (!active) {
-        if (next !== "inactive" || state.adsReady) {
+        if (next !== "inactive" || state.adsReady || state.localReady) {
           run++;
           resume = true;
           update({ adsReady: false, localReady: false });

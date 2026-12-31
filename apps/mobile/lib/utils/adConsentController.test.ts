@@ -458,7 +458,9 @@ test("returning from Settings rechecks Apple permission and never reuses a stale
   choice = denied;
   await controller.setAppState("active");
   assert.equal(controller.getState().adsReady, false);
-  await controller.setAppState("background");
+  assert.equal(controller.getState().localReady, true);
+  await controller.setAppState("inactive");
+  assert.equal(controller.getState().localReady, false);
   choice = granted;
   await controller.setAppState("active");
   assert.equal(controller.getState().adsReady, true);

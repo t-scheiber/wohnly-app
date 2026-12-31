@@ -219,7 +219,7 @@ function AuthGate({ children }: { children: React.ReactNode }) {
   // Never override a signed-in user's entitlement or a failed session check.
   const qaGuest = AD_QA_ENABLED && segments[0] === "admob-qa" &&
     !isPending && !sessionError && session === null;
-  useConsent(pro.canShowAds || qaGuest);
+  useConsent(pro.consentEligible || qaGuest);
 
   // Reset dismissal when the session user changes (new login) — done as a
   // render-time state adjustment (React docs pattern) instead of an effect.

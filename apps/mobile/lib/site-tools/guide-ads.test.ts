@@ -79,8 +79,19 @@ test("refusal, vendor denial, malformed consent and offline never load an ad scr
   g.navigator.onLine = false;
   g.choice(grant, true);
   assert.equal(g.loader.length, 0);
-  g.access(false);
+  g.navigator.onLine = true;
+  g.events.online();
+  assert.equal(g.loader.length, 1);
+  g.navigator.onLine = false;
+  g.events.offline();
+  g.loader[0].onload();
+  assert.equal(g.banners.pushes, 0);
+  assert.ok(!g.box.hidden && !g.local.hidden);
+  g.events.pagehide();
   assert.ok(g.box.hidden && g.local.hidden);
+  g.navigator.onLine = true;
+  g.events.online();
+  assert.equal(g.loader.length, 1);
 });
 
 test("CMP controls clear pending guide ads and no fill replaces the creative once", () => {

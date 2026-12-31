@@ -34,7 +34,7 @@ interface PaywallProps {
 }
 
 export function Paywall({ windowsCheckout = false, canBuy, onPurchased, onRestored, onDismiss }: PaywallProps) {
-  const { checkPurchase } = usePro();
+  const { checkPurchase, buyWindows, restoreDesktop } = usePro();
   const { data: session } = authClient.useSession();
   const userId = session?.user?.id;
   const { t } = useTranslation();
@@ -88,7 +88,7 @@ export function Paywall({ windowsCheckout = false, canBuy, onPurchased, onRestor
     setPurchasing(true);
     try {
       const outcome = target.kind === "windows"
-        ? await windowsStore.buy(userId, target)
+        ? await buyWindows(target)
         : await checkPurchase(publish => purchaseLifetime(userId, target, publish));
       if (outcome === "purchased") {
         onPurchased?.();
@@ -98,6 +98,7 @@ export function Paywall({ windowsCheckout = false, canBuy, onPurchased, onRestor
     } catch (err: unknown) {
       if (err instanceof WindowsVerificationError) {
         setVerifyPending(true);
+        onDismiss?.();
         Alert.alert(t("settings.pro"), t("settings.windowsVerificationPending"));
         return;
       }
@@ -121,7 +122,7 @@ export function Paywall({ windowsCheckout = false, canBuy, onPurchased, onRestor
     setRestoring(true);
     try {
       const success = windowsCheckout
-        ? await windowsStore.restore(userId)
+        ? await restoreDesktop()
         : await checkPurchase(publish => restorePurchases(userId, publish));
       if (success) {
         Alert.alert(t("settings.pro"), t("settings.restoreSuccess"));
