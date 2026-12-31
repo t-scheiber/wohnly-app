@@ -1,4 +1,5 @@
 /// <reference types="node" />
+import { gettingStartedMode } from "./gettingStarted";
 import assert from "node:assert/strict";
 import test from "node:test";
 import { extractJoinCode } from "./joinCode";
@@ -158,4 +159,13 @@ test("memberVote and isFinalApproval follow the approvals", () => {
   assert.equal(memberVote(r, "m-c"), "rejected");
   assert.equal(isFinalApproval(request()), false);
   assert.equal(isFinalApproval(request({ approvalCount: 2 })), true);
+});
+
+test("the introduction shows steps first, tips to new joiners and nothing to long-time members", () => {
+  const now = Date.UTC(2027, 0, 20);
+  const joined = (days: number) => new Date(now - days * 24 * 60 * 60 * 1000).toISOString();
+  assert.equal(gettingStartedMode({ openSteps: 3, memberCount: 1, joinedAt: joined(0), now }), "steps");
+  assert.equal(gettingStartedMode({ openSteps: 0, memberCount: 3, joinedAt: joined(1), now }), "tips");
+  assert.equal(gettingStartedMode({ openSteps: 0, memberCount: 3, joinedAt: joined(90), now }), null);
+  assert.equal(gettingStartedMode({ openSteps: 0, memberCount: 3, joinedAt: undefined, now }), null);
 });

@@ -94,7 +94,7 @@ export function ItemizedSplitForm({ currency, initialItems, onConfirm, onCancel 
 
   return (
     <KeyboardAwareScrollView contentContainerStyle={{ padding: 16, gap: 12 }}>
-      <Text style={{ fontSize: 20, fontWeight: "bold", color: colors.text }}>
+      <Text accessibilityRole="header" style={{ fontSize: 20, fontWeight: "bold", color: colors.text }}>
         {t("expenses.splitByItem", "Split by Item")}
       </Text>
 

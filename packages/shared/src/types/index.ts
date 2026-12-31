@@ -431,6 +431,7 @@ export interface MemberBalance {
     owed: number;
   };
   totalBalance: number;
+  joinedAt?: string;
 }
 
 export interface Device {

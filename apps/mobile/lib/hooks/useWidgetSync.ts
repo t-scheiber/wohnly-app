@@ -4,7 +4,9 @@ import { useTranslation } from "react-i18next";
 import { authClient } from "@/lib/auth/client";
 import { useShoppingList, useTodos } from "@/lib/api/queries";
 import { useHousehold } from "@/lib/hooks/useHousehold";
+import { useTimeFormat } from "@/lib/hooks/useTimeFormat";
 import { useUpcomingEvents } from "@/lib/hooks/useUpcomingEvents";
+import { formatTime } from "@/lib/format/date";
 import {
   clearWidgetData,
   reloadWidgets,
@@ -35,6 +37,7 @@ export function useWidgetSync() {
   const { data: todosData } = useTodos();
   const { data: shoppingData } = useShoppingList();
   const { data: eventsData } = useUpcomingEvents();
+  const timeFormat = useTimeFormat();
 
   const signedOut = !sessionPending && !session?.user?.id;
   const noHousehold = household.data?.hasHousehold === false;
@@ -63,8 +66,7 @@ export function useWidgetSync() {
         syncEventsToWidget(
           toCalendarWidgetEvents(eventsData.events, {
             now: new Date(),
-            formatTime: (d) =>
-              d.toLocaleTimeString(lang, { hour: "2-digit", minute: "2-digit" }),
+            formatTime: (d) => formatTime(d, lang, timeFormat),
             allDayLabel: t("widgets.allDay", "All day"),
           }),
         ),
@@ -72,7 +74,7 @@ export function useWidgetSync() {
     }
     const changed = await Promise.all(writes);
     if (changed.some(Boolean)) await reloadWidgets();
-  }, [signedOut, noHousehold, active, todosData, shoppingData, eventsData, i18n.language, t]);
+  }, [signedOut, noHousehold, active, todosData, shoppingData, eventsData, i18n.language, timeFormat, t]);
 
   // Latest push for the AppState listener, without re-subscribing each render.
   const pushRef = useRef(push);

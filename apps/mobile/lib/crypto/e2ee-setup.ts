@@ -7,7 +7,7 @@ import { Platform } from "react-native";
 import { generateDeviceKeys, generateHouseholdKey } from "./keys";
 import { sealToDevice, sealedToBase64, openSealedHK, base64ToSealed } from "./seal";
 import { saveDeviceKeys, getDeviceKeys, getDeviceFingerprint } from "./device-storage";
-import { cacheHouseholdKey } from "./household-key-cache";
+import { cacheHouseholdKey, loadHouseholdKeyFromStorage } from "./household-key-cache";
 import { apiPost, api } from "@/lib/api/client";
 import { isTauri } from "@/lib/auth/tauri";
 
@@ -138,20 +138,43 @@ export async function requestHouseholdJoin(
 }
 
 /**
- * After approval (SSE event or manual poll), fetch the sealed envelope at the
- * current epoch, unseal it, and cache it. Returns false if no envelope exists
- * yet (approval hasn't landed for this device at this epoch).
+ * After approval (SSE event or manual poll), fetch this device's sealed keys,
+ * unseal them, and cache them. Returns false if there is no envelope at the
+ * current epoch yet (approval hasn't landed for this device).
  */
 export async function fetchAndCacheHouseholdKey(householdId: string): Promise<boolean> {
+  try {
+    const state = await api<{ currentEpoch: number; myEpochs: number[] }>(`/api/households/${householdId}/key-state`);
+    const found = await fetchAndCacheKeyVersion(householdId, state.currentEpoch);
+    if (found) await fetchOlderKeyVersions(householdId, state.currentEpoch, state.myEpochs);
+    return found;
+  } catch {
+    return false;
+  }
+}
+
+/**
+ * Older entries stay locked with the key version they were written with, so
+ * this device keeps every version. Returns true if it got a new one.
+ */
+export async function fetchOlderKeyVersions(householdId: string, currentEpoch: number, epochs: number[]): Promise<boolean> {
+  const added = await Promise.all(
+    epochs.filter((epoch) => epoch < currentEpoch).map(async (epoch) =>
+      !(await loadHouseholdKeyFromStorage(householdId, epoch)) && fetchAndCacheKeyVersion(householdId, epoch)),
+  );
+  return added.some(Boolean);
+}
+
+/** Fetch, unseal and cache one version of the household key. */
+export async function fetchAndCacheKeyVersion(householdId: string, epoch: number): Promise<boolean> {
   const device = await getDeviceKeys();
   if (!device) return false;
 
   try {
-    const state = await api<{ currentEpoch: number }>(`/api/households/${householdId}/key-state`);
     const res = await api<{
       envelopes: { deviceId: string; sealedHK: string; keyEpoch: number }[];
     }>(
-      `/api/households/${householdId}/envelopes/${state.currentEpoch}`,
+      `/api/households/${householdId}/envelopes/${epoch}`,
     );
     const ownEnvelope = res.envelopes.find(
       (envelope) => envelope.deviceId === device.deviceId,
@@ -159,7 +182,7 @@ export async function fetchAndCacheHouseholdKey(householdId: string): Promise<bo
     if (!ownEnvelope) return false;
     const sealed = await base64ToSealed(ownEnvelope.sealedHK);
     const hk = await openSealedHK(sealed, device.publicKey, device.privateKey);
-    cacheHouseholdKey(householdId, state.currentEpoch, hk);
+    cacheHouseholdKey(householdId, epoch, hk);
     return true;
   } catch {
     return false;
@@ -177,6 +200,20 @@ export async function sealHKToDevice(
 ): Promise<string> {
   const sealed = await sealToDevice(householdKey, targetDevicePublicKey);
   return sealedToBase64(sealed);
+}
+
+/** Every older key version this device holds, sealed to a device being approved. */
+export async function sealOlderKeysToDevice(
+  householdId: string,
+  currentEpoch: number,
+  targetDevicePublicKey: string,
+): Promise<{ epoch: number; sealedHK: string }[]> {
+  const sealed: { epoch: number; sealedHK: string }[] = [];
+  for (let epoch = 1; epoch < currentEpoch; epoch++) {
+    const key = await loadHouseholdKeyFromStorage(householdId, epoch);
+    if (key) sealed.push({ epoch, sealedHK: await sealHKToDevice(key, targetDevicePublicKey) });
+  }
+  return sealed;
 }
 
 /**

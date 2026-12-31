@@ -4,7 +4,9 @@ import { useTranslation } from "react-i18next";
 import { authClient } from "@/lib/auth/client";
 import { useHouseholdMembers } from "@/lib/api/queries";
 import { useHousehold } from "@/lib/hooks/useHousehold";
+import { useTimeFormat } from "@/lib/hooks/useTimeFormat";
 import { useUpcomingEvents } from "@/lib/hooks/useUpcomingEvents";
+import { formatTime, timeOptions } from "@/lib/format/date";
 import {
   planEventReminders,
   reminderBodyKind,
@@ -30,6 +32,7 @@ export function useEventReminders() {
   const { data: session, isPending: sessionPending } = authClient.useSession();
   const household = useHousehold();
   const { data: eventsData } = useUpcomingEvents();
+  const timeFormat = useTimeFormat();
   const { data: membersData } = useHouseholdMembers();
   const [foregroundTick, setForegroundTick] = useState(0);
 
@@ -55,15 +58,13 @@ export function useEventReminders() {
     if (!eventsData?.events) return;
 
     const lang = i18n.language;
-    const time = (d: Date) =>
-      d.toLocaleTimeString(lang, { hour: "2-digit", minute: "2-digit" });
+    const time = (d: Date) => formatTime(d, lang, timeFormat);
     const dayAndTime = (d: Date) =>
       d.toLocaleString(lang, {
         weekday: "short",
         day: "numeric",
         month: "short",
-        hour: "2-digit",
-        minute: "2-digit",
+        ...timeOptions(timeFormat),
       });
     const day = (d: Date) =>
       d.toLocaleDateString(lang, { weekday: "short", day: "numeric", month: "short" });
@@ -94,7 +95,7 @@ export function useEventReminders() {
     void syncEventReminders(planned, {
       channelName: t("events.reminderChannel", "Event reminders"),
     });
-  }, [signedOut, noHousehold, eventsData, currentMemberId, i18n.language, t, foregroundTick]);
+  }, [signedOut, noHousehold, eventsData, currentMemberId, i18n.language, timeFormat, t, foregroundTick]);
 
   // Leaving the signed-in app (sign-out, account deletion) must not leave
   // decrypted event titles scheduled on this device. A remount syncs again.

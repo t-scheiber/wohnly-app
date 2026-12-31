@@ -1,155 +1,115 @@
-/**
- * AdMob QA screen: loads the production banner unit without sign-in and reports
- * the SDK result, so an agent can verify the ads integration in a simulator.
- *
- * Only active when the bundle was built with EXPO_PUBLIC_ADMOB_QA=true. Store
- * builds leave it unset, so the route stays behind sign-in and renders nothing.
- * Simulators are AdMob test devices, so the production unit returns a test ad.
- *
- * Open with: wohnly://admob-qa
- * Result line in the device log: ADMOB_QA {"app":"wohnly","format":"banner",...}
+/** Open wohnly://admob-qa in an EXPO_PUBLIC_ADMOB_QA=true native build.
+ * AuthGate owns the same consent flow used by the app. This screen can only
+ * display the platform's demo banner, even in a release-mode QA build.
  */
 import { useEffect, useState } from "react";
-import { Platform, Pressable, ScrollView, Text, View } from "react-native";
+import { Pressable, ScrollView, Text, View } from "react-native";
 import { Redirect } from "expo-router";
-import { AD_UNIT_IDS } from "@/components/common/AdBanner";
+import { authClient } from "@/lib/auth/client";
+import { bannerRequestOptions } from "@/lib/utils/bannerConsent";
+import { usePro } from "@/lib/hooks/usePro";
+import {
+  resetQaConsent, showAdPrivacyOptions, useAdsReady, usePrivacyOptionsRequired,
+} from "@/lib/hooks/useConsent";
+import { AD_QA_ENABLED, bannerId, nativeAds } from "@/lib/ads";
 
-const QA_ENABLED = process.env.EXPO_PUBLIC_ADMOB_QA === "true";
-
-let ads: any = null;
-if (Platform.OS !== "web") {
-  try {
-    ads = require("react-native-google-mobile-ads");
-  } catch {}
-}
-
-type Result = {
-  app: "wohnly";
-  format: "banner";
-  unitId: string;
-  status: "loading" | "loaded" | "failed";
-  code?: string;
-  message?: string;
-  consent?:
-    | {
-        update?: "ok" | "failed";
-        updateError?: string;
-        geography?: "EEA";
-        status?: string;
-        canRequestAds?: boolean;
-        formAvailable?: boolean;
-        privacyOptions?: string;
-        selectPersonalisedAds?: boolean;
-        storeAndAccessInformationOnDevice?: boolean;
-      }
-    | { error: string };
-};
-
-function report(result: Result) {
-  const line = `ADMOB_QA ${JSON.stringify(result)}`;
-  // Release builds forward console.warn/error to the native log; the checker reads both.
-  if (result.status === "failed") console.error(line);
-  else console.warn(line);
-}
+type DemoProps = { sdk: NonNullable<typeof nativeAds>; unitId: string };
 
 export default function AdMobQaScreen() {
-  const unitId = AD_UNIT_IDS.ios;
-  const [result, setResult] = useState<Result>({ app: "wohnly", format: "banner", unitId, status: "loading" });
-  const [ready, setReady] = useState(false);
+  if (!AD_QA_ENABLED) return <Redirect href="/(app)/(dashboard)" />;
+  if (!nativeAds?.BannerAd || !nativeAds.AdsConsent || !bannerId) {
+    return <Text accessibilityLabel="ADMOB_QA banner failed">No verified demo banner available.</Text>;
+  }
+  return <Demo sdk={nativeAds} unitId={bannerId} />;
+}
+
+function Demo({ sdk, unitId }: DemoProps) {
+  const { data: session, isPending, error } = authClient.useSession();
+  const { canShowAds } = usePro();
+  const ready = useAdsReady();
+  const required = usePrivacyOptionsRequired();
+  const [reset, setReset] = useState(false);
+  const [changing, setChanging] = useState(false);
+  const [message, setMessage] = useState("");
+  const [consent, setConsent] = useState("checking");
+  const eligible = !isPending && !error && (session === null || canShowAds);
+  const show = eligible && ready && !changing && !reset;
 
   useEffect(() => {
-    if (!QA_ENABLED || !ads) return;
-    (async () => {
-      let consent: Result["consent"];
-      try {
-        await ads.default().initialize();
-        // Ask Google for the current consent requirements, as if the device were in
-        // the EEA (simulators are UMP debug devices). formAvailable shows whether a
-        // GDPR message is published for this app. Fall back to the stored state.
-        let update: "ok" | "failed" = "ok";
-        let updateError: string | undefined;
-        let info;
-        try {
-          info = await ads.AdsConsent.requestInfoUpdate({ debugGeography: ads.AdsConsentDebugGeography.EEA });
-        } catch (e) {
-          update = "failed";
-          updateError = String((e as Error)?.message ?? e);
-          info = await ads.AdsConsent.getConsentInfo();
-        }
-        // The TCF choices show whether personalized ads are allowed.
-        const choices = await ads.AdsConsent.getUserChoices().catch(() => null);
-        consent = {
-          update,
-          updateError,
-          geography: "EEA",
-          status: String(info.status),
-          canRequestAds: info.canRequestAds,
-          formAvailable: info.isConsentFormAvailable,
-          privacyOptions: String(info.privacyOptionsRequirementStatus),
-          selectPersonalisedAds: choices?.selectPersonalisedAds,
-          storeAndAccessInformationOnDevice: choices?.storeAndAccessInformationOnDevice,
-        };
-      } catch (e) {
-        consent = { error: String((e as Error)?.message ?? e) };
-      }
-      setResult((r) => ({ ...r, consent }));
-      setReady(true);
-    })();
-  }, []);
+    if (!eligible || changing || reset) return;
+    let active = true;
+    async function readConsent() {
+      const info = await sdk.AdsConsent.getConsentInfo();
+      const choices = await sdk.AdsConsent.getUserChoices().catch(() => null);
+      if (active) setConsent(JSON.stringify({
+        status: info.status,
+        canRequestAds: info.canRequestAds,
+        formAvailable: info.isConsentFormAvailable,
+        privacyOptions: info.privacyOptionsRequirementStatus,
+        selectPersonalisedAds: choices?.selectPersonalisedAds,
+        storeAndAccessInformationOnDevice: choices?.storeAndAccessInformationOnDevice,
+      }));
+    }
+    void readConsent().catch(() => { if (active) setConsent("unavailable"); });
+    return () => { active = false; };
+  }, [sdk, eligible, ready, required, changing, reset]);
 
-  // Store builds: a signed-in user who opens wohnly://admob-qa lands on Home
-  // instead of a header-less debug page with no way back.
-  if (!QA_ENABLED) return <Redirect href="/(app)/(dashboard)" />;
-
-  if (Platform.OS === "web" || !ads) {
-    return (
-      <View style={{ flex: 1, alignItems: "center", justifyContent: "center", padding: 24 }}>
-        <Text>Not available in this build.</Text>
-      </View>
-    );
+  async function changeChoice() {
+    setChanging(true);
+    setMessage("");
+    try {
+      await showAdPrivacyOptions();
+    } catch {
+      setMessage("Unable to open privacy options. Try again.");
+    } finally {
+      setChanging(false);
+    }
   }
-
-  const { BannerAd, BannerAdSize } = ads;
-  const finish = (next: Partial<Result>) => {
-    setResult((r) => {
-      const merged = { ...r, ...next } as Result;
-      report(merged);
-      return merged;
-    });
-  };
 
   return (
     <ScrollView contentContainerStyle={{ padding: 24, paddingTop: 80, gap: 16 }}>
       <Text style={{ fontSize: 22, fontWeight: "600" }}>AdMob QA</Text>
-      <Text selectable>Banner unit: {unitId}</Text>
-      <Text testID="admob-qa-banner-status" accessibilityLabel={`ADMOB_QA banner ${result.status}`} selectable>
-        Banner: {result.status}
-        {result.code ? ` (${result.code}: ${result.message})` : ""}
+      <Text selectable>Demo unit: {unitId}</Text>
+      <Text selectable testID="admob-qa-consent">
+        Consent: {reset ? "reset, relaunch the app" : eligible ? consent : "account ineligible or unconfirmed"}
       </Text>
-      <Text selectable testID="admob-qa-consent">Consent: {JSON.stringify(result.consent ?? "checking")}</Text>
-      <Pressable
-        accessibilityRole="button"
-        onPress={() => {
-          // Clears the stored UMP choice so the next launch shows the form again.
-          ads.AdsConsent.reset();
-          setResult((r) => ({ ...r, consent: { status: "reset, relaunch the app" } }));
-        }}
-        style={{ alignSelf: "flex-start", minHeight: 44, justifyContent: "center", paddingHorizontal: 12, borderRadius: 8, borderWidth: 1 }}
-      >
-        <Text>Reset consent</Text>
-      </Pressable>
-      {ready ? (
-        <View style={{ alignItems: "center" }}>
-          <BannerAd
-            unitId={unitId}
-            size={BannerAdSize.ANCHORED_ADAPTIVE_BANNER}
-            onAdLoaded={() => finish({ status: "loaded" })}
-            onAdFailedToLoad={(error: any) =>
-              finish({ status: "failed", code: String(error?.code ?? "unknown"), message: String(error?.message ?? error) })
-            }
-          />
-        </View>
-      ) : null}
+      {eligible && required && !reset && (
+        <Pressable accessibilityRole="button" disabled={changing} onPress={changeChoice} style={{ minHeight: 44 }}>
+          <Text>Ad privacy choices</Text>
+        </Pressable>
+      )}
+      {message ? <Text>{message}</Text> : null}
+      {show ? <DemoBanner sdk={sdk} unitId={unitId} /> : (
+        <Text testID="admob-qa-banner-status" accessibilityLabel="ADMOB_QA banner blocked">Banner: blocked</Text>
+      )}
+      {eligible && (ready || required) && !reset && !changing && (
+        <Pressable accessibilityRole="button" style={{ minHeight: 44 }} onPress={() => {
+          resetQaConsent();
+          setReset(true);
+        }}>
+          <Text>Reset consent</Text>
+        </Pressable>
+      )}
     </ScrollView>
+  );
+}
+
+function DemoBanner({ sdk, unitId }: DemoProps) {
+  const [status, setStatus] = useState("loading");
+  const [failure, setFailure] = useState("");
+  const { BannerAd, BannerAdSize } = sdk;
+  return (
+    <View style={{ alignItems: "center" }}>
+      <Text testID="admob-qa-banner-status" accessibilityLabel={`ADMOB_QA banner ${status}`} selectable>
+        Banner: {status} {failure}
+      </Text>
+      <BannerAd
+        unitId={unitId}
+        requestOptions={bannerRequestOptions}
+        size={BannerAdSize.ANCHORED_ADAPTIVE_BANNER}
+        onAdLoaded={() => { setStatus("loaded"); setFailure(""); }}
+        onAdFailedToLoad={(error) => { setStatus("failed"); setFailure(error.message); }}
+      />
+    </View>
   );
 }

@@ -97,7 +97,7 @@ export function DepositForm({ editCredit, onDone }: DepositFormProps) {
 
   return (
     <KeyboardAwareScrollView contentContainerStyle={{ padding: 16, gap: 4 }}>
-      <Text style={{ fontSize: 20, fontWeight: "bold", color: colors.text, marginBottom: 4 }}>
+      <Text accessibilityRole="header" style={{ fontSize: 20, fontWeight: "bold", color: colors.text, marginBottom: 4 }}>
         {editCredit ? t("deposits.editTitle", "Edit deposit") : t("deposits.addTitle", "Bottle deposit")}
       </Text>
       <Text style={{ fontSize: 14, color: colors.textSecondary, marginBottom: 12 }}>

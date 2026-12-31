@@ -1,11 +1,10 @@
 import { api, apiPost } from "@/lib/api/client";
 import { windowsBilling } from "./windows";
 import { getDistributionChannel, isTauri, tauriInvoke } from "@/lib/auth/tauri";
-import { withStoreTimeout } from "./store-request";
+import { StoreUnavailableError, withStoreTimeout } from "./store-request";
 
 export const DESKTOP_PRO_PRODUCT_ID =
   process.env.EXPO_PUBLIC_DESKTOP_PRO_PRODUCT_ID ?? "wohnly_pro_lifetime";
-export const DESKTOP_PRO_CHANGED_EVENT = "wohnly:desktop-pro-changed";
 
 interface Purchase {
   productId: string;
@@ -39,21 +38,26 @@ export async function desktopAccess() {
   return { local: false, canBuy: enabled && !(await checkDesktopPro()) };
 }
 
-export async function restoreDesktopPro(userId: string): Promise<boolean> {
+export async function restoreDesktopPro(userId: string) {
   requireDesktopStore();
-  if (await tauriInvoke<string>("platform_os") === "windows") {
-    if (await getDistributionChannel() !== "microsoft_store") return false;
-    return windowsStore.restore(userId);
+  if (await withStoreTimeout(tauriInvoke<string>("platform_os")) === "windows") {
+    const restored = await withStoreTimeout(getDistributionChannel()) === "microsoft_store"
+      && await windowsStore.restore(userId);
+    // Only the API can grant Windows access, even after a successful Restore.
+    // An empty collection tells us nothing about checkout eligibility.
+    return { restored, access: restored ? { local: false, canBuy: false } : undefined };
   }
-  const result = await tauriInvoke<RestoreResponse>("plugin:iap|restore_purchases", {
+  const result = await withStoreTimeout(tauriInvoke<RestoreResponse>("plugin:iap|restore_purchases", {
     payload: { productType: "inapp" },
-  });
+  }));
   const restored = result.purchases.some(
     (purchase) =>
       purchase.productId === DESKTOP_PRO_PRODUCT_ID && purchase.purchaseState === 0,
   );
-  window.dispatchEvent(new Event(DESKTOP_PRO_CHANGED_EVENT));
-  return restored;
+  // The macOS plugin skips receipts when the catalog lookup fails.
+  // Its direct status check can still see the verified entitlement.
+  const local = restored || await checkDesktopPro();
+  return { restored: local, access: { local, canBuy: false } };
 }
 
 export async function checkDesktopPro(): Promise<boolean> {
@@ -65,6 +69,8 @@ export async function checkDesktopPro(): Promise<boolean> {
     },
   }));
   if (status.productId !== DESKTOP_PRO_PRODUCT_ID || typeof status.isOwned !== "boolean" ||
-      (status.isOwned && status.purchaseState == null)) throw new Error("Incomplete store status");
+      (status.isOwned && status.purchaseState == null)) {
+    throw new StoreUnavailableError("The store returned an incomplete ownership check.");
+  }
   return status.isOwned && status.purchaseState === 0;
 }

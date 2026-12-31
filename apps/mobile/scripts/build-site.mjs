@@ -52,11 +52,21 @@ const linkList = (pages) => pages
   .map((p) => `    <li><a href="/${p.slug}.html">${escape(p.title)}</a><span>${escape(p.description)}</span></li>`)
   .join("\n");
 
-const adUnit = `<aside class="ad" aria-label="Advertisement">
+const adUnit = `<aside class="ad" data-guide-ad hidden aria-label="Advertisement">
   <p>Advertisement</p>
-  <ins class="adsbygoogle" style="display:block" data-ad-client="${ADSENSE_CLIENT}" data-ad-slot="${ADSENSE_SLOT}" data-ad-format="auto" data-full-width-responsive="true"></ins>
-  <script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
+  <a hidden href="https://mietfaden.thomasscheiber.com/" target="_blank" rel="noopener noreferrer"><strong>Mietfaden</strong> · Check rent changes in Austria</a>
+  <template data-src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=${ADSENSE_CLIENT}">
+    <ins class="adsbygoogle" style="display:block" data-ad-client="${ADSENSE_CLIENT}" data-ad-slot="${ADSENSE_SLOT}" data-ad-format="auto" data-full-width-responsive="true"></ins>
+  </template>
 </aside>`;
+
+// Static guides have no verified account signal. Keep inventory hidden
+// unless the host can supply live, authoritative access changes.
+const guideScript = `<script type="module">
+${stripTypeScriptTypes(read("lib/utils/googleConsent.ts"))}
+${read("site/guide-ads.js")}
+startGuideAds(notify => notify(undefined), googleMode);
+</script>`;
 
 function body(slug) {
   return read(`site/pages/${slug}.html`)
@@ -115,10 +125,10 @@ function page(info, isGuide = false) {
 <meta property="og:image" content="${ORIGIN}/og-image.png">
 <meta property="og:site_name" content="Wohnly">
 <style>${css}</style>
-${hasAd ? `<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=${ADSENSE_CLIENT}" crossorigin="anonymous"></script>\n` : ""}</head>
+${hasAd ? `<script async src="https://fundingchoicesmessages.google.com/i/${ADSENSE_CLIENT}"></script>\n` : ""}</head>
 <body>
 ${chrome(content)}
-${script}
+${hasAd ? guideScript : script}
 </body>
 </html>
 `;

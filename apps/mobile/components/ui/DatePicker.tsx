@@ -5,6 +5,7 @@ import { Colors } from "@/constants/Colors";
 import { formatLongDate, formatLongDateTime, fromInputValue, toInputValue } from "@/lib/format/date";
 import { useColorScheme } from "@/hooks/use-color-scheme";
 import { useReducedMotion } from "@/lib/hooks/useA11yPreferences";
+import { useTimeFormat } from "@/lib/hooks/useTimeFormat";
 import { useTranslation } from "react-i18next";
 
 const startOfDay = (date: Date) => new Date(date.getFullYear(), date.getMonth(), date.getDate());
@@ -36,6 +37,7 @@ export function DatePicker({
   const colors = Colors[colorScheme];
   const { t, i18n } = useTranslation();
   const reducedMotion = useReducedMotion();
+  const timeFormat = useTimeFormat();
 
   const [show, setShow] = useState(false);
   // What the iPhone wheel shows before a date is set. "Done" picks it as is.
@@ -72,7 +74,7 @@ export function DatePicker({
   const formatValue = () => {
     if (!value) return placeholder ?? t("common.selectDate", "Select date");
     return mode === "datetime"
-      ? formatLongDateTime(value, i18n.language)
+      ? formatLongDateTime(value, i18n.language, timeFormat)
       : formatLongDate(value, i18n.language);
   };
 
@@ -164,6 +166,7 @@ export function DatePicker({
           key={androidDate ? "time" : "date"}
           value={androidDate ?? value ?? new Date()}
           mode={androidDate ? "time" : "date"}
+          is24Hour={timeFormat === "24h"}
           display="default"
           onChange={handleAndroidChange}
           minimumDate={androidDate ? undefined : minimumDate}
