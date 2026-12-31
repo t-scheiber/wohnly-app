@@ -1,4 +1,8 @@
 {
+  "houseAd": {
+    "label": "Реклама",
+    "description": "Провери промените в наема в Австрия"
+  },
   "common": {
     "save": "Запази",
     "cancel": "Отмени",
@@ -472,6 +476,8 @@
     "paywallPriceUnavailable": "Цената не е налична",
     "paywallCtaNoPrice": "Вземи Wohnly Pro",
     "paywallMaybeLater": "Може би по-късно",
+    "windowsVerificationPending": "Microsoft Store може вече да е удържал плащането. Използвай „Възстанови покупките“ със същите акаунти в Wohnly и Microsoft, за да потвърдиш Pro. Не купувай отново.",
+    "windowsPaywallLegal": "Microsoft Store таксува акаунта ти в Microsoft еднократно. Pro се свързва с акаунта в Wohnly, в който си влязъл. С покупката се съгласяваш с Условията за ползване и потвърждаваш запознаването си с Политиката за поверителност.",
     "paywallLegal": "Плащането се начислява по твоя акаунт в App Store / Google Play. С покупката се съгласяваш с Условията за ползване и потвърждаваш запознаването си с Политиката за поверителност.",
     "paywallFeatureMembers": "Неограничен брой членове",
     "paywallFeatureChores": "Повтарящи се графици за задължения",

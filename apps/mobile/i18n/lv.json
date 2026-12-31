@@ -1,4 +1,8 @@
 {
+  "houseAd": {
+    "label": "Reklāma",
+    "description": "Pārbaudi īres maksas izmaiņas Austrijā"
+  },
   "common": {
     "save": "Saglabāt",
     "cancel": "Atcelt",
@@ -475,6 +479,8 @@
     "paywallCta": "Iegūt Wohnly Pro · {{price}}",
     "paywallCtaNoPrice": "Iegūt Wohnly Pro",
     "paywallMaybeLater": "Varbūt vēlāk",
+    "windowsVerificationPending": "Microsoft Store, iespējams, jau ir iekasējis maksu. Lai apstiprinātu Pro, izmanto „Atjaunot pirkumus” ar to pašu Wohnly un Microsoft kontu. Nepērc vēlreiz.",
+    "windowsPaywallLegal": "Microsoft Store iekasē maksu no tava Microsoft konta vienu reizi. Pro tiek piesaistīts Wohnly kontam, kurā esi pierakstījies. Pērkot tu piekrīti mūsu pakalpojuma noteikumiem un apstiprini, ka esi izlasījis mūsu privātuma politiku.",
     "paywallLegal": "Maksājums tiek iekasēts no tava App Store / Google Play konta. Pērkot tu piekrīti mūsu pakalpojuma noteikumiem un apstiprini, ka esi izlasījis mūsu privātuma politiku.",
     "paywallFeatureMembers": "Neierobežots mājsaimniecības dalībnieku skaits",
     "paywallFeatureChores": "Regulāru mājas darbu grafiki",

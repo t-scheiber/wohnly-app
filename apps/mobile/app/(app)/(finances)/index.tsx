@@ -598,7 +598,8 @@ export default function FinancesScreen() {
         />
       )}
 
-      <AdBanner />
+      {!activeSelectMode.isSelectMode && !isExpenseModalVisible && !isSubModalVisible &&
+        !showHelp && !showAnalytics && !showExport && !showDepositForm && !editingCredit && <AdBanner />}
 
       <ListGuideTooltips
         feature={tab}

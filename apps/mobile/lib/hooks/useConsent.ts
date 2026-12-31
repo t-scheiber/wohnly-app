@@ -27,7 +27,7 @@ function appleTracking() {
 
 const stateListeners = new Set<() => void>();
 
-// Native only. Without the SDK module nothing may load, so ads stay off.
+// Native only. Without the SDK only the bundled local placement is available.
 const controller: AdConsentController | null =
   Platform.OS !== "web" && AdsConsent
     ? createAdConsentController(
@@ -42,6 +42,9 @@ const controller: AdConsentController | null =
             ),
           getConsentInfo: () => AdsConsent.getConsentInfo(),
           getGdprApplies: () => AdsConsent.getGdprApplies(),
+          getTCString: () => AdsConsent.getTCString(),
+          getPurposeConsents: () => AdsConsent.getPurposeConsents(),
+          getPurposeLegitimateInterests: () => AdsConsent.getPurposeLegitimateInterests(),
           getTCModel: () => AdsConsent.getTCModel(),
           showPrivacyOptionsForm: () => AdsConsent.showPrivacyOptionsForm(),
           initializeSdk: async () => {
@@ -66,10 +69,14 @@ function useConsentState<K extends keyof AdConsentState>(key: K, fallback: AdCon
 
 /**
  * True once a confirmed-free account has Google consent, iOS permission where applicable, and
- * the SDK started. Web stays true because AdSense does not use this gate.
+ * the SDK started.
  */
 export function useAdsReady() {
-  return useConsentState("adsReady", Platform.OS === "web");
+  return useConsentState("adsReady", false);
+}
+
+export function useLocalAdReady() {
+  return useConsentState("localReady", Platform.OS !== "web" && !controller);
 }
 
 /**

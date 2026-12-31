@@ -1,3 +1,5 @@
+import { useLayoutEffect } from "react";
+import { modalOpened } from "@/lib/utils/bannerVisibility";
 import { Modal, Platform, View, type ModalProps } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { Colors } from "@/constants/Colors";
@@ -33,6 +35,9 @@ export function AppModal({
   children,
   ...props
 }: AppModalProps) {
+  useLayoutEffect(() => {
+    if (Platform.OS !== "web" && props.visible !== false) return modalOpened();
+  }, [props.visible]);
   const reducedMotion = useReducedMotion();
   const insets = useSafeAreaInsets();
   const colors = Colors[useColorScheme() ?? "light"];

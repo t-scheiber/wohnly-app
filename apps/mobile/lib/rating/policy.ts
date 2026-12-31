@@ -1,3 +1,5 @@
+import type { DistributionChannel } from "../auth/tauri";
+
 /**
  * Google opens production, and with it public ratings, only after the closed
  * test. Set this to true in the first update after that.
@@ -7,7 +9,7 @@ export const ANDROID_IS_PUBLIC = false;
 export interface RatingContext {
   os: string;
   /** Desktop only: how this build was delivered. */
-  channel?: "mac_app_store" | "direct" | "web";
+  channel?: DistributionChannel;
   /** Desktop only: `macos` or `windows`. */
   hostOs?: string;
   androidIsPublic?: boolean;
@@ -26,7 +28,7 @@ export function ratingUrl({
   if (os === "ios") return "https://apps.apple.com/app/id6761035211?action=write-review";
   if (os === "android") return androidIsPublic ? "market://details?id=app.wohnly" : null;
   if (channel === "mac_app_store") return "https://apps.apple.com/app/id6761035211?action=write-review";
-  if (channel === "direct" && hostOs === "windows") return "https://apps.microsoft.com/detail/9P5JTRSRMJPB";
+  if (channel === "microsoft_store" || (channel === "direct" && hostOs === "windows")) return "https://apps.microsoft.com/detail/9P5JTRSRMJPB";
   return null;
 }
 

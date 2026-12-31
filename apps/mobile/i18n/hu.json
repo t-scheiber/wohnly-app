@@ -1,4 +1,8 @@
 {
+  "houseAd": {
+    "label": "Hirdetés",
+    "description": "Lakbérváltozások ellenőrzése Ausztriában"
+  },
   "common": {
     "save": "Mentés",
     "cancel": "Mégse",
@@ -459,6 +463,8 @@
     "paywallCta": "Wohnly Pro megszerzése · {{price}}",
     "paywallCtaNoPrice": "Wohnly Pro megszerzése",
     "paywallMaybeLater": "Talán később",
+    "windowsVerificationPending": "Lehet, hogy a Microsoft Store már levonta az összeget. A Pro megerősítéséhez használd a „Vásárlások visszaállítása” lehetőséget ugyanazzal a Wohnly- és Microsoft-fiókkal. Ne vásárold meg újra.",
+    "windowsPaywallLegal": "A Microsoft Store egyszer terheli meg a Microsoft-fiókodat. A Pro ahhoz a Wohnly-fiókhoz kapcsolódik, amelybe be vagy jelentkezve. A vásárlással elfogadod a Felhasználási feltételeket, és megerősíted, hogy elolvastad az Adatvédelmi szabályzatot.",
     "paywallLegal": "A vásárlás összege az App Store- vagy Google Play-fiókodat terheli. A vásárlással elfogadod a Felhasználási feltételeket, és megerősíted, hogy elolvastad az Adatvédelmi szabályzatot.",
     "paywallFeatureMembers": "Korlátlan számú háztartástag",
     "paywallFeatureChores": "Ismétlődő házimunka-beosztások",

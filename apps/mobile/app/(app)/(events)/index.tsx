@@ -341,7 +341,7 @@ export default function CalendarScreen() {
         </View>
       </ScrollView>
 
-      <AdBanner />
+      {!showForm && !editingEvent && <AdBanner />}
 
       {/* Add/Edit Event Modal */}
       <AppModal

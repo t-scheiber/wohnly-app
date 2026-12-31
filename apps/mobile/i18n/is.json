@@ -1,4 +1,8 @@
 {
+  "houseAd": {
+    "label": "Auglýsing",
+    "description": "Athugaðu breytingar á húsaleigu í Austurríki"
+  },
   "common": {
     "save": "Vista",
     "cancel": "Hætta við",
@@ -472,6 +476,8 @@
     "paywallCta": "Fá Wohnly Pro · {{price}}",
     "paywallCtaNoPrice": "Fá Wohnly Pro",
     "paywallMaybeLater": "Kannski síðar",
+    "windowsVerificationPending": "Microsoft Store gæti þegar hafa skuldfært þig. Notaðu „Endurheimta kaup“ með sömu Wohnly- og Microsoft-aðgöngum til að staðfesta Pro. Ekki kaupa aftur.",
+    "windowsPaywallLegal": "Microsoft Store skuldfærir Microsoft-aðganginn þinn einu sinni. Pro tengist Wohnly-aðganginum sem þú ert með opinn. Með kaupunum samþykkir þú notkunarskilmála okkar og staðfestir að þú hafir lesið persónuverndarstefnu okkar.",
     "paywallLegal": "Greiðslan er skuldfærð af App Store- eða Google Play-aðganginum þínum. Með kaupunum samþykkir þú notkunarskilmála okkar og staðfestir að þú hafir lesið persónuverndarstefnu okkar.",
     "paywallFeatureMembers": "Ótakmarkaður fjöldi heimilismeðlima",
     "paywallFeatureChores": "Endurtekin húsverk á áætlun",

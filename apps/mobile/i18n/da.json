@@ -1,4 +1,8 @@
 {
+  "houseAd": {
+    "label": "Annonce",
+    "description": "Tjek huslejeændringer i Østrig"
+  },
   "common": {
     "save": "Gem",
     "cancel": "Annuller",
@@ -472,6 +476,8 @@
     "paywallCta": "Få Wohnly Pro · {{price}}",
     "paywallCtaNoPrice": "Få Wohnly Pro",
     "paywallMaybeLater": "Måske senere",
+    "windowsVerificationPending": "Microsoft Store har muligvis allerede trukket betalingen. Brug “Gendan køb” med de samme Wohnly- og Microsoft-konti for at bekræfte Pro. Køb ikke igen.",
+    "windowsPaywallLegal": "Microsoft Store opkræver din Microsoft-konto én gang. Pro knyttes til den Wohnly-konto, du er logget ind på. Ved at købe accepterer du vores Brugsvilkår og bekræfter, at du har læst vores Privatlivspolitik.",
     "paywallLegal": "Betalingen trækkes på din App Store- eller Google Play-konto. Ved at købe accepterer du vores Brugsvilkår og bekræfter, at du har læst vores Privatlivspolitik.",
     "paywallFeatureMembers": "Ubegrænset antal husstandsmedlemmer",
     "paywallFeatureChores": "Tilbagevendende pligtplaner",

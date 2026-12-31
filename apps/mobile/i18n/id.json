@@ -1,4 +1,8 @@
 {
+  "houseAd": {
+    "label": "Iklan",
+    "description": "Periksa perubahan biaya sewa di Austria"
+  },
   "common": {
     "save": "Simpan",
     "cancel": "Batal",
@@ -469,6 +473,8 @@
     "paywallCta": "Dapatkan Wohnly Pro · {{price}}",
     "paywallCtaNoPrice": "Dapatkan Wohnly Pro",
     "paywallMaybeLater": "Nanti Saja",
+    "windowsVerificationPending": "Microsoft Store mungkin sudah menagih kamu. Gunakan “Pulihkan Pembelian” dengan akun Wohnly dan Microsoft yang sama untuk mengonfirmasi Pro. Jangan beli lagi.",
+    "windowsPaywallLegal": "Microsoft Store menagih akun Microsoft kamu satu kali. Pro ditautkan ke akun Wohnly yang sedang kamu gunakan. Dengan membeli, kamu menyetujui Ketentuan Layanan kami dan menyatakan sudah membaca Kebijakan Privasi kami.",
     "paywallLegal": "Pembayaran ditagihkan ke akun App Store / Google Play kamu. Dengan membeli, kamu menyetujui Ketentuan Layanan kami dan menyatakan sudah membaca Kebijakan Privasi kami.",
     "paywallFeatureMembers": "Anggota rumah tangga tanpa batas",
     "paywallFeatureChores": "Jadwal tugas rumah berulang",

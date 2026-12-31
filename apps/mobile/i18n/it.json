@@ -1,4 +1,8 @@
 {
+  "houseAd": {
+    "label": "Pubblicità",
+    "description": "Verifica le variazioni dell'affitto in Austria"
+  },
   "common": {
     "save": "Salva",
     "cancel": "Annulla",
@@ -475,6 +479,8 @@
     "paywallPriceUnavailable": "Prezzo non disponibile",
     "paywallCtaNoPrice": "Ottieni Wohnly Pro",
     "paywallMaybeLater": "Forse più tardi",
+    "windowsVerificationPending": "Il Microsoft Store potrebbe averti già addebitato l'importo. Usa «Ripristina acquisti» con gli stessi account Wohnly e Microsoft per confermare Pro. Non acquistare di nuovo.",
+    "windowsPaywallLegal": "Il Microsoft Store addebita l'importo sul tuo account Microsoft una sola volta. Pro è collegato all'account Wohnly con cui hai effettuato l'accesso. Acquistando, accetti i nostri Termini di servizio e confermi di aver letto la nostra Informativa sulla privacy.",
     "paywallLegal": "Il pagamento viene addebitato sul tuo account App Store / Google Play. Acquistando, accetti i nostri Termini di servizio e confermi di aver letto la nostra Informativa sulla privacy.",
     "paywallFeatureMembers": "Membri della casa illimitati",
     "paywallFeatureChores": "Pianificazione di faccende ricorrenti",

@@ -1,4 +1,8 @@
 {
+  "houseAd": {
+    "label": "โฆษณา",
+    "description": "ตรวจสอบการปรับค่าเช่าในออสเตรีย"
+  },
   "common": {
     "save": "บันทึก",
     "cancel": "ยกเลิก",
@@ -469,6 +473,8 @@
     "paywallCta": "รับ Wohnly Pro · {{price}}",
     "paywallCtaNoPrice": "รับ Wohnly Pro",
     "paywallMaybeLater": "ไว้ทีหลัง",
+    "windowsVerificationPending": "Microsoft Store อาจเรียกเก็บเงินจากคุณแล้ว ใช้ “กู้คืนการซื้อ” ด้วยบัญชี Wohnly และ Microsoft เดิมเพื่อยืนยัน Pro อย่าซื้อซ้ำ",
+    "windowsPaywallLegal": "Microsoft Store จะเรียกเก็บเงินจากบัญชี Microsoft ของคุณเพียงครั้งเดียว Pro จะผูกกับบัญชี Wohnly ที่คุณลงชื่อเข้าใช้อยู่ การซื้อถือว่าคุณยอมรับข้อกำหนดการใช้งานของเรา และยืนยันว่าคุณได้อ่านนโยบายความเป็นส่วนตัวของเราแล้ว",
     "paywallLegal": "ระบบจะเรียกเก็บเงินจากบัญชี App Store / Google Play ของคุณ การซื้อถือว่าคุณยอมรับข้อกำหนดการใช้งานของเรา และยืนยันว่าคุณได้อ่านนโยบายความเป็นส่วนตัวของเราแล้ว",
     "paywallFeatureMembers": "สมาชิกครัวเรือนไม่จำกัด",
     "paywallFeatureChores": "ตารางงานบ้านที่ทำซ้ำ",

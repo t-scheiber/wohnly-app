@@ -1,4 +1,8 @@
 {
+  "houseAd": {
+    "label": "Publicité",
+    "description": "Vérifier les révisions de loyer en Autriche"
+  },
   "common": {
     "save": "Enregistrer",
     "cancel": "Annuler",
@@ -475,6 +479,8 @@
     "paywallCtaNoPrice": "Obtenir Wohnly Pro",
     "paywallPriceUnavailable": "Prix indisponible",
     "paywallMaybeLater": "Plus tard",
+    "windowsVerificationPending": "Le Microsoft Store t'a peut-être déjà débité. Utilise « Restaurer les achats » avec les mêmes comptes Wohnly et Microsoft pour confirmer Pro. N'achète pas une deuxième fois.",
+    "windowsPaywallLegal": "Le Microsoft Store débite ton compte Microsoft une seule fois. Pro est lié au compte Wohnly auquel tu es connecté. En achetant, tu acceptes nos Conditions d'utilisation et confirmes avoir lu notre Politique de confidentialité.",
     "paywallLegal": "Le paiement est débité sur ton compte App Store / Google Play. En achetant, tu acceptes nos Conditions d'utilisation et confirmes avoir lu notre Politique de confidentialité.",
     "paywallFeatureMembers": "Membres illimités dans le foyer",
     "paywallFeatureChores": "Planning de corvées récurrentes",

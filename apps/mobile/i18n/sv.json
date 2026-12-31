@@ -1,4 +1,8 @@
 {
+  "houseAd": {
+    "label": "Annons",
+    "description": "Kontrollera hyresändringar i Österrike"
+  },
   "common": {
     "save": "Spara",
     "cancel": "Avbryt",
@@ -472,6 +476,8 @@
     "paywallCta": "Skaffa Wohnly Pro · {{price}}",
     "paywallCtaNoPrice": "Skaffa Wohnly Pro",
     "paywallMaybeLater": "Kanske senare",
+    "windowsVerificationPending": "Microsoft Store kan redan ha debiterat dig. Använd ”Återställ köp” med samma Wohnly- och Microsoft-konton för att bekräfta Pro. Köp inte igen.",
+    "windowsPaywallLegal": "Microsoft Store debiterar ditt Microsoft-konto en gång. Pro kopplas till det Wohnly-konto du är inloggad på. Genom att köpa godkänner du våra Användarvillkor och bekräftar att du har läst vår Integritetspolicy.",
     "paywallLegal": "Betalningen debiteras ditt App Store- eller Google Play-konto. Genom att köpa godkänner du våra Användarvillkor och bekräftar att du har läst vår Integritetspolicy.",
     "paywallFeatureMembers": "Obegränsat antal hushållsmedlemmar",
     "paywallFeatureChores": "Återkommande syssloscheman",

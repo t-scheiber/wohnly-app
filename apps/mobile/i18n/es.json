@@ -1,4 +1,8 @@
 {
+  "houseAd": {
+    "label": "Publicidad",
+    "description": "Revisa los cambios de alquiler en Austria"
+  },
   "common": {
     "save": "Guardar",
     "cancel": "Cancelar",
@@ -475,6 +479,8 @@
     "paywallCta": "Obtener Wohnly Pro · {{price}}",
     "paywallCtaNoPrice": "Obtener Wohnly Pro",
     "paywallMaybeLater": "Quizá más tarde",
+    "windowsVerificationPending": "Es posible que Microsoft Store ya te haya cobrado. Usa «Restaurar compras» con las mismas cuentas de Wohnly y Microsoft para confirmar Pro. No vuelvas a comprarlo.",
+    "windowsPaywallLegal": "Microsoft Store realiza un único cargo en tu cuenta de Microsoft. Pro se vincula a la cuenta de Wohnly con la que has iniciado sesión. Al comprar, aceptas nuestros Términos del servicio y confirmas que has leído nuestra Política de privacidad.",
     "paywallLegal": "El pago se carga a tu cuenta de App Store / Google Play. Al comprar, aceptas nuestros Términos del servicio y confirmas que has leído nuestra Política de privacidad.",
     "paywallFeatureMembers": "Miembros del hogar ilimitados",
     "paywallFeatureChores": "Tareas del hogar recurrentes",

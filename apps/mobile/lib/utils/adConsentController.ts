@@ -27,6 +27,8 @@ export interface AdConsentDeps extends BannerConsentReader {
 export interface AdConsentState {
   /** True once a confirmed-free account may request native ads. */
   adsReady: boolean;
+  /** Only a bundled local placement may be shown. */
+  localReady: boolean;
   /** True when UMP says the user must be able to reopen the consent form. */
   privacyOptionsRequired: boolean;
 }
@@ -35,7 +37,7 @@ export function createAdConsentController(
   deps: AdConsentDeps,
   onChange: (state: AdConsentState) => void = () => {},
 ) {
-  const state: AdConsentState = { adsReady: false, privacyOptionsRequired: false };
+  const state: AdConsentState = { adsReady: false, localReady: false, privacyOptionsRequired: false };
   let freeAccount = false;
   let active = true;
   let resume = false;
@@ -52,6 +54,7 @@ export function createAdConsentController(
     const merged = { ...state, ...next };
     if (
       merged.adsReady === state.adsReady &&
+      merged.localReady === state.localReady &&
       merged.privacyOptionsRequired === state.privacyOptionsRequired
     ) {
       return;
@@ -124,14 +127,20 @@ export function createAdConsentController(
       update({ privacyOptionsRequired: false });
     }
     if (!completed || !info || !await permitsBanner(info, deps)) {
-      if (isCurrent(id)) update({ adsReady: false });
+      if (canProceed(id)) update({ adsReady: false, localReady: true });
       return;
     }
-    if (!canProceed(id) || !await hasTrackingPermission(id, info) || !canProceed(id)) return;
+    if (!canProceed(id)) return;
+    const permitted = await hasTrackingPermission(id, info);
+    if (!canProceed(id)) return;
+    if (!permitted) {
+      update({ adsReady: false, localReady: true });
+      return;
+    }
 
     const started = await startSdk();
     if (!canProceed(id)) return;
-    update({ adsReady: started });
+    update({ adsReady: started, localReady: !started });
   }
 
   /** Gathers consent, then starts the SDK if UMP allows ad requests. */
@@ -174,7 +183,7 @@ export function createAdConsentController(
         if (next !== "inactive" || state.adsReady) {
           run++;
           resume = true;
-          update({ adsReady: false });
+          update({ adsReady: false, localReady: false });
         }
         return;
       }
@@ -193,7 +202,7 @@ export function createAdConsentController(
       run++;
       if (!next) {
         resume = false;
-        update({ adsReady: false });
+        update({ adsReady: false, localReady: false });
         return Promise.resolve();
       }
       return start();
@@ -206,7 +215,7 @@ export function createAdConsentController(
       if (privacyForm) return privacyForm;
       // Hide ads while the choice may be changing, and cancel older runs.
       const id = ++run;
-      update({ adsReady: false });
+      update({ adsReady: false, localReady: false });
       let completed = false;
       privacyForm = (async () => {
         if (gathering) await gathering;

@@ -1,4 +1,8 @@
 {
+  "houseAd": {
+    "label": "Oglas",
+    "description": "Preveri spremembe najemnine v Avstriji"
+  },
   "common": {
     "save": "Shrani",
     "cancel": "Prekliči",
@@ -478,6 +482,8 @@
     "paywallCta": "Pridobi Wohnly Pro · {{price}}",
     "paywallCtaNoPrice": "Pridobi Wohnly Pro",
     "paywallMaybeLater": "Mogoče pozneje",
+    "windowsVerificationPending": "Microsoft Store ti je morda že zaračunal nakup. Za potrditev Pro uporabi »Obnovi nakupe« z istima računoma Wohnly in Microsoft. Ne kupuj znova.",
+    "windowsPaywallLegal": "Microsoft Store enkrat bremeni tvoj račun Microsoft. Pro se poveže z računom Wohnly, v katerega si prijavljen/a. Z nakupom se strinjaš z našimi Pogoji uporabe in potrjuješ seznanjenost z našo Politiko zasebnosti.",
     "paywallLegal": "Plačilo bo bremenilo tvoj račun App Store / Google Play. Z nakupom se strinjaš z našimi Pogoji uporabe in potrjuješ seznanjenost z našo Politiko zasebnosti.",
     "paywallFeatureMembers": "Neomejeno število članov gospodinjstva",
     "paywallFeatureChores": "Urniki ponavljajočih se opravil",

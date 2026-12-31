@@ -19,7 +19,14 @@ function deferred<T = unknown>(): Deferred<T> {
 }
 
 const ALLOWED: AdConsentInfo = { status: "OBTAINED", canRequestAds: true, privacyOptionsRequirementStatus: "REQUIRED" };
-const accepted = { purposeConsents: new Set([1]), vendorConsents: new Set([755]) };
+const accepted = {
+  vendorsDisclosed: new Set([755]),
+  purposeConsents: new Set([1]),
+  vendorConsents: new Set([755]),
+  purposeLegitimateInterests: new Set([2, 7, 9, 10]),
+  vendorLegitimateInterests: new Set([755]),
+  publisherRestrictions: { getRestrictionType: () => undefined },
+};
 const DENIED: AdConsentInfo = { canRequestAds: false, privacyOptionsRequirementStatus: "REQUIRED" };
 
 function setup(overrides: Partial<AdConsentDeps> = {}) {
@@ -29,6 +36,9 @@ function setup(overrides: Partial<AdConsentDeps> = {}) {
     gatherConsent: async () => void calls.gather++,
     getConsentInfo: async () => (calls.info++, ALLOWED),
     getGdprApplies: async () => true,
+    getTCString: async () => "C" + "A".repeat(55) + ".IABC",
+    getPurposeConsents: async () => "10000000000",
+    getPurposeLegitimateInterests: async () => "01000010110",
     getTCModel: async () => accepted,
     showPrivacyOptionsForm: async () => void calls.form++,
     initializeSdk: async () => void calls.init++,
@@ -46,6 +56,9 @@ function setup(overrides: Partial<AdConsentDeps> = {}) {
     tracking: overrides.tracking ?? deps.tracking,
     gatherConsent: wrap("gatherConsent"),
     getGdprApplies: overrides.getGdprApplies ?? deps.getGdprApplies,
+    getTCString: overrides.getTCString ?? deps.getTCString,
+    getPurposeConsents: overrides.getPurposeConsents ?? deps.getPurposeConsents,
+    getPurposeLegitimateInterests: overrides.getPurposeLegitimateInterests ?? deps.getPurposeLegitimateInterests,
     getTCModel: overrides.getTCModel ?? deps.getTCModel,
     getConsentInfo: overrides.getConsentInfo
       ? async () => (calls.info++, overrides.getConsentInfo!())
@@ -59,7 +72,7 @@ function setup(overrides: Partial<AdConsentDeps> = {}) {
 test("a confirmed free account with canRequestAds and a started SDK gets ads", async () => {
   const { controller, calls } = setup();
   await controller.setFreeAccount(true);
-  assert.deepEqual(controller.getState(), { adsReady: true, privacyOptionsRequired: true });
+  assert.deepEqual(controller.getState(), { adsReady: true, localReady: false, privacyOptionsRequired: true });
   assert.deepEqual(calls, { gather: 1, info: 1, form: 0, init: 1 });
 });
 
@@ -97,7 +110,7 @@ test("a failed consent update never reuses cached permission", async () => {
   });
   await controller.setFreeAccount(true);
   assert.equal(calls.init, 0);
-  assert.deepEqual(controller.getState(), { adsReady: false, privacyOptionsRequired: true });
+  assert.deepEqual(controller.getState(), { adsReady: false, localReady: true, privacyOptionsRequired: true });
 });
 
 test("a failed SDK start blocks ads and is retried on the next run", async () => {
@@ -198,7 +211,7 @@ test("a failed privacy form leaves ads blocked and allows retry", async () => {
   });
   await controller.setFreeAccount(true);
   await assert.rejects(controller.showPrivacyOptions(), /no form/);
-  assert.deepEqual(controller.getState(), { adsReady: false, privacyOptionsRequired: true });
+  assert.deepEqual(controller.getState(), { adsReady: false, localReady: true, privacyOptionsRequired: true });
 });
 
 test("privacy options for a non-free account never start ads", async () => {
@@ -220,7 +233,7 @@ test("a failed consent info read keeps the settings entry visible", async () => 
   await controller.setFreeAccount(true);
   fail = true;
   await controller.showPrivacyOptions();
-  assert.deepEqual(controller.getState(), { adsReady: false, privacyOptionsRequired: true });
+  assert.deepEqual(controller.getState(), { adsReady: false, localReady: true, privacyOptionsRequired: true });
 });
 
 test("repeat privacy taps share one form and keep ads hidden until dismissal", async () => {
@@ -259,12 +272,12 @@ test("canRequestAds after rejection or partial consent is not enough to start th
   for (const getTCModel of [
     async () => ({ ...accepted, vendorConsents: new Set([1]) }),
     async () => ({ ...accepted, purposeConsents: new Set([3, 4]) }),
-    async () => ({ purposeConsents: new Set<number>(), vendorConsents: new Set<number>() }),
+    async () => ({ ...accepted, purposeConsents: new Set<number>(), vendorConsents: new Set<number>() }),
     async () => { throw new Error("invalid consent string"); },
   ]) {
     const { controller, calls } = setup({ getTCModel });
     await controller.setFreeAccount(true);
-    assert.deepEqual(controller.getState(), { adsReady: false, privacyOptionsRequired: true });
+    assert.deepEqual(controller.getState(), { adsReady: false, localReady: true, privacyOptionsRequired: true });
     assert.equal(calls.init, 0);
   }
 });
@@ -325,6 +338,9 @@ test("only an explicit and consistent not-required result can bypass the consent
     const { controller, calls } = setup({
       getConsentInfo: async () => info,
       getGdprApplies: async () => applies,
+      getTCString: async () => null,
+      getPurposeConsents: async () => "",
+      getPurposeLegitimateInterests: async () => "",
       getTCModel: async () => { reads++; return accepted; },
     });
     await controller.setFreeAccount(true);
@@ -332,6 +348,41 @@ test("only an explicit and consistent not-required result can bypass the consent
     assert.equal(calls.init, Number(allowed));
     assert.equal(reads, 0);
   }
+});
+
+test("conflicting raw records, missing disclosure and malformed choices only allow a local banner", async () => {
+  for (const overrides of [
+    { getPurposeConsents: async () => "00000000000" },
+    { getPurposeConsents: async () => "1" },
+    { getPurposeLegitimateInterests: async () => "00000000000" },
+    { getPurposeLegitimateInterests: async () => "0100001011X" },
+    { getTCString: async () => "truncated" },
+    { getTCString: async () => null },
+    { getTCModel: async () => ({ ...accepted, vendorsDisclosed: new Set<number>() }) },
+    { getTCModel: async () => ({ ...accepted, vendorLegitimateInterests: new Set<number>() }) },
+    {
+      getGdprApplies: async () => false,
+      getConsentInfo: async () => ({ ...ALLOWED, status: "NOT_REQUIRED", privacyOptionsRequirementStatus: "NOT_REQUIRED" }),
+    },
+  ]) {
+    const { controller, calls } = setup(overrides);
+    await controller.setFreeAccount(true);
+    assert.equal(controller.getState().localReady, true);
+    assert.equal(calls.init, 0);
+  }
+});
+
+test("no house ad during a form, after an upgrade or after a stale dismissal", async () => {
+  const dismissal = deferred<void>();
+  const { controller } = setup({ getConsentInfo: async () => DENIED, showPrivacyOptionsForm: () => dismissal.promise });
+  await controller.setFreeAccount(true);
+  assert.equal(controller.getState().localReady, true);
+  const form = controller.showPrivacyOptions();
+  assert.equal(controller.getState().localReady, false);
+  await controller.setFreeAccount(false);
+  dismissal.resolve();
+  await form;
+  assert.equal(controller.getState().localReady, false);
 });
 
 const granted = { status: "granted", granted: true, canAskAgain: false };
@@ -386,6 +437,7 @@ test("iOS checks the prompt result and current permission before starting ads", 
     await controller.setFreeAccount(true);
     assert.equal(prompts, 1);
     assert.equal(controller.getState().adsReady, expected);
+    assert.equal(controller.getState().localReady, !expected);
     assert.equal(calls.init, Number(expected));
   }
 });

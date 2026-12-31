@@ -1,4 +1,8 @@
 {
+  "houseAd": {
+    "label": "ప్రకటన",
+    "description": "ఆస్ట్రియాలో అద్దె మార్పులను తనిఖీ చేయండి"
+  },
   "common": {
     "save": "సేవ్ చెయ్యి",
     "cancel": "రద్దు చెయ్యి",
@@ -472,6 +476,8 @@
     "paywallCta": "Wohnly Pro పొందు · {{price}}",
     "paywallCtaNoPrice": "Wohnly Pro పొందు",
     "paywallMaybeLater": "తర్వాత",
+    "windowsVerificationPending": "Microsoft Store ఇప్పటికే డబ్బు తీసుకుని ఉండవచ్చు. Pro ను నిర్ధారించడానికి అవే Wohnly, Microsoft అకౌంట్లతో “కొనుగోళ్ళను పునరుద్ధరించు” ఉపయోగించు. మళ్ళీ కొనవద్దు.",
+    "windowsPaywallLegal": "Microsoft Store నీ Microsoft అకౌంట్ నుండి ఒక్కసారి మాత్రమే డబ్బు తీసుకుంటుంది. నువ్వు సైన్ ఇన్ చేసిన Wohnly అకౌంట్‌కు Pro లింక్ అవుతుంది. కొనడం ద్వారా మా సేవా నిబంధనలకు నువ్వు ఒప్పుకుంటున్నావు, మా ప్రైవసీ పాలసీ చదివావని నిర్ధారిస్తున్నావు.",
     "paywallLegal": "చెల్లింపు నీ App Store / Google Play అకౌంట్ నుండి తీసుకుంటారు. కొనడం ద్వారా మా సేవా నిబంధనలకు నువ్వు ఒప్పుకుంటున్నావు, మా ప్రైవసీ పాలసీ చదివావని నిర్ధారిస్తున్నావు.",
     "paywallFeatureMembers": "ఇంట్లో అపరిమిత సభ్యులు",
     "paywallFeatureChores": "మళ్ళీ మళ్ళీ వచ్చే పనుల షెడ్యూల్",

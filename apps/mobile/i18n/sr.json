@@ -1,4 +1,8 @@
 {
+  "houseAd": {
+    "label": "Oglas",
+    "description": "Proveri promene kirije u Austriji"
+  },
   "common": {
     "save": "Sačuvaj",
     "cancel": "Otkaži",
@@ -475,6 +479,8 @@
     "paywallPriceUnavailable": "Cena nije dostupna",
     "paywallCtaNoPrice": "Nabavi Wohnly Pro",
     "paywallMaybeLater": "Možda kasnije",
+    "windowsVerificationPending": "Microsoft Store ti je možda već naplatio. Koristi „Obnovi kupovine“ sa istim Wohnly i Microsoft nalozima da potvrdiš Pro. Nemoj kupovati ponovo.",
+    "windowsPaywallLegal": "Microsoft Store jednokratno tereti tvoj Microsoft nalog. Pro se povezuje sa Wohnly nalogom na koji si trenutno prijavljen/a. Kupovinom prihvataš naše Uslove korišćenja i potvrđuješ upoznatost sa našom Politikom privatnosti.",
     "paywallLegal": "Naplata se vrši sa tvog naloga App Store / Google Play. Kupovinom prihvataš naše Uslove korišćenja i potvrđuješ upoznatost sa našom Politikom privatnosti.",
     "paywallFeatureMembers": "Neograničen broj članova domaćinstva",
     "paywallFeatureChores": "Rasporedi ponavljajućih poslova",

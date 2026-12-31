@@ -1,48 +1,107 @@
-/**
- * AdMob banner for free accounts in the iOS and Android apps. Hidden for
- * Wohnly Pro.
- *
- * The web and desktop app show no ads. Google only allows AdSense next to
- * content it can review, and everything here sits behind a Google or Apple
- * sign-in its crawler cannot use. Web ads belong on the public guides
- * (apps/mobile/site).
- */
-import { View, Platform } from "react-native";
+import { useEffect, useState, useSyncExternalStore } from "react";
+import { AppState, Linking, Platform, Pressable, Text, View } from "react-native";
+import { useIsFocused } from "expo-router";
+import { useNetworkState } from "expo-network";
+import { useTranslation } from "react-i18next";
+import { ExternalLink } from "lucide-react-native";
+import { Colors } from "@/constants/Colors";
+import { useColorScheme } from "@/hooks/use-color-scheme";
 import { bannerRequestOptions } from "@/lib/utils/bannerConsent";
+import { hasModal, subscribeToModals } from "@/lib/utils/bannerVisibility";
 import { usePro } from "@/lib/hooks/usePro";
-import { useAdsReady } from "@/lib/hooks/useConsent";
+import { useAdsReady, useLocalAdReady } from "@/lib/hooks/useConsent";
 import { bannerId, nativeAds } from "@/lib/ads";
 
-interface AdBannerProps {
-  style?: object;
+const destination = "https://mietfaden.thomasscheiber.com/";
+
+function HouseAd() {
+  const { t } = useTranslation();
+  const colors = Colors[useColorScheme() ?? "light"];
+  const label = t("houseAd.label");
+  const description = t("houseAd.description");
+  return (
+    <Pressable
+      accessibilityRole="link"
+      accessibilityLabel={`${label}. Mietfaden. ${description}. mietfaden.thomasscheiber.com`}
+      onPress={() => { void Linking.openURL(destination).catch(() => {}); }}
+      style={({ pressed }) => ({
+        flexDirection: "row", alignItems: "center", gap: 12, marginHorizontal: 12,
+        paddingVertical: 8, paddingHorizontal: 14, minHeight: 64, borderRadius: 12,
+        backgroundColor: pressed ? colors.card : colors.muted,
+        borderWidth: 1, borderColor: colors.border,
+      })}
+    >
+      <View style={{ flex: 1, gap: 2 }}>
+        <Text style={{ color: colors.textSecondary, fontSize: 12, writingDirection: "auto" }}>{label}</Text>
+        <Text style={{ color: colors.text, fontSize: 14, writingDirection: "auto" }}>
+          <Text style={{ fontWeight: "700" }}>Mietfaden</Text> · {description}
+        </Text>
+      </View>
+      <ExternalLink size={18} color={colors.primary} accessible={false} />
+    </Pressable>
+  );
 }
 
-export function AdBanner({ style }: AdBannerProps) {
-  const { canShowAds } = usePro();
-  // Native banners wait until consent was gathered and the SDK started.
-  const adsReady = useAdsReady();
+// Unmount the entire attempt on withdrawal, blur or an ownership change.
+// A late callback can only address the discarded instance.
+function GoogleBanner() {
+  const [status, setStatus] = useState<"loading" | "loaded" | "failed">("loading");
+  useEffect(() => {
+    if (status !== "loading") return;
+    const timeout = setTimeout(() => setStatus(current => current === "loading" ? "failed" : current), 12000);
+    return () => clearTimeout(timeout);
+  }, [status]);
 
-  if (!canShowAds || !adsReady || !nativeAds?.BannerAd || !bannerId) return null;
+  if (status === "failed" || !nativeAds?.BannerAd || !bannerId) return <HouseAd />;
   const { BannerAd, BannerAdSize } = nativeAds;
-
   return (
     <View
-      // TalkBack gets stuck in front of the ad's web view: swiping never reaches
-      // the input field or the tabs below it. On Android it skips the ad.
+      // Skip the Google web view, which traps TalkBack focus on Android.
       importantForAccessibility={Platform.OS === "android" ? "no-hide-descendants" : "auto"}
-      style={[{ alignItems: "center", paddingVertical: 4 }, style]}
+      style={{ alignItems: "center" }}
     >
       <BannerAd
         unitId={bannerId}
         size={BannerAdSize.ANCHORED_ADAPTIVE_BANNER}
         requestOptions={bannerRequestOptions}
-        onAdLoaded={() => {
-          if (__DEV__) console.log("[Ads] Banner loaded", Platform.OS, bannerId);
-        }}
-        onAdFailedToLoad={(error: unknown) => {
-          console.warn("[Ads] Banner failed to load", Platform.OS, bannerId, error);
-        }}
+        onAdLoaded={() => setStatus(current => current === "loading" ? "loaded" : current)}
+        onAdFailedToLoad={() => setStatus("failed")}
       />
+    </View>
+  );
+}
+
+function InlineAd() {
+  const network = useNetworkState();
+  const [settled, setSettled] = useState(false);
+  useEffect(() => {
+    const delay = setTimeout(() => setSettled(true), 800);
+    return () => clearTimeout(delay);
+  }, []);
+  const google = useAdsReady();
+  const local = useLocalAdReady();
+  if (!settled || (!google && !local)) return null;
+  const online = network.isConnected === true && network.isInternetReachable !== false;
+  return google && online ? <GoogleBanner /> : <HouseAd />;
+}
+
+function subscribeToApp(notify: () => void) {
+  const subscription = AppState.addEventListener("change", notify);
+  return () => subscription.remove();
+}
+
+const isActive = () => AppState.currentState === "active";
+
+export function AdBanner({ style }: { style?: object }) {
+  const { canShowAds } = usePro();
+  const focused = useIsFocused();
+  const covered = useSyncExternalStore(subscribeToModals, hasModal, () => true);
+  const active = useSyncExternalStore(subscribeToApp, isActive, () => false);
+  if (!canShowAds || bannerId === "" || !focused || !active || covered ||
+      (Platform.OS !== "ios" && Platform.OS !== "android")) return null;
+  return (
+    <View style={[{ paddingVertical: 4, minHeight: 72, justifyContent: "center" }, style]}>
+      <InlineAd />
     </View>
   );
 }

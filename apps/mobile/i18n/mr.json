@@ -1,4 +1,8 @@
 {
+  "houseAd": {
+    "label": "जाहिरात",
+    "description": "ऑस्ट्रियातील घरभाड्यातील बदल तपासा"
+  },
   "common": {
     "save": "सेव्ह करा",
     "cancel": "रद्द करा",
@@ -472,6 +476,8 @@
     "paywallCta": "Wohnly Pro मिळवा · {{price}}",
     "paywallCtaNoPrice": "Wohnly Pro मिळवा",
     "paywallMaybeLater": "नंतर",
+    "windowsVerificationPending": "Microsoft Store ने कदाचित आधीच पैसे घेतले असतील. Pro ची खात्री करण्यासाठी त्याच Wohnly आणि Microsoft अकाउंटसह “खरेदी रिस्टोअर करा” वापरा. पुन्हा खरेदी करू नका.",
+    "windowsPaywallLegal": "Microsoft Store तुमच्या Microsoft अकाउंटवरून एकदाच पैसे घेतं. तुम्ही साइन इन केलेल्या Wohnly अकाउंटशी Pro जोडलं जातं. खरेदी करून तुम्ही आमच्या सेवेच्या अटी मान्य करता आणि आमची प्रायव्हसी पॉलिसी वाचल्याची पुष्टी करता.",
     "paywallLegal": "पेमेंट तुमच्या App Store / Google Play अकाउंटवरून घेतलं जातं. खरेदी करून तुम्ही आमच्या सेवेच्या अटी मान्य करता आणि आमची प्रायव्हसी पॉलिसी वाचल्याची पुष्टी करता.",
     "paywallFeatureMembers": "घरात हवे तितके सदस्य",
     "paywallFeatureChores": "वारंवार होणाऱ्या कामांचं वेळापत्रक",

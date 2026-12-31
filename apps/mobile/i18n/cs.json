@@ -1,4 +1,8 @@
 {
+  "houseAd": {
+    "label": "Reklama",
+    "description": "Zkontrolujte změny nájemného v Rakousku"
+  },
   "common": {
     "save": "Uložit",
     "cancel": "Zrušit",
@@ -478,6 +482,8 @@
     "paywallCta": "Získat Wohnly Pro · {{price}}",
     "paywallCtaNoPrice": "Získat Wohnly Pro",
     "paywallMaybeLater": "Možná později",
+    "windowsVerificationPending": "Microsoft Store ti už možná platbu strhl. Pro potvrzení Pro použij „Obnovit nákupy“ se stejným účtem Wohnly a Microsoft. Nekupuj znovu.",
+    "windowsPaywallLegal": "Microsoft Store strhne platbu z tvého účtu Microsoft jednorázově. Pro se propojí s účtem Wohnly, ke kterému jsi právě přihlášen/a. Nákupem souhlasíš s našimi Podmínkami služby a potvrzuješ seznámení s našimi Zásadami ochrany osobních údajů.",
     "paywallLegal": "Platba bude stržena z tvého účtu App Store / Google Play. Nákupem souhlasíš s našimi Podmínkami služby a potvrzuješ seznámení s našimi Zásadami ochrany osobních údajů.",
     "paywallFeatureMembers": "Neomezený počet členů domácnosti",
     "paywallFeatureChores": "Opakující se rozpisy domácích prací",

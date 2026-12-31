@@ -2,7 +2,7 @@
   "expo": {
     "name": "Wohnly",
     "slug": "wohnly",
-    "version": "1.7.9",
+    "version": "1.8.0",
     "orientation": "default",
     "icon": "./assets/images/icon.png",
     "scheme": "wohnly",
@@ -13,7 +13,7 @@
       "usesAppleSignIn": true,
       "appleTeamId": "8RSPLFN63L",
       "infoPlist": {
-        "NSUserTrackingUsageDescription": "With your permission, Google uses your device identifier to measure non-personalized ads across apps and websites. If you decline, Wohnly will hide ads.",
+        "NSUserTrackingUsageDescription": "With your permission, Google uses your device identifier to measure non-personalized ads across apps and websites. If you decline, Wohnly will hide Google ads.",
         "NSCalendarsUsageDescription": "Wohnly shows events from the calendars you choose next to your household calendar. It only reads them and never changes them.",
         "NSCalendarsFullAccessUsageDescription": "Wohnly shows events from the calendars you choose next to your household calendar. It only reads them and never changes them.",
         "NSCameraUsageDescription": "Wohnly uses the camera to scan receipts and attach photos to expenses, so you can keep a visual record of your household spending.",

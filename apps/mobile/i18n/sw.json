@@ -1,4 +1,8 @@
 {
+  "houseAd": {
+    "label": "Tangazo",
+    "description": "Kagua mabadiliko ya kodi ya nyumba nchini Austria"
+  },
   "common": {
     "save": "Hifadhi",
     "cancel": "Ghairi",
@@ -472,6 +476,8 @@
     "paywallCta": "Pata Wohnly Pro · {{price}}",
     "paywallCtaNoPrice": "Pata Wohnly Pro",
     "paywallMaybeLater": "Baadaye",
+    "windowsVerificationPending": "Huenda Microsoft Store tayari imekutoza. Tumia “Rejesha manunuzi” kwa akaunti zilezile za Wohnly na Microsoft ili kuthibitisha Pro. Usinunue tena.",
+    "windowsPaywallLegal": "Microsoft Store hutoza akaunti yako ya Microsoft mara moja tu. Pro inaunganishwa na akaunti ya Wohnly uliyoingia nayo. Ukinunua, unakubali Masharti yetu ya Huduma na unathibitisha kuwa umesoma Sera yetu ya Faragha.",
     "paywallLegal": "Malipo yanatozwa kwenye akaunti yako ya App Store / Google Play. Ukinunua, unakubali Masharti yetu ya Huduma na unathibitisha kuwa umesoma Sera yetu ya Faragha.",
     "paywallFeatureMembers": "Wanachama wasio na kikomo nyumbani",
     "paywallFeatureChores": "Ratiba za kazi zinazojirudia",

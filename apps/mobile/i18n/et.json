@@ -1,4 +1,8 @@
 {
+  "houseAd": {
+    "label": "Reklaam",
+    "description": "Kontrolli üüri muutusi Austrias"
+  },
   "common": {
     "save": "Salvesta",
     "cancel": "Tühista",
@@ -472,6 +476,8 @@
     "paywallCta": "Hangi Wohnly Pro · {{price}}",
     "paywallCtaNoPrice": "Hangi Wohnly Pro",
     "paywallMaybeLater": "Võib-olla hiljem",
+    "windowsVerificationPending": "Microsoft Store võis sinult juba raha võtta. Pro kinnitamiseks kasuta valikut „Taasta ostud“ sama Wohnly ja Microsofti kontoga. Ära osta uuesti.",
+    "windowsPaywallLegal": "Microsoft Store võtab makse sinu Microsofti kontolt ühe korra. Pro seotakse Wohnly kontoga, millega oled sisse logitud. Ostes nõustud meie teenusetingimustega ja kinnitad, et oled lugenud meie privaatsuspoliitikat.",
     "paywallLegal": "Makse võetakse sinu App Store'i / Google Play kontolt. Ostes nõustud meie teenusetingimustega ja kinnitad, et oled lugenud meie privaatsuspoliitikat.",
     "paywallFeatureMembers": "Piiramatu arv majapidamise liikmeid",
     "paywallFeatureChores": "Korduvad kodutööde ajakavad",

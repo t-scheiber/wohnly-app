@@ -17,7 +17,8 @@ import {
 // The API shares web and mobile grants across the user's devices.
 // A legacy desktop receipt applies only to the local store installation.
 export function useProProvider() {
-  const { data: session } = authClient.useSession();
+  const [checking, setChecking] = useState(0);
+  const { data: session, isPending, error: sessionError } = authClient.useSession();
   const userId = session?.user?.id;
   const api = useEntitlements(userId);
   const [attempt, setAttempt] = useState(0);
@@ -30,7 +31,12 @@ export function useProProvider() {
   const customerInfo = customer?.check === check ? customer.info : undefined;
 
   const refresh = useRef<() => Promise<void>>(undefined);
-  const refreshStore = useCallback(() => { void refresh.current?.(); }, []);
+  const refreshStore = useCallback(() => {
+    const read = refresh.current;
+    if (!read) return;
+    setChecking(n => n + 1);
+    void read().finally(() => setChecking(n => n - 1));
+  }, []);
   const receiveDesktop = useRef<(store: DesktopAccess) => void>(undefined);
   const restoreDesktop = useCallback(async () => {
     const receive = receiveDesktop.current;
@@ -41,7 +47,24 @@ export function useProProvider() {
     return restored;
   }, [userId]);
   const receive = useRef<(info: CustomerInfo) => void>(undefined);
-  const applyStoreResult = useCallback((info: CustomerInfo) => receive.current?.(info), []);
+  // The flow can outlive the presenting screen. Keep ads paused until
+  // ownership is resolved, and never write a result into a new login.
+  async function checkPurchase<T>(action: (publish: (info: CustomerInfo) => void) => Promise<T>) {
+    const publish = receive.current;
+    const read = refresh.current;
+    if (!publish || !read) throw new StoreUnavailableError("Store account unavailable.");
+    setChecking(n => n + 1);
+    let resolved = false;
+    try {
+      return await action(info => {
+        resolved = true;
+        publish(info);
+      });
+    } finally {
+      if (!resolved) await read();
+      setChecking(n => n - 1);
+    }
+  }
 
   useEffect(() => {
     if (Platform.OS === "web" || !userId) return;
@@ -103,12 +126,14 @@ export function useProProvider() {
     if (apiPro == null) void api.refetch();
     if (storePro == null) setAttempt((value) => value + 1);
   };
-  const windowsCheckout = !!desktopStatus?.store?.canBuy && !isLoading &&
+  const windowsCheckout = isTauri() && !!userId && !!desktopStatus?.store?.canBuy && !isLoading &&
     apiPro === false && storePro === false;
+  const canShowAds = access.canShowAds && !isPending && !sessionError &&
+    checking === 0 && api.fetchStatus === "idle" && !api.isPlaceholderData;
   return {
-    ...access, windowsCheckout, canUpgrade: access.canUpgrade || windowsCheckout,
+    ...access, canShowAds, windowsCheckout, canUpgrade: access.canUpgrade || windowsCheckout,
     isLoading, needsRetry, retryAccess, refreshStore,
-    applyStoreResult, restoreDesktop, customerInfo: customerInfo ?? null,
+    checkPurchase, restoreDesktop, customerInfo: customerInfo ?? null,
   };
 }
 

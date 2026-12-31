@@ -1,4 +1,8 @@
 {
+  "houseAd": {
+    "label": "বিজ্ঞাপন",
+    "description": "অস্ট্রিয়ায় বাড়িভাড়ার পরিবর্তন যাচাই করুন"
+  },
   "common": {
     "save": "সেভ করো",
     "cancel": "বাতিল",
@@ -472,6 +476,8 @@
     "paywallCta": "Wohnly Pro নাও · {{price}}",
     "paywallCtaNoPrice": "Wohnly Pro নাও",
     "paywallMaybeLater": "পরে",
+    "windowsVerificationPending": "Microsoft Store হয়তো ইতিমধ্যে টাকা কেটে নিয়েছে। Pro নিশ্চিত করতে একই Wohnly ও Microsoft অ্যাকাউন্ট দিয়ে “কেনাকাটা পুনরুদ্ধার করো” ব্যবহার করো। আবার কিনো না।",
+    "windowsPaywallLegal": "Microsoft Store তোমার Microsoft অ্যাকাউন্ট থেকে একবারই টাকা কাটে। তুমি যে Wohnly অ্যাকাউন্টে সাইন ইন করে আছ, Pro সেটির সঙ্গে যুক্ত হয়। কিনলে তুমি আমাদের সেবার শর্তাবলিতে সম্মত হচ্ছ এবং নিশ্চিত করছ যে তুমি আমাদের প্রাইভেসি পলিসি পড়েছ।",
     "paywallLegal": "পেমেন্ট তোমার App Store / Google Play অ্যাকাউন্ট থেকে কাটা হবে। কিনলে তুমি আমাদের সেবার শর্তাবলিতে সম্মত হচ্ছ এবং নিশ্চিত করছ যে তুমি আমাদের প্রাইভেসি পলিসি পড়েছ।",
     "paywallFeatureMembers": "বাসায় সদস্য যত খুশি",
     "paywallFeatureChores": "বারবার হওয়া কাজের সময়সূচি",

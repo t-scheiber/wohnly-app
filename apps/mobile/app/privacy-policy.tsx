@@ -125,17 +125,22 @@ export default function PrivacyPolicyScreen() {
             ads, prevent fraud and improve performance. Wohnly Pro has no ads.
           </Bullet>
           <Bullet colors={colors}>
-            On iPhone and iPad, Wohnly requests an ad only if you consent to device storage
+            On iPhone and iPad, Wohnly requests a Google ad only if you consent to device storage
             and Google as an advertising partner and allow tracking in iOS. With your permission,
             Google may use your device identifier to measure ads across other companies&apos; apps
-            and websites. If either permission is missing or you withdraw it, Wohnly hides the ads.
+            and websites. If either permission is missing or you withdraw it, Wohnly hides Google ads.
             You can change tracking permission in the Settings app under Privacy &amp; Security,
             then Tracking.
           </Bullet>
           <Bullet colors={colors}>
-            On Android, Wohnly can request ads without a consent form if Google confirms that
+            On Android, Wohnly can request Google ads without a consent form if Google confirms that
             consent is not required. Where Google offers a choice, you can change or withdraw
             it on either platform in Wohnly under Settings, Privacy, Ad privacy choices.
+          </Bullet>
+          <Bullet colors={colors}>
+            When Google ads are unavailable or you decline permission, the free mobile app
+            may show a link to Mietfaden labelled as an advertisement. The link is included
+            in the app and opens the Mietfaden website only when you tap it.
           </Bullet>
           <Bullet colors={colors}>Google AdSense: shows ads in some of the public guides on wohnly.app, not inside the web or desktop app. Google and its partners may use cookies, your IP address and similar identifiers to show and measure those ads. Google explains how it uses this data at policies.google.com/technologies/partner-sites.</Bullet>
           <Bullet colors={colors}>When required by law or to protect the safety of our users</Bullet>

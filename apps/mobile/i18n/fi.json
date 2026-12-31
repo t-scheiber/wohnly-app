@@ -1,4 +1,8 @@
 {
+  "houseAd": {
+    "label": "Mainos",
+    "description": "Tarkista vuokran muutokset Itävallassa"
+  },
   "common": {
     "save": "Tallenna",
     "cancel": "Peruuta",
@@ -472,6 +476,8 @@
     "paywallCta": "Hanki Wohnly Pro · {{price}}",
     "paywallCtaNoPrice": "Hanki Wohnly Pro",
     "paywallMaybeLater": "Ehkä myöhemmin",
+    "windowsVerificationPending": "Microsoft Store on ehkä jo veloittanut sinua. Vahvista Pro valitsemalla ”Palauta ostokset” samoilla Wohnly- ja Microsoft-tileillä. Älä osta uudelleen.",
+    "windowsPaywallLegal": "Microsoft Store veloittaa Microsoft-tiliäsi kerran. Pro liitetään Wohnly-tiliin, jolla olet kirjautunut sisään. Ostamalla hyväksyt käyttöehtomme ja vahvistat lukeneesi tietosuojakäytäntömme.",
     "paywallLegal": "Maksu veloitetaan App Store- tai Google Play -tililtäsi. Ostamalla hyväksyt käyttöehtomme ja vahvistat lukeneesi tietosuojakäytäntömme.",
     "paywallFeatureMembers": "Rajaton määrä talouden jäseniä",
     "paywallFeatureChores": "Toistuvat kotityöaikataulut",

@@ -1,4 +1,8 @@
 {
+  "houseAd": {
+    "label": "Advertentie",
+    "description": "Controleer huurwijzigingen in Oostenrijk"
+  },
   "common": {
     "save": "Opslaan",
     "cancel": "Annuleren",
@@ -472,6 +476,8 @@
     "paywallCta": "Wohnly Pro kopen · {{price}}",
     "paywallCtaNoPrice": "Wohnly Pro kopen",
     "paywallMaybeLater": "Misschien later",
+    "windowsVerificationPending": "Microsoft Store heeft het bedrag mogelijk al afgeschreven. Gebruik ‘Aankopen herstellen’ met hetzelfde Wohnly- en Microsoft-account om Pro te bevestigen. Koop Pro niet opnieuw.",
+    "windowsPaywallLegal": "Microsoft Store brengt het bedrag eenmalig in rekening via je Microsoft-account. Pro wordt gekoppeld aan het Wohnly-account waarmee je bent ingelogd. Door te kopen ga je akkoord met onze Gebruiksvoorwaarden en bevestig je dat je ons Privacybeleid hebt gelezen.",
     "paywallLegal": "De betaling wordt in rekening gebracht via je App Store- of Google Play-account. Door te kopen ga je akkoord met onze Gebruiksvoorwaarden en bevestig je dat je ons Privacybeleid hebt gelezen.",
     "paywallFeatureMembers": "Onbeperkt aantal leden",
     "paywallFeatureChores": "Terugkerende klusjesschema's",

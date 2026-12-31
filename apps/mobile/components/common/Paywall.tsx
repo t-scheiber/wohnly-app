@@ -34,7 +34,7 @@ interface PaywallProps {
 }
 
 export function Paywall({ windowsCheckout = false, canBuy, onPurchased, onRestored, onDismiss }: PaywallProps) {
-  const { applyStoreResult } = usePro();
+  const { checkPurchase } = usePro();
   const { data: session } = authClient.useSession();
   const userId = session?.user?.id;
   const { t } = useTranslation();
@@ -89,7 +89,7 @@ export function Paywall({ windowsCheckout = false, canBuy, onPurchased, onRestor
     try {
       const outcome = target.kind === "windows"
         ? await windowsStore.buy(userId, target)
-        : await purchaseLifetime(userId, target, applyStoreResult);
+        : await checkPurchase(publish => purchaseLifetime(userId, target, publish));
       if (outcome === "purchased") {
         onPurchased?.();
       } else if (outcome === "not_active") {
@@ -122,7 +122,7 @@ export function Paywall({ windowsCheckout = false, canBuy, onPurchased, onRestor
     try {
       const success = windowsCheckout
         ? await windowsStore.restore(userId)
-        : await restorePurchases(userId, applyStoreResult);
+        : await checkPurchase(publish => restorePurchases(userId, publish));
       if (success) {
         Alert.alert(t("settings.pro"), t("settings.restoreSuccess"));
         (onRestored ?? onPurchased)?.();

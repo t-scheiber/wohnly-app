@@ -1,4 +1,8 @@
 {
+  "houseAd": {
+    "label": "Reklama",
+    "description": "Sprawdź zmiany czynszu w Austrii"
+  },
   "common": {
     "save": "Zapisz",
     "cancel": "Anuluj",
@@ -478,6 +482,8 @@
     "paywallCta": "Kup Wohnly Pro · {{price}}",
     "paywallCtaNoPrice": "Kup Wohnly Pro",
     "paywallMaybeLater": "Może później",
+    "windowsVerificationPending": "Microsoft Store mógł już pobrać opłatę. Użyj opcji „Przywróć zakupy” z tym samym kontem Wohnly i Microsoft, aby potwierdzić Pro. Nie kupuj ponownie.",
+    "windowsPaywallLegal": "Microsoft Store jednorazowo obciąży twoje konto Microsoft. Pro zostanie powiązane z kontem Wohnly, na którym jesteś zalogowany/a. Dokonując zakupu, akceptujesz nasz Regulamin i potwierdzasz zapoznanie się z naszą Polityką prywatności.",
     "paywallLegal": "Płatność zostanie pobrana z twojego konta App Store / Google Play. Dokonując zakupu, akceptujesz nasz Regulamin i potwierdzasz zapoznanie się z naszą Polityką prywatności.",
     "paywallFeatureMembers": "Nieograniczona liczba członków gospodarstwa",
     "paywallFeatureChores": "Harmonogramy powtarzalnych obowiązków",

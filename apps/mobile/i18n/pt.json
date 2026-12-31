@@ -1,4 +1,8 @@
 {
+  "houseAd": {
+    "label": "Publicidade",
+    "description": "Verifique os ajustes de renda na Áustria"
+  },
   "common": {
     "save": "Guardar",
     "cancel": "Cancelar",
@@ -475,6 +479,8 @@
     "paywallCta": "Obter Wohnly Pro · {{price}}",
     "paywallCtaNoPrice": "Obter Wohnly Pro",
     "paywallMaybeLater": "Talvez mais tarde",
+    "windowsVerificationPending": "A Microsoft Store pode já ter cobrado o valor. Usa «Restaurar compras» com as mesmas contas Wohnly e Microsoft para confirmar o Pro. Não compres novamente.",
+    "windowsPaywallLegal": "A Microsoft Store cobra o valor na tua conta Microsoft uma única vez. O Pro fica associado à conta Wohnly em que tens sessão iniciada. Ao comprares, aceitas os nossos Termos de serviço e confirmas que leste a nossa Política de privacidade.",
     "paywallLegal": "O pagamento é cobrado na tua conta da App Store / Google Play. Ao comprares, aceitas os nossos Termos de serviço e confirmas que leste a nossa Política de privacidade.",
     "paywallFeatureMembers": "Membros da casa ilimitados",
     "paywallFeatureChores": "Tarefas domésticas recorrentes",

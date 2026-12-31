@@ -330,7 +330,7 @@ export default function SettingsScreen() {
   const { data: membersData } = useHouseholdMembers();
   const {
     isPro, canUpgrade, windowsCheckout, canShowAds, isLoading: checkingPro, needsRetry,
-    retryAccess, applyStoreResult, restoreDesktop,
+    retryAccess, checkPurchase, restoreDesktop,
   } = usePro();
   const billingBusy = useRef(false);
   const canRestore = Platform.OS !== "web" || isTauri();
@@ -528,7 +528,7 @@ export default function SettingsScreen() {
         );
         return;
       }
-      const success = await restorePurchases(session.user.id, applyStoreResult);
+      const success = await checkPurchase(publish => restorePurchases(session.user.id, publish));
       void queryClient.invalidateQueries({ queryKey: ["entitlements", session.user.id] });
       Alert.alert(
         t("settings.pro"),

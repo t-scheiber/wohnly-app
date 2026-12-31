@@ -1,4 +1,8 @@
 {
+  "houseAd": {
+    "label": "Anzeige",
+    "description": "Mietanpassungen in Österreich prüfen"
+  },
   "common": {
     "save": "Speichern",
     "cancel": "Abbrechen",

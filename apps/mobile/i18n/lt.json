@@ -1,4 +1,8 @@
 {
+  "houseAd": {
+    "label": "Reklama",
+    "description": "Patikrinkite nuomos mokesčio pokyčius Austrijoje"
+  },
   "common": {
     "save": "Išsaugoti",
     "cancel": "Atšaukti",
@@ -478,6 +482,8 @@
     "paywallCta": "Gauti Wohnly Pro · {{price}}",
     "paywallCtaNoPrice": "Gauti Wohnly Pro",
     "paywallMaybeLater": "Gal vėliau",
+    "windowsVerificationPending": "„Microsoft Store“ galbūt jau nuskaičiavo mokestį. Kad patvirtintum „Pro“, naudok „Atkurti pirkinius“ su tomis pačiomis „Wohnly“ ir „Microsoft“ paskyromis. Nepirk dar kartą.",
+    "windowsPaywallLegal": "„Microsoft Store“ nuskaičiuoja mokestį nuo tavo „Microsoft“ paskyros vieną kartą. „Pro“ susiejama su „Wohnly“ paskyra, prie kurios esi prisijungęs (-usi). Pirkimu sutinki su mūsų Paslaugų teikimo sąlygomis ir patvirtini, kad perskaitei mūsų Privatumo politiką.",
     "paywallLegal": "Mokestis nurašomas nuo tavo App Store / Google Play paskyros. Pirkimu sutinki su mūsų Paslaugų teikimo sąlygomis ir patvirtini, kad perskaitei mūsų Privatumo politiką.",
     "paywallFeatureMembers": "Neribotas namų ūkio narių skaičius",
     "paywallFeatureChores": "Pasikartojančių darbų tvarkaraščiai",

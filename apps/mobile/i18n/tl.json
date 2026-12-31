@@ -1,4 +1,8 @@
 {
+  "houseAd": {
+    "label": "Patalastas",
+    "description": "Suriin ang mga pagbabago sa upa sa Austria"
+  },
   "common": {
     "save": "I-save",
     "cancel": "Kanselahin",
@@ -472,6 +476,8 @@
     "paywallCta": "Kunin ang Wohnly Pro · {{price}}",
     "paywallCtaNoPrice": "Kunin ang Wohnly Pro",
     "paywallMaybeLater": "Mamaya na",
+    "windowsVerificationPending": "Maaaring nasingil ka na ng Microsoft Store. Gamitin ang “I-restore ang mga Binili” gamit ang parehong Wohnly at Microsoft account para kumpirmahin ang Pro. Huwag nang bumili ulit.",
+    "windowsPaywallLegal": "Isang beses lang sisingilin ng Microsoft Store ang Microsoft account mo. Naka-link ang Pro sa Wohnly account kung saan ka naka-sign in. Sa pagbili, sumasang-ayon ka sa aming Mga Tuntunin ng Serbisyo at kinukumpirma mong nabasa mo ang aming Patakaran sa Privacy.",
     "paywallLegal": "Sisingilin ang bayad sa App Store / Google Play account mo. Sa pagbili, sumasang-ayon ka sa aming Mga Tuntunin ng Serbisyo at kinukumpirma mong nabasa mo ang aming Patakaran sa Privacy.",
     "paywallFeatureMembers": "Walang limitasyong miyembro sa bahay",
     "paywallFeatureChores": "Mga paulit-ulit na iskedyul ng gawaing bahay",

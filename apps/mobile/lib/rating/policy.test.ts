@@ -9,6 +9,7 @@ test("a rating is offered only where the build came from a public store page", (
   assert.match(ratingUrl({ os: "ios" })!, /apps\.apple\.com.*write-review/);
   assert.match(ratingUrl({ os: "web", channel: "mac_app_store", hostOs: "macos" })!, /apps\.apple\.com/);
   assert.match(ratingUrl({ os: "web", channel: "direct", hostOs: "windows" })!, /apps\.microsoft\.com/);
+  assert.match(ratingUrl({ os: "web", channel: "microsoft_store", hostOs: "windows" })!, /apps\.microsoft\.com/);
   assert.equal(ratingUrl({ os: "web", channel: "direct", hostOs: "macos" }), null);
   assert.equal(ratingUrl({ os: "web" }), null);
   assert.equal(ratingUrl({ os: "android", androidIsPublic: false }), null);

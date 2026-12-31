@@ -1,4 +1,8 @@
 {
+  "houseAd": {
+    "label": "Publicitate",
+    "description": "Verifică modificările chiriei în Austria"
+  },
   "common": {
     "save": "Salvează",
     "cancel": "Anulează",
@@ -475,6 +479,8 @@
     "paywallCtaNoPrice": "Obține Wohnly Pro",
     "paywallPriceUnavailable": "Preț indisponibil",
     "paywallMaybeLater": "Poate mai târziu",
+    "windowsVerificationPending": "Este posibil ca Microsoft Store să fi încasat deja plata. Folosește „Restaurează achizițiile” cu aceleași conturi Wohnly și Microsoft pentru a confirma Pro. Nu cumpăra din nou.",
+    "windowsPaywallLegal": "Microsoft Store debitează contul tău Microsoft o singură dată. Pro este asociat contului Wohnly în care ești conectat. Prin achiziție, accepți Termenii serviciului și confirmi că ai citit Politica de confidențialitate.",
     "paywallLegal": "Plata se face din contul tău App Store / Google Play. Prin achiziție, accepți Termenii serviciului și confirmi că ai citit Politica de confidențialitate.",
     "paywallFeatureMembers": "Membri nelimitați în locuință",
     "paywallFeatureChores": "Programe de treburi care se repetă",

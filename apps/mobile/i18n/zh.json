@@ -1,4 +1,8 @@
 {
+  "houseAd": {
+    "label": "广告",
+    "description": "核对奥地利的租金调整"
+  },
   "common": {
     "save": "保存",
     "cancel": "取消",
@@ -469,6 +473,8 @@
     "paywallCta": "获取 Wohnly Pro · {{price}}",
     "paywallCtaNoPrice": "获取 Wohnly Pro",
     "paywallMaybeLater": "以后再说",
+    "windowsVerificationPending": "Microsoft Store 可能已经扣款。请使用相同的 Wohnly 和 Microsoft 账号，通过“恢复购买”确认 Pro。请勿重复购买。",
+    "windowsPaywallLegal": "Microsoft Store 会从你的 Microsoft 账号一次性扣款。Pro 会与你当前登录的 Wohnly 账号关联。购买即表示你同意我们的服务条款，并确认已阅读我们的隐私政策。",
     "paywallLegal": "款项将从你的 App Store / Google Play 账号扣除。购买即表示你同意我们的服务条款，并确认已阅读我们的隐私政策。",
     "paywallFeatureMembers": "不限成员数量",
     "paywallFeatureChores": "重复家务排期",

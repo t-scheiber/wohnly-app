@@ -1,4 +1,8 @@
 {
+  "houseAd": {
+    "label": "広告",
+    "description": "オーストリアの家賃改定を確認"
+  },
   "common": {
     "save": "保存",
     "cancel": "キャンセル",
@@ -469,6 +473,8 @@
     "paywallCta": "Wohnly Proを入手 · {{price}}",
     "paywallCtaNoPrice": "Wohnly Proを入手",
     "paywallMaybeLater": "あとで",
+    "windowsVerificationPending": "Microsoft Storeですでに請求されている可能性があります。同じWohnlyアカウントとMicrosoftアカウントで「購入を復元」を使い、Proを確認してください。もう一度購入しないでください。",
+    "windowsPaywallLegal": "Microsoft StoreからMicrosoftアカウントに一度だけ請求されます。Proは、現在サインインしているWohnlyアカウントに紐づけられます。購入すると、利用規約に同意し、プライバシーポリシーを読んだことを確認したものとみなされます。",
     "paywallLegal": "お支払いはApp Store / Google Playアカウントに請求されます。購入すると、利用規約に同意し、プライバシーポリシーを読んだことを確認したものとみなされます。",
     "paywallFeatureMembers": "メンバー数無制限",
     "paywallFeatureChores": "繰り返し家事のスケジュール",

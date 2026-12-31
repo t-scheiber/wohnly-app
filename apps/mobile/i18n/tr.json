@@ -1,4 +1,8 @@
 {
+  "houseAd": {
+    "label": "Reklam",
+    "description": "Avusturya'daki kira değişikliklerini kontrol edin"
+  },
   "common": {
     "save": "Kaydet",
     "cancel": "İptal",
@@ -472,6 +476,8 @@
     "paywallCta": "Wohnly Pro'yu al · {{price}}",
     "paywallCtaNoPrice": "Wohnly Pro'yu al",
     "paywallMaybeLater": "Belki sonra",
+    "windowsVerificationPending": "Microsoft Store ödemeyi zaten tahsil etmiş olabilir. Pro'yu doğrulamak için aynı Wohnly ve Microsoft hesaplarıyla “Satın alımları geri yükle” seçeneğini kullan. Tekrar satın alma.",
+    "windowsPaywallLegal": "Microsoft Store, Microsoft hesabından bir kez ödeme alır. Pro, oturum açtığın Wohnly hesabına bağlanır. Satın alarak Kullanım Koşulları'nı kabul etmiş ve Gizlilik Politikası'nı okuduğunu onaylamış olursun.",
     "paywallLegal": "Ödeme App Store / Google Play hesabından tahsil edilir. Satın alarak Kullanım Koşulları'nı kabul etmiş ve Gizlilik Politikası'nı okuduğunu onaylamış olursun.",
     "paywallFeatureMembers": "Sınırsız ev üyesi",
     "paywallFeatureChores": "Tekrarlanan ev işi programları",

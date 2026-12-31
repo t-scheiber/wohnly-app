@@ -1,4 +1,8 @@
 {
+  "houseAd": {
+    "label": "Oglas",
+    "description": "Provjeri promjene najamnine u Austriji"
+  },
   "common": {
     "save": "Spremi",
     "cancel": "Odustani",
@@ -475,6 +479,8 @@
     "paywallCta": "Nabavi Wohnly Pro · {{price}}",
     "paywallCtaNoPrice": "Nabavi Wohnly Pro",
     "paywallMaybeLater": "Možda kasnije",
+    "windowsVerificationPending": "Microsoft Store ti je možda već naplatio. Upotrijebi „Vrati kupnje“ s istim Wohnly i Microsoft računima da potvrdiš Pro. Nemoj kupovati ponovno.",
+    "windowsPaywallLegal": "Microsoft Store jednokratno tereti tvoj Microsoft račun. Pro se povezuje s Wohnly računom na koji si trenutačno prijavljen/a. Kupnjom prihvaćaš naše Uvjete korištenja i potvrđuješ upoznatost s našim Pravilima privatnosti.",
     "paywallLegal": "Naplata se vrši na tvoj račun App Store / Google Play. Kupnjom prihvaćaš naše Uvjete korištenja i potvrđuješ upoznatost s našim Pravilima privatnosti.",
     "paywallFeatureMembers": "Neograničen broj članova kućanstva",
     "paywallFeatureChores": "Rasporedi ponavljajućih poslova",

@@ -1,4 +1,8 @@
 {
+  "houseAd": {
+    "label": "광고",
+    "description": "오스트리아 임대료 변동 확인"
+  },
   "common": {
     "save": "저장",
     "cancel": "취소",
@@ -469,6 +473,8 @@
     "paywallCta": "Wohnly Pro 구매하기 · {{price}}",
     "paywallCtaNoPrice": "Wohnly Pro 구매하기",
     "paywallMaybeLater": "나중에",
+    "windowsVerificationPending": "Microsoft Store에서 이미 결제됐을 수 있어요. 같은 Wohnly 계정과 Microsoft 계정으로 ‘구매 복원’을 사용해 Pro를 확인하세요. 다시 구매하지 마세요.",
+    "windowsPaywallLegal": "Microsoft Store에서 Microsoft 계정으로 한 번만 청구돼요. Pro는 지금 로그인한 Wohnly 계정에 연결돼요. 구매하면 서비스 이용약관에 동의하고 개인정보 처리방침을 읽었음을 확인하는 것으로 간주돼요.",
     "paywallLegal": "결제 금액은 App Store / Google Play 계정으로 청구돼요. 구매하면 서비스 이용약관에 동의하고 개인정보 처리방침을 읽었음을 확인하는 것으로 간주돼요.",
     "paywallFeatureMembers": "멤버 수 무제한",
     "paywallFeatureChores": "반복 집안일 일정",

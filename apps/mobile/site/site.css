@@ -53,11 +53,9 @@ thead th { color: var(--soft); font-weight: 600; font-size: .95rem; }
 .checks input { width: 1.1rem; height: 1.1rem; accent-color: var(--primary); vertical-align: -.15rem; }
 .remove { font: inherit; font-size: .95rem; color: var(--soft); background: none; border: 0; text-decoration: underline; cursor: pointer; min-height: 2.75rem; margin-bottom: .75rem; text-align: left; padding: 0; }
 .result h2 { margin-top: 1.75rem; }
-/* AdSense sets data-ad-status. Without an ad, there is no frame or label. */
-.ad { overflow: hidden; }
-.ad p { display: none; font-size: .8rem; color: var(--soft); margin: 0 0 .5rem; }
-.ad:has(ins[data-ad-status="filled"]) { margin: 2.5rem 0; padding: .75rem 0; border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); }
-.ad:has(ins[data-ad-status="filled"]) p { display: block; }
+.ad { margin: 2.5rem 0; padding: .8rem 1rem; border: 1px solid var(--border); border-radius: .75rem; background: var(--muted); min-height: 5rem; }
+.ad p { font-size: .8rem; color: var(--soft); margin: 0 0 .25rem; }
+.ad a { overflow-wrap: anywhere; }
 code { font-size: .92em; }
 footer { border-top: 1px solid var(--border); color: var(--soft); font-size: .95rem; }
 footer .bar a { color: var(--soft); }
