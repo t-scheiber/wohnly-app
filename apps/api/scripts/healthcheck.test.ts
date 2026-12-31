@@ -18,7 +18,9 @@ function setup(t: { after(fn: () => void): void }) {
   };
   // Answers per URL come from a list; the last one repeats.
   command("curl", `f="$DIR/outside"; [[ "\${@: -1}" == *localhost* ]] && f="$DIR/inside"
-head -1 "$f" | tr -d '\\n'; [ "$(wc -l < "$f")" -gt 1 ] && sed -i 1d "$f"; exit 0`);
+head -1 "$f" | tr -d '\\n'; [ "$(wc -l < "$f")" -gt 1 ] && (tail -n +2 "$f" > "$f.next" && mv "$f.next" "$f"); exit 0`);
+  // macOS has no flock. Each test has its own lock file and runs sequentially.
+  if (process.platform === "darwin") command("flock", "exit 0");
   command("sleep", "exit 0");
   command("pm2", 'echo "pm2 $1" >> "$DIR/calls"');
   command("systemctl", 'echo "systemctl $*" >> "$DIR/calls"');
