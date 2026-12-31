@@ -25,7 +25,7 @@ import { clearHouseholdKeyMemory } from "@/lib/crypto/household-key-cache";
 import { clearPersonalKeyMemory } from "@/lib/crypto/personal-key-cache";
 import { useHousehold } from "@/lib/hooks/useHousehold";
 import { useNotificationSettings } from "@/lib/hooks/useNotificationSettings";
-import { openAdInspector, showAdPrivacyOptions, usePrivacyOptionsRequired } from "@/lib/hooks/useConsent";
+import { openAdInspector, showAdPrivacyOptions, useAdsReady, usePrivacyOptionsRequired } from "@/lib/hooks/useConsent";
 import { useTheme } from "@/lib/hooks/useTheme";
 import { usePro } from "@/lib/hooks/usePro";
 import { AppModal } from "@/components/ui/AppModal";
@@ -39,7 +39,6 @@ import { useQueryClient } from "@tanstack/react-query";
 import { File, Paths } from "expo-file-system";
 import { useRouter } from "expo-router";
 import * as Sharing from "expo-sharing";
-import { restoreDesktopPro } from "@/lib/payments/desktop-store";
 import { Check } from "lucide-react-native";
 import { useRef, useState } from "react";
 import { StoreUnavailableError } from "@/lib/payments/store-request";
@@ -329,10 +328,14 @@ export default function SettingsScreen() {
   const { t, i18n } = useTranslation();
   const { data: session } = authClient.useSession();
   const { data: membersData } = useHouseholdMembers();
-  const { isPro, canUpgrade, windowsCheckout, isLoading: checkingPro, needsRetry, retryAccess } = usePro();
+  const {
+    isPro, canUpgrade, windowsCheckout, canShowAds, isLoading: checkingPro, needsRetry,
+    retryAccess, applyStoreResult, restoreDesktop,
+  } = usePro();
   const billingBusy = useRef(false);
   const canRestore = Platform.OS !== "web" || isTauri();
   const adPrivacyRequired = usePrivacyOptionsRequired();
+  const adsReady = useAdsReady();
   const setNickname = useSetNickname();
   const leaveHousehold = useLeaveHousehold();
   const notifications = useNotificationSettings();
@@ -517,18 +520,16 @@ export default function SettingsScreen() {
     try {
       if (Platform.OS === "web") {
         if (!isTauri()) return;
-        const success = await restoreDesktopPro(session.user.id);
-        if (success) await queryClient.invalidateQueries({ queryKey: ["entitlements"] });
+        const success = await restoreDesktop();
+        if (success) await queryClient.invalidateQueries({ queryKey: ["entitlements", session.user.id] });
         Alert.alert(
           t("settings.pro"),
           success ? t("settings.restoreSuccess") : t("settings.restoreNone"),
         );
         return;
       }
-      const success = await restorePurchases(session.user.id);
-      if (success) {
-        await queryClient.invalidateQueries({ queryKey: ["entitlements"] });
-      }
+      const success = await restorePurchases(session.user.id, applyStoreResult);
+      void queryClient.invalidateQueries({ queryKey: ["entitlements", session.user.id] });
       Alert.alert(
         t("settings.pro"),
         success ? t("settings.restoreSuccess") : t("settings.restoreNone"),
@@ -883,7 +884,7 @@ export default function SettingsScreen() {
           />
         </SettingsSection>
 
-        {adPrivacyRequired && !isPro && (
+        {adPrivacyRequired && (
           <SettingsSection title={t("settings.privacy", "Privacy")} colors={colors}>
             <SettingsRow
               colors={colors}
@@ -899,7 +900,7 @@ export default function SettingsScreen() {
           </SettingsSection>
         )}
 
-        {__DEV__ && Platform.OS !== "web" && (
+        {__DEV__ && Platform.OS !== "web" && adsReady && canShowAds && (
           <SettingsSection title="Development" colors={colors}>
             <SettingsRow
               colors={colors}

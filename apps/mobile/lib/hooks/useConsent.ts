@@ -1,11 +1,12 @@
 /**
  * GDPR consent management for Google Mobile Ads.
- * Required for EU users before showing personalized ads.
+ * Native banners request non-personalized ads only.
  * Uses Google's User Messaging Platform (UMP) SDK bundled with react-native-google-mobile-ads.
  * The rules for when banners may load live in adConsentController.
  */
 import { useEffect, useSyncExternalStore } from "react";
 import { Platform } from "react-native";
+import { AD_QA_ENABLED, nativeAds } from "@/lib/ads";
 import { consentRequestOptions } from "@/lib/utils/consentOptions";
 import {
   createAdConsentController,
@@ -13,23 +14,8 @@ import {
   type AdConsentState,
 } from "@/lib/utils/adConsentController";
 
-let MobileAds: any = null;
-let AdsConsent: any = null;
-let AdsConsentDebugGeography: any = null;
-
-if (Platform.OS !== "web") {
-  try {
-    const ads = require("react-native-google-mobile-ads");
-    MobileAds = ads.default ?? ads.MobileAds;
-    AdsConsent = ads.AdsConsent;
-    AdsConsentDebugGeography = ads.AdsConsentDebugGeography;
-  } catch {}
-}
-
-// QA builds (EXPO_PUBLIC_ADMOB_QA=true) pretend to be in the EEA so the
-// consent form, the decline path and the privacy options entry can be tested
-// from anywhere. Store builds leave it unset and use the real location.
-const QA_CONSENT_DEBUG = process.env.EXPO_PUBLIC_ADMOB_QA === "true";
+const MobileAds = nativeAds?.default ?? nativeAds?.MobileAds;
+const AdsConsent = nativeAds?.AdsConsent;
 
 const stateListeners = new Set<() => void>();
 
@@ -40,9 +26,11 @@ const controller: AdConsentController | null =
         {
           gatherConsent: () =>
             AdsConsent.gatherConsent(
-              consentRequestOptions(QA_CONSENT_DEBUG, AdsConsentDebugGeography?.EEA),
+              consentRequestOptions(AD_QA_ENABLED, nativeAds?.AdsConsentDebugGeography?.EEA),
             ),
           getConsentInfo: () => AdsConsent.getConsentInfo(),
+          getGdprApplies: () => AdsConsent.getGdprApplies(),
+          getTCModel: () => AdsConsent.getTCModel(),
           showPrivacyOptionsForm: () => AdsConsent.showPrivacyOptionsForm(),
           initializeSdk: async () => {
             if (!MobileAds) throw new Error("Google Mobile Ads SDK is unavailable.");
@@ -104,7 +92,15 @@ export async function openAdInspector(): Promise<void> {
   if (!__DEV__ || Platform.OS === "web" || !MobileAds) {
     throw new Error("Ad Inspector is only available in native development builds.");
   }
-  const ads = MobileAds();
-  await ads.initialize();
-  await ads.openAdInspector();
+  if (!controller?.getState().adsReady) {
+    throw new Error("Wait for a free account and a completed ad consent check.");
+  }
+  await MobileAds().openAdInspector();
+}
+
+/** Invalidate pending SDK work before discarding the QA device's choice. */
+export function resetQaConsent() {
+  if (!AD_QA_ENABLED || !controller) return;
+  void controller.setFreeAccount(false);
+  AdsConsent?.reset();
 }

@@ -15,6 +15,7 @@ import { authClient } from "@/lib/auth/client";
 import { isTauri } from "@/lib/auth/tauri";
 import { ensureDeviceRegistered } from "@/lib/crypto/e2ee-setup";
 import { useTauriUpdater } from "@/lib/hooks/use-tauri-updater";
+import { AD_QA_ENABLED } from "@/lib/ads";
 import { useConsent } from "@/lib/hooks/useConsent";
 import { useHousehold } from "@/lib/hooks/useHousehold";
 import { useKeyReconciliation } from "@/lib/hooks/useKeyReconciliation";
@@ -203,7 +204,7 @@ function NamePromptModal({
 
 function AuthGate({ children }: { children: React.ReactNode }) {
   const queryClient = useQueryClient();
-  const { data: session, isPending } = authClient.useSession();
+  const { data: session, isPending, error: sessionError } = authClient.useSession();
   const segments = useSegments();
   const router = useRouter();
   const { colorScheme } = useTheme();
@@ -214,7 +215,11 @@ function AuthGate({ children }: { children: React.ReactNode }) {
   // GDPR consent for AdMob. It waits until the account is confirmed free,
   // so paid and still-loading accounts never see the form or start the SDK.
   const pro = useProProvider();
-  useConsent(pro.canShowAds);
+  // Only an explicitly signed-out QA session can simulate a free account.
+  // Never override a signed-in user's entitlement or a failed session check.
+  const qaGuest = AD_QA_ENABLED && segments[0] === "admob-qa" &&
+    !isPending && !sessionError && session === null;
+  useConsent(pro.canShowAds || qaGuest);
 
   // Reset dismissal when the session user changes (new login) — done as a
   // render-time state adjustment (React docs pattern) instead of an effect.
@@ -229,12 +234,14 @@ function AuthGate({ children }: { children: React.ReactNode }) {
   const checkoutReturn = useRef<string | null>(null);
   const userId = session?.user?.id;
 
+  const { refreshStore } = pro;
   // A web checkout or refund can happen on a different device while this
   // account stays open. Refresh once per app, regardless of banner count.
   useEffect(() => {
     if (!userId) return;
     const refresh = () => {
       if (AppState.currentState === "active") {
+        refreshStore();
         void queryClient.invalidateQueries({ queryKey: ["entitlements", userId] }, { cancelRefetch: false });
       }
     };
@@ -244,7 +251,7 @@ function AuthGate({ children }: { children: React.ReactNode }) {
       clearInterval(timer);
       subscription.remove();
     };
-  }, [queryClient, userId]);
+  }, [queryClient, userId, refreshStore]);
 
   useEffect(() => {
     if (Platform.OS !== "web" || isTauri() || isPending || !userId) return;
@@ -299,7 +306,7 @@ function AuthGate({ children }: { children: React.ReactNode }) {
       first === "terms-of-service" ||
       first === "support" ||
       first === "leave-household" ||
-      (first === "admob-qa" && process.env.EXPO_PUBLIC_ADMOB_QA === "true");
+      (first === "admob-qa" && AD_QA_ENABLED);
 
     if (!session && !inAuthGroup && !isPublicPage) {
       router.replace("/(auth)/sign-in");
