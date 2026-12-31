@@ -11,6 +11,7 @@ test("production session policy persists for 90 days, renews, and honors sign-ou
     baseURL: "https://api.test.example",
     secret: "test-secret-at-least-thirty-two-characters",
     database: memoryAdapter(db),
+    databaseHooks: undefined, // Keep this memory-only test independent of Prisma.
     socialProviders: {},
     plugins: [],
     emailAndPassword: { enabled: true },

@@ -1,4 +1,5 @@
 import { Hono } from "hono";
+import { endGuideAccess } from "../lib/guide-access.js";
 import { bodyLimit } from "hono/body-limit";
 import type { AppEnv } from "../types.js";
 import { requireAuth } from "../middleware/auth.js";
@@ -28,6 +29,7 @@ app.post("/ticket", async c => {
     return c.json({ error: "Purchase unavailable" }, 409);
   }
   try {
+    await endGuideAccess(userId);
     const serviceTicket = await storeToken(config, "create");
     return c.json({ serviceTicket, publisherUserId: publisherId(userId) });
   } catch {
@@ -43,6 +45,7 @@ app.post("/verify", async c => {
     return c.json({ error: "Store verification required" }, 400);
   }
   try {
+    await endGuideAccess(c.get("userId"));
     const verified = await claimWindowsPurchase(config, c.get("userId"), input.key);
     if (!verified) return c.json({ error: "No matching purchase for this account" }, 409);
     return c.json({ verified: true });

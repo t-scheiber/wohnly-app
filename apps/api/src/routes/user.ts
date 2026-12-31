@@ -1,3 +1,4 @@
+import { closeGuides } from "../lib/guide-access.js";
 import { getEntitlements } from "../lib/entitlements.js";
 import { cleanMemberDeparture } from "../lib/member-departure.js";
 import { triggerRotation } from "./epochs.js";
@@ -119,6 +120,7 @@ app.delete("/account", async (c) => {
     await tx.user.delete({ where: { id: userId } });
   });
 
+  closeGuides(userId);
   return c.json({ success: true, message: "Account and all associated data have been deleted." });
 });
 

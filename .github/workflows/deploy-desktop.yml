@@ -12,6 +12,7 @@ on:
     paths:
       - "apps/mobile/app/**"
       - "apps/mobile/lib/**"
+      - "!apps/mobile/lib/site-tools/guide-ads.test.ts"
       - "apps/mobile/components/**"
       - "apps/mobile/constants/**"
       - "apps/mobile/hooks/**"

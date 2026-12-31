@@ -29,6 +29,9 @@ export function checkSite() {
       assert.match(html, /adsbygoogle\.js\?client=ca-pub-9336334259937355/, file);
       assert.doesNotMatch(html, /<script[^>]+src="[^"]*adsbygoogle/, file);
       assert.match(html, /data-guide-ad hidden/, file);
+      assert.match(html, /<meta name="referrer" content="no-referrer">/, file);
+      assert.ok(html.includes(`data-google-enabled="${process.env.GUIDE_ADSENSE_READY === "true"}"`), file);
+      assert.match(html, /How ads work on this guide/, file);
       assert.match(html, /CONSENT_API_READY/, file);
       assert.match(html, /rel="noopener noreferrer"/, file);
       assert.match(html, /data-ad-slot="[0-9]+"/, file);

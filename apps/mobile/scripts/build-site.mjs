@@ -24,7 +24,9 @@ const root = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 const ORIGIN = "https://wohnly.app";
 const ADSENSE_CLIENT = "ca-pub-9336334259937355";
 const ADSENSE_SLOT = process.env.EXPO_PUBLIC_ADSENSE_BANNER_SLOT?.trim() || "1409406277";
-const UPDATED = "2026-12-25"; // Change this when the text of a page changes.
+const GUIDE_VERSION = "1.9.0";
+const UPDATED = "2026-12-25";
+const GUIDE_NOTICE_UPDATED = "2026-12-31";
 
 const guides = [
   { slug: "how-to-split-rent", title: "How to split rent fairly when the rooms aren't equal", description: "Four ways to split rent, worked out for the same three flatmates: equal, by room size, by income and halfway between." },
@@ -55,17 +57,17 @@ const linkList = (pages) => pages
 const adUnit = `<aside class="ad" data-guide-ad hidden aria-label="Advertisement">
   <p>Advertisement</p>
   <a hidden href="https://mietfaden.thomasscheiber.com/" target="_blank" rel="noopener noreferrer"><strong>Mietfaden</strong> · Check rent changes in Austria</a>
-  <template data-src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=${ADSENSE_CLIENT}">
+  <template data-google-enabled="${process.env.GUIDE_ADSENSE_READY === "true"}" data-src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=${ADSENSE_CLIENT}">
     <ins class="adsbygoogle" style="display:block" data-ad-client="${ADSENSE_CLIENT}" data-ad-slot="${ADSENSE_SLOT}" data-ad-format="auto" data-full-width-responsive="true"></ins>
   </template>
 </aside>`;
 
-// Static guides have no verified account signal. Keep inventory hidden
-// unless the host can supply live, authoritative access changes.
+// Only the four guides containing a slot may ask about eligibility.
 const guideScript = `<script type="module">
 ${stripTypeScriptTypes(read("lib/utils/googleConsent.ts"))}
+${read("site/guide-access.js")}
 ${read("site/guide-ads.js")}
-startGuideAds(notify => notify(undefined), googleMode);
+startGuideAds(subscribeGuideAccess, googleMode);
 </script>`;
 
 function body(slug) {
@@ -101,8 +103,16 @@ function page(info, isGuide = false) {
   const { slug, title, description, code } = info;
   const url = ORIGIN + publicPath(info);
   let content = body(slug);
-  if (isGuide) content = content.replace("</h1>", `</h1>\n<p class="meta">Updated <time datetime="${UPDATED}">${new Date(UPDATED).toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" })}</time></p>`);
   const hasAd = content.includes("adsbygoogle");
+  const updated = hasAd ? GUIDE_NOTICE_UPDATED : UPDATED;
+  if (isGuide) content = content.replace("</h1>", `</h1>\n<p class="meta">Updated <time datetime="${updated}">${new Date(updated).toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" })}</time></p>`);
+  if (hasAd) content += `<details>
+<summary>How ads work on this guide</summary>
+<p>We only show ads when we can confirm you are signed in with a free account. We check your session and billing records while this page is open. The guide receives a yes or no answer, without your name or account details.</p>
+<p>Only new accounts created on the web can qualify. We keep a yes or no flag on the account. Signing in to an app or starting checkout turns it off permanently, even if you cancel. If we cannot confirm your status, we hide ads.</p>
+<p>${process.env.GUIDE_ADSENSE_READY === "true" ? "With the required consent, Google may show a non-personalized ad. If you decline or no Google ad is available, you may see a link to Mietfaden instead." : "Google ads are off on these guides. You may see a link to Mietfaden, a tool for checking rent changes in Austria."} It opens only when you follow it. <a href="/privacy-policy">Read the privacy policy</a>.</p>
+<p class="meta">Wohnly guides ${GUIDE_VERSION}</p>
+</details>`;
   const script = code
     ? `<script type="module">\n${[...code.map((f) => stripTypeScriptTypes(read(f)).replace(/^export /gm, "")), read("site/tools/dom.js"), read(`site/tools/${slug}.js`)].join("\n")}</script>`
     : "";
@@ -110,7 +120,7 @@ function page(info, isGuide = false) {
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1">${hasAd ? '<meta name="referrer" content="no-referrer">' : ""}
 <title>${escape(title)}${title.includes("Wohnly") ? "" : " | Wohnly"}</title>
 <meta name="description" content="${escape(description)}">
 <link rel="canonical" href="${url}">

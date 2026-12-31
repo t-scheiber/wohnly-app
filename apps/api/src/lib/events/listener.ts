@@ -8,6 +8,13 @@ export class EventListener extends EventEmitter {
   private connectPromise: Promise<void> | null = null;
   private timer: ReturnType<typeof setTimeout> | null = null;
   private stopped = false;
+  private listening = false;
+  get connected() { return this.listening; }
+
+  private disconnected() {
+    this.listening = false;
+    this.emit("disconnect");
+  }
 
   constructor(private createClient = () => new Client({ connectionString: process.env.DATABASE_URL })) { super(); }
 
@@ -34,11 +41,13 @@ export class EventListener extends EventEmitter {
     client.on("end", () => { if (this.client === client) this.scheduleReconnect(); });
     await client.connect();
     await client.query(`LISTEN ${EVENT_CHANNEL}`);
+    if (this.client === client && !this.stopped) this.listening = true;
     this.reconnectAttempts = 0;
   }
 
   private scheduleReconnect() {
     if (this.stopped || this.timer) return;
+    this.disconnected();
     const client = this.client;
     this.client = null;
     // Keep the error listener installed until the socket is fully closed.
@@ -54,6 +63,7 @@ export class EventListener extends EventEmitter {
 
   async stop() {
     this.stopped = true;
+    this.disconnected();
     if (this.timer) clearTimeout(this.timer);
     this.timer = null;
     const client = this.client;

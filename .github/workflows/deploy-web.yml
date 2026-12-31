@@ -37,7 +37,19 @@ jobs:
         run: node scripts/build-site.mjs
         working-directory: apps/mobile
         env:
+          GUIDE_ADSENSE_READY: 'false'
           EXPO_PUBLIC_ADSENSE_BANNER_SLOT: ${{ vars.ADSENSE_BANNER_SLOT || secrets.ADSENSE_BANNER_SLOT }}
+
+      # Both deployments can start on the same push. The API applies its
+      # schema before serving this route. Keep the old site on any failure.
+      - name: Verify the guide endpoint before upload
+        run: |
+          curl --fail --silent --show-error --retry 20 --retry-all-errors --retry-delay 5 \
+            --max-time 8 --retry-max-time 180 --dump-header headers.txt \
+            -H 'Origin: https://wohnly.app' -H 'Sec-Fetch-Site: same-site' \
+            https://api.wohnly.app/api/guide-access -o decision.json
+          grep -Eiq '^cache-control:.*private.*no-store' headers.txt
+          jq -e '. == {"eligible":false}' decision.json
 
       - name: Upload web build to VPS
         uses: appleboy/scp-action@v1.0.0

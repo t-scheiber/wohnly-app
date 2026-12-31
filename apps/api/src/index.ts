@@ -30,6 +30,7 @@ import streamRouter from "./routes/stream.js";
 import accessRouter from "./routes/access.js";
 import envelopesRouter from "./routes/envelopes.js";
 import epochsRouter from "./routes/epochs.js";
+import guideAccessRouter from "./routes/guide-access.js";
 import appVersionRouter from "./routes/app-version.js";
 import householdResetRouter from "./routes/household-reset.js";
 import personalKeysRouter from "./routes/personal-keys.js";
@@ -189,6 +190,7 @@ app.route("/api/personal-keys", personalKeysRouter);
 app.route("/api/households", envelopesRouter);
 app.route("/api/households", epochsRouter);
 app.route("/api/households", householdResetRouter);
+app.route("/api/guide-access", guideAccessRouter);
 app.route("/api/app", appVersionRouter);
 
 // Health check
