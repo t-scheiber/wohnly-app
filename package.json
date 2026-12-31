@@ -56,13 +56,13 @@
     "deepmerge-ts": "8.0.2",
     "effect": "3.22.6",
     "@bacons/apple-targets": {
-      "glob": "14.0.7"
+      "glob": "14.0.9"
     },
     "@expo/fingerprint": {
       "minimatch": "11.0.31"
     },
     "expo-mcp": {
-      "glob": "14.0.7"
+      "glob": "14.0.9"
     },
     "css-what": "8.1.0",
     "domutils": "4.1.2"
