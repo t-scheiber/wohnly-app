@@ -16,6 +16,35 @@ const uploadEnvelopeSchema = z.object({
 });
 type UploadEnvelope = z.infer<typeof uploadEnvelopeSchema>;
 
+/**
+ * Older key versions that a device still needs. Only devices that already hold
+ * the current key are listed: someone approved those, so passing on the older
+ * versions gives them nothing they couldn't get before. A version that no
+ * device holds any more can't be passed on and isn't listed.
+ */
+async function missingOlderKeys(householdId: string, currentEpoch: number) {
+  if (currentEpoch === 1) return [];
+  const members = await prisma.householdMember.findMany({ where: { householdId }, select: { userId: true } });
+  const held = await prisma.householdKeyEnvelope.findMany({
+    where: {
+      householdId,
+      device: { userId: { in: members.map((m) => m.userId) }, householdRevocations: { none: { householdId } } },
+    },
+    select: { deviceId: true, keyEpoch: true },
+  });
+  const byDevice = new Map<string, Set<number>>();
+  const older = new Set<number>();
+  for (const { deviceId, keyEpoch } of held) {
+    if (!byDevice.has(deviceId)) byDevice.set(deviceId, new Set());
+    byDevice.get(deviceId)!.add(keyEpoch);
+    if (keyEpoch < currentEpoch) older.add(keyEpoch);
+  }
+  const epochs = [...older].sort((a, b) => a - b);
+  return [...byDevice]
+    .filter(([, has]) => has.has(currentEpoch))
+    .flatMap(([deviceId, has]) => epochs.filter((epoch) => !has.has(epoch)).map((epoch) => ({ deviceId, epoch })));
+}
+
 /** Removed from this household and not approved again since. */
 async function isRevoked(householdId: string, deviceId: string): Promise<boolean> {
   return !!(await prisma.revokedHouseholdDevice.findUnique({
@@ -155,6 +184,9 @@ app.get("/:householdId/key-state", async (c) => {
     currentEpoch: household.keyEpoch,
     myEpochs: [...myEpochs].sort((a, b) => a - b),
     missingAtEpoch,
+    // Separate from missingAtEpoch, which 1.7.0 and earlier read as "waiting for
+    // the current key".
+    missingOlderKeys: await missingOlderKeys(householdId, household.keyEpoch),
     revokedDeviceIds: revoked.map((r) => r.deviceId),
   });
 });

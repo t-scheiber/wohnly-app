@@ -2,12 +2,15 @@ import { View, Text, Pressable, ScrollView } from "react-native";
 import { useRouter } from "expo-router";
 import { ScreenView } from "@/components/ui/ScreenView";
 import { useTranslation } from "react-i18next";
-import { Settings, HelpCircle, ChevronRight, ShieldCheck, FileText, Lock, LifeBuoy, MessageSquare } from "lucide-react-native";
+import { Settings, HelpCircle, ChevronRight, ShieldCheck, FileText, Lock, LifeBuoy, MessageSquare, Share2, Star } from "lucide-react-native";
 import { Colors } from "@/constants/Colors";
 import { useTheme } from "@/lib/hooks/useTheme";
 import { useResponsiveLayout } from "@/lib/hooks/useResponsiveLayout";
 import { TITLE_MAX_FONT_SCALE } from "@/constants/typography";
 import { sendFeedback } from "@/lib/utils/feedback";
+import { useRatingUrl } from "@/lib/rating";
+import { openUrl } from "@/lib/utils/open-url";
+import { shareText } from "@/lib/utils/share-text";
 import { upperForLocale } from "@/lib/i18n/upper";
 
 interface MenuItemProps {
@@ -53,17 +56,18 @@ export default function MoreScreen() {
   const router = useRouter();
   const { t } = useTranslation();
   const { isSmallPhone, titleFontSize } = useResponsiveLayout();
+  const ratingUrl = useRatingUrl();
   return (
     <ScreenView style={{ flex: 1, backgroundColor: colors.background }} edges={["top"]}>
       <ScrollView keyboardShouldPersistTaps="handled">
         {/* Header */}
         <View style={{ padding: isSmallPhone ? 16 : 20, paddingBottom: 12 }}>
-          <Text maxFontSizeMultiplier={TITLE_MAX_FONT_SCALE} style={{ fontSize: titleFontSize, fontWeight: "bold", color: colors.text }}>{t("more.title")}</Text>
+          <Text accessibilityRole="header" maxFontSizeMultiplier={TITLE_MAX_FONT_SCALE} style={{ fontSize: titleFontSize, fontWeight: "bold", color: colors.text }}>{t("more.title")}</Text>
         </View>
 
         {/* Settings section */}
         <View style={{ marginBottom: 24 }}>
-          <Text style={{ fontSize: 13, fontWeight: "600", color: colors.textSecondary, paddingHorizontal: 20, paddingBottom: 8, letterSpacing: 0.5 }}>
+          <Text accessibilityRole="header" style={{ fontSize: 13, fontWeight: "600", color: colors.textSecondary, paddingHorizontal: 20, paddingBottom: 8, letterSpacing: 0.5 }}>
             {upperForLocale(t("more.settings"))}
           </Text>
           <View style={{ borderRadius: 12, marginHorizontal: 16, overflow: "hidden" }}>
@@ -102,6 +106,22 @@ export default function MoreScreen() {
               label={t("feedback.button")}
               sublabel={t("feedback.subtitle")}
               onPress={() => void sendFeedback()}
+              colors={colors}
+            />
+            {ratingUrl && (
+              <MenuItem
+                icon={<Star size={20} color={colors.primary} />}
+                label={t("more.rateApp")}
+                sublabel={t("more.rateAppSubtitle")}
+                onPress={() => void openUrl(ratingUrl).catch(() => {})}
+                colors={colors}
+              />
+            )}
+            <MenuItem
+              icon={<Share2 size={20} color={colors.primary} />}
+              label={t("more.shareApp")}
+              sublabel={t("more.shareAppSubtitle")}
+              onPress={() => void shareText(`${t("more.shareAppMessage")}\n\nhttps://wohnly.app`, t("more.linkCopied"))}
               colors={colors}
             />
             <MenuItem

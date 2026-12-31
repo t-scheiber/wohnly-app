@@ -62,6 +62,8 @@ export default function DashboardScreen() {
     }
   }
 
+  const myMemberId = membersData?.members.find((m) => m.isCurrentUser)?.id;
+
   const onRefresh = useCallback(async () => {
     setRefreshing(true);
     await Promise.all([refetch(), refetchMembers()]);
@@ -133,7 +135,7 @@ export default function DashboardScreen() {
         {/* Welcome */}
         <View style={{ marginBottom: 24 }}>
           <View style={{ flexDirection: "row", alignItems: "center", gap: 8, marginBottom: 4 }}>
-            <Text maxFontSizeMultiplier={TITLE_MAX_FONT_SCALE}
+            <Text accessibilityRole="header" maxFontSizeMultiplier={TITLE_MAX_FONT_SCALE}
               style={{
                 flexShrink: 1,
                 fontSize: titleFontSize,
@@ -157,9 +159,12 @@ export default function DashboardScreen() {
         {/* Getting Started for new households/members */}
         <GettingStartedCard
           memberCount={membersData?.members?.length ?? 0}
+          ready={!!membersData && !!shoppingData && !!todosData && !!choresData && !!balances}
           hasShoppingItems={(shoppingData?.items?.length ?? 0) > 0}
           hasTodos={(todosData?.todos?.length ?? 0) > 0}
           hasChores={(choresData?.chores?.length ?? 0) > 0}
+          hasExpenses={!!balances?.members.some((m) => m.expenses.paid > 0 || m.expenses.owed > 0)}
+          joinedAt={balances?.members.find((m) => m.memberId === myMemberId)?.joinedAt}
           inviteCode={household?.inviteCode ?? undefined}
         />
 

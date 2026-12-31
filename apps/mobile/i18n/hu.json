@@ -405,7 +405,13 @@
     "contactSupport": "Ügyfélszolgálat",
     "contactSupportSubtitle": "GYIK, hibaelhárítás és e-mail",
     "help": "Súgó",
-    "legalAndSupport": "Ügyfélszolgálat és jogi tudnivalók"
+    "legalAndSupport": "Ügyfélszolgálat és jogi tudnivalók",
+    "rateApp": "Wohnly értékelése",
+    "rateAppSubtitle": "Megnyitja az áruház oldalát",
+    "shareApp": "Wohnly megosztása",
+    "shareAppSubtitle": "Küldd el a linket egy ismerősödnek",
+    "shareAppMessage": "A Wohnly egy helyen tartja a közös kiadásokat, a házimunkát és a bevásárlólistákat:",
+    "linkCopied": "Link másolva"
   },
   "settings": {
     "title": "Beállítások",
@@ -513,8 +519,6 @@
     "financesBalance": "A hozzáadott kiadások módosítják a Kezdőlapon látható háztartási egyenlegeket"
   },
   "onboarding": {
-    "step1Title": "Listák létrehozása és kezelése",
-    "step1Desc": "Szervezd meg a háztartást bevásárlólistákkal, teendőkkel, házimunkákkal és még sok mással. Minden valós időben szinkronizálódik az összes tag között.",
     "step2TitleMobile": "Csúsztasd a törléshez",
     "step2DescMobile": "Csúsztasd balra bármelyik elemet, hogy gyorsan eltávolítsd a listáról.",
     "step2TitleWeb": "Kijelölés és törlés",
@@ -523,16 +527,9 @@
     "step3DescMobile": "Koppints egy házimunkára, eseményre vagy kiadásra a szerkesztéshez. A teendőknél és a bevásárlásnál a koppintás kipipálja a tételt, a hosszan nyomás pedig szerkeszti.",
     "step3TitleWeb": "Később bármit módosíthatsz",
     "step3DescWeb": "Kattints egy házimunkára, eseményre vagy kiadásra a szerkesztéshez. A teendőknél és a bevásárlásnál a kattintás kipipálja a tételt, a ceruza pedig szerkeszti.",
-    "step4Title": "Hívd meg a háztartásodat",
     "step4Desc": "Oszd meg a meghívókódodat a családoddal vagy a lakótársaiddal, hogy mindenki együtt dolgozhasson a listákon és a teendőkön.",
-    "step5Title": "Mindenhol veled",
-    "step5Desc": "A Wohnly elérhető Androidon, iOS-en, weben és asztali gépen. Az adataid minden eszközödön szinkronban maradnak.",
-    "skip": "Kihagyás",
-    "next": "Következő",
-    "done": "Kezdjük",
     "namePromptBody": "A háztartásod tagjai látni fogják ezt a nevet, hogy felismerjenek.",
     "namePromptTitle": "Mi a neved?",
-    "progressA11y": "Lépés: {{current}} / {{total}}",
     "saveNameFailed": "A nevet nem sikerült menteni. Próbáld újra.",
     "yourName": "A neved"
   },
@@ -772,7 +769,8 @@
     "errors": {
       "noKey": "A titkosítási kulcsod még nincs betöltve. Próbáld újra egy pillanat múlva.",
       "noPubKey": "Ebből a kérésből hiányzik az eszköz kulcsadata.",
-      "notLinked": "Ez az eszköz még nincs összekapcsolva a háztartásoddal. Nyisd meg ezt: „{{tab}}”, majd koppints erre: „{{button}}”."
+      "notLinked": "Ez az eszköz még nincs összekapcsolva a háztartásoddal. Nyisd meg ezt: „{{tab}}”, majd koppints erre: „{{button}}”.",
+      "lockedEntry": "Ezt a bejegyzést egy régebbi kulccsal mentették, amely még nincs meg ezen az eszközön. Nyisd meg a Wohnlyt a háztartásod egy másik eszközén, majd próbáld újra."
     },
     "help": {
       "invitePeople": {
@@ -815,13 +813,18 @@
       "ownerDescription": "Meghívhat embereket, jóváhagyhat új eszközöket és módosíthatja a szerepköröket.",
       "memberDescription": "Mindent használhat, amit a háztartás megoszt.",
       "title": "Szerepkör: {{name}}"
-    }
+    },
+    "lockedEntry": "Zárolt bejegyzés"
   },
   "calendar": {
     "previousMonth": "Előző hónap",
     "nextMonth": "Következő hónap",
     "allDay": "Egész nap",
-    "deleteItemConfirm": "Törlöd: „{{title}}”?"
+    "deleteItemConfirm": "Törlöd: „{{title}}”?",
+    "typeEvent": "Esemény",
+    "typeChore": "Házimunka",
+    "typeBill": "Számla",
+    "typeCalendar": "Naptár"
   },
   "deleteAccount": {
     "confirmMessage": "Ez a művelet végleges, és nem vonható vissza. Minden adatod véglegesen törlődik.",

@@ -97,7 +97,7 @@ export default function DeleteAccountScreen() {
     <>
       <Stack.Screen options={{ title: t("settings.deleteAccount"), headerShown: true, headerStyle: { backgroundColor: colors.background }, headerTintColor: colors.text }} />
       <KeyboardAwareScrollView trackWebViewport={false} style={{ flex: 1, backgroundColor: colors.background }} contentContainerStyle={{ padding: screenPadding, maxWidth: 600, alignSelf: "center", width: "100%" }}>
-        <Text maxFontSizeMultiplier={TITLE_MAX_FONT_SCALE} style={{ fontSize: titleFontSize, fontWeight: "bold", color: colors.destructive, marginBottom: 16 }}>
+        <Text accessibilityRole="header" maxFontSizeMultiplier={TITLE_MAX_FONT_SCALE} style={{ fontSize: titleFontSize, fontWeight: "bold", color: colors.destructive, marginBottom: 16 }}>
           {t("deleteAccount.heading", "Delete Your Account")}
         </Text>
 

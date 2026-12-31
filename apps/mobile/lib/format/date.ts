@@ -6,9 +6,22 @@ export function formatLongDate(date: Date, language: string): string {
   return date.toLocaleDateString(language, { year: "numeric", month: "long", day: "numeric" });
 }
 
-export function formatLongDateTime(date: Date, language: string): string {
+export type TimeFormat = "24h" | "12h";
+
+/** How the "Time format" setting wants hours written, whatever the language usually does. */
+export function timeOptions(timeFormat: TimeFormat): Intl.DateTimeFormatOptions {
+  return timeFormat === "12h"
+    ? { hour: "numeric", minute: "2-digit", hourCycle: "h12" }
+    : { hour: "2-digit", minute: "2-digit", hourCycle: "h23" };
+}
+
+export function formatTime(date: Date, language: string, timeFormat: TimeFormat): string {
+  return date.toLocaleTimeString(language, timeOptions(timeFormat));
+}
+
+export function formatLongDateTime(date: Date, language: string, timeFormat: TimeFormat): string {
   return date.toLocaleString(language, {
-    year: "numeric", month: "long", day: "numeric", hour: "numeric", minute: "2-digit",
+    year: "numeric", month: "long", day: "numeric", ...timeOptions(timeFormat),
   });
 }
 

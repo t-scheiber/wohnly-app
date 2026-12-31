@@ -87,6 +87,8 @@ export default function AppLayout() {
           paddingBottom: Math.max(insets.bottom, Platform.OS === "web" ? 6 : 8),
           paddingTop: isSmallPhone ? 5 : 8,
         },
+        // Five tabs share the width: larger names were cut off ("Calend…").
+        tabBarAllowFontScaling: false,
         tabBarLabelStyle: {
           fontSize: isSmallPhone ? 10 : 11,
           fontWeight: "600",

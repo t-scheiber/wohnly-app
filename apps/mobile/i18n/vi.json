@@ -405,7 +405,13 @@
     "contactSupport": "Liên hệ hỗ trợ",
     "contactSupportSubtitle": "Câu hỏi thường gặp, khắc phục sự cố và email",
     "help": "Trợ giúp",
-    "legalAndSupport": "Hỗ trợ và pháp lý"
+    "legalAndSupport": "Hỗ trợ và pháp lý",
+    "rateApp": "Đánh giá Wohnly",
+    "rateAppSubtitle": "Mở trang trên cửa hàng ứng dụng",
+    "shareApp": "Chia sẻ Wohnly",
+    "shareAppSubtitle": "Gửi liên kết cho người bạn quen",
+    "shareAppMessage": "Wohnly gom chi tiêu chung, việc nhà và danh sách mua sắm vào một nơi:",
+    "linkCopied": "Đã sao chép liên kết"
   },
   "settings": {
     "title": "Cài đặt",
@@ -524,10 +530,6 @@
     "selectMode": "Chọn nhiều mục cho hành động hàng loạt"
   },
   "onboarding": {
-    "step5Title": "Ở mọi nơi bạn đến",
-    "step5Desc": "Wohnly khả dụng trên Android, iOS, Web và Desktop. Dữ liệu của bạn luôn được đồng bộ hóa trên tất cả các thiết bị của bạn.",
-    "step1Title": "Tạo và quản lý danh sách",
-    "step1Desc": "Sắp xếp việc trong hộ với danh sách mua sắm, việc cần làm, việc nhà và nhiều hơn nữa. Mọi thứ đồng bộ theo thời gian thực với tất cả thành viên.",
     "step2TitleMobile": "Vuốt để xóa",
     "step2DescMobile": "Vuốt sang trái trên bất kỳ mục nào để nhanh chóng xóa mục đó khỏi danh sách của bạn.",
     "step2TitleWeb": "Chọn & Xóa",
@@ -536,14 +538,9 @@
     "step3DescMobile": "Nhấn vào việc nhà, sự kiện hoặc khoản chi để sửa. Với việc cần làm và đồ mua sắm, nhấn là đánh dấu xong, còn nhấn giữ là sửa.",
     "step3TitleWeb": "Thay đổi bất cứ lúc nào sau này",
     "step3DescWeb": "Nhấp vào việc nhà, sự kiện hoặc khoản chi để sửa. Với việc cần làm và đồ mua sắm, nhấp là đánh dấu xong, còn cây bút là để sửa.",
-    "step4Title": "Mời mọi người vào hộ",
     "step4Desc": "Chia sẻ mã mời của bạn với gia đình hoặc bạn cùng phòng để mọi người cùng cộng tác trên danh sách và công việc.",
-    "skip": "Bỏ qua",
-    "next": "Tiếp theo",
-    "done": "Bắt đầu",
     "namePromptBody": "Các thành viên trong hộ sẽ thấy tên này để nhận ra bạn.",
     "namePromptTitle": "Bạn tên là gì?",
-    "progressA11y": "Bước {{current}}/{{total}}",
     "saveNameFailed": "Không lưu được tên của bạn. Hãy thử lại.",
     "yourName": "Tên của bạn"
   },
@@ -767,7 +764,8 @@
     "errors": {
       "noKey": "Khóa mã hóa của bạn chưa được tải. Hãy thử lại sau giây lát.",
       "noPubKey": "Yêu cầu này thiếu thông tin khóa của thiết bị.",
-      "notLinked": "Thiết bị này chưa được liên kết với hộ gia đình của bạn. Mở “{{tab}}” rồi nhấn “{{button}}”."
+      "notLinked": "Thiết bị này chưa được liên kết với hộ gia đình của bạn. Mở “{{tab}}” rồi nhấn “{{button}}”.",
+      "lockedEntry": "Mục này được lưu bằng khóa cũ mà thiết bị này chưa có. Mở Wohnly trên một thiết bị khác trong hộ gia đình của bạn rồi thử lại."
     },
     "help": {
       "invitePeople": {
@@ -810,7 +808,8 @@
       "ownerDescription": "Có thể mời mọi người, duyệt thiết bị mới và đổi vai trò.",
       "memberDescription": "Có thể dùng mọi thứ mà hộ chia sẻ.",
       "title": "Vai trò của {{name}}"
-    }
+    },
+    "lockedEntry": "Mục bị khóa"
   },
   "forceUpdate": {
     "title": "Cần cập nhật",
@@ -821,7 +820,11 @@
     "previousMonth": "Tháng trước",
     "nextMonth": "Tháng sau",
     "allDay": "Cả ngày",
-    "deleteItemConfirm": "Xóa \"{{title}}\"?"
+    "deleteItemConfirm": "Xóa \"{{title}}\"?",
+    "typeEvent": "Sự kiện",
+    "typeChore": "Việc nhà",
+    "typeBill": "Hóa đơn",
+    "typeCalendar": "Lịch"
   },
   "deleteAccount": {
     "confirmMessage": "Thao tác này là vĩnh viễn và không thể hoàn tác. Toàn bộ dữ liệu của bạn sẽ bị xóa vĩnh viễn.",

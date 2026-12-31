@@ -405,7 +405,13 @@
     "contactSupport": "Wasiliana na msaada",
     "contactSupportSubtitle": "Maswali, utatuzi wa matatizo na barua pepe",
     "help": "Msaada",
-    "legalAndSupport": "Msaada na sheria"
+    "legalAndSupport": "Msaada na sheria",
+    "rateApp": "Kadiria Wohnly",
+    "rateAppSubtitle": "Hufungua ukurasa wa duka",
+    "shareApp": "Shiriki Wohnly",
+    "shareAppSubtitle": "Mtumie mtu unayemjua kiungo",
+    "shareAppMessage": "Wohnly huweka matumizi ya pamoja, kazi za nyumbani na orodha za ununuzi mahali pamoja:",
+    "linkCopied": "Kiungo kimenakiliwa"
   },
   "settings": {
     "title": "Mipangilio",
@@ -524,10 +530,6 @@
     "selectMode": "Chagua vipengee vingi ili uvifanyie kitendo kimoja kwa pamoja"
   },
   "onboarding": {
-    "step5Title": "Kila mahali ulipo",
-    "step5Desc": "Wohnly inapatikana kwenye Android, iOS, Web, na Desktop. Data yako inasawazishwa kwenye vifaa vyako vyote.",
-    "step1Title": "Unda na udhibiti orodha",
-    "step1Desc": "Panga nyumba yako kwa orodha za ununuzi, mambo ya kufanya, kazi za nyumbani na zaidi. Kila kitu husawazishwa papo hapo kwa wanachama wote.",
     "step2TitleMobile": "Telezesha ili ufute",
     "step2DescMobile": "Telezesha kidole kushoto kwenye kipengee chochote ili kukiondoa haraka kwenye orodha zako.",
     "step2TitleWeb": "Chagua na ufute",
@@ -536,14 +538,9 @@
     "step3DescMobile": "Gusa kazi ya nyumbani, tukio au matumizi ili kuhariri. Kwa mambo ya kufanya na ununuzi, kugusa kunaweka alama ya kumaliza, na kubonyeza kwa kushikilia kunahariri.",
     "step3TitleWeb": "Badilisha chochote baadaye",
     "step3DescWeb": "Bofya kazi ya nyumbani, tukio au matumizi ili kuhariri. Kwa mambo ya kufanya na ununuzi, kubofya kunaweka alama ya kumaliza, na penseli inahariri.",
-    "step4Title": "Alika wanachama wa nyumba",
     "step4Desc": "Shiriki msimbo wako wa mwaliko na familia au wenzako wa nyumba ili kila mtu ashirikiane kwenye orodha na majukumu.",
-    "skip": "Ruka",
-    "next": "Inayofuata",
-    "done": "Anza",
     "namePromptBody": "Wanachama wa nyumba yako wataliona jina hili ili wakutambue.",
     "namePromptTitle": "Jina lako ni nani?",
-    "progressA11y": "Hatua ya {{current}} kati ya {{total}}",
     "saveNameFailed": "Jina lako halikuweza kuhifadhiwa. Jaribu tena.",
     "yourName": "Jina lako"
   },
@@ -767,7 +764,8 @@
     "errors": {
       "noKey": "Ufunguo wako wa usimbaji fiche bado haujapakiwa. Jaribu tena baada ya muda mfupi.",
       "noPubKey": "Ombi hili halina taarifa za ufunguo wa kifaa.",
-      "notLinked": "Kifaa hiki bado hakijaunganishwa na kaya yako. Fungua “{{tab}}” kisha gusa “{{button}}”."
+      "notLinked": "Kifaa hiki bado hakijaunganishwa na kaya yako. Fungua “{{tab}}” kisha gusa “{{button}}”.",
+      "lockedEntry": "Ingizo hili lilihifadhiwa kwa ufunguo wa zamani ambao kifaa hiki bado hakina. Fungua Wohnly kwenye kifaa kingine katika kaya yako, kisha ujaribu tena."
     },
     "help": {
       "invitePeople": {
@@ -810,7 +808,8 @@
       "ownerDescription": "Anaweza kualika watu, kuidhinisha vifaa vipya na kubadilisha majukumu.",
       "memberDescription": "Anaweza kutumia kila kitu ambacho nyumba inashiriki.",
       "title": "Jukumu la {{name}}"
-    }
+    },
+    "lockedEntry": "Ingizo limefungwa"
   },
   "forceUpdate": {
     "title": "Sasisho linahitajika",
@@ -821,7 +820,11 @@
     "previousMonth": "Mwezi uliopita",
     "nextMonth": "Mwezi ujao",
     "allDay": "Siku nzima",
-    "deleteItemConfirm": "Futa \"{{title}}\"?"
+    "deleteItemConfirm": "Futa \"{{title}}\"?",
+    "typeEvent": "Tukio",
+    "typeChore": "Kazi ya nyumbani",
+    "typeBill": "Bili",
+    "typeCalendar": "Kalenda"
   },
   "deleteAccount": {
     "confirmMessage": "Hatua hii ni ya kudumu na haiwezi kutenduliwa. Data yako yote itafutwa kabisa.",

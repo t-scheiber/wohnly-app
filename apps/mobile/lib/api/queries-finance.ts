@@ -1,6 +1,7 @@
 import { useMutation, useQuery, useQueryClient, type QueryClient } from "@tanstack/react-query";
 import type { ExpenseCredit, ExpenseSplitDefault } from "@wohnly/shared";
-import { resolveActiveEncryptionKey, resolveEncryptionKey } from "@/lib/crypto/active-household";
+import { openEntry, resolveActiveEncryptionKey } from "@/lib/crypto/active-household";
+import { assertEntryReadable } from "@/lib/crypto/locked-entry";
 import { decryptExpense, encryptExpense } from "@/lib/crypto/encrypt-service";
 import { api, apiDelete, apiPatch, apiPost } from "./client";
 
@@ -29,10 +30,7 @@ export function useExpenseCredits() {
     queryFn: async () => {
       const res = await api<{ credits: ExpenseCredit[] }>("/api/finance/credits");
       const credits = await Promise.all(
-        res.credits.map(async (c) => {
-          const key = c.encrypted ? await resolveEncryptionKey(c.encryptionEpoch ?? 1) : null;
-          return key ? decryptExpense(c, key) : c;
-        }),
+        res.credits.map((c) => openEntry(c, decryptExpense)),
       );
       return { credits };
     },
@@ -54,10 +52,7 @@ export function useRefundable(expenseId: string | null | undefined) {
     queryFn: async () => {
       const res = await api<RefundableInfo>(`/api/finance/refundable/${expenseId}`);
       const credits = await Promise.all(
-        res.credits.map(async (c) => {
-          const key = c.encrypted ? await resolveEncryptionKey(c.encryptionEpoch ?? 1) : null;
-          return key ? decryptExpense(c, key) : c;
-        }),
+        res.credits.map((c) => openEntry(c, decryptExpense)),
       );
       return { ...res, credits };
     },
@@ -108,8 +103,10 @@ export function useCreateDeposit() {
 export function useUpdateCredit() {
   const qc = useQueryClient();
   return useMutation({
-    mutationFn: async ({ id, ...data }: Record<string, unknown> & { id: string }) =>
-      apiPatch(`/api/finance/credits/${id}`, { ...data, ...(await encryptText(data)) }),
+    mutationFn: async ({ id, ...data }: Record<string, unknown> & { id: string }) => {
+      if (data.title) assertEntryReadable(id);
+      return apiPatch(`/api/finance/credits/${id}`, { ...data, ...(await encryptText(data)) });
+    },
     onSuccess: () => invalidateFinance(qc),
   });
 }

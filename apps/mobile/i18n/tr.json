@@ -405,7 +405,13 @@
     "contactSupport": "Destekle iletişime geç",
     "contactSupportSubtitle": "SSS, sorun giderme ve e-posta",
     "help": "Yardım",
-    "legalAndSupport": "Destek ve hukuki bilgiler"
+    "legalAndSupport": "Destek ve hukuki bilgiler",
+    "rateApp": "Wohnly'yi değerlendir",
+    "rateAppSubtitle": "Mağaza sayfasını açar",
+    "shareApp": "Wohnly'yi paylaş",
+    "shareAppSubtitle": "Bağlantıyı tanıdığın birine gönder",
+    "shareAppMessage": "Wohnly ortak harcamaları, ev işlerini ve alışveriş listelerini tek yerde tutar:",
+    "linkCopied": "Bağlantı kopyalandı"
   },
   "settings": {
     "title": "Ayarlar",
@@ -524,10 +530,6 @@
     "selectMode": "Toplu işlemler için birden fazla öğe seç"
   },
   "onboarding": {
-    "step5Title": "Her yerde seninle",
-    "step5Desc": "Wohnly Android, iOS, web ve masaüstünde kullanılabilir. Verilerin tüm cihazlarında senkronize kalır.",
-    "step1Title": "Liste oluştur ve yönet",
-    "step1Desc": "Evini alışveriş listeleri, yapılacaklar, ev işleri ve daha fazlasıyla düzenle. Her şey tüm üyeler arasında gerçek zamanlı olarak senkronize edilir.",
     "step2TitleMobile": "Silmek için kaydır",
     "step2DescMobile": "Bir öğeyi listelerinden hızlıca kaldırmak için sola kaydır.",
     "step2TitleWeb": "Seç ve sil",
@@ -536,14 +538,9 @@
     "step3DescMobile": "Bir ev işini, etkinliği veya harcamayı düzenlemek için dokun. Yapılacaklar ve alışverişte dokunmak öğeyi tamamlandı olarak işaretler, basılı tutmak düzenlemeyi açar.",
     "step3TitleWeb": "Her şeyi sonradan değiştirebilirsin",
     "step3DescWeb": "Bir ev işini, etkinliği veya harcamayı düzenlemek için tıkla. Yapılacaklar ve alışverişte tıklamak öğeyi tamamlandı olarak işaretler, kalem düzenlemeyi açar.",
-    "step4Title": "Ev üyelerini davet et",
     "step4Desc": "Herkesin listeler ve görevler üzerinde birlikte çalışabilmesi için davet kodunu ailenle veya ev arkadaşlarınla paylaş.",
-    "skip": "Atla",
-    "next": "Sonraki",
-    "done": "Başlayalım",
     "namePromptBody": "Ev üyelerin seni tanıyabilsin diye bu ismi görecek.",
     "namePromptTitle": "Adın ne?",
-    "progressA11y": "Adım {{current}} / {{total}}",
     "saveNameFailed": "İsmin kaydedilemedi. Tekrar dene.",
     "yourName": "Adın"
   },
@@ -767,7 +764,8 @@
     "errors": {
       "noKey": "Şifreleme anahtarın henüz yüklenmedi. Birazdan tekrar dene.",
       "noPubKey": "Bu istekte cihaz anahtarı bilgisi eksik.",
-      "notLinked": "Bu cihaz henüz hanene bağlı değil. “{{tab}}” sekmesini aç ve “{{button}}” seçeneğine dokun."
+      "notLinked": "Bu cihaz henüz hanene bağlı değil. “{{tab}}” sekmesini aç ve “{{button}}” seçeneğine dokun.",
+      "lockedEntry": "Bu kayıt, bu cihazda henüz bulunmayan eski bir anahtarla kaydedildi. Hanendeki başka bir cihazda Wohnly'yi aç, sonra tekrar dene."
     },
     "help": {
       "invitePeople": {
@@ -810,7 +808,8 @@
       "ownerDescription": "İnsanları davet edebilir, yeni cihazları onaylayabilir ve rolleri değiştirebilir.",
       "memberDescription": "Evin paylaştığı her şeyi kullanabilir.",
       "title": "{{name}} için rol"
-    }
+    },
+    "lockedEntry": "Kilitli kayıt"
   },
   "forceUpdate": {
     "title": "Güncelleme gerekli",
@@ -821,7 +820,11 @@
     "previousMonth": "Önceki ay",
     "nextMonth": "Sonraki ay",
     "allDay": "Tüm gün",
-    "deleteItemConfirm": "\"{{title}}\" silinsin mi?"
+    "deleteItemConfirm": "\"{{title}}\" silinsin mi?",
+    "typeEvent": "Etkinlik",
+    "typeChore": "Ev işi",
+    "typeBill": "Fatura",
+    "typeCalendar": "Takvim"
   },
   "deleteAccount": {
     "confirmMessage": "Bu işlem kalıcıdır ve geri alınamaz. Tüm verilerin kalıcı olarak silinecek.",

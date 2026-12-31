@@ -5,6 +5,8 @@
  * and calendar day numbers overlapped. Body text keeps scaling without limit.
  */
 export const TITLE_MAX_FONT_SCALE = 1.4;
+/** Names in the Lists menu: "Einkaufsliste" broke in the middle of the word above this. */
+export const LIST_TITLE_MAX_FONT_SCALE = 2;
 /** Buttons, segmented tabs and chips that share a row with other controls. */
 export const CONTROL_MAX_FONT_SCALE = 1.6;
 /** Calendar weekday letters and day numbers in a seven-column grid. */

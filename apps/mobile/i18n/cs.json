@@ -411,7 +411,13 @@
     "contactSupport": "Kontaktovat podporu",
     "contactSupportSubtitle": "FAQ, řešení potíží a e-mail",
     "help": "Nápověda",
-    "legalAndSupport": "Podpora a právní informace"
+    "legalAndSupport": "Podpora a právní informace",
+    "rateApp": "Ohodnotit Wohnly",
+    "rateAppSubtitle": "Otevře stránku v obchodě",
+    "shareApp": "Sdílet Wohnly",
+    "shareAppSubtitle": "Pošli odkaz někomu, koho znáš",
+    "shareAppMessage": "Wohnly drží společné výdaje, domácí práce a nákupní seznamy na jednom místě:",
+    "linkCopied": "Odkaz zkopírován"
   },
   "settings": {
     "title": "Nastavení",
@@ -530,10 +536,6 @@
     "selectMode": "Vyber více položek pro hromadné akce"
   },
   "onboarding": {
-    "step5Title": "Všude s tebou",
-    "step5Desc": "Wohnly je dostupné pro Android, iOS, web a desktop. Tvá data zůstávají synchronizovaná na všech tvých zařízeních.",
-    "step1Title": "Vytvářej a spravuj seznamy",
-    "step1Desc": "Uspořádej si domácnost pomocí nákupních seznamů, úkolů, domácích prací a dalších věcí. Vše se v reálném čase synchronizuje se všemi členy.",
     "step2TitleMobile": "Přejetím smažeš",
     "step2DescMobile": "Přejetím prstem doleva po položce ji rychle odstraníš ze seznamu.",
     "step2TitleWeb": "Vybrat a smazat",
@@ -542,14 +544,9 @@
     "step3DescMobile": "Klepnutím na práci, událost nebo výdaj je upravíš. U úkolů a nákupů klepnutí položku odškrtne a dlouhé stisknutí ji otevře k úpravě.",
     "step3TitleWeb": "Všechno můžeš později změnit",
     "step3DescWeb": "Kliknutím na práci, událost nebo výdaj je upravíš. U úkolů a nákupů kliknutí položku odškrtne a tužka ji otevře k úpravě.",
-    "step4Title": "Pozvi svou domácnost",
     "step4Desc": "Sdílej kód pozvánky s rodinou nebo spolubydlícími, ať můžete všichni společně pracovat na seznamech a úkolech.",
-    "skip": "Přeskočit",
-    "next": "Další",
-    "done": "Začít",
     "namePromptBody": "Členové tvé domácnosti uvidí toto jméno, aby tě poznali.",
     "namePromptTitle": "Jak se jmenuješ?",
-    "progressA11y": "Krok {{current}} z {{total}}",
     "saveNameFailed": "Jméno se nepodařilo uložit. Zkus to znovu.",
     "yourName": "Tvé jméno"
   },
@@ -775,7 +772,8 @@
     "errors": {
       "noKey": "Tvůj šifrovací klíč se ještě nenačetl. Zkus to za chvíli.",
       "noPubKey": "V této žádosti chybí klíč zařízení.",
-      "notLinked": "Toto zařízení ještě není propojené s tvou domácností. Otevři „{{tab}}“ a klepni na „{{button}}“."
+      "notLinked": "Toto zařízení ještě není propojené s tvou domácností. Otevři „{{tab}}“ a klepni na „{{button}}“.",
+      "lockedEntry": "Tato položka byla uložena starším klíčem, který toto zařízení ještě nemá. Otevři Wohnly na jiném zařízení ve své domácnosti a zkus to znovu."
     },
     "help": {
       "invitePeople": {
@@ -818,7 +816,8 @@
       "ownerDescription": "Může zvát lidi, schvalovat nová zařízení a měnit role.",
       "memberDescription": "Může používat vše, co domácnost sdílí.",
       "title": "Role: {{name}}"
-    }
+    },
+    "lockedEntry": "Uzamčená položka"
   },
   "forceUpdate": {
     "title": "Vyžadována aktualizace",
@@ -829,7 +828,11 @@
     "previousMonth": "Předchozí měsíc",
     "nextMonth": "Další měsíc",
     "allDay": "Celý den",
-    "deleteItemConfirm": "Smazat „{{title}}“?"
+    "deleteItemConfirm": "Smazat „{{title}}“?",
+    "typeEvent": "Událost",
+    "typeChore": "Domácí práce",
+    "typeBill": "Účet",
+    "typeCalendar": "Kalendář"
   },
   "deleteAccount": {
     "confirmMessage": "Tato akce je trvalá a nelze ji vrátit zpět. Všechna tvá data budou trvale smazána.",

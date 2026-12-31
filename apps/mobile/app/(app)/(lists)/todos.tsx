@@ -1,3 +1,4 @@
+import { noteSomethingDone } from "@/lib/rating";
 import { useState, useCallback, useMemo } from "react";
 import {
   View,
@@ -21,7 +22,7 @@ import { AdBanner } from "@/components/common/AdBanner";
 import { Colors } from "@/constants/Colors";
 import { useColorScheme } from "@/hooks/use-color-scheme";
 import { useSelectMode } from "@/hooks/useSelectMode";
-import SwipeableListItem from "@/components/list/SwipeableListItem";
+import SwipeableListItem, { type RowAccessibility } from "@/components/list/SwipeableListItem";
 import SelectModeBar from "@/components/list/SelectModeBar";
 import ClearCompletedButton from "@/components/list/ClearCompletedButton";
 import { Input } from "@/components/ui/Input";
@@ -123,7 +124,10 @@ export default function TodosScreen() {
 
   const handleToggle = (todo: Todo) => {
     impactLight();
-    toggleTodo.mutate({ ...todo, isPersonal: tab === "personal" });
+    toggleTodo.mutate(
+      { ...todo, isPersonal: tab === "personal" },
+      { onSuccess: () => { if (!todo.completed) void noteSomethingDone(); } },
+    );
   };
 
   const handleDelete = (id: string) => {
@@ -174,7 +178,7 @@ export default function TodosScreen() {
         : null;
     const rowLabel = [item.title, dueText, assignedText].filter(Boolean).join(", ");
 
-    const content = (
+    const content = (row: RowAccessibility) => (
       <View
         style={{
           flexDirection: "row",
@@ -191,9 +195,11 @@ export default function TodosScreen() {
         {selectMode.isSelectMode ? (
           <TouchableOpacity
             onPress={() => selectMode.toggleItem(item.id)}
-            accessibilityRole="checkbox"
-            accessibilityState={{ checked: isSelected }}
-            accessibilityLabel={item.title}
+            // The text next to it is the same checkbox with the full label.
+            accessible={false}
+            focusable={false}
+            importantForAccessibility="no"
+            aria-hidden
             hitSlop={{ top: 10, bottom: 10, left: 10, right: 10 }}
             style={{
               width: 24,
@@ -212,9 +218,11 @@ export default function TodosScreen() {
         ) : (
           <TouchableOpacity
             onPress={() => handleToggle(item)}
-            accessibilityRole="checkbox"
-            accessibilityState={{ checked: item.completed }}
-            accessibilityLabel={item.title}
+            // The text next to it is the same checkbox with the full label.
+            accessible={false}
+            focusable={false}
+            importantForAccessibility="no"
+            aria-hidden
             hitSlop={{ top: 10, bottom: 10, left: 10, right: 10 }}
             style={{
               width: 24,
@@ -240,6 +248,7 @@ export default function TodosScreen() {
           accessibilityState={{ checked: selectMode.isSelectMode ? isSelected : item.completed }}
           accessibilityLabel={rowLabel}
           accessibilityHint={selectMode.isSelectMode ? undefined : t("todos.editHint", "Long press to edit")}
+          {...row}
           style={{ flex: 1 }}
         >
           <Text
@@ -293,12 +302,13 @@ export default function TodosScreen() {
 
     // In select mode on web, no swipe needed
     if (selectMode.isSelectMode) {
-      return content;
+      return content({});
     }
 
     return (
       <SwipeableListItem
         onDelete={() => handleDelete(item.id)}
+        onEdit={() => openEditModal(item)}
         deleteConfirmTitle={t("todos.deleteTodo")}
         deleteConfirmMessage={t("todos.deleteConfirm")}
       >

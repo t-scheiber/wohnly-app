@@ -408,7 +408,13 @@
     "contactSupport": "Contacter l'assistance",
     "contactSupportSubtitle": "FAQ, dépannage et e-mail",
     "help": "Aide",
-    "legalAndSupport": "Assistance et mentions légales"
+    "legalAndSupport": "Assistance et mentions légales",
+    "rateApp": "Noter Wohnly",
+    "rateAppSubtitle": "Ouvre la page du store",
+    "shareApp": "Partager Wohnly",
+    "shareAppSubtitle": "Envoie le lien à quelqu'un que tu connais",
+    "shareAppMessage": "Wohnly réunit les dépenses partagées, les corvées et les listes de courses au même endroit :",
+    "linkCopied": "Lien copié"
   },
   "settings": {
     "title": "Paramètres",
@@ -527,10 +533,6 @@
     "selectMode": "Sélectionne plusieurs éléments pour les actions groupées"
   },
   "onboarding": {
-    "step5Title": "Partout avec toi",
-    "step5Desc": "Wohnly est disponible sur Android, iOS, Web et Desktop. Tes données restent synchronisées sur tous tes appareils.",
-    "step1Title": "Crée et gère des listes",
-    "step1Desc": "Organise ton foyer avec des listes de courses, des tâches, des corvées et plus encore. Tout se synchronise en temps réel pour tous les membres.",
     "step2TitleMobile": "Glisse pour supprimer",
     "step2DescMobile": "Fais glisser un élément vers la gauche pour le retirer rapidement de tes listes.",
     "step2TitleWeb": "Sélectionne et supprime",
@@ -539,14 +541,9 @@
     "step3DescMobile": "Touche une corvée, un événement ou une dépense pour la modifier. Dans les tâches et les courses, un appui coche l'élément et un appui long permet de le modifier.",
     "step3TitleWeb": "Tout peut se modifier plus tard",
     "step3DescWeb": "Clique sur une corvée, un événement ou une dépense pour la modifier. Dans les tâches et les courses, un clic coche l'élément et le crayon permet de le modifier.",
-    "step4Title": "Invite ton foyer",
     "step4Desc": "Partage ton code d'invitation avec ta famille ou tes colocataires pour que tout le monde puisse collaborer sur les listes et les tâches.",
-    "skip": "Passer",
-    "next": "Suivant",
-    "done": "Commencer",
     "namePromptBody": "Les membres de ton foyer verront ce nom pour te reconnaître.",
     "namePromptTitle": "Comment t'appelles-tu ?",
-    "progressA11y": "Étape {{current}} sur {{total}}",
     "saveNameFailed": "Impossible d'enregistrer ton nom. Réessaie.",
     "yourName": "Ton nom"
   },
@@ -771,7 +768,8 @@
     "errors": {
       "noKey": "Ta clé de chiffrement n'est pas encore chargée. Réessaie dans un instant.",
       "noPubKey": "Il manque la clé de l'appareil dans cette demande.",
-      "notLinked": "Cet appareil n'est pas encore associé à ton foyer. Ouvre « {{tab}} » et appuie sur « {{button}} »."
+      "notLinked": "Cet appareil n'est pas encore associé à ton foyer. Ouvre « {{tab}} » et appuie sur « {{button}} ».",
+      "lockedEntry": "Cet élément a été enregistré avec une ancienne clé que cet appareil n'a pas encore. Ouvre Wohnly sur un autre appareil de ton foyer, puis réessaie."
     },
     "help": {
       "invitePeople": {
@@ -814,7 +812,8 @@
       "ownerDescription": "Peut inviter des personnes, approuver de nouveaux appareils et changer les rôles.",
       "memberDescription": "Peut utiliser tout ce que le foyer partage.",
       "title": "Rôle : {{name}}"
-    }
+    },
+    "lockedEntry": "Élément verrouillé"
   },
   "forceUpdate": {
     "title": "Mise à jour requise",
@@ -825,7 +824,11 @@
     "previousMonth": "Mois précédent",
     "nextMonth": "Mois suivant",
     "allDay": "Toute la journée",
-    "deleteItemConfirm": "Supprimer « {{title}} » ?"
+    "deleteItemConfirm": "Supprimer « {{title}} » ?",
+    "typeEvent": "Événement",
+    "typeChore": "Corvée",
+    "typeBill": "Facture",
+    "typeCalendar": "Calendrier"
   },
   "deleteAccount": {
     "confirmMessage": "Cette action est définitive et irréversible. Toutes tes données seront supprimées définitivement.",

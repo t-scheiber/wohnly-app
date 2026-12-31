@@ -189,6 +189,7 @@ function SettingsSection({
   return (
     <View style={{ marginBottom: 24 }}>
       <Text
+        accessibilityRole="header"
         style={{
           fontSize: 13,
           fontWeight: "600",
@@ -251,9 +252,12 @@ function SettingsRow({
       accessibilityRole={onPress ? "button" : "none"}
       style={({ pressed }) => ({
         flexDirection: "row" as const,
+        // A value that doesn't fit next to its label moves below it whole.
+        flexWrap: right ? ("nowrap" as const) : ("wrap" as const),
         justifyContent: "space-between" as const,
         alignItems: "center" as const,
-        gap: 12,
+        columnGap: 12,
+        rowGap: 2,
         minHeight: 48,
         paddingHorizontal: 16,
         paddingVertical: 12,
@@ -276,8 +280,8 @@ function SettingsRow({
       {right ??
         (value ? (
           <Text
-            numberOfLines={1}
-            style={{ flexShrink: 1, textAlign: "right", fontSize: 16, color: colors.textSecondary }}
+            numberOfLines={2}
+            style={{ maxWidth: "100%", fontSize: 16, color: colors.textSecondary }}
           >
             {value}
           </Text>

@@ -405,7 +405,13 @@
     "contactSupport": "Hafa samband",
     "contactSupportSubtitle": "Algengar spurningar, bilanaleit og tölvupóstur",
     "help": "Hjálp",
-    "legalAndSupport": "Aðstoð og lagaleg atriði"
+    "legalAndSupport": "Aðstoð og lagaleg atriði",
+    "rateApp": "Gefa Wohnly einkunn",
+    "rateAppSubtitle": "Opnar síðuna í versluninni",
+    "shareApp": "Deila Wohnly",
+    "shareAppSubtitle": "Sendu tengilinn á einhvern sem þú þekkir",
+    "shareAppMessage": "Wohnly heldur sameiginlegum útgjöldum, húsverkum og innkaupalistum á einum stað:",
+    "linkCopied": "Tengill afritaður"
   },
   "settings": {
     "title": "Stillingar",
@@ -524,10 +530,6 @@
     "selectMode": "Veldu mörg atriði fyrir fjöldaaðgerðir"
   },
   "onboarding": {
-    "step5Title": "Alls staðar sem þú ert",
-    "step5Desc": "Wohnly er fáanlegt á Android, iOS, vefnum og í tölvum. Gögnin þín eru alltaf samstillt í öllum tækjunum þínum.",
-    "step1Title": "Búðu til og stjórnaðu listum",
-    "step1Desc": "Skipuleggðu heimilið þitt með innkaupalistum, verkefnum, húsverkum og fleiru. Allt samstillist í rauntíma á milli allra meðlima.",
     "step2TitleMobile": "Strjúktu til að eyða",
     "step2DescMobile": "Strjúktu til vinstri á hvaða atriði sem er til að fjarlægja það fljótt af listunum þínum.",
     "step2TitleWeb": "Velja og eyða",
@@ -536,14 +538,9 @@
     "step3DescMobile": "Pikkaðu á húsverk, viðburð eða útgjöld til að breyta. Í verkefnum og innkaupum hakar pikk við atriðið og með því að halda inni breytirðu því.",
     "step3TitleWeb": "Breyttu hverju sem er síðar",
     "step3DescWeb": "Smelltu á húsverk, viðburð eða útgjöld til að breyta. Í verkefnum og innkaupum hakar smellur við atriðið og blýanturinn breytir því.",
-    "step4Title": "Bjóddu heimilisfólkinu þínu",
     "step4Desc": "Deildu boðskóðanum þínum með fjölskyldu eða meðleigjendum svo allir geti unnið saman að listum og verkefnum.",
-    "skip": "Sleppa",
-    "next": "Áfram",
-    "done": "Byrja",
     "namePromptBody": "Meðlimir heimilisins sjá þetta nafn svo þeir viti hver þú ert.",
     "namePromptTitle": "Hvað heitir þú?",
-    "progressA11y": "Skref {{current}} af {{total}}",
     "saveNameFailed": "Ekki tókst að vista nafnið þitt. Reyndu aftur.",
     "yourName": "Nafnið þitt"
   },
@@ -767,7 +764,8 @@
     "errors": {
       "noKey": "Dulkóðunarlykillinn þinn er ekki hlaðinn ennþá. Reyndu aftur að augnabliki liðnu.",
       "noPubKey": "Beiðnina vantar lyklagögn tækisins.",
-      "notLinked": "Þetta tæki er ekki tengt heimilinu þínu ennþá. Opnaðu „{{tab}}“ og pikkaðu á „{{button}}“."
+      "notLinked": "Þetta tæki er ekki tengt heimilinu þínu ennþá. Opnaðu „{{tab}}“ og pikkaðu á „{{button}}“.",
+      "lockedEntry": "Þessi færsla var vistuð með eldri lykli sem þetta tæki er ekki enn með. Opnaðu Wohnly í öðru tæki á heimilinu þínu og reyndu aftur."
     },
     "help": {
       "invitePeople": {
@@ -810,7 +808,8 @@
       "ownerDescription": "Getur boðið fólki, samþykkt ný tæki og breytt hlutverkum.",
       "memberDescription": "Getur notað allt sem heimilið deilir.",
       "title": "Hlutverk: {{name}}"
-    }
+    },
+    "lockedEntry": "Læst færsla"
   },
   "forceUpdate": {
     "title": "Uppfærsla nauðsynleg",
@@ -821,7 +820,11 @@
     "previousMonth": "Fyrri mánuður",
     "nextMonth": "Næsti mánuður",
     "allDay": "Allan daginn",
-    "deleteItemConfirm": "Eyða \"{{title}}\"?"
+    "deleteItemConfirm": "Eyða \"{{title}}\"?",
+    "typeEvent": "Viðburður",
+    "typeChore": "Húsverk",
+    "typeBill": "Reikningur",
+    "typeCalendar": "Dagatal"
   },
   "deleteAccount": {
     "confirmMessage": "Þessi aðgerð er varanleg og ekki hægt að afturkalla hana. Öllum gögnum þínum verður eytt fyrir fullt og allt.",

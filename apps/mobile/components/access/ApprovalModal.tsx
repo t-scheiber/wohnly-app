@@ -2,13 +2,14 @@ import { Pressable, StyleSheet, Text, View } from "react-native";
 import { AppModal } from "@/components/ui/AppModal";
 import { useTranslation } from "react-i18next";
 import { useState } from "react";
+import { useQueryClient } from "@tanstack/react-query";
 import { VerificationCodeInput } from "./VerificationCodeInput";
 import {
   useApproveAccessRequest,
   useRejectAccessRequest,
   type AccessRequestSummary,
 } from "@/lib/api/queries";
-import { sealHKToDevice } from "@/lib/crypto/e2ee-setup";
+import { sealHKToDevice, sealOlderKeysToDevice } from "@/lib/crypto/e2ee-setup";
 import {
   getCachedHouseholdKey,
   loadHouseholdKeyFromStorage,
@@ -42,6 +43,7 @@ export function ApprovalModal({
   const approve = useApproveAccessRequest();
   const reject = useRejectAccessRequest();
   const { data: session } = authClient.useSession();
+  const qc = useQueryClient();
 
   if (!request) return null;
   const isOwnDevice = request.kind === "DEVICE_ENROLLMENT" && request.requesterUserId === session?.user?.id;
@@ -83,6 +85,8 @@ export function ApprovalModal({
         id: request.id,
         verificationCode: code,
         sealedHK: sealed,
+        keyEpoch: currentEpoch,
+        olderKeys: await sealOlderKeysToDevice(request.householdId, currentEpoch, pubKey),
         sealedPersonalKey,
       });
       setCode("");
@@ -93,6 +97,12 @@ export function ApprovalModal({
         return;
       }
       if (err.triesLeft !== undefined) setTriesLeft(err.triesLeft);
+      // The request is still open, and the newer key is on its way to this device.
+      if (err.code === "key_changed") {
+        void qc.invalidateQueries({ queryKey: ["key-state"] });
+        setError(t("common.saveFailed"));
+        return;
+      }
       // Expired, withdrawn, already decided, or five wrong codes.
       setError(t([404, 409, 410].includes(err.status) ? "access.approve.ended" : "common.saveFailed"));
     }

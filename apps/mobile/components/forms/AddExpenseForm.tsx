@@ -1,3 +1,4 @@
+import { noteSomethingDone } from "@/lib/rating";
 import { useState, useMemo } from "react";
 import { View, Text, ScrollView, TouchableOpacity, Pressable, TextInput, FlatList } from "react-native";
 import { Alert } from "@/lib/utils/alert";
@@ -366,6 +367,7 @@ export function AddExpenseForm({ onSuccess, onCancel, editItem }: AddExpenseForm
         await updateExpense.mutateAsync({ id: editItem.id, ...payload });
       } else {
         await createExpense.mutateAsync(payload);
+        void noteSomethingDone();
       }
       onSuccess?.();
     } catch (err: unknown) {
@@ -382,7 +384,7 @@ export function AddExpenseForm({ onSuccess, onCancel, editItem }: AddExpenseForm
 
   return (
     <KeyboardAwareScrollView contentContainerStyle={{ padding: 16, gap: 4 }}>
-      <Text style={{ fontSize: 20, fontWeight: "bold", color: colors.text, marginBottom: 8 }}>
+      <Text accessibilityRole="header" style={{ fontSize: 20, fontWeight: "bold", color: colors.text, marginBottom: 8 }}>
         {isEditing ? t("expenses.editExpense", "Edit Expense") : t("expenses.addExpense")}
       </Text>
 

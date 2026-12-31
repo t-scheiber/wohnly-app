@@ -408,7 +408,13 @@
     "contactSupport": "Contactează suportul",
     "contactSupportSubtitle": "Întrebări frecvente, depanare și e-mail",
     "help": "Ajutor",
-    "legalAndSupport": "Suport și informații juridice"
+    "legalAndSupport": "Suport și informații juridice",
+    "rateApp": "Evaluează Wohnly",
+    "rateAppSubtitle": "Deschide pagina din magazin",
+    "shareApp": "Distribuie Wohnly",
+    "shareAppSubtitle": "Trimite linkul cuiva cunoscut",
+    "shareAppMessage": "Wohnly ține cheltuielile comune, treburile casnice și listele de cumpărături într-un singur loc:",
+    "linkCopied": "Link copiat"
   },
   "settings": {
     "title": "Setări",
@@ -527,10 +533,6 @@
     "selectMode": "Selectează mai multe articole pentru acțiuni în bloc"
   },
   "onboarding": {
-    "step5Title": "Oriunde te-ai afla",
-    "step5Desc": "Wohnly este disponibil pe Android, iOS, Web și Desktop. Datele tale rămân sincronizate pe toate dispozitivele tale.",
-    "step1Title": "Creează și gestionează liste",
-    "step1Desc": "Organizează-ți locuința cu liste de cumpărături, sarcini, treburi casnice și multe altele. Totul se sincronizează în timp real pentru toți membrii.",
     "step2TitleMobile": "Glisează ca să ștergi",
     "step2DescMobile": "Glisează spre stânga pe orice articol ca să-l elimini rapid din liste.",
     "step2TitleWeb": "Selectează și șterge",
@@ -539,14 +541,9 @@
     "step3DescMobile": "Atinge o treabă, un eveniment sau o cheltuială ca să o editezi. La sarcini și cumpărături, o atingere bifează articolul, iar apăsarea lungă îl editează.",
     "step3TitleWeb": "Poți schimba orice mai târziu",
     "step3DescWeb": "Fă clic pe o treabă, un eveniment sau o cheltuială ca să o editezi. La sarcini și cumpărături, un clic bifează articolul, iar creionul îl editează.",
-    "step4Title": "Invită membrii locuinței",
     "step4Desc": "Partajează codul de invitație cu familia sau colegii de apartament, ca toată lumea să poată colabora la liste și sarcini.",
-    "skip": "Sari peste",
-    "next": "Mai departe",
-    "done": "Începe",
     "namePromptBody": "Membrii locuinței tale vor vedea acest nume ca să te recunoască.",
     "namePromptTitle": "Cum te cheamă?",
-    "progressA11y": "Pasul {{current}} din {{total}}",
     "saveNameFailed": "Numele tău nu a putut fi salvat. Încearcă din nou.",
     "yourName": "Numele tău"
   },
@@ -771,7 +768,8 @@
     "errors": {
       "noKey": "Cheia ta de criptare nu este încă încărcată. Încearcă din nou peste puțin timp.",
       "noPubKey": "Cererii îi lipsește cheia dispozitivului.",
-      "notLinked": "Acest dispozitiv nu este încă asociat cu gospodăria ta. Deschide „{{tab}}” și atinge „{{button}}”."
+      "notLinked": "Acest dispozitiv nu este încă asociat cu gospodăria ta. Deschide „{{tab}}” și atinge „{{button}}”.",
+      "lockedEntry": "Această intrare a fost salvată cu o cheie mai veche pe care acest dispozitiv nu o are încă. Deschide Wohnly pe alt dispozitiv din gospodăria ta, apoi încearcă din nou."
     },
     "help": {
       "invitePeople": {
@@ -814,7 +812,8 @@
       "ownerDescription": "Poate invita persoane, aproba dispozitive noi și schimba roluri.",
       "memberDescription": "Poate folosi tot ce partajează locuința.",
       "title": "Rol pentru {{name}}"
-    }
+    },
+    "lockedEntry": "Intrare blocată"
   },
   "forceUpdate": {
     "title": "Actualizare necesară",
@@ -825,7 +824,11 @@
     "previousMonth": "Luna anterioară",
     "nextMonth": "Luna următoare",
     "allDay": "Toată ziua",
-    "deleteItemConfirm": "Ștergi „{{title}}”?"
+    "deleteItemConfirm": "Ștergi „{{title}}”?",
+    "typeEvent": "Eveniment",
+    "typeChore": "Treabă casnică",
+    "typeBill": "Factură",
+    "typeCalendar": "Calendar"
   },
   "deleteAccount": {
     "confirmMessage": "Această acțiune este definitivă și nu poate fi anulată. Toate datele tale vor fi șterse pentru totdeauna.",

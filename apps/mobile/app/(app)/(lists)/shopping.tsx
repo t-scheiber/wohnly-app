@@ -19,7 +19,7 @@ import { AdBanner } from "@/components/common/AdBanner";
 import { Colors } from "@/constants/Colors";
 import { useColorScheme } from "@/hooks/use-color-scheme";
 import { useSelectMode } from "@/hooks/useSelectMode";
-import SwipeableListItem from "@/components/list/SwipeableListItem";
+import SwipeableListItem, { type RowAccessibility } from "@/components/list/SwipeableListItem";
 import SelectModeBar from "@/components/list/SelectModeBar";
 import ClearCompletedButton from "@/components/list/ClearCompletedButton";
 import { Input } from "@/components/ui/Input";
@@ -133,7 +133,7 @@ export default function ShoppingScreen() {
   const renderItem = ({ item }: { item: ShoppingItem }) => {
     const isSelected = selectMode.selectedIds.has(item.id);
 
-    const content = (
+    const content = (row: RowAccessibility) => (
       <View
         style={{
           flexDirection: "row",
@@ -150,9 +150,11 @@ export default function ShoppingScreen() {
         {selectMode.isSelectMode ? (
           <TouchableOpacity
             onPress={() => selectMode.toggleItem(item.id)}
-            accessibilityRole="checkbox"
-            accessibilityState={{ checked: isSelected }}
-            accessibilityLabel={item.name}
+            // The text next to it is the same checkbox with the full label.
+            accessible={false}
+            focusable={false}
+            importantForAccessibility="no"
+            aria-hidden
             hitSlop={{ top: 10, bottom: 10, left: 10, right: 10 }}
             style={{
               width: 24,
@@ -171,9 +173,11 @@ export default function ShoppingScreen() {
         ) : (
           <TouchableOpacity
             onPress={() => handleToggle(item)}
-            accessibilityRole="checkbox"
-            accessibilityState={{ checked: item.checked }}
-            accessibilityLabel={item.name}
+            // The text next to it is the same checkbox with the full label.
+            accessible={false}
+            focusable={false}
+            importantForAccessibility="no"
+            aria-hidden
             hitSlop={{ top: 10, bottom: 10, left: 10, right: 10 }}
             style={{
               width: 24,
@@ -195,11 +199,11 @@ export default function ShoppingScreen() {
         <Pressable
           onPress={() => (selectMode.isSelectMode ? selectMode.toggleItem(item.id) : handleToggle(item))}
           onLongPress={selectMode.isSelectMode ? undefined : () => openEditModal(item)}
-          importantForAccessibility={selectMode.isSelectMode ? "no" : "auto"}
-          accessibilityRole={selectMode.isSelectMode ? undefined : "checkbox"}
-          accessibilityState={selectMode.isSelectMode ? undefined : { checked: item.checked }}
-          accessibilityLabel={item.name}
+          accessibilityRole="checkbox"
+          accessibilityState={{ checked: selectMode.isSelectMode ? isSelected : item.checked }}
+          accessibilityLabel={[item.name, item.quantity].filter(Boolean).join(", ")}
           accessibilityHint={selectMode.isSelectMode ? undefined : t("shopping.editHint", "Long press to edit")}
+          {...row}
           style={{ flex: 1 }}
         >
           <Text
@@ -214,7 +218,15 @@ export default function ShoppingScreen() {
         </Pressable>
 
         {item.quantity && (
-          <Text style={{ fontSize: 14, color: colors.textSecondary }}>{item.quantity}</Text>
+          <Text
+            // Part of the row label above.
+            accessible={false}
+            importantForAccessibility="no"
+            aria-hidden
+            style={{ fontSize: 14, color: colors.textSecondary }}
+          >
+            {item.quantity}
+          </Text>
         )}
 
         {!selectMode.isSelectMode && hasPhoto(item) && (
@@ -232,12 +244,13 @@ export default function ShoppingScreen() {
 
     // In select mode on web, no swipe needed
     if (selectMode.isSelectMode) {
-      return content;
+      return content({});
     }
 
     return (
       <SwipeableListItem
         onDelete={() => handleDelete(item.id)}
+        onEdit={() => openEditModal(item)}
         deleteConfirmTitle={t("shopping.deleteItem")}
         deleteConfirmMessage={t("shopping.deleteConfirm", { name: item.name })}
       >

@@ -263,6 +263,8 @@ export const createAccessRequestSchema = z.object({
 export const approveAccessRequestSchema = z.object({
   verificationCode: z.string().regex(/^\d{6}$/),
   sealedHK: z.string().min(1),
+  keyEpoch: z.number().int().min(1).optional(),
+  olderKeys: z.array(z.object({ epoch: z.number().int().min(1), sealedHK: z.string().min(1).max(2048) })).max(200).optional(),
 });
 
 export const rejectAccessRequestSchema = z.object({}).strict();

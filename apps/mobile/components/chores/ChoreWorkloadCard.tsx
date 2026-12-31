@@ -83,7 +83,7 @@ export function ChoreWorkloadCard({ chores, members, myId, onSuggestSwap }: Prop
               accessible
               accessibilityLabel={t("chorePlanning.memberLoad", { name: name(bar.memberId), points: formatEffort(bar.effort, i18n.language), turns: bar.turns })}
             >
-              <View style={{ flexDirection: "row", justifyContent: "space-between", marginBottom: 4 }}>
+              <View style={{ flexDirection: "row", flexWrap: "wrap", columnGap: 8, justifyContent: "space-between", marginBottom: 4 }}>
                 <Text style={{ fontSize: 14, fontWeight: bar.isMe ? "700" : "500", color: colors.text }}>{name(bar.memberId)}</Text>
                 <Text style={{ fontSize: 13, color: colors.textSecondary }}>
                   {t("chorePlanning.pointsAndTurns", { points: formatEffort(bar.effort, i18n.language), turns: bar.turns })}

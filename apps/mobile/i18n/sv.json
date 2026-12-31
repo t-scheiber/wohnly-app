@@ -405,7 +405,13 @@
     "contactSupport": "Kontakta support",
     "contactSupportSubtitle": "FAQ, felsökning och e-post",
     "help": "Hjälp",
-    "legalAndSupport": "Support och juridik"
+    "legalAndSupport": "Support och juridik",
+    "rateApp": "Betygsätt Wohnly",
+    "rateAppSubtitle": "Öppnar sidan i butiken",
+    "shareApp": "Dela Wohnly",
+    "shareAppSubtitle": "Skicka länken till någon du känner",
+    "shareAppMessage": "Wohnly samlar gemensamma utgifter, hushållssysslor och inköpslistor på ett ställe:",
+    "linkCopied": "Länk kopierad"
   },
   "settings": {
     "title": "Inställningar",
@@ -524,10 +530,6 @@
     "selectMode": "Välj flera objekt för massåtgärder"
   },
   "onboarding": {
-    "step5Title": "Överallt där du är",
-    "step5Desc": "Wohnly finns för Android, iOS, webben och datorn. Dina data hålls synkroniserade på alla dina enheter.",
-    "step1Title": "Skapa och hantera listor",
-    "step1Desc": "Organisera ditt hushåll med inköpslistor, uppgifter, sysslor och mer. Allt synkroniseras i realtid mellan alla medlemmar.",
     "step2TitleMobile": "Svep för att ta bort",
     "step2DescMobile": "Svep åt vänster på ett objekt för att snabbt ta bort det från dina listor.",
     "step2TitleWeb": "Välj och ta bort",
@@ -536,14 +538,9 @@
     "step3DescMobile": "Tryck på en syssla, händelse eller utgift för att redigera den. För uppgifter och inköp bockar ett tryck av, och håller du ned redigerar du.",
     "step3TitleWeb": "Ändra allt senare",
     "step3DescWeb": "Klicka på en syssla, händelse eller utgift för att redigera den. För uppgifter och inköp bockar ett klick av, och pennan redigerar.",
-    "step4Title": "Bjud in ditt hushåll",
     "step4Desc": "Dela din inbjudningskod med familj eller rumskompisar så att alla kan samarbeta om listor och uppgifter.",
-    "skip": "Hoppa över",
-    "next": "Nästa",
-    "done": "Kom igång",
     "namePromptBody": "Medlemmarna i ditt hushåll ser det här namnet, så att de vet vem du är.",
     "namePromptTitle": "Vad heter du?",
-    "progressA11y": "Steg {{current}} av {{total}}",
     "saveNameFailed": "Namnet kunde inte sparas. Försök igen.",
     "yourName": "Ditt namn"
   },
@@ -767,7 +764,8 @@
     "errors": {
       "noKey": "Din krypteringsnyckel har inte laddats än. Försök igen om en stund.",
       "noPubKey": "Begäran saknar enhetens nyckeldata.",
-      "notLinked": "Den här enheten är inte länkad till ditt hushåll än. Öppna ”{{tab}}” och tryck på ”{{button}}”."
+      "notLinked": "Den här enheten är inte länkad till ditt hushåll än. Öppna ”{{tab}}” och tryck på ”{{button}}”.",
+      "lockedEntry": "Den här posten sparades med en äldre nyckel som den här enheten inte har än. Öppna Wohnly på en annan enhet i ditt hushåll och försök igen."
     },
     "help": {
       "invitePeople": {
@@ -810,7 +808,8 @@
       "ownerDescription": "Kan bjuda in personer, godkänna nya enheter och ändra roller.",
       "memberDescription": "Kan använda allt som hushållet delar.",
       "title": "Roll för {{name}}"
-    }
+    },
+    "lockedEntry": "Låst post"
   },
   "forceUpdate": {
     "title": "Uppdatering krävs",
@@ -821,7 +820,11 @@
     "previousMonth": "Föregående månad",
     "nextMonth": "Nästa månad",
     "allDay": "Hela dagen",
-    "deleteItemConfirm": "Radera \"{{title}}\"?"
+    "deleteItemConfirm": "Radera \"{{title}}\"?",
+    "typeEvent": "Händelse",
+    "typeChore": "Syssla",
+    "typeBill": "Räkning",
+    "typeCalendar": "Kalender"
   },
   "deleteAccount": {
     "confirmMessage": "Den här åtgärden är permanent och kan inte ångras. All din data raderas för alltid.",

@@ -402,7 +402,13 @@
     "contactSupport": "고객 지원 문의",
     "contactSupportSubtitle": "FAQ, 문제 해결, 이메일",
     "help": "도움말",
-    "legalAndSupport": "지원 및 법적 고지"
+    "legalAndSupport": "지원 및 법적 고지",
+    "rateApp": "Wohnly 평가하기",
+    "rateAppSubtitle": "스토어 페이지를 열어요",
+    "shareApp": "Wohnly 공유하기",
+    "shareAppSubtitle": "아는 사람에게 링크를 보내요",
+    "shareAppMessage": "Wohnly는 공동 지출, 집안일, 장보기 목록을 한곳에서 관리해요:",
+    "linkCopied": "링크를 복사했어요"
   },
   "settings": {
     "title": "설정",
@@ -521,10 +527,6 @@
     "selectMode": "여러 항목을 선택해서 한꺼번에 작업할 수 있어요"
   },
   "onboarding": {
-    "step5Title": "언제 어디서나",
-    "step5Desc": "Wohnly는 Android, iOS, 웹, 데스크톱에서 사용할 수 있어요. 데이터는 모든 기기에서 동기화돼요.",
-    "step1Title": "목록 만들기 및 관리",
-    "step1Desc": "장보기 목록, 할 일, 집안일 등으로 하우스홀드를 정리해 보세요. 모든 내용이 모든 멤버에게 실시간으로 동기화돼요.",
     "step2TitleMobile": "스와이프해서 삭제",
     "step2DescMobile": "항목을 왼쪽으로 스와이프하면 목록에서 바로 삭제돼요.",
     "step2TitleWeb": "선택 및 삭제",
@@ -533,14 +535,9 @@
     "step3DescMobile": "집안일, 일정, 지출은 탭해서 수정해요. 할 일과 장보기에서는 탭하면 완료 표시가 되고, 길게 누르면 수정할 수 있어요.",
     "step3TitleWeb": "나중에 무엇이든 바꿀 수 있어요",
     "step3DescWeb": "집안일, 일정, 지출은 클릭해서 수정해요. 할 일과 장보기에서는 클릭하면 완료 표시가 되고, 연필을 누르면 수정할 수 있어요.",
-    "step4Title": "하우스홀드 멤버 초대",
     "step4Desc": "가족이나 룸메이트와 초대 코드를 공유하면 모두 함께 목록과 할 일을 관리할 수 있어요.",
-    "skip": "건너뛰기",
-    "next": "다음",
-    "done": "시작하기",
     "namePromptBody": "하우스홀드 멤버들이 이 이름으로 나를 알아볼 수 있어요.",
     "namePromptTitle": "이름이 뭐예요?",
-    "progressA11y": "{{total}}단계 중 {{current}}단계",
     "saveNameFailed": "이름을 저장하지 못했어요. 다시 시도해 주세요.",
     "yourName": "내 이름"
   },
@@ -763,7 +760,8 @@
     "errors": {
       "noKey": "암호화 키가 아직 로드되지 않았어요. 잠시 후 다시 시도해 주세요.",
       "noPubKey": "이 요청에는 기기 키 정보가 없어요.",
-      "notLinked": "이 기기는 아직 가구에 연결되지 않았어요. ‘{{tab}}’을(를) 열고 ‘{{button}}’을(를) 탭하세요."
+      "notLinked": "이 기기는 아직 가구에 연결되지 않았어요. ‘{{tab}}’을(를) 열고 ‘{{button}}’을(를) 탭하세요.",
+      "lockedEntry": "이 항목은 이 기기에 아직 없는 이전 키로 저장되었어요. 가구의 다른 기기에서 Wohnly를 연 다음 다시 시도하세요."
     },
     "help": {
       "invitePeople": {
@@ -806,7 +804,8 @@
       "ownerDescription": "사람을 초대하고, 새 기기를 승인하고, 역할을 바꿀 수 있어요.",
       "memberDescription": "하우스홀드에서 공유하는 모든 기능을 사용할 수 있어요.",
       "title": "{{name}} 님의 역할"
-    }
+    },
+    "lockedEntry": "잠긴 항목"
   },
   "forceUpdate": {
     "title": "업데이트 필요",
@@ -817,7 +816,11 @@
     "previousMonth": "이전 달",
     "nextMonth": "다음 달",
     "allDay": "종일",
-    "deleteItemConfirm": "\"{{title}}\" 항목을 삭제할까요?"
+    "deleteItemConfirm": "\"{{title}}\" 항목을 삭제할까요?",
+    "typeEvent": "일정",
+    "typeChore": "집안일",
+    "typeBill": "청구서",
+    "typeCalendar": "캘린더"
   },
   "deleteAccount": {
     "confirmMessage": "이 작업은 영구적이며 되돌릴 수 없어요. 모든 데이터가 영구적으로 삭제돼요.",
