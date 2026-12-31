@@ -1,7 +1,7 @@
 {
   "name": "@wohnly/mobile",
   "main": "expo-router/entry",
-  "version": "1.7.4",
+  "version": "1.7.9",
   "scripts": {
     "start": "cross-env EXPO_UNSTABLE_MCP_SERVER=1 expo start",
     "android": "expo run:android",
@@ -51,6 +51,7 @@
     "expo-symbols": "~57.0.0",
     "expo-system-ui": "~57.0.4",
     "expo-text-extractor": "^2.0.0",
+    "expo-tracking-transparency": "~57.0.2",
     "expo-web-browser": "~57.0.3",
     "i18next": "^26.0.7",
     "libsodium-wrappers": "^0.8.2",

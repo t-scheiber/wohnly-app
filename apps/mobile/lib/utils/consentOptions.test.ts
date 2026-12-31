@@ -2,6 +2,7 @@
 import assert from "node:assert/strict";
 import test from "node:test";
 import config from "../../app.json";
+import { bannerRequestOptions } from "./bannerConsent";
 import { consentRequestOptions } from "./consentOptions";
 
 test("store builds use the real location", () => {
@@ -24,4 +25,9 @@ test("AdMob measurement waits for the consent and free-account check on both pla
   const options = plugin[1];
   assert.ok(typeof options === "object" && "delayAppMeasurementInit" in options);
   assert.equal(options.delayAppMeasurementInit, true);
+});
+
+test("native banner requests are non-personalized and the iOS prompt explains ad measurement", () => {
+  assert.deepEqual(bannerRequestOptions, { requestNonPersonalizedAdsOnly: true });
+  assert.match(config.expo.ios.infoPlist.NSUserTrackingUsageDescription, /measure non-personalized ads/);
 });

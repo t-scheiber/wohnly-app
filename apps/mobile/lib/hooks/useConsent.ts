@@ -5,7 +5,7 @@
  * The rules for when banners may load live in adConsentController.
  */
 import { useEffect, useSyncExternalStore } from "react";
-import { Platform } from "react-native";
+import { AppState, Platform } from "react-native";
 import { AD_QA_ENABLED, nativeAds } from "@/lib/ads";
 import { consentRequestOptions } from "@/lib/utils/consentOptions";
 import {
@@ -17,6 +17,14 @@ import {
 const MobileAds = nativeAds?.default ?? nativeAds?.MobileAds;
 const AdsConsent = nativeAds?.AdsConsent;
 
+function appleTracking() {
+  const tracking: typeof import("expo-tracking-transparency") = require("expo-tracking-transparency");
+  if (Platform.OS !== "ios" || !tracking.isAvailable()) {
+    throw new Error("Apple tracking permission is unavailable.");
+  }
+  return tracking;
+}
+
 const stateListeners = new Set<() => void>();
 
 // Native only. Without the SDK module nothing may load, so ads stay off.
@@ -24,6 +32,10 @@ const controller: AdConsentController | null =
   Platform.OS !== "web" && AdsConsent
     ? createAdConsentController(
         {
+          tracking: Platform.OS === "android" ? "android" : {
+            read: async () => appleTracking().getTrackingPermissionsAsync(),
+            request: async () => appleTracking().requestTrackingPermissionsAsync(),
+          },
           gatherConsent: () =>
             AdsConsent.gatherConsent(
               consentRequestOptions(AD_QA_ENABLED, nativeAds?.AdsConsentDebugGeography?.EEA),
@@ -53,7 +65,7 @@ function useConsentState<K extends keyof AdConsentState>(key: K, fallback: AdCon
 }
 
 /**
- * True once a confirmed-free account has UMP permission to request ads and
+ * True once a confirmed-free account has Google consent, iOS permission where applicable, and
  * the SDK started. Web stays true because AdSense does not use this gate.
  */
 export function useAdsReady() {
@@ -82,8 +94,16 @@ export async function showAdPrivacyOptions(): Promise<void> {
  */
 export function useConsent(canShowAds: boolean) {
   useEffect(() => {
-    void controller?.setFreeAccount(canShowAds);
-    return () => { void controller?.setFreeAccount(false); };
+    if (!controller) return;
+    const subscription = Platform.OS === "ios"
+      ? AppState.addEventListener("change", (state) => { void controller.setAppState(state); })
+      : undefined;
+    if (subscription) void controller.setAppState(AppState.currentState);
+    void controller.setFreeAccount(canShowAds);
+    return () => {
+      subscription?.remove();
+      void controller.setFreeAccount(false);
+    };
   }, [canShowAds]);
 }
 

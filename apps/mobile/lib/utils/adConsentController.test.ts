@@ -25,6 +25,7 @@ const DENIED: AdConsentInfo = { canRequestAds: false, privacyOptionsRequirementS
 function setup(overrides: Partial<AdConsentDeps> = {}) {
   const calls = { gather: 0, info: 0, form: 0, init: 0 };
   const deps: AdConsentDeps = {
+    tracking: "android",
     gatherConsent: async () => void calls.gather++,
     getConsentInfo: async () => (calls.info++, ALLOWED),
     getGdprApplies: async () => true,
@@ -32,7 +33,7 @@ function setup(overrides: Partial<AdConsentDeps> = {}) {
     showPrivacyOptionsForm: async () => void calls.form++,
     initializeSdk: async () => void calls.init++,
   };
-  const wrap = <K extends keyof AdConsentDeps>(key: K): AdConsentDeps[K] => {
+  const wrap = <K extends Exclude<keyof AdConsentDeps, "tracking">>(key: K): AdConsentDeps[K] => {
     const base = deps[key];
     const override = overrides[key];
     if (!override) return base;
@@ -42,6 +43,7 @@ function setup(overrides: Partial<AdConsentDeps> = {}) {
     }) as AdConsentDeps[K];
   };
   const controller = createAdConsentController({
+    tracking: overrides.tracking ?? deps.tracking,
     gatherConsent: wrap("gatherConsent"),
     getGdprApplies: overrides.getGdprApplies ?? deps.getGdprApplies,
     getTCModel: overrides.getTCModel ?? deps.getTCModel,
@@ -330,4 +332,129 @@ test("only an explicit and consistent not-required result can bypass the consent
     assert.equal(calls.init, Number(allowed));
     assert.equal(reads, 0);
   }
+});
+
+const granted = { status: "granted", granted: true, canAskAgain: false };
+const denied = { status: "denied", granted: false, canAskAgain: false };
+const undecided = { status: "undetermined", granted: false, canAskAgain: true };
+
+test("iOS requires explicit Google consent before asking Apple, even if UMP permits limited ads", async () => {
+  for (const overrides of [
+    { getConsentInfo: async () => DENIED },
+    { getGdprApplies: async () => false, getConsentInfo: async () => ({
+      ...ALLOWED, status: "NOT_REQUIRED", privacyOptionsRequirementStatus: "NOT_REQUIRED",
+    }) },
+    { getTCModel: async () => ({ ...accepted, vendorConsents: new Set<number>() }) },
+    { getTCModel: async () => ({ ...accepted, purposeConsents: new Set<number>() }) },
+    { gatherConsent: async () => { throw new Error("offline"); } },
+  ]) {
+    let reads = 0;
+    const { controller, calls } = setup({
+      ...overrides, tracking: { read: async () => (reads++, undecided), request: async () => granted },
+    });
+    await controller.setFreeAccount(true);
+    assert.equal(reads, 0);
+    assert.equal(calls.init, 0);
+    assert.equal(controller.getState().adsReady, false);
+  }
+});
+
+test("denied, restricted, unavailable or inconsistent Apple permission hides ads without prompting", async () => {
+  for (const read of [
+    async () => denied, async () => ({ ...denied, status: "restricted" }),
+    async () => ({ ...undecided, canAskAgain: false }), async () => ({ ...granted, granted: false }),
+    async () => { throw new Error("unavailable"); },
+  ]) {
+    let prompts = 0;
+    const { controller, calls } = setup({ tracking: { read, request: async () => (prompts++, granted) } });
+    await controller.setFreeAccount(true);
+    assert.equal(prompts, 0);
+    assert.equal(calls.init, 0);
+    assert.equal(controller.getState().adsReady, false);
+  }
+});
+
+test("iOS checks the prompt result and current permission before starting ads", async () => {
+  for (const [result, current, expected] of [
+    [granted, granted, true], [granted, denied, false], [denied, granted, false], [undecided, undecided, false],
+  ] as const) {
+    let prompts = 0;
+    const { controller, calls } = setup({ tracking: {
+      read: async () => prompts ? current : undecided,
+      request: async () => (prompts++, result),
+    } });
+    await controller.setFreeAccount(true);
+    assert.equal(prompts, 1);
+    assert.equal(controller.getState().adsReady, expected);
+    assert.equal(calls.init, Number(expected));
+  }
+});
+
+test("returning from Settings rechecks Apple permission and never reuses a stale grant", async () => {
+  let choice = granted;
+  const { controller, calls } = setup({ tracking: {
+    read: async () => choice, request: async () => { throw new Error("unexpected prompt"); },
+  } });
+  await controller.setAppState("inactive");
+  await controller.setFreeAccount(true);
+  assert.equal(calls.gather, 0);
+  await controller.setAppState("active");
+  assert.equal(controller.getState().adsReady, true);
+  await controller.setAppState("inactive");
+  assert.equal(controller.getState().adsReady, false);
+  await controller.setAppState("background");
+  choice = denied;
+  await controller.setAppState("active");
+  assert.equal(controller.getState().adsReady, false);
+  await controller.setAppState("background");
+  choice = granted;
+  await controller.setAppState("active");
+  assert.equal(controller.getState().adsReady, true);
+  assert.equal(calls.init, 1);
+});
+
+test("an Apple dialog can temporarily deactivate the app, but an upgrade cancels its result", { timeout: 3000 }, async () => {
+  for (const upgrade of [false, true]) {
+    const prompt = deferred<typeof granted>();
+    const started = deferred<void>();
+    let prompts = 0;
+    const { controller, calls } = setup({ tracking: {
+      read: async () => prompts ? granted : undecided,
+      request: async () => { prompts++; started.resolve(); return prompt.promise; },
+    } });
+    const first = controller.setFreeAccount(true);
+    await started.promise;
+    await controller.setAppState("inactive");
+    if (upgrade) await controller.setFreeAccount(false);
+    prompt.resolve(granted);
+    await first;
+    assert.equal(calls.init, 0);
+    await controller.setAppState("active");
+    assert.equal(controller.getState().adsReady, !upgrade);
+    assert.equal(prompts, 1);
+    assert.equal(calls.init, Number(!upgrade));
+  }
+});
+
+test("changing Google consent while Apple permission is being read cancels the prompt", { timeout: 3000 }, async () => {
+  const reading = deferred<void>();
+  const result = deferred<typeof undecided>();
+  let prompts = 0;
+  let consent = accepted;
+  const { controller, calls } = setup({
+    getTCModel: async () => consent,
+    tracking: {
+      read: async () => { reading.resolve(); return result.promise; },
+      request: async () => (prompts++, granted),
+    },
+  });
+  const first = controller.setFreeAccount(true);
+  await reading.promise;
+  consent = { ...accepted, vendorConsents: new Set<number>() };
+  await controller.showPrivacyOptions();
+  result.resolve(undecided);
+  await first;
+  assert.equal(prompts, 0);
+  assert.equal(calls.init, 0);
+  assert.equal(controller.getState().adsReady, false);
 });

@@ -2,7 +2,20 @@ import { permitsBanner, type AdConsentInfo, type BannerConsentReader } from "./b
 
 export type { AdConsentInfo } from "./bannerConsent";
 
+interface Permission {
+  status: string;
+  granted: boolean;
+  canAskAgain: boolean;
+}
+
+const authorized = (permission: Permission) =>
+  permission.status === "granted" && permission.granted === true;
+
 export interface AdConsentDeps extends BannerConsentReader {
+  tracking: "android" | {
+    read(): Promise<Permission>;
+    request(): Promise<Permission>;
+  };
   /** UMP requestInfoUpdate + loadAndShowConsentFormIfRequired. */
   gatherConsent(): Promise<unknown>;
   getConsentInfo(): Promise<AdConsentInfo | null | undefined>;
@@ -24,6 +37,9 @@ export function createAdConsentController(
 ) {
   const state: AdConsentState = { adsReady: false, privacyOptionsRequired: false };
   let freeAccount = false;
+  let active = true;
+  let resume = false;
+  let prompt: Promise<Permission> | null = null;
   // Every start, refresh or status change bumps the run. Older async work
   // that resolves later sees a different run and drops its result.
   let run = 0;
@@ -64,6 +80,33 @@ export function createAdConsentController(
     return sdkStarting;
   }
 
+  // iOS can become inactive while displaying either system dialog. Defer
+  // the next step until the app becomes active without reopening a dialog.
+  function canProceed(id: number) {
+    if (!isCurrent(id)) return false;
+    if (!active) resume = true;
+    return active;
+  }
+
+  async function hasTrackingPermission(id: number, info: AdConsentInfo) {
+    const tracking = deps.tracking;
+    if (tracking === "android") return true;
+    // A regional exemption is not an affirmative choice on iOS.
+    if (info.status !== "OBTAINED") return false;
+    try {
+      const current = await tracking.read();
+      if (!canProceed(id)) return false;
+      if (current.status !== "undetermined") return authorized(current);
+      if (current.canAskAgain !== true) return false;
+      prompt ??= tracking.request().finally(() => { prompt = null; });
+      const result = await prompt;
+      if (!authorized(result) || !canProceed(id)) return false;
+      return authorized(await tracking.read());
+    } catch {
+      return false;
+    }
+  }
+
   async function applyConsentInfo(id: number, completed: boolean) {
     let info: AdConsentInfo | null | undefined;
     try {
@@ -84,10 +127,10 @@ export function createAdConsentController(
       if (isCurrent(id)) update({ adsReady: false });
       return;
     }
-    if (!isCurrent(id)) return;
+    if (!canProceed(id) || !await hasTrackingPermission(id, info) || !canProceed(id)) return;
 
     const started = await startSdk();
-    if (!isCurrent(id)) return;
+    if (!canProceed(id)) return;
     update({ adsReady: started });
   }
 
@@ -95,6 +138,11 @@ export function createAdConsentController(
   async function start() {
     if (!freeAccount) return;
     const id = ++run;
+    if (!canProceed(id)) return;
+    if (prompt) {
+      await prompt.catch(() => {});
+      if (!canProceed(id)) return;
+    }
     // A free account can return while the previous form is still open.
     // Wait for dismissal before reading the new choice or showing another form.
     if (privacyForm) {
@@ -120,6 +168,21 @@ export function createAdConsentController(
   return {
     getState: (): AdConsentState => ({ ...state }),
 
+    async setAppState(next: string | null) {
+      active = next === "active";
+      if (!active) {
+        if (next !== "inactive" || state.adsReady) {
+          run++;
+          resume = true;
+          update({ adsReady: false });
+        }
+        return;
+      }
+      if (!resume) return;
+      resume = false;
+      await start();
+    },
+
     /**
      * Pass the latest confirmed-free status. Turning it on gathers consent;
      * turning it off hides ads at once and cancels work still in flight.
@@ -129,6 +192,7 @@ export function createAdConsentController(
       freeAccount = next;
       run++;
       if (!next) {
+        resume = false;
         update({ adsReady: false });
         return Promise.resolve();
       }
@@ -146,6 +210,7 @@ export function createAdConsentController(
       let completed = false;
       privacyForm = (async () => {
         if (gathering) await gathering;
+        if (prompt) await prompt.catch(() => {});
         if (id !== run) return;
         await deps.showPrivacyOptionsForm();
         completed = true;
