@@ -4,7 +4,7 @@ import { Colors } from "@/constants/Colors";
 import { useColorScheme } from "@/hooks/use-color-scheme";
 import { TITLE_MAX_FONT_SCALE } from "@/constants/typography";
 
-const EFFECTIVE_DATE = "2026-12-30";
+const EFFECTIVE_DATE = "2026-12-31";
 const CONTACT_EMAIL = "privacy@wohnly.app";
 
 function Section({ title, children, colors }: { title: string; children: React.ReactNode; colors: typeof Colors.light }) {
@@ -142,7 +142,7 @@ export default function PrivacyPolicyScreen() {
             may show a link to Mietfaden labelled as an advertisement. The link is included
             in the app and opens the Mietfaden website only when you tap it.
           </Bullet>
-          <Bullet colors={colors}>Google AdSense: shows ads in some of the public guides on wohnly.app, not inside the web or desktop app. Google and its partners may use cookies, your IP address and similar identifiers to show and measure those ads. Google explains how it uses this data at policies.google.com/technologies/partner-sites.</Bullet>
+          <Bullet colors={colors}>Google ads are off on our public guides. Google provides the consent form. To decide whether to show a promotion, we check your session and billing records while the guide is open. Only a confirmed free account can see a link to Mietfaden, a tool for checking rent changes in Austria. The link opens only when you follow it. We store a yes or no flag on your account until account deletion. Only a new web sign-up can turn it on. Signing in to an app or starting checkout turns it off permanently, even if you cancel. The guide gets no account details. These checks do not send your identity or billing records to Google or Mietfaden.</Bullet>
           <Bullet colors={colors}>When required by law or to protect the safety of our users</Bullet>
         </Section>
 
