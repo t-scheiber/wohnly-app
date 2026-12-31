@@ -18,6 +18,8 @@ model User {
   emailVerified            Boolean   @default(false)
   image                    String?
   lang                     String    @default("en")
+  /// New browser-only accounts lose eligibility before any store session or checkout.
+  guideWebOnly             Boolean   @default(false)
   personalKeyEpoch         Int       @default(1)
   personalKeyInitializedAt DateTime?
   createdAt                DateTime  @default(now())

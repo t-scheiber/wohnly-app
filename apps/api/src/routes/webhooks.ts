@@ -1,4 +1,5 @@
 import { Hono } from "hono";
+import { endGuideAccess } from "../lib/guide-access.js";
 import { prisma } from "../lib/prisma.js";
 import { getEntitlements } from "../lib/entitlements.js";
 import { requireAuth } from "../middleware/auth.js";
@@ -119,6 +120,7 @@ app.post("/revenuecat", async (c) => {
   // Delivery can be out of order. A refund arriving first must also block a late
   // purchase retry. Only a newer refund reversal can reactivate that transaction.
   // Never transfer a transaction between accounts or grant access to deleted users.
+  await endGuideAccess(userId);
   await prisma.$executeRaw`
     INSERT INTO "RevenueCatPurchase" ("userId", "store", "transactionId", "active", "eventAt")
     SELECT "id", ${event.store}, ${transactionId}, ${!refunded}, ${new Date(event.event_timestamp_ms)}
@@ -165,6 +167,7 @@ app.post("/stripe/checkout", requireAuth, async (c) => {
   const user = await prisma.user.findUnique({ where: { id: userId } });
   const appUrl = process.env.APP_URL || "https://wohnly.app";
 
+  await endGuideAccess(userId);
   const session = await stripe.checkout.sessions.create({
     mode: "payment",
     line_items: [{ price, quantity: 1 }],
@@ -217,7 +220,10 @@ app.post("/stripe", async (c) => {
           ? session.payment_intent
           : session.payment_intent?.id;
 
-        if (paymentIntentId) await recordStripePayment(userId, paymentIntentId);
+        if (paymentIntentId) {
+          await endGuideAccess(userId);
+          await recordStripePayment(userId, paymentIntentId);
+        }
       }
       break;
     }

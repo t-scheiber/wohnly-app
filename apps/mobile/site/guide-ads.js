@@ -5,13 +5,15 @@ export function startGuideAds(subscribeAccess, googleMode) {
   const local = box.querySelector("a");
   const template = box.querySelector("template");
   let confirmedFree = false;
+  let pushed = false;
   let mode = "hidden";
   let displayed = "hidden";
   let reset = () => {};
 
   function render() {
-    const next = !confirmedFree || mode === "hidden" ? "hidden"
-      : navigator.onLine === false ? "local" : mode;
+    let next = confirmedFree && navigator.onLine === true ? mode : "hidden";
+    // A return to this document must not refresh paid inventory.
+    if (pushed && next === "nonpersonalized" && displayed !== next) next = "local";
     if (displayed === next) return;
     reset();
     reset = () => {};
@@ -26,10 +28,13 @@ export function startGuideAds(subscribeAccess, googleMode) {
     const slot = template.content.firstElementChild.cloneNode(true);
     const ads = window.adsbygoogle = window.adsbygoogle || [];
     ads.pauseAdRequests = 1;
-    ads.requestNonPersonalizedAds = next === "personalized" ? 0 : 1;
+    ads.requestNonPersonalizedAds = 1;
     let script;
-    const failed = () => {
-      if (!active) return;
+    let failing = false;
+    const failed = async () => {
+      if (!active || failing) return;
+      failing = true;
+      if (!await access.check() || !active) return;
       reset();
       local.hidden = false;
     };
@@ -47,11 +52,15 @@ export function startGuideAds(subscribeAccess, googleMode) {
       slot.remove();
       script?.remove();
     };
-    function request() {
-      if (!active) return;
+    let requested = false;
+    async function request() {
+      if (!active || requested || failing) return;
+      requested = true;
+      if (!await access.check() || !active || failing) return;
       observer.observe(slot, { attributes: true, attributeFilter: ["data-ad-status"] });
       box.append(slot);
       try {
+        pushed = true;
         window.adsbygoogle.pauseAdRequests = 0;
         window.adsbygoogle.push({});
       } catch {
@@ -72,6 +81,7 @@ export function startGuideAds(subscribeAccess, googleMode) {
   }
 
   function onChoice(data, success) {
+    const previous = mode;
     mode = "hidden";
     if (!success || data?.cmpStatus === "error") {
       mode = "local";
@@ -80,7 +90,7 @@ export function startGuideAds(subscribeAccess, googleMode) {
       mode = "local";
       // Outside a verified TCF decision, other regional controls may
       // still apply. An absent vendor map is not permission.
-      if (data.gdprApplies === true && data.vendor?.disclosedVendors?.[755] === true &&
+      if (template.dataset.googleEnabled === "true" && data.gdprApplies === true && data.vendor?.disclosedVendors?.[755] === true &&
           data.publisher?.restrictions && typeof data.tcString === "string" &&
           /^C[\w-]{41,}(?:\.[\w-]+)+$/.test(data.tcString)) {
         mode = googleMode({
@@ -89,13 +99,13 @@ export function startGuideAds(subscribeAccess, googleMode) {
           vendorConsent: data.vendor.consents?.[755],
           vendorInterest: data.vendor.legitimateInterests?.[755],
           restriction: id => data.publisher.restrictions[id]?.[755],
-        }, true);
+        }, false);
       }
     }
-    render();
+    if (previous !== mode) access.setEnabled(mode !== "hidden");
   }
 
-  subscribeAccess(free => {
+  const access = subscribeAccess(free => {
     confirmedFree = free === true;
     render();
   });
@@ -104,10 +114,4 @@ export function startGuideAds(subscribeAccess, googleMode) {
   googlefc.callbackQueue.push({ CONSENT_API_READY: () => {
     if (typeof window.__tcfapi === "function") window.__tcfapi("addEventListener", 2, onChoice);
   } });
-  window.addEventListener("offline", render);
-  window.addEventListener("online", render);
-  window.addEventListener("pagehide", () => {
-    confirmedFree = false;
-    render();
-  });
 }

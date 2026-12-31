@@ -21,7 +21,12 @@ config.resolver.resolveRequest = (context, moduleName, platform) => {
   ) {
     return { type: "empty" };
   }
-  return context.resolveRequest(context, moduleName, platform);
+  const result = context.resolveRequest(context, moduleName, platform);
+  if (platform === "web" && process.env.WOHNLY_PUBLIC_SITE === "1" &&
+      result.type === "sourceFile" && result.filePath === require.resolve("./app/privacy-policy.tsx")) {
+    return { type: "sourceFile", filePath: require.resolve("./site/privacy.generated.tsx") };
+  }
+  return result;
 };
 
 module.exports = config;

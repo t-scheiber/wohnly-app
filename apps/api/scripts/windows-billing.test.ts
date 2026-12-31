@@ -79,7 +79,9 @@ test("Windows licenses follow one account and expire independently of Stripe and
   assert.equal((await call("/ticket", buyer, ticket)).status, 409);
   process.env.MS_STORE_SALES_ENABLED = "true";
   assert.equal((await call("/ticket", other, ticket)).status, 400);
+  await prisma.user.update({ where: { id: buyer }, data: { guideWebOnly: true } });
   const created = await call("/ticket", buyer, ticket);
+  assert.equal((await prisma.user.findUniqueOrThrow({ where: { id: buyer } })).guideWebOnly, false);
   assert.equal(created.headers.get("cache-control"), "no-store");
   assert.deepEqual(await created.json(), { publisherUserId: publisherId(buyer), serviceTicket: "mint" });
   assert.equal((await call("/verify", other, { key })).status, 503);

@@ -1,4 +1,5 @@
 export type EventPayload =
+  | { type: "guide.closed"; userId: string }
   | {
       type: "access.request.created";
       householdId: string;

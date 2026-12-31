@@ -1,4 +1,6 @@
 import { betterAuth } from "better-auth";
+import { addOAuthServerContext, createAuthMiddleware, getOAuthState } from "better-auth/api";
+import { closeGuides, endGuideAccess } from "./lib/guide-access.js";
 import { prismaAdapter } from "better-auth/adapters/prisma";
 import { bearer } from "better-auth/plugins/bearer";
 import { expo } from "@better-auth/expo";
@@ -11,6 +13,40 @@ export const auth = betterAuth({
   database: prismaAdapter(prisma, { provider: "postgresql" }),
   baseURL: process.env.BETTER_AUTH_URL ?? "http://localhost:3001",
   secret: process.env.BETTER_AUTH_SECRET ?? "dev-secret-change-in-production-32chars",
+
+  // Only a new browser signup can establish web-only history. Authenticated
+  // clients cannot opt themselves in through profile updates or OAuth data.
+  hooks: {
+    before: createAuthMiddleware(async ctx => {
+      if (ctx.path !== "/sign-in/social") return;
+      // Changing accounts can replace a cookie without deleting the former
+      // session. Invalidate open guides before starting the switch.
+      const previous = await ctx.getSignedCookie(ctx.context.authCookies.sessionToken.name, ctx.context.secret);
+      if (previous) {
+        const current = await ctx.context.internalAdapter.findSession(previous);
+        if (current) closeGuides(current.session.userId);
+      }
+      if (!ctx.body?.idToken &&
+          ctx.body?.callbackURL === "https://wohnly.app" &&
+          ctx.headers?.get("sec-fetch-site") === "same-site" &&
+          ["https://wohnly.app", "https://www.wohnly.app"].includes(ctx.headers.get("origin") ?? "")) {
+        await addOAuthServerContext({ webSignup: true });
+      }
+    }),
+  },
+  databaseHooks: {
+    user: { create: { before: async user => ({
+      data: { ...user, guideWebOnly: (await getOAuthState())?.serverContext?.webSignup === true },
+    }) } },
+    session: {
+      create: { before: async session => {
+        if ((await getOAuthState())?.serverContext?.webSignup !== true) {
+          await endGuideAccess(session.userId);
+        }
+      } },
+      delete: { after: async session => { closeGuides(session.userId); } },
+    },
+  },
 
   emailAndPassword: {
     enabled: false,
@@ -62,6 +98,7 @@ export const auth = betterAuth({
 
   user: {
     additionalFields: {
+      guideWebOnly: { type: "boolean", input: false, returned: false, required: false },
       lang: {
         type: "string",
         required: false,

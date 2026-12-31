@@ -51,7 +51,9 @@ test("refunds, reversals, retries and multiple purchases", {
     assert.equal(response.status, 200);
   }
   const pro = async () => (await getEntitlements(userId)).pro;
+  await prisma.user.update({ where: { id: userId }, data: { guideWebOnly: true } });
   await deliver(event.type, 0);
+  assert.equal((await prisma.user.findUniqueOrThrow({ where: { id: userId } })).guideWebOnly, false);
   assert.equal(await pro(), true);
   await deliver("CANCELLATION", 1, { app_user_id: other });
   assert.equal(await pro(), true);
