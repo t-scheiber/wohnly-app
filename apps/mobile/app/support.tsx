@@ -105,7 +105,7 @@ export default function SupportScreen() {
             {t("support.faqDeleteQ", "How do I delete my account?")}
           </Text>
           <Paragraph colors={colors}>
-            {t("support.faqDeleteA", "Go to Settings and scroll to the bottom to find 'Delete Account'. This will permanently remove your account and all personal data from our systems.")}
+            {t("support.faqDeleteA", "Go to Settings and scroll to the bottom to find 'Delete Account'.")}{" "}{t("deleteAccount.retainedData")}
           </Paragraph>
         </Section>
 
