@@ -24,4 +24,10 @@ config.resolver.resolveRequest = (context, moduleName, platform) => {
   return context.resolveRequest(context, moduleName, platform);
 };
 
+// Only the public site describes all released app versions. Desktop also
+// targets web, but it runs the standard Expo export without this flag.
+if (process.env.WOHNLY_PUBLIC_SITE === "1") {
+  config.transformer.babelTransformerPath = require.resolve("./scripts/public-policy.cjs");
+}
+
 module.exports = config;
