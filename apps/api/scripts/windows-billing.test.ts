@@ -120,7 +120,39 @@ test("Windows licenses follow one account and expire independently of Stripe and
   offline = true;
   await refresh();
   assert.deepEqual((await row()).validUntil, before.validUntil);
+
+  // A dormant account can outlive the 24-hour cache. A failed recheck is
+  // neither a refund nor a reason to sell the same entitlement again.
+  const user = (await import("../src/routes/user.js")).default;
+  const webhooks = (await import("../src/routes/webhooks.js")).default;
+  const headers = { "x-test-session": buyer };
+  const status = () => user.request("/entitlements", { headers });
+  const expired = new Date(Date.now() - 3600000);
+  await prisma.windowsPurchase.update({
+    where: { itemId },
+    data: { verifiedAt: new Date(+expired - 86400000), validUntil: expired, nextCheck: expired },
+  });
+  const unavailable = await status();
+  assert.equal(unavailable.status, 503);
+  assert.match(unavailable.headers.get("Cache-Control") ?? "", /no-store/);
+  const retry = await row();
+  assert.ok(retry.encryptedKey && retry.nextCheck && retry.nextCheck > new Date());
+  assert.deepEqual(retry.validUntil, expired);
+  const attempts = queries;
+  assert.equal((await call("/ticket", buyer, ticket)).status, 503);
+  const checkout = await webhooks.request("/stripe/checkout", { method: "POST", headers });
+  assert.equal(checkout.status, 503);
+  assert.deepEqual(await checkout.json(), await unavailable.json());
+  assert.equal((await call("/ticket", buyer, { userId: buyer, action: "restore" })).status, 200);
+  assert.equal(queries, attempts);
+  await prisma.userSubscription.create({ data: { userId: buyer, plan: "lifetime", provider: "stripe", status: "active" } });
+  assert.equal((await getEntitlements(buyer)).provider, "stripe");
+  await prisma.userSubscription.delete({ where: { userId: buyer } });
   offline = false;
+  await prisma.windowsPurchase.update({ where: { itemId }, data: { nextCheck: new Date(0) } });
+  assert.equal((await getEntitlements(buyer)).provider, "microsoft");
+  assert.equal(queries, attempts + 1);
+
   const pending = Promise.withResolvers<Response>();
   const started = Promise.withResolvers<void>();
   delay = () => { delay = undefined; started.resolve(); return pending.promise; };
