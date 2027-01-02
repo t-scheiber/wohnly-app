@@ -29,6 +29,8 @@ jobs:
         with:
           node-version: 24
           cache: npm
+      - run: python3 scripts/check-apple-export.py
+      - run: python3 -m unittest discover -s tests -p "test_apple_export.py"
       - run: npm ci
       - run: npm run db:generate
       - run: npm run db:push
@@ -41,6 +43,7 @@ jobs:
         run: |
           npx expo prebuild --platform ios --no-install
           grep -q EXExpoAppSceneDelegate ios/Wohnly/Info.plist
+          python3 ../../scripts/check-apple-export.py ios/Wohnly/Info.plist
       - run: npm run build:web
       - name: Build and verify public pages, ad placements and seller files
         working-directory: apps/mobile

@@ -33,6 +33,8 @@ if [[ ! -d "$APP_INPUT" ]]; then
   exit 1
 fi
 
+python3 "$ROOT/scripts/check-apple-export.py" "$APP_INPUT/Contents/Info.plist"
+
 command -v op >/dev/null || { echo "1Password CLI (op) required" >&2; exit 1; }
 command -v jq >/dev/null || { echo "jq required" >&2; exit 1; }
 command -v fastlane >/dev/null || { echo "fastlane required" >&2; exit 1; }
@@ -113,10 +115,6 @@ cat > "$WORKDIR/entitlements.plist" <<'PLIST'
 <string>8RSPLFN63L</string>
 </dict></plist>
 PLIST
-
-/usr/libexec/PlistBuddy -c "Add :ITSAppUsesNonExemptEncryption bool false" "$WORKDIR/Wohnly.app/Contents/Info.plist" 2>/dev/null \
-  || /usr/libexec/PlistBuddy -c "Set :ITSAppUsesNonExemptEncryption false" "$WORKDIR/Wohnly.app/Contents/Info.plist"
-/usr/libexec/PlistBuddy -c "Delete :ITSEncryptionExportComplianceCode" "$WORKDIR/Wohnly.app/Contents/Info.plist" 2>/dev/null || true
 
 codesign --keychain mas.keychain --deep --force \
   --sign "$MAS_APP_IDENTITY" --entitlements "$WORKDIR/entitlements.plist" "$WORKDIR/Wohnly.app"

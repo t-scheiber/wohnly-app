@@ -12,8 +12,12 @@ on:
       - '.github/workflows/deploy-web.yml'
 
 jobs:
+  apple-export:
+    uses: ./.github/workflows/apple-export-scope.yml
+
   deploy-web:
-    if: vars.DEPLOY_ENABLED != 'false'
+    needs: apple-export
+    if: vars.DEPLOY_ENABLED != 'false' && needs.apple-export.outputs.metadata_only != 'true'
     runs-on: ubuntu-latest
     env:
       GUIDE_ADSENSE_READY: 'false'

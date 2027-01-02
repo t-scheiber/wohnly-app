@@ -40,9 +40,13 @@ permissions:
   contents: read
 
 jobs:
+  apple-export:
+    uses: ./.github/workflows/apple-export-scope.yml
+
   build-web:
     name: Build web export
-    if: vars.DEPLOY_ENABLED != 'false'
+    needs: apple-export
+    if: vars.DEPLOY_ENABLED != 'false' && needs.apple-export.outputs.metadata_only != 'true'
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
@@ -438,12 +442,7 @@ jobs:
           /usr/libexec/PlistBuddy -c "Add :com.apple.application-identifier string ${APPLE_TEAM_ID}.app.wohnly" entitlements.plist
           /usr/libexec/PlistBuddy -c "Add :com.apple.developer.team-identifier string ${APPLE_TEAM_ID}" entitlements.plist
 
-          # Match the app's existing export-compliance setting. Setting this to
-          # false avoids App Store Connect expecting an encryption compliance code
-          # on the packaged macOS app.
-          /usr/libexec/PlistBuddy -c "Add :ITSAppUsesNonExemptEncryption bool false" "$APP/Contents/Info.plist" 2>/dev/null || \
-            /usr/libexec/PlistBuddy -c "Set :ITSAppUsesNonExemptEncryption false" "$APP/Contents/Info.plist"
-          /usr/libexec/PlistBuddy -c "Delete :ITSEncryptionExportComplianceCode" "$APP/Contents/Info.plist" 2>/dev/null || true
+          python3 scripts/check-apple-export.py "$APP/Contents/Info.plist"
 
           # Main bundles uploaded for Mac TestFlight/App Store must include a
           # Mac App Store provisioning profile before they are signed.

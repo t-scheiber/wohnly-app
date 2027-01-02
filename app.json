@@ -7,10 +7,7 @@
       }
     },
     "ios": {
-      "bundleIdentifier": "app.wohnly",
-      "infoPlist": {
-        "ITSAppUsesNonExemptEncryption": false
-      }
+      "bundleIdentifier": "app.wohnly"
     },
     "android": {
       "package": "app.wohnly"
