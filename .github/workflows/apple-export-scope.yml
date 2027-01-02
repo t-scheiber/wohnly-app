@@ -1,0 +1,29 @@
+name: Check Apple packaging changes
+on:
+  workflow_call:
+    outputs:
+      metadata_only:
+        value: ${{ jobs.scope.outputs.metadata_only }}
+
+permissions:
+  contents: read
+
+jobs:
+  scope:
+    runs-on: ubuntu-latest
+    outputs:
+      metadata_only: ${{ steps.scope.outputs.metadata_only }}
+    steps:
+      - uses: actions/checkout@v7
+        if: github.event_name == 'push'
+        with:
+          fetch-depth: 0
+      - id: scope
+        env:
+          BEFORE_SHA: ${{ github.event.before }}
+        run: |
+          if [ "$GITHUB_EVENT_NAME" = push ]; then
+            python3 scripts/apple_export_scope.py
+          else
+            echo "metadata_only=false" >> "$GITHUB_OUTPUT"
+          fi

@@ -21,6 +21,7 @@ jobs:
     name: Upload exact candidate to App Store Connect
     runs-on: macos-latest
     steps:
+      - uses: actions/checkout@v7
       - uses: actions/download-artifact@v8
         with:
           name: macos-mas-pkg
@@ -50,6 +51,9 @@ jobs:
             exit 1
           fi
           echo "Verified exact candidate: $PKG ($ACTUAL_SHA256)"
+
+          pkgutil --expand-full "$PKG" "$RUNNER_TEMP/expanded"
+          python3 scripts/check-apple-export.py "$RUNNER_TEMP/expanded/app.wohnly.pkg/Payload/Wohnly.app/Contents/Info.plist"
 
           mkdir -p ~/.private_keys
           echo "$ASC_API_KEY_P8" | base64 --decode > ~/.private_keys/AuthKey_${ASC_API_KEY_ID}.p8
